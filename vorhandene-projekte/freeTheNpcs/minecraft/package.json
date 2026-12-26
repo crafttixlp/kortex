@@ -1,0 +1,12 @@
+{
+  "name": "free-the-npcs-minecraft",
+  "private": true,
+  "type": "module",
+  "description": "Minecraft-Ansicht für Kleinfeld: jeder Bewohner ein Mineflayer-Bot, gesteuert vom Kern",
+  "scripts": { "start": "node start.js" },
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "mineflayer": "^4.39.0",
+    "mineflayer-pathfinder": "^2.4.5"
+  }
+}

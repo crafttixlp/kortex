@@ -1,0 +1,16 @@
+# Schlüssel und Geheimnisse
+*.jks
+*.keystore
+.env
+# Gebautes und Modelle
+*.apk
+*.idsig
+*.safetensors
+*.pt
+__pycache__/
+.venv/
+node_modules/
+*.log
+# Gehirnzustände und private Daten
+daten/
+*.sqlite*

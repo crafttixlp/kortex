@@ -1,0 +1,277 @@
+{
+ "parameter": 113606,
+ "schritte": 8000,
+ "saaten": {
+  "0": {
+   "sekunden_training": 72,
+   "ein_schritt": {
+    "modell": {
+     "alle": 0.9998,
+     "f1": 0.9991
+    },
+    "nichts": {
+     "alle": 0.8805,
+     "f1": 0.0
+    },
+    "tabelle": {
+     "alle": 0.9707,
+     "f1": 0.8633
+    }
+   },
+   "vorstellung": {
+    "1": [
+     0.0016,
+     0.2447
+    ],
+    "5": [
+     0.0048,
+     0.574
+    ],
+    "10": [
+     0.0068,
+     0.6229
+    ],
+    "20": [
+     0.0109,
+     0.6251
+    ]
+   },
+   "vergessen_[A,B]": {
+    "nach_A": [
+     0.9945,
+     0.003
+    ],
+    "dann_B_ohne": [
+     0.1868,
+     0.9994
+    ],
+    "dann_B_mit_wiederholung": [
+     0.9987,
+     0.9993
+    ],
+    "dann_B_und_danach_schlaf": [
+     0.9992,
+     0.9989
+    ]
+   }
+  },
+  "1": {
+   "sekunden_training": 71,
+   "ein_schritt": {
+    "modell": {
+     "alle": 0.9999,
+     "f1": 0.9994
+    },
+    "nichts": {
+     "alle": 0.8805,
+     "f1": 0.0
+    },
+    "tabelle": {
+     "alle": 0.9706,
+     "f1": 0.8628
+    }
+   },
+   "vorstellung": {
+    "1": [
+     0.001,
+     0.2458
+    ],
+    "5": [
+     0.0029,
+     0.5743
+    ],
+    "10": [
+     0.0055,
+     0.6232
+    ],
+    "20": [
+     0.0106,
+     0.6253
+    ]
+   },
+   "vergessen_[A,B]": {
+    "nach_A": [
+     0.9991,
+     0.003
+    ],
+    "dann_B_ohne": [
+     0.1015,
+     0.9992
+    ],
+    "dann_B_mit_wiederholung": [
+     0.9986,
+     0.9993
+    ],
+    "dann_B_und_danach_schlaf": [
+     0.9991,
+     0.9983
+    ]
+   }
+  },
+  "2": {
+   "sekunden_training": 71,
+   "ein_schritt": {
+    "modell": {
+     "alle": 0.9999,
+     "f1": 0.9995
+    },
+    "nichts": {
+     "alle": 0.8805,
+     "f1": 0.0
+    },
+    "tabelle": {
+     "alle": 0.9707,
+     "f1": 0.8634
+    }
+   },
+   "vorstellung": {
+    "1": [
+     0.0006,
+     0.2447
+    ],
+    "5": [
+     0.003,
+     0.574
+    ],
+    "10": [
+     0.006,
+     0.6229
+    ],
+    "20": [
+     0.0121,
+     0.625
+    ]
+   },
+   "vergessen_[A,B]": {
+    "nach_A": [
+     0.9992,
+     0.0031
+    ],
+    "dann_B_ohne": [
+     0.2881,
+     0.9992
+    ],
+    "dann_B_mit_wiederholung": [
+     0.9987,
+     0.9992
+    ],
+    "dann_B_und_danach_schlaf": [
+     0.999,
+     0.999
+    ]
+   }
+  },
+  "3": {
+   "sekunden_training": 79,
+   "ein_schritt": {
+    "modell": {
+     "alle": 0.9999,
+     "f1": 0.9993
+    },
+    "nichts": {
+     "alle": 0.8805,
+     "f1": 0.0
+    },
+    "tabelle": {
+     "alle": 0.9707,
+     "f1": 0.8633
+    }
+   },
+   "vorstellung": {
+    "1": [
+     0.0012,
+     0.2446
+    ],
+    "5": [
+     0.004,
+     0.5739
+    ],
+    "10": [
+     0.0075,
+     0.6228
+    ],
+    "20": [
+     0.0149,
+     0.625
+    ]
+   },
+   "vergessen_[A,B]": {
+    "nach_A": [
+     0.9991,
+     0.0029
+    ],
+    "dann_B_ohne": [
+     0.011,
+     0.9992
+    ],
+    "dann_B_mit_wiederholung": [
+     0.9986,
+     0.9986
+    ],
+    "dann_B_und_danach_schlaf": [
+     0.9991,
+     0.9983
+    ]
+   }
+  },
+  "4": {
+   "sekunden_training": 76,
+   "ein_schritt": {
+    "modell": {
+     "alle": 0.9998,
+     "f1": 0.9991
+    },
+    "nichts": {
+     "alle": 0.8805,
+     "f1": 0.0
+    },
+    "tabelle": {
+     "alle": 0.9707,
+     "f1": 0.8634
+    }
+   },
+   "vorstellung": {
+    "1": [
+     0.0017,
+     0.2446
+    ],
+    "5": [
+     0.0044,
+     0.574
+    ],
+    "10": [
+     0.0071,
+     0.6229
+    ],
+    "20": [
+     0.0132,
+     0.625
+    ]
+   },
+   "vergessen_[A,B]": {
+    "nach_A": [
+     0.9992,
+     0.0028
+    ],
+    "dann_B_ohne": [
+     0.282,
+     0.9993
+    ],
+    "dann_B_mit_wiederholung": [
+     0.9987,
+     0.9993
+    ],
+    "dann_B_und_danach_schlaf": [
+     0.9986,
+     0.9987
+    ]
+   }
+  }
+ },
+ "uneinigkeit": {
+  "bekannte_welt": 0.000324516644468531,
+  "neue_welt": 0.02634742110967636,
+  "trennschaerfe_auc": 1.0
+ },
+ "sekunden_gesamt": 1931
+}

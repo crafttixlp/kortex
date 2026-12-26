@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kleinfeld</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: Stadtkarte links als Bühne, Inspektor rechts; auf Handy untereinander. Bewusst ein dunkler Abend-Look. */
+:root{
+  --bg:#171a21; --panel:#20242e; --line:#323846; --fg:#e7e3da; --muted:#9aa0ad;
+  --accent:#f2b45c; --good:#7cc489; --bad:#e46f5e;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+html,body{background:var(--bg);color:var(--fg)}
+body{font-family:var(--body);font-size:14px;margin:0;padding:16px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
+h1{font-family:var(--display);font-weight:700;font-size:1.6rem;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:.25rem 0 0;max-width:70ch;line-height:1.5}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:12px}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.clock{font-family:var(--mono);font-size:1.1rem;color:var(--accent);min-width:9ch;font-variant-numeric:tabular-nums}
+button{font:500 13px var(--body);background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--accent);color:#1b1408;border-color:var(--accent)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+@media (max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.stage{min-width:0}
+canvas{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line);background:#2a2f27;touch-action:none}
+.keys{color:var(--muted);font-size:12.5px;margin-top:8px;display:flex;flex-wrap:wrap;gap:6px 16px}
+kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--fg)}
+.touch{display:flex;gap:8px;margin-top:8px}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0}
+.lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.lbl:first-child{margin-top:0}
+.who{font-family:var(--display);font-size:1.25rem;font-weight:700;display:flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.trait{color:var(--muted);font-size:12.5px}
+.thought{font-style:italic;margin-top:6px;line-height:1.4}
+.row{display:grid;grid-template-columns:76px 1fr 34px;gap:8px;align-items:center;font-size:12.5px;margin:3px 0}
+.bar{height:7px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--good)}
+.num{font-family:var(--mono);font-size:11.5px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.row.best{color:var(--accent)}
+.row.best .bar>i{background:var(--accent)}
+.mem{font-size:12.5px;line-height:1.45;color:var(--muted);padding-left:0;list-style:none;margin:0}
+.mem li{margin:2px 0}
+.beleg{display:block;font-size:10.5px;color:var(--muted);opacity:.8}
+.log{margin-top:12px;font-family:var(--mono);font-size:12px;color:var(--muted);height:120px;overflow:auto;border-top:1px solid var(--line);padding-top:8px;line-height:1.55}
+.log b{color:var(--fg);font-weight:500}
+.op{font-family:var(--mono)}
+.save{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.save .note{color:var(--muted);font-size:12px}
+.why{font-size:12.5px;line-height:1.45;color:var(--muted);padding-left:0;list-style:none;margin:0}
+.why li{margin:3px 0}
+.why b{color:var(--fg);font-weight:500}
+.dorf{margin-top:12px;border-top:1px solid var(--line);padding-top:4px;font-size:12px}
+.dorf .lbl{margin:8px 0 4px}
+.chronik{margin-top:12px;border-top:1px solid var(--line);padding-top:4px}
+.chronik summary{cursor:pointer;margin:8px 0 6px}
+.chronik .mem{max-height:220px;overflow:auto}
+.log .who-ev{font-weight:500}
+.log .because{opacity:.75}
+.row.rel{grid-template-columns:86px 1fr 34px}
+.dot.sm{width:8px;height:8px;margin-right:6px}
+.say{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.say input{flex:1;min-width:200px;font:14px var(--body);background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.say select{font:13px var(--body);background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:4px 6px}
+.say .note,.say label{color:var(--muted);font-size:12px}
+.stage{color:var(--muted)}
+.du{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}
+.du .acts{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:8px;align-items:center}
+.du .acts select{font:13px var(--body);background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:4px 6px}
+.du button:disabled{opacity:.45;cursor:not-allowed}
+.du .hint{font-size:11.5px;color:var(--muted);display:block;margin-top:2px}
+.du .act{display:inline-flex;flex-direction:column;max-width:210px}
+.stage.freund,.stage.enger-freund{color:var(--good)}
+.stage.abneigung,.stage.feindschaft{color:var(--bad)}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Kleinfeld</h1>
+    <p class="sub">Vier bis zwölf Bewohner mit eigenen Bedürfnissen, Charakterzügen und Gedächtnis. Alles, was geschieht, hat einen Urheber und einen Grund.</p>
+  </div>
+  <div class="ctrl">
+    <span class="clock" id="clock">Mo 07:00</span>
+    <button id="pause" aria-pressed="false">Pause</button>
+    <button data-speed="1" aria-pressed="true">1×</button>
+    <button data-speed="4" aria-pressed="false">4×</button>
+    <button data-speed="12" aria-pressed="false">12×</button>
+  </div>
+</header>
+
+<main>
+  <div class="stage">
+    <canvas id="c" width="960" height="600" aria-label="Dorfkarte mit Bewohnern"></canvas>
+    <div class="keys">
+      <span><kbd>WASD</kbd>/<kbd>Pfeile</kbd> oder Tippen: laufen</span>
+      <span><kbd>E</kbd> freundlich grüßen</span>
+      <span><kbd>Q</kbd> anrempeln</span>
+      <span>Klick auf Bewohner: Gedanken ansehen</span>
+    </div>
+    <div class="touch">
+      <button id="bGreet">Grüßen (E)</button>
+      <button id="bShove">Anrempeln (Q)</button>
+    </div>
+    <form class="say" id="sayForm">
+      <input id="sayText" type="text" maxlength="120" placeholder="Sag etwas zum Bewohner in deiner Nähe…" aria-label="Sag etwas" autocomplete="off">
+      <button type="submit">Sagen</button>
+    </form>
+    <div class="say">
+      <label for="level">Sprachmodell:</label>
+      <select id="level"><option value="ohne">ohne</option><option value="sparsam">sparsam</option><option value="voll">voll</option></select>
+      <span class="note" id="llmStats"></span><span class="note" id="llmNote"></span>
+    </div>
+    <div class="say">
+      <label for="sprache">Sprache:</label>
+      <select id="sprache"><option value="reich">reich</option><option value="einfach">einfach</option></select>
+      <span class="note">reich: Sprachkern ohne Sprachmodell · einfach: alte Satzbausteine</span>
+    </div>
+    <details class="say" id="orBox">
+      <summary>Kostenloses Sprachmodell über OpenRouter</summary>
+      <label for="orKey">Schlüssel:</label>
+      <input id="orKey" type="password" placeholder="sk-or-…" autocomplete="off" aria-describedby="orNote">
+      <label for="orModel">Modell:</label>
+      <select id="orModel"><option value="">Liste wird geladen…</option></select>
+      <button id="orSave" type="button">Verbinden</button>
+      <button id="orClear" type="button">Trennen</button>
+      <div class="note" id="orNote">Der Schlüssel bleibt nur in diesem Browser. Kostenlose Modelle haben Tageslimits; ist das Limit erreicht, sprechen die Bewohner wieder mit Satzbausteinen.</div>
+    </details>
+    <div class="save">
+      <button id="bExport">Spielstand sichern</button>
+      <button id="bImport">Spielstand laden</button>
+      <button id="bReset">Neues Dorf</button>
+      <button id="bResident" aria-pressed="false">Als Bewohner einziehen</button>
+      <label title="Bewohner reden öfter, schließen schneller Freundschaft (oder Feindschaft) und fassen öfter eigene Vorhaben"><input type="checkbox" id="cLebhaft" checked> Lebhaftes Dorfleben</label>
+      <label title="Bewohner denken sich selbst neue Hobbys, Rezepte, Bräuche, Spiele und Handwerke aus und bringen sie anderen bei"><input type="checkbox" id="cErfinden" checked> Bewohner erfinden Neues</label>
+      <label title="Bewohner finden selbst neue Empfindungen, Gefühle, Bedürfnisse, Gewohnheiten, Orte, Beziehungsarten, Bräuche und Werte, geben ihnen eigene Wörter und bringen sie anderen bei"><input type="checkbox" id="cEntdecken" checked> Bewohner entdecken Neues</label>
+      <label><input type="checkbox" id="cRausch" checked> Rauschmittel im Dorf</label>
+      <label><input type="checkbox" id="cGehirn" checked> Lernendes Gehirn</label>
+      <label><input type="checkbox" id="cM3" checked> Menschlicher, Teil 3</label>
+      <label title="Bänke, Feuerstellen, Brunnen und andere Dinge in der Welt: Bewohner nutzen sie, haben Lieblingsdinge und warten, wenn sie besetzt sind"><input type="checkbox" id="cDinge" checked> Dinge in der Welt</label>
+      <label title="Jahreszeiten, Vorräte und Ernte, Feiertage und gemeinsames Bauen: aus heißt, das Dorf lebt wie vorher"><input type="checkbox" id="cJahr" checked> Jahreslauf</label>
+      <label title="Körpergefühl (Kälte, Nässe, Schmerz, Dunkelheit, Lärm) sowie Sehen und Hören: Bewohner reagieren darauf"><input type="checkbox" id="cKoerper" checked> Körpergefühl, Sehen und Hören</label>
+      <input id="fImport" type="file" accept="application/json,.json" hidden>
+      <span class="note" id="saveNote"></span>
+    </div>
+    <section class="du" id="du" hidden aria-label="Du als Bewohner"></section>
+    <div class="log" id="log" aria-live="off"></div>
+    <div class="dorf" id="dorf"></div>
+    <details class="chronik" id="chronik"><summary class="lbl">Dorfchronik</summary><ul class="mem" id="chronikList"><li>Noch nichts Wichtiges geschehen.</li></ul></details>
+  </div>
+  <aside id="insp"></aside>
+</main>
+
+<script type="module" src="src/view2d/main.js"></script>
+</body>
+</html>

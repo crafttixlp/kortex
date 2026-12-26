@@ -1,0 +1,17 @@
+# Start: docker compose up -d   (vorher .env aus deploy/kleinfeld.env.beispiel anlegen, BRUECKE_HOST dort ignorieren)
+services:
+  kern:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      BRUECKE_HOST: 0.0.0.0
+      SPIELSTAND: /daten/spielstand.json
+    volumes:
+      - daten:/daten
+    ports:
+      - "127.0.0.1:8765:8765"   # nur für Caddy auf demselben Server; für direkten Zugang "8765:8765"
+    stop_grace_period: 30s
+
+volumes:
+  daten:

@@ -1,0 +1,16 @@
+{
+  "server": { "host": "127.0.0.1", "port": 25565, "version": false },
+  "kern": { "adresse": "ws://127.0.0.1:8765", "schluessel": null },
+  "spieler": "",
+  "bloeckeProEinheit": 0.1,
+  "ursprung": { "x": -48, "z": -30 },
+  "orte": {},
+  "sprechblasen": { "reichweite": 24, "abstandSekunden": 4 },
+  "anmeldeAbstandMs": 4500,
+  "teleportAbBloecken": 0,
+  "tempo": null,
+  "entdecken": null,
+  "haende": false,
+  "uebenAbstandSekunden": 60,
+  "sinne": { "abstandSekunden": 3, "maxJe": 3, "wiederSekunden": 120 }
+}

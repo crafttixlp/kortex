@@ -1,0 +1,29 @@
+# systemd-Dienst: startet den Kern beim Hochfahren und nach jedem Absturz neu.
+# Einrichten: siehe docs/SERVER.md, Abschnitt 3.
+[Unit]
+Description=Kleinfeld: Dorf-Kern für die Ansichten (Minecraft)
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=600
+StartLimitBurst=20
+
+[Service]
+Type=simple
+User=kleinfeld
+WorkingDirectory=/opt/kleinfeld
+EnvironmentFile=/etc/kleinfeld.env
+Environment=SPIELSTAND=/var/lib/kleinfeld/spielstand.json
+ExecStart=/usr/bin/node tools/bruecke.js
+Restart=always
+RestartSec=5
+# Beim Stoppen speichert der Kern noch; dafür etwas Zeit lassen.
+TimeoutStopSec=30
+StateDirectory=kleinfeld
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+MemoryMax=1G
+
+[Install]
+WantedBy=multi-user.target

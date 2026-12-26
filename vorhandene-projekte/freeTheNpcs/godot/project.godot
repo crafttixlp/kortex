@@ -1,0 +1,14 @@
+; Godot-Projekt für Kleinfeld (freeTheNpcs). Benötigt Godot 4.3 oder neuer.
+config_version=5
+
+[application]
+
+config/name="Kleinfeld 3D"
+config/description="3D-Ansicht des Dorfes. Verbindet sich mit dem Kern (npm run bruecke)."
+run/main_scene="res://haupt.tscn"
+config/features=PackedStringArray("4.3")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720

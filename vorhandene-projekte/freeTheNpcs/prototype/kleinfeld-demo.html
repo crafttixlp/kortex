@@ -1,0 +1,358 @@
+<title>Kleinfeld NPC-Sim</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: Stadtkarte links als Bühne, Inspektor rechts; auf Handy untereinander. Bewusst ein dunkler Abend-Look. */
+:root{
+  --bg:#171a21; --panel:#20242e; --line:#323846; --fg:#e7e3da; --muted:#9aa0ad;
+  --accent:#f2b45c; --good:#7cc489; --bad:#e46f5e;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+html,body{background:var(--bg);color:var(--fg)}
+body{font-family:var(--body);font-size:14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px}
+h1{font-family:var(--display);font-weight:700;font-size:1.6rem;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:.25rem 0 0;max-width:70ch;line-height:1.5}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:12px}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.clock{font-family:var(--mono);font-size:1.1rem;color:var(--accent);min-width:9ch;font-variant-numeric:tabular-nums}
+button{font:500 13px var(--body);background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--accent);color:#1b1408;border-color:var(--accent)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+@media (max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.stage{min-width:0}
+canvas{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line);background:#2a2f27;touch-action:none}
+.keys{color:var(--muted);font-size:12.5px;margin-top:8px;display:flex;flex-wrap:wrap;gap:6px 16px}
+kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--fg)}
+.touch{display:flex;gap:8px;margin-top:8px}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0}
+.lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.lbl:first-child{margin-top:0}
+.who{font-family:var(--display);font-size:1.25rem;font-weight:700;display:flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.trait{color:var(--muted);font-size:12.5px}
+.thought{font-style:italic;margin-top:6px;line-height:1.4}
+.row{display:grid;grid-template-columns:76px 1fr 34px;gap:8px;align-items:center;font-size:12.5px;margin:3px 0}
+.bar{height:7px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--good)}
+.num{font-family:var(--mono);font-size:11.5px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.row.best{color:var(--accent)}
+.row.best .bar>i{background:var(--accent)}
+.mem{font-size:12.5px;line-height:1.45;color:var(--muted);padding-left:0;list-style:none;margin:0}
+.mem li{margin:2px 0}
+.log{margin-top:12px;font-family:var(--mono);font-size:12px;color:var(--muted);height:120px;overflow:auto;border-top:1px solid var(--line);padding-top:8px;line-height:1.55}
+.log b{color:var(--fg);font-weight:500}
+.op{font-family:var(--mono)}
+</style>
+
+<header>
+  <div>
+    <h1>Kleinfeld</h1>
+    <p class="sub">Sechs Bewohner mit eigenen Bedürfnissen, Charakterzügen und Gedächtnis. Jeder wählt laufend die Handlung mit dem höchsten Nutzen. Sie merken sich, wie du sie behandelst, und erzählen es auf dem Marktplatz weiter.</p>
+  </div>
+  <div class="ctrl">
+    <span class="clock" id="clock">Mo 07:00</span>
+    <button id="pause" aria-pressed="false">Pause</button>
+    <button data-speed="1" aria-pressed="true">1×</button>
+    <button data-speed="4" aria-pressed="false">4×</button>
+    <button data-speed="12" aria-pressed="false">12×</button>
+  </div>
+</header>
+
+<main>
+  <div class="stage">
+    <canvas id="c" width="960" height="600" aria-label="Stadtkarte mit NPCs"></canvas>
+    <div class="keys">
+      <span><kbd>WASD</kbd>/<kbd>Pfeile</kbd> oder Tippen: laufen</span>
+      <span><kbd>E</kbd> freundlich grüßen</span>
+      <span><kbd>Q</kbd> anrempeln</span>
+      <span>Klick auf NPC: Gedanken ansehen</span>
+    </div>
+    <div class="touch">
+      <button id="bGreet">Grüßen (E)</button>
+      <button id="bShove">Anrempeln (Q)</button>
+    </div>
+    <div class="log" id="log"></div>
+  </div>
+  <aside id="insp"></aside>
+</main>
+
+<script>
+(()=>{
+const cv=document.getElementById('c'),ctx=cv.getContext('2d'),W=960,H=600;
+const $=id=>document.getElementById(id);
+const rnd=(a,b)=>a+Math.random()*(b-a), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+
+// ---------- Welt ----------
+const P={
+  baeckerei:{x:60,y:40,w:150,h:90,label:'Bäckerei',col:'#c98a4b',door:{x:135,y:140}},
+  buero:{x:740,y:40,w:180,h:100,label:'Büro',col:'#6f84a8',door:{x:830,y:150}},
+  platz:{x:350,y:220,w:240,h:150,label:'Marktplatz',col:'#8c7e63',area:true},
+  park:{x:640,y:340,w:290,h:230,label:'Park',col:'#4f7d4a',area:true},
+};
+const homeSpots=[[60,450],[170,450],[60,530],[170,530],[290,480],[400,40]];
+const homes=homeSpots.map(([x,y],i)=>({x,y,w:80,h:56,door:{x:x+40,y:y+(y<100?66:-10)}}));
+function spotIn(p){ if(p.area) return {x:rnd(p.x+20,p.x+p.w-20),y:rnd(p.y+20,p.y+p.h-20)}; return {x:p.door.x+rnd(-40,40),y:p.door.y+rnd(0,22)}; }
+
+// ---------- Zeit ----------
+let t=7*60, speed=1, paused=false; // Spielminuten
+const DAYS=['Mo','Di','Mi','Do','Fr','Sa','So'];
+const hour=()=> (t/60)%24, day=()=>Math.floor(t/1440)%7;
+const fmt=m=>DAYS[Math.floor(m/1440)%7]+' '+String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(Math.floor(m%60)).padStart(2,'0');
+
+// ---------- Log ----------
+const logEl=$('log');
+function log(msg){ const d=document.createElement('div'); d.innerHTML=`<span>${fmt(t).slice(3)}</span> ${msg}`; logEl.prepend(d); while(logEl.children.length>60) logEl.lastChild.remove(); }
+
+// ---------- NPCs ----------
+// w = Gewichte pro Handlung (Charakter), wake = Aufstehzeit
+const defs=[
+  {name:'Mara',col:'#f2b45c',trait:'fleißig, Frühaufsteherin',w:{eat:1,sleep:1,work:1.6,social:.8,relax:.7},wake:6},
+  {name:'Jonas',col:'#6cc3d5',trait:'gesellig, redet gern',w:{eat:1,sleep:.9,work:.9,social:1.7,relax:.9},wake:8},
+  {name:'Ilka',col:'#e48bb5',trait:'verfressen, eher faul',w:{eat:1.7,sleep:1.3,work:.6,social:1,relax:1.2},wake:9},
+  {name:'Bertram',col:'#a99be0',trait:'grantig, Einzelgänger',w:{eat:1,sleep:1,work:1.2,social:.35,relax:1.3},wake:7,grudge:1.6},
+  {name:'Selin',col:'#8fd17a',trait:'verspielt, neugierig',w:{eat:1,sleep:.8,work:.8,social:1.2,relax:1.6},wake:8,curious:true},
+  {name:'Otto',col:'#e8826b',trait:'gutmütig, vergibt schnell',w:{eat:1.1,sleep:1.1,work:1,social:1.1,relax:1},wake:7,forgive:2},
+];
+const npcs=defs.map((d,i)=>({...d,id:i,home:homes[i],x:homes[i].door.x,y:homes[i].door.y,
+  needs:{hunger:rnd(50,80),energy:rnd(55,85),social:rnd(40,80),fun:rnd(40,80)},money:rnd(15,40),
+  opinion:0,action:'wander',target:null,arrived:false,lock:0,thought:'Was mache ich heute?',scores:{},
+  memory:[],bubble:null,lastGossip:0,flee:null}));
+
+const ACT={
+  eat:{label:'Essen',place:()=>P.baeckerei,thought:n=>n.needs.hunger<25?'Mir knurrt der Magen, schnell zur Bäckerei.':'Ein Brötchen wär jetzt gut.'},
+  sleep:{label:'Schlafen',place:n=>n.home,thought:()=>'Ich bin müde, ab nach Hause.'},
+  work:{label:'Arbeiten',place:()=>P.buero,thought:n=>n.money<20?'Ich brauche Geld, also ins Büro.':'Die Arbeit ruft.'},
+  social:{label:'Plaudern',place:()=>P.platz,thought:()=>'Mal sehen, wer am Marktplatz ist.'},
+  relax:{label:'Entspannen',place:()=>P.park,thought:()=>'Ein bisschen Ruhe im Park.'},
+  wander:{label:'Bummeln',place:()=>null,thought:()=>'Ich lass mich treiben.'},
+  avoid:{label:'Ausweichen',place:()=>null,thought:()=>'Bloß weg von dem, der hat mich geschubst!'},
+  greet:{label:'Zu dir gehen',place:()=>null,thought:()=>'Oh, da ist ja mein Freund!'},
+};
+const urg=v=>Math.pow(1-v/100,1.6);
+
+// ---------- Utility-KI ----------
+function score(n){
+  const h=hour(), wd=day()<5, s={}, nd=n.needs, pd=dist(n,player);
+  const night=(h>=22||h<n.wake);
+  s.eat = n.money>=6 ? urg(nd.hunger)*1.3*n.w.eat + ((h>=7&&h<8.5)||(h>=12&&h<13.5)||(h>=18&&h<19.5)?.18:0) : 0;
+  s.sleep = urg(nd.energy)*n.w.sleep + (night?.75:0) + (h>=1&&h<5?.6:0);
+  s.work = (wd&&h>=8&&h<17) ? .42*n.w.work + (n.money<20?.3:0) - (nd.energy<20?.3:0) : 0;
+  s.social = urg(nd.social)*n.w.social*(night?.3:1);
+  s.relax = urg(nd.fun)*n.w.relax*(night?.3:1);
+  s.wander = .08;
+  s.avoid = (n.opinion<-25 && pd<110) ? .6+(-n.opinion/100) : 0;
+  s.greet = (n.opinion>30 && pd<130 && pd>28 && !night) ? .25+urg(nd.social)*.8+(n.opinion/250) : 0;
+  if(n.curious && pd<90 && n.opinion>-10 && !night) s.greet=Math.max(s.greet,.3);
+  // Entfernungsstrafe + Trägheit
+  for(const k in s){ const p=ACT[k].place(n); if(p){const d=p.door||{x:p.x+p.w/2,y:p.y+p.h/2}; s[k]-=dist(n,d)/W*.08;} if(k===n.action) s[k]+=n.arrived?.1:.3; s[k]=Math.max(0,s[k]); }
+  return s;
+}
+function decide(n){
+  n.scores=score(n);
+  if((n.lock>0||(!n.arrived&&n.target&&n.lock>-60)) && !(n.scores.avoid>0 && n.action!=='avoid')) return;
+  let best='wander',bv=-1; for(const k in n.scores) if(n.scores[k]>bv){bv=n.scores[k];best=k;}
+  if(best!==n.action){
+    n.action=best; n.arrived=false; n.target=null; n.lock=best==='avoid'?20:best==='greet'?15:30;
+    n.thought=ACT[best].thought(n);
+    if(['eat','work','sleep','social','relax'].includes(best)) log(`<b style="color:${n.col}">${n.name}</b> → ${ACT[best].label}`);
+    if(best==='avoid') say(n,'Lass mich!');
+  }
+}
+
+// ---------- Ausführung ----------
+function step(n,dm){
+  const nd=n.needs, h=dm/60;
+  nd.hunger-=4.5*h; nd.energy-=(n.action==='sleep'&&n.arrived?-14:4)*h; nd.social-=3.5*h; nd.fun-=2.5*h;
+  n.lock-=dm;
+  // Ziel bestimmen
+  const a=n.action;
+  if(!n.target){
+    const p=ACT[a].place(n);
+    if(p) n.target=spotIn(p);
+    else if(a==='wander') n.target={x:rnd(260,640),y:rnd(160,420)};
+  }
+  let tx,ty,sp=1.1;
+  if(a==='avoid'){ const dx=n.x-player.x,dy=n.y-player.y,l=Math.hypot(dx,dy)||1; tx=n.x+dx/l*60; ty=n.y+dy/l*60; sp=1.9; }
+  else if(a==='greet'){ tx=player.x; ty=player.y; sp=1.3; if(dist(n,player)<32){ if(!n.greeted){say(n,pick(['Schön dich zu sehen!','Na, alles gut?','Hallo du!'])); n.greeted=true; nd.social+=20; n.lock=0; n.thought='Nett, mit dir zu reden.';} tx=n.x;ty=n.y; } }
+  else { tx=n.target.x; ty=n.target.y; }
+  const dx=tx-n.x,dy=ty-n.y,l=Math.hypot(dx,dy);
+  const v=sp*dm*5; // Pixel pro Spielminute
+  if(l>10){ const m=Math.min(l,v); n.x+=dx/l*m; n.y+=dy/l*m; }
+  else if(!n.arrived){ n.arrived=true; }
+  if(a!=='greet') n.greeted=false;
+  // Trennung
+  for(const o of npcs) if(o!==n){ const d=dist(n,o); if(d<16&&d>0){ n.x+=(n.x-o.x)/d*.6; n.y+=(n.y-o.y)/d*.6; } }
+  n.x=clamp(n.x,10,W-10); n.y=clamp(n.y,10,H-10);
+  // Effekte am Ort
+  if(n.arrived){
+    if(a==='eat'){ nd.hunger+=40*h; if(nd.hunger>=95){ n.money-=6; n.lock=0; n.thought='Satt und zufrieden.'; } }
+    if(a==='work'){ n.money+=9*h; nd.fun-=2*h; }
+    if(a==='relax'){ nd.fun+=18*h; if(Math.random()<.02*dm){n.target=null;n.arrived=false;} }
+    if(a==='wander'){ n.target=null; n.arrived=false; }
+    if(a==='social'){
+      const near=npcs.filter(o=>o!==n&&dist(n,o)<70);
+      nd.social+=(near.length?14:3)*h;
+      if(near.length&&Math.random()<.03*dm){ n.target=null; n.arrived=false; }
+      for(const o of near) gossip(n,o);
+    }
+  }
+  if(n.opinion>0) n.opinion-=.01*dm*(n.forgive||1); else if(n.opinion<0) n.opinion+=.004*dm*(n.forgive||1);
+  for(const k in nd) nd[k]=clamp(nd[k],0,100);
+  if(n.bubble){ n.bubble.ttl-=dm; if(n.bubble.ttl<=0) n.bubble=null; }
+}
+function gossip(a,b){
+  if(t-a.lastGossip<45 || Math.abs(b.opinion)<15) return;
+  a.lastGossip=t;
+  const before=a.opinion; a.opinion+= (b.opinion-a.opinion)*.35;
+  if(Math.abs(a.opinion-before)>4){
+    const pos=b.opinion>0;
+    remember(a,`${b.name} hat erzählt, du seist ${pos?'nett':'unhöflich'}.`);
+    say(a, pos?`${b.name} sagt, du bist nett.`:`${b.name} hat von dir erzählt…`);
+    log(`<b style="color:${a.col}">${a.name}</b> hört von <b style="color:${b.col}">${b.name}</b> über dich (${pos?'gut':'schlecht'})`);
+  }
+}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function say(n,txt){ n.bubble={txt,ttl:50}; }
+function remember(n,txt){ n.memory.unshift(fmt(t).slice(3)+' '+txt); n.memory.length=Math.min(n.memory.length,6); }
+
+// ---------- Spieler ----------
+const player={x:470,y:300,tx:null,ty:null};
+const keys={};
+addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT')return; const k=e.key.toLowerCase(); keys[k]=true;
+  if(k==='e') interact(1); if(k==='q') interact(-1);
+  if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k)) e.preventDefault(); });
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+$('bGreet').onclick=()=>interact(1); $('bShove').onclick=()=>interact(-1);
+function nearest(r){ let b=null,bd=r; for(const n of npcs){const d=dist(n,player); if(d<bd){bd=d;b=n;}} return b; }
+function interact(sign){
+  const n=nearest(55); if(!n){ return; }
+  selected=n;
+  if(sign>0){
+    n.opinion=clamp(n.opinion+(n.grudge&&n.opinion<0?8:16),-100,100); n.needs.social+=8;
+    say(n, n.opinion<-10?'Hm. Na gut.':n.name==='Bertram'&&n.opinion<30?'Jaja, hallo.':pick(['Hallo!','Moin!','Hey, schön!']));
+    remember(n,'Du hast mich freundlich gegrüßt.');
+    log(`Du grüßt <b style="color:${n.col}">${n.name}</b>`);
+  } else {
+    n.opinion=clamp(n.opinion-28*(n.grudge||1),-100,100);
+    const dx=n.x-player.x,dy=n.y-player.y,l=Math.hypot(dx,dy)||1; n.x+=dx/l*18; n.y+=dy/l*18;
+    say(n,pick(['Hey! Spinnst du?','Pass doch auf!','Unverschämt!']));
+    remember(n,'Du hast mich angerempelt!');
+    log(`Du rempelst <b style="color:${n.col}">${n.name}</b> an`);
+    n.lock=0;
+  }
+  decide(n);
+}
+function toWorld(e){ const r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}; }
+cv.addEventListener('pointerdown',e=>{
+  const p=toWorld(e); let hit=null;
+  for(const n of npcs) if(dist(n,p)<18) hit=n;
+  if(hit){ selected=hit; renderInsp(true); } else { player.tx=p.x; player.ty=p.y; }
+});
+function movePlayer(dt){
+  let vx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0), vy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
+  const sp=180*dt;
+  if(vx||vy){ player.tx=null; const l=Math.hypot(vx,vy); player.x+=vx/l*sp; player.y+=vy/l*sp; }
+  else if(player.tx!=null){ const dx=player.tx-player.x,dy=player.ty-player.y,l=Math.hypot(dx,dy); if(l<3) player.tx=null; else { const m=Math.min(l,sp); player.x+=dx/l*m; player.y+=dy/l*m; } }
+  player.x=clamp(player.x,10,W-10); player.y=clamp(player.y,10,H-10);
+}
+
+// ---------- Zeichnen ----------
+function rr(x,y,w,h,r){ ctx.beginPath(); ctx.roundRect(x,y,w,h,r); }
+function draw(){
+  ctx.fillStyle='#3b4a35'; ctx.fillRect(0,0,W,H);
+  // Wege
+  ctx.strokeStyle='#5b5a4c'; ctx.lineWidth=26; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(135,140); ctx.lineTo(470,295); ctx.lineTo(830,150);
+  ctx.moveTo(470,295); ctx.lineTo(780,450); ctx.moveTo(470,295); ctx.lineTo(160,470); ctx.moveTo(470,295); ctx.lineTo(440,100); ctx.stroke();
+  // Flächen
+  for(const k of ['platz','park']){ const p=P[k]; ctx.fillStyle=p.col; rr(p.x,p.y,p.w,p.h,14); ctx.fill(); }
+  ctx.fillStyle='#3e6a3a'; for(const [x,y] of [[680,380],[740,520],[880,400],[860,540],[800,370],[700,470]]){ctx.beginPath();ctx.arc(x,y,16,0,7);ctx.fill();}
+  ctx.fillStyle='#6a8aa8'; ctx.beginPath(); ctx.ellipse(800,470,46,26,0,0,7); ctx.fill();
+  ctx.fillStyle='#a8977a'; ctx.beginPath(); ctx.arc(470,295,16,0,7); ctx.fill();
+  // Gebäude
+  for(const k of ['baeckerei','buero']){ const p=P[k]; ctx.fillStyle='rgba(0,0,0,.25)'; rr(p.x+4,p.y+5,p.w,p.h,6); ctx.fill(); ctx.fillStyle=p.col; rr(p.x,p.y,p.w,p.h,6); ctx.fill(); }
+  homes.forEach((hm,i)=>{ ctx.fillStyle='rgba(0,0,0,.25)'; rr(hm.x+3,hm.y+4,hm.w,hm.h,5); ctx.fill(); ctx.fillStyle='#7a6658'; rr(hm.x,hm.y,hm.w,hm.h,5); ctx.fill(); ctx.fillStyle=npcs[i].col; ctx.fillRect(hm.x+hm.w/2-6,hm.y+(hm.y<100?hm.h-6:0),12,6);
+    ctx.fillStyle='#e7e3da'; ctx.font='500 11px "IBM Plex Sans",sans-serif'; ctx.textAlign='center'; ctx.fillText(npcs[i].name,hm.x+hm.w/2,hm.y+hm.h/2+4); });
+  ctx.font='700 14px "Bricolage Grotesque",sans-serif'; ctx.fillStyle='#f1ece2'; ctx.textAlign='center';
+  for(const k in P){ const p=P[k]; ctx.fillText(p.label,p.x+p.w/2,p.area?p.y+20:p.y+p.h/2+5); }
+  // Nachtfilter
+  const h=hour(); const dark= h<5||h>=22 ? .55 : h<7 ? .55*(7-h)/2 : h>=19 ? .55*(h-19)/3 : 0;
+  // NPCs
+  for(const n of npcs){
+    if(n.action==='sleep'&&n.arrived&&dist(n,n.home.door)<30){ ctx.fillStyle='#e7e3da'; ctx.font='500 11px "IBM Plex Mono",monospace'; ctx.fillText('z z',n.home.x+n.home.w-8,n.home.y+(n.home.y<100?n.home.h+14:-4)); continue; }
+    if(n===selected){ ctx.strokeStyle='#f2b45c'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(n.x,n.y,13,0,7); ctx.stroke();
+      if(n.target&&!['avoid','greet'].includes(n.action)){ ctx.setLineDash([4,5]); ctx.strokeStyle='rgba(242,180,92,.6)'; ctx.beginPath(); ctx.moveTo(n.x,n.y); ctx.lineTo(n.target.x,n.target.y); ctx.stroke(); ctx.setLineDash([]);} }
+    ctx.fillStyle='rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(n.x,n.y+8,8,3,0,0,7); ctx.fill();
+    ctx.fillStyle=n.col; ctx.beginPath(); ctx.arc(n.x,n.y,8,0,7); ctx.fill();
+    // Meinung als Ring
+    if(Math.abs(n.opinion)>8){ ctx.strokeStyle=n.opinion>0?'#7cc489':'#e46f5e'; ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(n.x,n.y,10.5,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.abs(n.opinion)/100); ctx.stroke(); }
+    ctx.fillStyle='#f1ece2'; ctx.font='500 11px "IBM Plex Sans",sans-serif'; ctx.fillText(n.name,n.x,n.y-14);
+    ctx.fillStyle='rgba(241,236,226,.7)'; ctx.font='400 10px "IBM Plex Mono",monospace'; ctx.fillText(ACT[n.action].label.toLowerCase(),n.x,n.y+22);
+  }
+  // Spieler
+  ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(player.x,player.y,9,0,7); ctx.fill();
+  ctx.strokeStyle='#171a21'; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(player.x,player.y,4,0,7); ctx.stroke();
+  ctx.fillStyle='#fff'; ctx.font='700 11px "IBM Plex Sans",sans-serif'; ctx.fillText('Du',player.x,player.y-14);
+  const nn=nearest(55); if(nn){ ctx.strokeStyle='rgba(255,255,255,.35)'; ctx.setLineDash([2,4]); ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(nn.x,nn.y,16,0,7); ctx.stroke(); ctx.setLineDash([]); }
+  if(dark>0){ ctx.fillStyle=`rgba(12,16,40,${dark})`; ctx.fillRect(0,0,W,H); }
+  // Sprechblasen über dem Nachtfilter
+  for(const n of npcs) if(n.bubble){
+    ctx.font='500 12px "IBM Plex Sans",sans-serif'; const tw=ctx.measureText(n.bubble.txt).width+14;
+    const bx=clamp(n.x-tw/2,4,W-tw-4), by=n.y-48;
+    ctx.fillStyle='#f6f1e6'; rr(bx,by,tw,22,8); ctx.fill(); ctx.beginPath(); ctx.moveTo(n.x-5,by+21); ctx.lineTo(n.x,by+28); ctx.lineTo(n.x+5,by+21); ctx.fill();
+    ctx.fillStyle='#22201b'; ctx.textAlign='left'; ctx.fillText(n.bubble.txt,bx+7,by+15); ctx.textAlign='center';
+  }
+}
+
+// ---------- Inspektor ----------
+let selected=npcs[3], inspTimer=0;
+const NEEDS={hunger:'Sattheit',energy:'Energie',social:'Kontakte',fun:'Spaß'};
+function renderInsp(){
+  const n=selected, sc=Object.entries(n.scores).sort((a,b)=>b[1]-a[1]);
+  const max=Math.max(.01,...sc.map(s=>s[1]));
+  const op=Math.round(n.opinion);
+  $('insp').innerHTML=`
+  <div class="lbl">Ausgewählt</div>
+  <div class="who"><span class="dot" style="background:${n.col}"></span>${n.name}</div>
+  <div class="trait">${n.trait}</div>
+  <div class="thought">„${n.thought}“</div>
+  <div class="lbl">Bedürfnisse</div>
+  ${Object.entries(NEEDS).map(([k,l])=>`<div class="row"><span>${l}</span><span class="bar"><i style="width:${n.needs[k]}%;background:${n.needs[k]<25?'var(--bad)':'var(--good)'}"></i></span><span class="num">${Math.round(n.needs[k])}</span></div>`).join('')}
+  <div class="row"><span>Geld</span><span class="bar"><i style="width:${clamp(n.money,0,60)/60*100}%;background:var(--muted)"></i></span><span class="num">${Math.round(n.money)}€</span></div>
+  <div class="lbl">Nutzenwerte der Handlungen</div>
+  ${sc.map(([k,v],i)=>`<div class="row ${k===n.action?'best':''}"><span>${ACT[k].label}</span><span class="bar"><i style="width:${v/max*100}%;background:${k===n.action?'':'var(--muted)'}"></i></span><span class="num">${v.toFixed(2)}</span></div>`).join('')}
+  <div class="lbl">Meinung über dich</div>
+  <div class="op" style="color:${op>8?'var(--good)':op<-8?'var(--bad)':'var(--muted)'}">${op>0?'+':''}${op} ${op>30?'(mag dich)':op<-25?'(meidet dich)':op<-8?'(misstrauisch)':op>8?'(freundlich)':'(neutral)'}</div>
+  <div class="lbl">Gedächtnis</div>
+  <ul class="mem">${n.memory.length?n.memory.map(m=>`<li>${m}</li>`).join(''):'<li>Noch keine Erinnerungen an dich.</li>'}</ul>`;
+}
+
+// ---------- Steuerung ----------
+$('pause').onclick=e=>{ paused=!paused; e.target.setAttribute('aria-pressed',paused); e.target.textContent=paused?'Weiter':'Pause'; };
+document.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>{ speed=+b.dataset.speed; document.querySelectorAll('[data-speed]').forEach(x=>x.setAttribute('aria-pressed',x===b)); });
+
+// ---------- Schleife ----------
+let last=performance.now(), acc=0;
+log('Ein neuer Tag in Kleinfeld beginnt.');
+npcs.forEach(n=>{ n.scores=score(n); decide(n); });
+function loop(now){
+  const dt=Math.min(.05,(now-last)/1000); last=now;
+  movePlayer(dt);
+  if(!paused){
+    let dm=dt*8*speed; // Spielminuten
+    while(dm>0){ const s=Math.min(dm,1); t+=s; for(const n of npcs){ step(n,s); } acc+=s; if(acc>=2){ acc=0; npcs.forEach(decide); } dm-=s; }
+  }
+  $('clock').textContent=fmt(t);
+  draw();
+  if((inspTimer+=dt)>.25){ inspTimer=0; renderInsp(); }
+  requestAnimationFrame(loop);
+}
+renderInsp(); requestAnimationFrame(loop);
+})();
+</script>

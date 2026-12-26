@@ -1,0 +1,5 @@
+# Caddy holt sich das Zertifikat selbst (Let's Encrypt) und leitet wss:// verschlüsselt an den Kern weiter.
+# Domain ersetzen. Die Domain muss auf die Adresse des Servers zeigen.
+kleinfeld.example.de {
+	reverse_proxy 127.0.0.1:8765
+}
