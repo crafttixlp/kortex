@@ -103,7 +103,7 @@ freeTheNpcs und Stammtisch liegen als Kopie in `vorhandene-projekte/`. Nach Hanv
 - **LLM:** austauschbar (Ollama lokal oder API). Alles muss auch ohne LLM laufen und testbar sein.
 - **Zustand:** jederzeit speicherbar, nach Absturz oder Neustart lebt dasselbe Gehirn weiter. Automatische Sicherungen mit Versionsnummer.
 - **Mehrere Gehirne** gleichzeitig, sauber getrennt.
-- **Anbindung:** lokale Schnittstelle, über die Apps Reize schicken und Handlungen abholen. Standardmäßig nur vom eigenen Rechner erreichbar.
+- **Anbindung:** lokale Schnittstelle, über die Apps Reize schicken und Handlungen abholen. Standardmäßig nur vom eigenen Rechner erreichbar. Die Mistress-App spricht schon Protokoll v1, siehe `anschluss/PROTOKOLL.md`. Bleib dazu verträglich oder sag mir vorher, was sich ändern muss.
 - API-Keys nie in den Code oder ins Repo.
 
 ## 6. Live-Ansicht

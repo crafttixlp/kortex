@@ -10,6 +10,7 @@ Ein dauerhaft lernendes künstliches Gehirn nach dem Vorbild des Menschen. Stand
 | `Bericht.pdf` | der Forschungsbericht zum Lesen, mit Schaubild |
 | `Bericht.md` | derselbe Text für die KI |
 | `kortex-versuch/` | kleine Blockwelt und erstes Weltmodell, mit eigener Anleitung |
+| `anschluss/` | Protokoll und Platzhalter-Server für die Mistress-App |
 | `forschungsnotizen/` | Rohnotizen mit allen Quellen, teils auf Englisch |
 | `vorhandene-projekte/` | freeTheNpcs und Stammtisch 1.10 (Quellcode) zum Nachschlagen |
 
