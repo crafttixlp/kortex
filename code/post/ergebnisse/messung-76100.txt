@@ -1,0 +1,10 @@
+300 Leser, je 10 von 40 Leben, im Mittel 4.1 Stunden
+lernt  summe 2.77 | schnitt 0.05 | stoert 0.18 | anzahl 23.57
+allein summe -14.63 | schnitt -0.35 | stoert 0.59 | anzahl 47.61
+   lernt dagegen: summe +17.40 [+16.30, +18.53] | schnitt +0.40 [+0.38, +0.42] | stoert -0.42 [-0.44, -0.39] | anzahl -24.03 [-24.90, -23.16]
+fest   summe -0.15 | schnitt -0.01 | stoert 0.35 | anzahl 18.41
+   lernt dagegen: summe +2.92 [+2.38, +3.46] | schnitt +0.05 [+0.03, +0.08] | stoert -0.17 [-0.20, -0.14] | anzahl +5.17 [+3.86, +6.48]
+uhr    summe -3.89 | schnitt -0.20 | stoert 0.47 | anzahl 23.57
+   lernt dagegen: summe +6.66 [+5.82, +7.58] | schnitt +0.24 [+0.22, +0.27] | stoert -0.29 [-0.32, -0.27] | anzahl +0.01 [+0.00, +0.02]
+zufall summe -6.23 | schnitt -0.27 | stoert 0.55 | anzahl 23.75
+   lernt dagegen: summe +9.01 [+7.85, +10.30] | schnitt +0.32 [+0.29, +0.35] | stoert -0.37 [-0.41, -0.34] | anzahl -0.18 [-0.71, +0.35]

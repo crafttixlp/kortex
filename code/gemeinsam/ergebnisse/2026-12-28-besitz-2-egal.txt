@@ -1,0 +1,14 @@
+egal, Saaten 96000-96047, 6 Tage
+ohne  meilen 7.81  tode 0.09  fremd_frueh 4.77  frei_frueh 4.81  fremd 6.21  frei 6.12  rache 0.00
+mit   meilen 7.83  tode 0.08  fremd_frueh 4.65  frei_frueh 4.65  fremd 6.50  frei 5.48  rache 0.00
+  mit minus ohne, meilen: +0.021 [-0.188, +0.208]
+  mit minus ohne, tode: -0.003 [-0.045, +0.031]
+  mit minus ohne, fremd_frueh: -0.125 [-0.583, +0.354]
+  mit minus ohne, frei_frueh: -0.167 [-0.729, +0.375]
+  mit minus ohne, fremd: +0.292 [-0.750, +1.312]
+  mit minus ohne, frei: -0.646 [-1.375, +0.021]
+  mit minus ohne, rache: +0.000 [+0.000, +0.000]
+  Anteil Griffe in fremde Kisten, spät: +0.029 [-0.021, +0.081]
+  AUC in neuer Welt minus 0,5: +0.085 [+0.034, +0.139]
+  Griffe 21.041666666666668 davon Ärger 0.5833333333333334 sowieso 0.06971634737862592
+  beste Annahmen: [('immer gleich', 48)]

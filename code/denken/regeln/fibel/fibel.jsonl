@@ -1,0 +1,630 @@
+{"art": "du", "von": "ich schlafe lange", "zu": "du schläfst lange"}
+{"art": "du", "von": "ich lese ein buch", "zu": "du liest ein buch"}
+{"art": "du", "von": "ich fahre nach berlin", "zu": "du fährst nach berlin"}
+{"art": "du", "von": "ich habe einen hund", "zu": "du hast einen hund"}
+{"art": "du", "von": "ich bin heute müde", "zu": "du bist heute müde"}
+{"art": "du", "von": "ich muss jetzt gehen", "zu": "du musst jetzt gehen"}
+{"art": "du", "von": "ich arbeite im büro", "zu": "du arbeitest im büro"}
+{"art": "du", "von": "ich warte auf den bus", "zu": "du wartest auf den bus"}
+{"art": "du", "von": "ich rede mit meiner mutter", "zu": "du redest mit deiner mutter"}
+{"art": "du", "von": "ich finde meinen schlüssel nicht", "zu": "du findest deinen schlüssel nicht"}
+{"art": "du", "von": "ich bade das baby", "zu": "du badest das baby"}
+{"art": "du", "von": "ich lese die zeitung", "zu": "du liest die zeitung"}
+{"art": "du", "von": "ich reise gern ans meer", "zu": "du reist gern ans meer"}
+{"art": "du", "von": "ich tanze mit dir", "zu": "du tanzt mit mir"}
+{"art": "du", "von": "ich sitze auf dem sofa", "zu": "du sitzt auf dem sofa"}
+{"art": "du", "von": "ich heize das zimmer", "zu": "du heizt das zimmer"}
+{"art": "du", "von": "ich lächle oft", "zu": "du lächelst oft"}
+{"art": "du", "von": "ich sammle alte münzen", "zu": "du sammelst alte münzen"}
+{"art": "du", "von": "ich bügle mein hemd", "zu": "du bügelst dein hemd"}
+{"art": "du", "von": "ich wandere in den bergen", "zu": "du wanderst in den bergen"}
+{"art": "du", "von": "ich füttere meine katze", "zu": "du fütterst deine katze"}
+{"art": "du", "von": "ich ändere meinen plan", "zu": "du änderst deinen plan"}
+{"art": "du", "von": "ich stehe früh auf", "zu": "du stehst früh auf"}
+{"art": "du", "von": "ich kaufe im supermarkt ein", "zu": "du kaufst im supermarkt ein"}
+{"art": "du", "von": "ich rufe dich morgen an", "zu": "du rufst mich morgen an"}
+{"art": "du", "von": "ich ziehe meine jacke an", "zu": "du ziehst deine jacke an"}
+{"art": "du", "von": "ich räume mein zimmer auf", "zu": "du räumst dein zimmer auf"}
+{"art": "du", "von": "ich sehe abends fern", "zu": "du siehst abends fern"}
+{"art": "du", "von": "ich schlafe schnell ein", "zu": "du schläfst schnell ein"}
+{"art": "du", "von": "ich lade dich ein", "zu": "du lädst mich ein"}
+{"art": "du", "von": "ich nehme den regenschirm mit", "zu": "du nimmst den regenschirm mit"}
+{"art": "du", "von": "ich fange morgen an", "zu": "du fängst morgen an"}
+{"art": "du", "von": "ich möchte klavier lernen", "zu": "du möchtest klavier lernen"}
+{"art": "du", "von": "ich habe pizza gegessen", "zu": "du hast pizza gegessen"}
+{"art": "du", "von": "ich bin nach hause gelaufen", "zu": "du bist nach hause gelaufen"}
+{"art": "du", "von": "ich will ein eis essen", "zu": "du willst ein eis essen"}
+{"art": "du", "von": "ich kann gut schwimmen", "zu": "du kannst gut schwimmen"}
+{"art": "du", "von": "ich darf heute lange aufbleiben", "zu": "du darfst heute lange aufbleiben"}
+{"art": "du", "von": "ich soll mein zimmer putzen", "zu": "du sollst dein zimmer putzen"}
+{"art": "du", "von": "ich mag meinen neuen lehrer", "zu": "du magst deinen neuen lehrer"}
+{"art": "du", "von": "ich werde bald arzt", "zu": "du wirst bald arzt"}
+{"art": "du", "von": "ich weiß die antwort", "zu": "du weißt die antwort"}
+{"art": "du", "von": "ich esse einen apfel", "zu": "du isst einen apfel"}
+{"art": "du", "von": "ich gebe dir das geld", "zu": "du gibst mir das geld"}
+{"art": "du", "von": "ich helfe meinem vater", "zu": "du hilfst deinem vater"}
+{"art": "du", "von": "ich nehme ein taxi", "zu": "du nimmst ein taxi"}
+{"art": "du", "von": "ich spreche sehr gut englisch", "zu": "du sprichst sehr gut englisch"}
+{"art": "du", "von": "ich treffe meine freunde", "zu": "du triffst deine freunde"}
+{"art": "du", "von": "ich vergesse oft meine brille", "zu": "du vergisst oft deine brille"}
+{"art": "du", "von": "ich werfe den ball", "zu": "du wirfst den ball"}
+{"art": "du", "von": "ich sterbe vor hunger", "zu": "du stirbst vor hunger"}
+{"art": "du", "von": "ich trete gegen den ball", "zu": "du trittst gegen den ball"}
+{"art": "du", "von": "ich halte deine hand", "zu": "du hältst meine hand"}
+{"art": "du", "von": "ich rate dir davon ab", "zu": "du rätst mir davon ab"}
+{"art": "du", "von": "ich laufe jeden morgen", "zu": "du läufst jeden morgen"}
+{"art": "du", "von": "ich trage meinen koffer", "zu": "du trägst deinen koffer"}
+{"art": "du", "von": "ich wasche mir die haare", "zu": "du wäschst dir die haare"}
+{"art": "du", "von": "ich backe einen kuchen", "zu": "du backst einen kuchen"}
+{"art": "du", "von": "ich fange den fisch", "zu": "du fängst den fisch"}
+{"art": "du", "von": "ich schlage die sahne", "zu": "du schlägst die sahne"}
+{"art": "du", "von": "ich grabe ein loch", "zu": "du gräbst ein loch"}
+{"art": "du", "von": "ich lasse mein auto stehen", "zu": "du lässt dein auto stehen"}
+{"art": "du", "von": "ich stoße mich am tisch", "zu": "du stößt dich am tisch"}
+{"art": "du", "von": "ich empfehle dir diesen film", "zu": "du empfiehlst mir diesen film"}
+{"art": "du", "von": "ich stehle keine äpfel", "zu": "du stiehlst keine äpfel"}
+{"art": "du", "von": "ich befehle meinem hund nichts", "zu": "du befiehlst deinem hund nichts"}
+{"art": "du", "von": "ich breche die schokolade", "zu": "du brichst die schokolade"}
+{"art": "du", "von": "ich steche mir in den finger", "zu": "du stichst dir in den finger"}
+{"art": "du", "von": "ich erschrecke bei lautem donner", "zu": "du erschrickst bei lautem donner"}
+{"art": "du", "von": "ich messe den tisch", "zu": "du misst den tisch"}
+{"art": "du", "von": "ich gehe gern ins kino", "zu": "du gehst gern ins kino"}
+{"art": "du", "von": "ich komme aus köln", "zu": "du kommst aus köln"}
+{"art": "du", "von": "ich wohne in einer kleinen stadt", "zu": "du wohnst in einer kleinen stadt"}
+{"art": "du", "von": "ich trinke meinen kaffee schwarz", "zu": "du trinkst deinen kaffee schwarz"}
+{"art": "du", "von": "ich koche heute suppe", "zu": "du kochst heute suppe"}
+{"art": "du", "von": "ich spiele mit meinem bruder", "zu": "du spielst mit deinem bruder"}
+{"art": "du", "von": "ich male ein bild", "zu": "du malst ein bild"}
+{"art": "du", "von": "ich singe im chor", "zu": "du singst im chor"}
+{"art": "du", "von": "ich schreibe meiner oma", "zu": "du schreibst deiner oma"}
+{"art": "du", "von": "ich höre gern musik", "zu": "du hörst gern musik"}
+{"art": "du", "von": "ich kaufe mir neue schuhe", "zu": "du kaufst dir neue schuhe"}
+{"art": "du", "von": "ich suche mein handy", "zu": "du suchst dein handy"}
+{"art": "du", "von": "ich brauche deine hilfe", "zu": "du brauchst meine hilfe"}
+{"art": "du", "von": "ich liebe meine familie", "zu": "du liebst deine familie"}
+{"art": "du", "von": "ich lerne für die prüfung", "zu": "du lernst für die prüfung"}
+{"art": "du", "von": "ich frage den verkäufer", "zu": "du fragst den verkäufer"}
+{"art": "du", "von": "ich antworte dir später", "zu": "du antwortest mir später"}
+{"art": "du", "von": "ich öffne das fenster", "zu": "du öffnest das fenster"}
+{"art": "du", "von": "ich zeichne einen baum", "zu": "du zeichnest einen baum"}
+{"art": "du", "von": "ich rechne die aufgabe", "zu": "du rechnest die aufgabe"}
+{"art": "du", "von": "ich atme tief ein", "zu": "du atmest tief ein"}
+{"art": "du", "von": "ich begegne meinem nachbarn", "zu": "du begegnest deinem nachbarn"}
+{"art": "du", "von": "ich miete eine wohnung", "zu": "du mietest eine wohnung"}
+{"art": "du", "von": "ich schneide das brot", "zu": "du schneidest das brot"}
+{"art": "du", "von": "ich leide unter der hitze", "zu": "du leidest unter der hitze"}
+{"art": "du", "von": "ich sende dir ein foto", "zu": "du sendest mir ein foto"}
+{"art": "du", "von": "ich reite auf einem pferd", "zu": "du reitest auf einem pferd"}
+{"art": "du", "von": "ich biete dir meinen platz an", "zu": "du bietest mir deinen platz an"}
+{"art": "du", "von": "ich heiße anna", "zu": "du heißt anna"}
+{"art": "du", "von": "ich grüße meine nachbarin", "zu": "du grüßt deine nachbarin"}
+{"art": "du", "von": "ich putze mir die zähne", "zu": "du putzt dir die zähne"}
+{"art": "du", "von": "ich setze mich neben dich", "zu": "du setzt dich neben mich"}
+{"art": "du", "von": "ich niese sehr laut", "zu": "du niest sehr laut"}
+{"art": "du", "von": "ich gieße die blumen", "zu": "du gießt die blumen"}
+{"art": "du", "von": "ich schließe die tür ab", "zu": "du schließt die tür ab"}
+{"art": "du", "von": "ich küsse mein kind", "zu": "du küsst dein kind"}
+{"art": "du", "von": "ich beiße in den apfel", "zu": "du beißt in den apfel"}
+{"art": "du", "von": "ich klettere auf den baum", "zu": "du kletterst auf den baum"}
+{"art": "du", "von": "ich feiere meinen geburtstag", "zu": "du feierst deinen geburtstag"}
+{"art": "du", "von": "ich segle über den see", "zu": "du segelst über den see"}
+{"art": "du", "von": "ich wechsle das thema", "zu": "du wechselst das thema"}
+{"art": "du", "von": "ich freue mich auf den sommer", "zu": "du freust dich auf den sommer"}
+{"art": "du", "von": "ich beeile mich sehr", "zu": "du beeilst dich sehr"}
+{"art": "du", "von": "ich erinnere mich an dich", "zu": "du erinnerst dich an mich"}
+{"art": "du", "von": "ich fühle mich nicht gut", "zu": "du fühlst dich nicht gut"}
+{"art": "du", "von": "ich wünsche mir ein fahrrad", "zu": "du wünschst dir ein fahrrad"}
+{"art": "du", "von": "ich ärgere mich über meinen chef", "zu": "du ärgerst dich über deinen chef"}
+{"art": "du", "von": "ich interessiere mich für kunst", "zu": "du interessierst dich für kunst"}
+{"art": "du", "von": "ich dusche mich kalt", "zu": "du duschst dich kalt"}
+{"art": "du", "von": "ich steige in den zug ein", "zu": "du steigst in den zug ein"}
+{"art": "du", "von": "ich hole dich am bahnhof ab", "zu": "du holst mich am bahnhof ab"}
+{"art": "du", "von": "ich mache das licht aus", "zu": "du machst das licht aus"}
+{"art": "du", "von": "ich höre mit dem rauchen auf", "zu": "du hörst mit dem rauchen auf"}
+{"art": "du", "von": "ich bringe meine schwester mit", "zu": "du bringst deine schwester mit"}
+{"art": "du", "von": "ich gehe heute abend aus", "zu": "du gehst heute abend aus"}
+{"art": "du", "von": "ich komme bald zurück", "zu": "du kommst bald zurück"}
+{"art": "du", "von": "ich werfe den müll weg", "zu": "du wirfst den müll weg"}
+{"art": "du", "von": "ich lese dir etwas vor", "zu": "du liest mir etwas vor"}
+{"art": "du", "von": "ich gebe meine hausaufgaben ab", "zu": "du gibst deine hausaufgaben ab"}
+{"art": "du", "von": "ich sehe heute gut aus", "zu": "du siehst heute gut aus"}
+{"art": "du", "von": "ich fahre um acht los", "zu": "du fährst um acht los"}
+{"art": "du", "von": "ich trockne mein haar", "zu": "du trocknest dein haar"}
+{"art": "du", "von": "ich rette den kleinen vogel", "zu": "du rettest den kleinen vogel"}
+{"art": "du", "von": "ich schütte den saft aus", "zu": "du schüttest den saft aus"}
+{"art": "du", "von": "ich binde mir die schuhe", "zu": "du bindest dir die schuhe"}
+{"art": "du", "von": "ich lande in hamburg", "zu": "du landest in hamburg"}
+{"art": "du", "von": "ich verstehe mein problem", "zu": "du verstehst dein problem"}
+{"art": "du", "von": "ich denke oft an dich", "zu": "du denkst oft an mich"}
+{"art": "du", "von": "ich bleibe bei mir zu hause", "zu": "du bleibst bei dir zu hause"}
+{"art": "du", "von": "ich sehe mich im spiegel", "zu": "du siehst dich im spiegel"}
+{"art": "du", "von": "ich habe meinen pass vergessen", "zu": "du hast deinen pass vergessen"}
+{"art": "du", "von": "ich bin in meinem garten", "zu": "du bist in deinem garten"}
+{"art": "du", "von": "ich muss meine oma besuchen", "zu": "du musst deine oma besuchen"}
+{"art": "du", "von": "ich habe gut geschlafen", "zu": "du hast gut geschlafen"}
+{"art": "du", "von": "ich werde dir schreiben", "zu": "du wirst mir schreiben"}
+{"art": "du", "von": "ich kann dich nicht hören", "zu": "du kannst mich nicht hören"}
+{"art": "du", "von": "ich will mein geld zurück", "zu": "du willst dein geld zurück"}
+{"art": "du", "von": "ich gehe mit meinem hund spazieren", "zu": "du gehst mit deinem hund spazieren"}
+{"art": "du", "von": "ich lerne meinen text auswendig", "zu": "du lernst deinen text auswendig"}
+{"art": "du", "von": "ich drehe mich um", "zu": "du drehst dich um"}
+{"art": "du", "von": "ich merke mir den namen", "zu": "du merkst dir den namen"}
+{"art": "du", "von": "ich nähe einen knopf an", "zu": "du nähst einen knopf an"}
+{"art": "du", "von": "ich rudere ans ufer", "zu": "du ruderst ans ufer"}
+{"art": "du", "von": "ich paddle über den fluss", "zu": "du paddelst über den fluss"}
+{"art": "du", "von": "ich schüttle den baum", "zu": "du schüttelst den baum"}
+{"art": "du", "von": "ich klingle an der tür", "zu": "du klingelst an der tür"}
+{"art": "du", "von": "ich zittere vor kälte", "zu": "du zitterst vor kälte"}
+{"art": "du", "von": "ich flüstere dir etwas zu", "zu": "du flüsterst mir etwas zu"}
+{"art": "du", "von": "ich schwitze in meinem pullover", "zu": "du schwitzt in deinem pullover"}
+{"art": "du", "von": "ich tausche mein zimmer", "zu": "du tauschst dein zimmer"}
+{"art": "du", "von": "ich pflanze eine rose", "zu": "du pflanzt eine rose"}
+{"art": "du", "von": "ich schenke dir meine uhr", "zu": "du schenkst mir deine uhr"}
+{"art": "du", "von": "ich zahle meine miete", "zu": "du zahlst deine miete"}
+{"art": "du", "von": "ich schwimme im see", "zu": "du schwimmst im see"}
+{"art": "du", "von": "ich fliege nach spanien", "zu": "du fliegst nach spanien"}
+{"art": "du", "von": "ich rieche an der rose", "zu": "du riechst an der rose"}
+{"art": "du", "von": "ich ziehe bald um", "zu": "du ziehst bald um"}
+{"art": "du", "von": "ich verliere nie meinen mut", "zu": "du verlierst nie deinen mut"}
+{"art": "du", "von": "ich gewinne das spiel", "zu": "du gewinnst das spiel"}
+{"art": "du", "von": "ich beginne mit meiner arbeit", "zu": "du beginnst mit deiner arbeit"}
+{"art": "du", "von": "ich springe ins wasser", "zu": "du springst ins wasser"}
+{"art": "du", "von": "ich rufe meinen hund", "zu": "du rufst deinen hund"}
+{"art": "du", "von": "ich liege in meinem bett", "zu": "du liegst in deinem bett"}
+{"art": "du", "von": "ich stehe neben dir", "zu": "du stehst neben mir"}
+{"art": "du", "von": "ich lüge dich nie an", "zu": "du lügst mich nie an"}
+{"art": "du", "von": "ich schiebe mein rad", "zu": "du schiebst dein rad"}
+{"art": "du", "von": "ich hebe die kiste hoch", "zu": "du hebst die kiste hoch"}
+{"art": "du", "von": "ich schreie ganz laut", "zu": "du schreist ganz laut"}
+{"art": "du", "von": "ich tue mein bestes", "zu": "du tust dein bestes"}
+{"art": "du", "von": "ich kenne deinen bruder", "zu": "du kennst meinen bruder"}
+{"art": "du", "von": "ich nenne dir meinen namen", "zu": "du nennst mir deinen namen"}
+{"art": "du", "von": "ich renne zur haltestelle", "zu": "du rennst zur haltestelle"}
+{"art": "du", "von": "ich streite mit meinem freund", "zu": "du streitest mit deinem freund"}
+{"art": "du", "von": "ich pfeife ein lied", "zu": "du pfeifst ein lied"}
+{"art": "du", "von": "ich greife nach meiner tasse", "zu": "du greifst nach deiner tasse"}
+{"art": "du", "von": "ich schweige lieber", "zu": "du schweigst lieber"}
+{"art": "du", "von": "ich steige auf die leiter", "zu": "du steigst auf die leiter"}
+{"art": "du", "von": "ich bitte dich um rat", "zu": "du bittest mich um rat"}
+{"art": "du", "von": "ich betrete mein büro", "zu": "du betrittst dein büro"}
+{"art": "du", "von": "ich blase die kerze aus", "zu": "du bläst die kerze aus"}
+{"art": "du", "von": "ich fresse wie ein löwe", "zu": "du frisst wie ein löwe"}
+{"art": "du", "von": "ich laufe schnell weg", "zu": "du läufst schnell weg"}
+{"art": "du", "von": "ich rutsche auf dem eis aus", "zu": "du rutschst auf dem eis aus"}
+{"art": "du", "von": "ich mische die karten", "zu": "du mischst die karten"}
+{"art": "du", "von": "ich schmelze die butter", "zu": "du schmilzt die butter"}
+{"art": "du", "von": "ich helfe dir beim umzug", "zu": "du hilfst mir beim umzug"}
+{"art": "du", "von": "ich ärgere meine schwester", "zu": "du ärgerst deine schwester"}
+{"art": "du", "von": "ich lächle dich an", "zu": "du lächelst mich an"}
+{"art": "du", "von": "ich angle am teich", "zu": "du angelst am teich"}
+{"art": "du", "von": "ich bastle mit meinen kindern", "zu": "du bastelst mit deinen kindern"}
+{"art": "frage", "von": "du gehst gern ins kino", "zu": "gehst du gern ins kino?"}
+{"art": "frage", "von": "du hast einen hund", "zu": "hast du einen hund?"}
+{"art": "frage", "von": "du bist heute müde", "zu": "bist du heute müde?"}
+{"art": "frage", "von": "du schläfst lange", "zu": "schläfst du lange?"}
+{"art": "frage", "von": "du liest ein buch", "zu": "liest du ein buch?"}
+{"art": "frage", "von": "du fährst nach berlin", "zu": "fährst du nach berlin?"}
+{"art": "frage", "von": "du stehst früh auf", "zu": "stehst du früh auf?"}
+{"art": "frage", "von": "du kaufst heute ein", "zu": "kaufst du heute ein?"}
+{"art": "frage", "von": "du rufst mich morgen an", "zu": "rufst du mich morgen an?"}
+{"art": "frage", "von": "du möchtest klavier lernen", "zu": "möchtest du klavier lernen?"}
+{"art": "frage", "von": "du hast pizza gegessen", "zu": "hast du pizza gegessen?"}
+{"art": "frage", "von": "du kannst gut schwimmen", "zu": "kannst du gut schwimmen?"}
+{"art": "frage", "von": "du isst gern fisch", "zu": "isst du gern fisch?"}
+{"art": "frage", "von": "du hilfst deinem vater", "zu": "hilfst du deinem vater?"}
+{"art": "frage", "von": "du sprichst deutsch", "zu": "sprichst du deutsch?"}
+{"art": "frage", "von": "du nimmst den bus", "zu": "nimmst du den bus?"}
+{"art": "frage", "von": "du wohnst in köln", "zu": "wohnst du in köln?"}
+{"art": "frage", "von": "du trinkst deinen kaffee schwarz", "zu": "trinkst du deinen kaffee schwarz?"}
+{"art": "frage", "von": "du spielst fußball", "zu": "spielst du fußball?"}
+{"art": "frage", "von": "du kommst mit uns", "zu": "kommst du mit uns?"}
+{"art": "frage", "von": "du siehst abends fern", "zu": "siehst du abends fern?"}
+{"art": "frage", "von": "du magst deinen lehrer", "zu": "magst du deinen lehrer?"}
+{"art": "frage", "von": "du weißt die antwort", "zu": "weißt du die antwort?"}
+{"art": "frage", "von": "du musst jetzt gehen", "zu": "musst du jetzt gehen?"}
+{"art": "frage", "von": "du willst ein eis", "zu": "willst du ein eis?"}
+{"art": "frage", "von": "du darfst lange aufbleiben", "zu": "darfst du lange aufbleiben?"}
+{"art": "frage", "von": "du arbeitest heute", "zu": "arbeitest du heute?"}
+{"art": "frage", "von": "du wartest schon lange", "zu": "wartest du schon lange?"}
+{"art": "frage", "von": "du findest deine brille nicht", "zu": "findest du deine brille nicht?"}
+{"art": "frage", "von": "du tanzt gern", "zu": "tanzt du gern?"}
+{"art": "frage", "von": "du sammelst briefmarken", "zu": "sammelst du briefmarken?"}
+{"art": "frage", "von": "du wanderst im urlaub", "zu": "wanderst du im urlaub?"}
+{"art": "frage", "von": "du räumst dein zimmer auf", "zu": "räumst du dein zimmer auf?"}
+{"art": "frage", "von": "du hörst mir zu", "zu": "hörst du mir zu?"}
+{"art": "frage", "von": "du liebst deine familie", "zu": "liebst du deine familie?"}
+{"art": "frage", "von": "du brauchst meine hilfe", "zu": "brauchst du meine hilfe?"}
+{"art": "frage", "von": "du bist nach hause gelaufen", "zu": "bist du nach hause gelaufen?"}
+{"art": "frage", "von": "du freust dich auf den sommer", "zu": "freust du dich auf den sommer?"}
+{"art": "frage", "von": "du fühlst dich nicht gut", "zu": "fühlst du dich nicht gut?"}
+{"art": "frage", "von": "du erinnerst dich an mich", "zu": "erinnerst du dich an mich?"}
+{"art": "frage", "von": "du wäschst dein auto", "zu": "wäschst du dein auto?"}
+{"art": "frage", "von": "du backst einen kuchen", "zu": "backst du einen kuchen?"}
+{"art": "frage", "von": "du läufst jeden morgen", "zu": "läufst du jeden morgen?"}
+{"art": "frage", "von": "du gibst mir das salz", "zu": "gibst du mir das salz?"}
+{"art": "frage", "von": "du vergisst mich nicht", "zu": "vergisst du mich nicht?"}
+{"art": "frage", "von": "du triffst heute deine freunde", "zu": "triffst du heute deine freunde?"}
+{"art": "frage", "von": "du holst mich ab", "zu": "holst du mich ab?"}
+{"art": "frage", "von": "du bringst kuchen mit", "zu": "bringst du kuchen mit?"}
+{"art": "frage", "von": "du lädst uns ein", "zu": "lädst du uns ein?"}
+{"art": "frage", "von": "du schreibst deiner oma", "zu": "schreibst du deiner oma?"}
+{"art": "frage", "von": "du kochst heute abend", "zu": "kochst du heute abend?"}
+{"art": "frage", "von": "du hast gut geschlafen", "zu": "hast du gut geschlafen?"}
+{"art": "frage", "von": "du gehst mit dem hund raus", "zu": "gehst du mit dem hund raus?"}
+{"art": "frage", "von": "du hast hunger", "zu": "hast du hunger?"}
+{"art": "frage", "von": "du bist schon fertig", "zu": "bist du schon fertig?"}
+{"art": "frage", "von": "du kennst meinen bruder", "zu": "kennst du meinen bruder?"}
+{"art": "frage", "von": "du verstehst die frage", "zu": "verstehst du die frage?"}
+{"art": "frage", "von": "du fährst mit dem rad", "zu": "fährst du mit dem rad?"}
+{"art": "frage", "von": "du putzt dir die zähne", "zu": "putzt du dir die zähne?"}
+{"art": "frage", "von": "du wirst bald vater", "zu": "wirst du bald vater?"}
+{"art": "weil", "von": "ich bin heute müde", "zu": "weil ich heute müde bin"}
+{"art": "weil", "von": "ich habe einen hund", "zu": "weil ich einen hund habe"}
+{"art": "weil", "von": "ich gehe gern ins kino", "zu": "weil ich gern ins kino gehe"}
+{"art": "weil", "von": "ich stehe früh auf", "zu": "weil ich früh aufstehe"}
+{"art": "weil", "von": "ich möchte klavier lernen", "zu": "weil ich klavier lernen möchte"}
+{"art": "weil", "von": "ich muss noch arbeiten", "zu": "weil ich noch arbeiten muss"}
+{"art": "weil", "von": "ich habe pizza gegessen", "zu": "weil ich pizza gegessen habe"}
+{"art": "weil", "von": "der hund ist krank", "zu": "weil der hund krank ist"}
+{"art": "weil", "von": "wir fahren in den urlaub", "zu": "weil wir in den urlaub fahren"}
+{"art": "weil", "von": "meine schwester hat geburtstag", "zu": "weil meine schwester geburtstag hat"}
+{"art": "weil", "von": "er liest gern bücher", "zu": "weil er gern bücher liest"}
+{"art": "weil", "von": "sie kommt heute an", "zu": "weil sie heute ankommt"}
+{"art": "weil", "von": "das wetter ist schön", "zu": "weil das wetter schön ist"}
+{"art": "weil", "von": "die sonne scheint", "zu": "weil die sonne scheint"}
+{"art": "weil", "von": "es regnet stark", "zu": "weil es stark regnet"}
+{"art": "weil", "von": "mein vater kocht das essen", "zu": "weil mein vater das essen kocht"}
+{"art": "weil", "von": "die kinder schlafen schon", "zu": "weil die kinder schon schlafen"}
+{"art": "weil", "von": "ich kaufe heute ein", "zu": "weil ich heute einkaufe"}
+{"art": "weil", "von": "du rufst mich an", "zu": "weil du mich anrufst"}
+{"art": "weil", "von": "der zug fährt gleich ab", "zu": "weil der zug gleich abfährt"}
+{"art": "weil", "von": "wir sehen abends fern", "zu": "weil wir abends fernsehen"}
+{"art": "weil", "von": "ich kann nicht schlafen", "zu": "weil ich nicht schlafen kann"}
+{"art": "weil", "von": "er will arzt werden", "zu": "weil er arzt werden will"}
+{"art": "weil", "von": "sie hat ihren schlüssel verloren", "zu": "weil sie ihren schlüssel verloren hat"}
+{"art": "weil", "von": "die katze sitzt am fenster", "zu": "weil die katze am fenster sitzt"}
+{"art": "weil", "von": "mein bruder spielt fußball", "zu": "weil mein bruder fußball spielt"}
+{"art": "weil", "von": "ihr seid zu spät", "zu": "weil ihr zu spät seid"}
+{"art": "weil", "von": "ich freue mich auf dich", "zu": "weil ich mich auf dich freue"}
+{"art": "weil", "von": "das kind hat hunger", "zu": "weil das kind hunger hat"}
+{"art": "weil", "von": "die oma backt einen kuchen", "zu": "weil die oma einen kuchen backt"}
+{"art": "weil", "von": "der bus kommt nicht", "zu": "weil der bus nicht kommt"}
+{"art": "weil", "von": "ich räume mein zimmer auf", "zu": "weil ich mein zimmer aufräume"}
+{"art": "weil", "von": "wir haben keine zeit", "zu": "weil wir keine zeit haben"}
+{"art": "weil", "von": "du bist mein freund", "zu": "weil du mein freund bist"}
+{"art": "weil", "von": "er ist nach hause gegangen", "zu": "weil er nach hause gegangen ist"}
+{"art": "weil", "von": "meine mutter arbeitet im krankenhaus", "zu": "weil meine mutter im krankenhaus arbeitet"}
+{"art": "weil", "von": "die blumen brauchen wasser", "zu": "weil die blumen wasser brauchen"}
+{"art": "weil", "von": "ich lerne für die prüfung", "zu": "weil ich für die prüfung lerne"}
+{"art": "weil", "von": "sie zieht bald um", "zu": "weil sie bald umzieht"}
+{"art": "weil", "von": "der laden ist geschlossen", "zu": "weil der laden geschlossen ist"}
+{"art": "weil", "von": "ich darf nicht rauchen", "zu": "weil ich nicht rauchen darf"}
+{"art": "weil", "von": "wir wollen früh losfahren", "zu": "weil wir früh losfahren wollen"}
+{"art": "weil", "von": "mein auto ist kaputt", "zu": "weil mein auto kaputt ist"}
+{"art": "weil", "von": "er trinkt keinen kaffee", "zu": "weil er keinen kaffee trinkt"}
+{"art": "weil", "von": "die nachbarn feiern eine party", "zu": "weil die nachbarn eine party feiern"}
+{"art": "weil", "von": "ich habe lange gewartet", "zu": "weil ich lange gewartet habe"}
+{"art": "weil", "von": "das essen schmeckt gut", "zu": "weil das essen gut schmeckt"}
+{"art": "weil", "von": "du hast mir geholfen", "zu": "weil du mir geholfen hast"}
+{"art": "weil", "von": "der winter ist kalt", "zu": "weil der winter kalt ist"}
+{"art": "weil", "von": "unser lehrer ist sehr nett", "zu": "weil unser lehrer sehr nett ist"}
+{"art": "weil", "von": "ich sehe schlecht", "zu": "weil ich schlecht sehe"}
+{"art": "weil", "von": "sie spricht drei sprachen", "zu": "weil sie drei sprachen spricht"}
+{"art": "weil", "von": "wir sind sehr glücklich", "zu": "weil wir sehr glücklich sind"}
+{"art": "weil", "von": "das baby weint die ganze nacht", "zu": "weil das baby die ganze nacht weint"}
+{"art": "weil", "von": "mein onkel wohnt in wien", "zu": "weil mein onkel in wien wohnt"}
+{"art": "weil", "von": "ich muss zum zahnarzt gehen", "zu": "weil ich zum zahnarzt gehen muss"}
+{"art": "weil", "von": "er steht spät auf", "zu": "weil er spät aufsteht"}
+{"art": "weil", "von": "die straße ist glatt", "zu": "weil die straße glatt ist"}
+{"art": "weil", "von": "ich nehme den schirm mit", "zu": "weil ich den schirm mitnehme"}
+{"art": "weil", "von": "ihr macht zu viel lärm", "zu": "weil ihr zu viel lärm macht"}
+{"art": "weil", "von": "sie möchte tanzen lernen", "zu": "weil sie tanzen lernen möchte"}
+{"art": "weil", "von": "der akku ist leer", "zu": "weil der akku leer ist"}
+{"art": "weil", "von": "meine eltern kommen zu besuch", "zu": "weil meine eltern zu besuch kommen"}
+{"art": "weil", "von": "ich fühle mich nicht wohl", "zu": "weil ich mich nicht wohl fühle"}
+{"art": "weil", "von": "es ist schon dunkel", "zu": "weil es schon dunkel ist"}
+{"art": "weil", "von": "wir haben den zug verpasst", "zu": "weil wir den zug verpasst haben"}
+{"art": "weil", "von": "die suppe ist zu heiß", "zu": "weil die suppe zu heiß ist"}
+{"art": "weil", "von": "ich esse kein fleisch", "zu": "weil ich kein fleisch esse"}
+{"art": "weil", "von": "er hat viel geld gespart", "zu": "weil er viel geld gespart hat"}
+{"art": "weil", "von": "mein freund lädt mich ein", "zu": "weil mein freund mich einlädt"}
+{"art": "weil", "von": "der himmel ist grau", "zu": "weil der himmel grau ist"}
+{"art": "weil", "von": "ich will gesund bleiben", "zu": "weil ich gesund bleiben will"}
+{"art": "weil", "von": "sie ist im garten", "zu": "weil sie im garten ist"}
+{"art": "weil", "von": "wir gehen heute aus", "zu": "weil wir heute ausgehen"}
+{"art": "weil", "von": "du kannst gut singen", "zu": "weil du gut singen kannst"}
+{"art": "weil", "von": "die schule fängt bald an", "zu": "weil die schule bald anfängt"}
+{"art": "weil", "von": "ich vermisse meine heimat", "zu": "weil ich meine heimat vermisse"}
+{"art": "weil", "von": "das licht ist noch an", "zu": "weil das licht noch an ist"}
+{"art": "weil", "von": "mein chef ruft gerade an", "zu": "weil mein chef gerade anruft"}
+{"art": "weil", "von": "ich bin beim sport gewesen", "zu": "weil ich beim sport gewesen bin"}
+{"art": "weil", "von": "die milch ist sauer", "zu": "weil die milch sauer ist"}
+{"art": "weil", "von": "er kann nicht kommen", "zu": "weil er nicht kommen kann"}
+{"art": "weil", "von": "wir müssen sparen", "zu": "weil wir sparen müssen"}
+{"art": "weil", "von": "ich liebe den frühling", "zu": "weil ich den frühling liebe"}
+{"art": "weil", "von": "der arzt hat heute frei", "zu": "weil der arzt heute frei hat"}
+{"art": "weil", "von": "sie sieht sehr müde aus", "zu": "weil sie sehr müde aussieht"}
+{"art": "weil", "von": "meine tochter wird heute sechs", "zu": "weil meine tochter heute sechs wird"}
+{"art": "weil", "von": "ich habe mein handy vergessen", "zu": "weil ich mein handy vergessen habe"}
+{"art": "weil", "von": "unsere heizung funktioniert nicht", "zu": "weil unsere heizung nicht funktioniert"}
+{"art": "weil", "von": "ich fahre lieber mit dem rad", "zu": "weil ich lieber mit dem rad fahre"}
+{"art": "wen", "von": "das ist der hund", "zu": "ich sehe den hund"}
+{"art": "wen", "von": "das ist der mann", "zu": "ich sehe den mann"}
+{"art": "wen", "von": "das ist der baum", "zu": "ich sehe den baum"}
+{"art": "wen", "von": "das ist der ball", "zu": "ich sehe den ball"}
+{"art": "wen", "von": "das ist der zug", "zu": "ich sehe den zug"}
+{"art": "wen", "von": "das ist der alte turm", "zu": "ich sehe den alten turm"}
+{"art": "wen", "von": "das ist der kleine junge", "zu": "ich sehe den kleinen jungen"}
+{"art": "wen", "von": "das ist der rote apfel", "zu": "ich sehe den roten apfel"}
+{"art": "wen", "von": "das ist der große see", "zu": "ich sehe den großen see"}
+{"art": "wen", "von": "das ist der neue lehrer", "zu": "ich sehe den neuen lehrer"}
+{"art": "wen", "von": "das ist die katze", "zu": "ich sehe die katze"}
+{"art": "wen", "von": "das ist die lampe", "zu": "ich sehe die lampe"}
+{"art": "wen", "von": "das ist die blaue vase", "zu": "ich sehe die blaue vase"}
+{"art": "wen", "von": "das ist die alte kirche", "zu": "ich sehe die alte kirche"}
+{"art": "wen", "von": "das ist die junge frau", "zu": "ich sehe die junge frau"}
+{"art": "wen", "von": "das ist das haus", "zu": "ich sehe das haus"}
+{"art": "wen", "von": "das ist das kind", "zu": "ich sehe das kind"}
+{"art": "wen", "von": "das ist das kleine boot", "zu": "ich sehe das kleine boot"}
+{"art": "wen", "von": "das ist das neue auto", "zu": "ich sehe das neue auto"}
+{"art": "wen", "von": "das ist das rote fahrrad", "zu": "ich sehe das rote fahrrad"}
+{"art": "wen", "von": "das ist ein hund", "zu": "ich sehe einen hund"}
+{"art": "wen", "von": "das ist ein stern", "zu": "ich sehe einen stern"}
+{"art": "wen", "von": "das ist ein vogel", "zu": "ich sehe einen vogel"}
+{"art": "wen", "von": "das ist ein brief", "zu": "ich sehe einen brief"}
+{"art": "wen", "von": "das ist ein großer fisch", "zu": "ich sehe einen großen fisch"}
+{"art": "wen", "von": "das ist ein kleiner frosch", "zu": "ich sehe einen kleinen frosch"}
+{"art": "wen", "von": "das ist ein alter mann", "zu": "ich sehe einen alten mann"}
+{"art": "wen", "von": "das ist ein schwarzer koffer", "zu": "ich sehe einen schwarzen koffer"}
+{"art": "wen", "von": "das ist ein bunter drachen", "zu": "ich sehe einen bunten drachen"}
+{"art": "wen", "von": "das ist eine blume", "zu": "ich sehe eine blume"}
+{"art": "wen", "von": "das ist eine brücke", "zu": "ich sehe eine brücke"}
+{"art": "wen", "von": "das ist eine alte lampe", "zu": "ich sehe eine alte lampe"}
+{"art": "wen", "von": "das ist eine kleine maus", "zu": "ich sehe eine kleine maus"}
+{"art": "wen", "von": "das ist eine schöne insel", "zu": "ich sehe eine schöne insel"}
+{"art": "wen", "von": "das ist ein buch", "zu": "ich sehe ein buch"}
+{"art": "wen", "von": "das ist ein pferd", "zu": "ich sehe ein pferd"}
+{"art": "wen", "von": "das ist ein kleines haus", "zu": "ich sehe ein kleines haus"}
+{"art": "wen", "von": "das ist ein altes schloss", "zu": "ich sehe ein altes schloss"}
+{"art": "wen", "von": "das ist ein weißes schaf", "zu": "ich sehe ein weißes schaf"}
+{"art": "wen", "von": "das ist mein bruder", "zu": "ich sehe meinen bruder"}
+{"art": "wen", "von": "das ist mein vater", "zu": "ich sehe meinen vater"}
+{"art": "wen", "von": "das ist mein neuer nachbar", "zu": "ich sehe meinen neuen nachbarn"}
+{"art": "wen", "von": "das ist mein schlüssel", "zu": "ich sehe meinen schlüssel"}
+{"art": "wen", "von": "das ist meine schwester", "zu": "ich sehe meine schwester"}
+{"art": "wen", "von": "das ist meine alte schule", "zu": "ich sehe meine alte schule"}
+{"art": "wen", "von": "das ist mein zimmer", "zu": "ich sehe mein zimmer"}
+{"art": "wen", "von": "das ist mein neues handy", "zu": "ich sehe mein neues handy"}
+{"art": "wen", "von": "das ist dein onkel", "zu": "ich sehe deinen onkel"}
+{"art": "wen", "von": "das ist dein garten", "zu": "ich sehe deinen garten"}
+{"art": "wen", "von": "das ist dein hut", "zu": "ich sehe deinen hut"}
+{"art": "wen", "von": "das ist dein alter teddy", "zu": "ich sehe deinen alten teddy"}
+{"art": "wen", "von": "das ist deine mutter", "zu": "ich sehe deine mutter"}
+{"art": "wen", "von": "das ist deine neue jacke", "zu": "ich sehe deine neue jacke"}
+{"art": "wen", "von": "das ist dein bett", "zu": "ich sehe dein bett"}
+{"art": "wen", "von": "das ist dein schönes kleid", "zu": "ich sehe dein schönes kleid"}
+{"art": "wen", "von": "das ist kein löwe", "zu": "ich sehe keinen löwen"}
+{"art": "wen", "von": "das ist kein parkplatz", "zu": "ich sehe keinen parkplatz"}
+{"art": "wen", "von": "das ist kein freier stuhl", "zu": "ich sehe keinen freien stuhl"}
+{"art": "wen", "von": "das ist keine wolke", "zu": "ich sehe keine wolke"}
+{"art": "wen", "von": "das ist kein licht", "zu": "ich sehe kein licht"}
+{"art": "wen", "von": "das ist der bär", "zu": "ich sehe den bären"}
+{"art": "wen", "von": "das ist der student", "zu": "ich sehe den studenten"}
+{"art": "wen", "von": "das ist der polizist", "zu": "ich sehe den polizisten"}
+{"art": "wen", "von": "das ist ein elefant", "zu": "ich sehe einen elefanten"}
+{"art": "wen", "von": "das ist ein mensch", "zu": "ich sehe einen menschen"}
+{"art": "wen", "von": "das ist der herr", "zu": "ich sehe den herrn"}
+{"art": "wen", "von": "das ist der könig", "zu": "ich sehe den könig"}
+{"art": "wen", "von": "das ist der schnelle hase", "zu": "ich sehe den schnellen hasen"}
+{"art": "wen", "von": "das ist ein junger arzt", "zu": "ich sehe einen jungen arzt"}
+{"art": "wen", "von": "das ist die gelbe blume", "zu": "ich sehe die gelbe blume"}
+{"art": "wen", "von": "das ist das große schiff", "zu": "ich sehe das große schiff"}
+{"art": "wen", "von": "das ist ein dicker kater", "zu": "ich sehe einen dicken kater"}
+{"art": "wen", "von": "das ist eine lange schlange", "zu": "ich sehe eine lange schlange"}
+{"art": "wen", "von": "das ist ein grünes blatt", "zu": "ich sehe ein grünes blatt"}
+{"art": "wen", "von": "das ist mein kleiner cousin", "zu": "ich sehe meinen kleinen cousin"}
+{"art": "wen", "von": "das ist der bunte schmetterling", "zu": "ich sehe den bunten schmetterling"}
+{"art": "wen", "von": "das ist ein runder tisch", "zu": "ich sehe einen runden tisch"}
+{"art": "wen", "von": "das ist die weiße wand", "zu": "ich sehe die weiße wand"}
+{"art": "wen", "von": "das ist das warme feuer", "zu": "ich sehe das warme feuer"}
+{"art": "wen", "von": "das ist ein hoher berg", "zu": "ich sehe einen hohen berg"}
+{"art": "viele", "von": "ein hund", "zu": "zwei hunde"}
+{"art": "viele", "von": "eine katze", "zu": "zwei katzen"}
+{"art": "viele", "von": "ein baum", "zu": "zwei bäume"}
+{"art": "viele", "von": "ein haus", "zu": "zwei häuser"}
+{"art": "viele", "von": "ein kind", "zu": "zwei kinder"}
+{"art": "viele", "von": "ein buch", "zu": "zwei bücher"}
+{"art": "viele", "von": "ein auto", "zu": "zwei autos"}
+{"art": "viele", "von": "eine blume", "zu": "zwei blumen"}
+{"art": "viele", "von": "ein apfel", "zu": "zwei äpfel"}
+{"art": "viele", "von": "ein tisch", "zu": "zwei tische"}
+{"art": "viele", "von": "ein stuhl", "zu": "zwei stühle"}
+{"art": "viele", "von": "ein bett", "zu": "zwei betten"}
+{"art": "viele", "von": "eine tür", "zu": "zwei türen"}
+{"art": "viele", "von": "ein fenster", "zu": "zwei fenster"}
+{"art": "viele", "von": "ein schlüssel", "zu": "zwei schlüssel"}
+{"art": "viele", "von": "ein löffel", "zu": "zwei löffel"}
+{"art": "viele", "von": "eine gabel", "zu": "zwei gabeln"}
+{"art": "viele", "von": "ein messer", "zu": "zwei messer"}
+{"art": "viele", "von": "ein teller", "zu": "zwei teller"}
+{"art": "viele", "von": "eine tasse", "zu": "zwei tassen"}
+{"art": "viele", "von": "ein glas", "zu": "zwei gläser"}
+{"art": "viele", "von": "eine flasche", "zu": "zwei flaschen"}
+{"art": "viele", "von": "ein topf", "zu": "zwei töpfe"}
+{"art": "viele", "von": "eine pfanne", "zu": "zwei pfannen"}
+{"art": "viele", "von": "ein schrank", "zu": "zwei schränke"}
+{"art": "viele", "von": "ein sofa", "zu": "zwei sofas"}
+{"art": "viele", "von": "eine lampe", "zu": "zwei lampen"}
+{"art": "viele", "von": "ein bild", "zu": "zwei bilder"}
+{"art": "viele", "von": "eine uhr", "zu": "zwei uhren"}
+{"art": "viele", "von": "ein spiegel", "zu": "zwei spiegel"}
+{"art": "viele", "von": "ein teppich", "zu": "zwei teppiche"}
+{"art": "viele", "von": "ein kissen", "zu": "zwei kissen"}
+{"art": "viele", "von": "eine decke", "zu": "zwei decken"}
+{"art": "viele", "von": "ein handtuch", "zu": "zwei handtücher"}
+{"art": "viele", "von": "eine seife", "zu": "zwei seifen"}
+{"art": "viele", "von": "eine bürste", "zu": "zwei bürsten"}
+{"art": "viele", "von": "ein kamm", "zu": "zwei kämme"}
+{"art": "viele", "von": "ein hemd", "zu": "zwei hemden"}
+{"art": "viele", "von": "eine hose", "zu": "zwei hosen"}
+{"art": "viele", "von": "ein rock", "zu": "zwei röcke"}
+{"art": "viele", "von": "ein kleid", "zu": "zwei kleider"}
+{"art": "viele", "von": "eine jacke", "zu": "zwei jacken"}
+{"art": "viele", "von": "ein mantel", "zu": "zwei mäntel"}
+{"art": "viele", "von": "ein schuh", "zu": "zwei schuhe"}
+{"art": "viele", "von": "ein stiefel", "zu": "zwei stiefel"}
+{"art": "viele", "von": "eine socke", "zu": "zwei socken"}
+{"art": "viele", "von": "eine mütze", "zu": "zwei mützen"}
+{"art": "viele", "von": "ein hut", "zu": "zwei hüte"}
+{"art": "viele", "von": "ein gürtel", "zu": "zwei gürtel"}
+{"art": "viele", "von": "ein schal", "zu": "zwei schals"}
+{"art": "viele", "von": "ein handschuh", "zu": "zwei handschuhe"}
+{"art": "viele", "von": "eine brille", "zu": "zwei brillen"}
+{"art": "viele", "von": "ein ring", "zu": "zwei ringe"}
+{"art": "viele", "von": "eine kette", "zu": "zwei ketten"}
+{"art": "viele", "von": "ein koffer", "zu": "zwei koffer"}
+{"art": "viele", "von": "eine tasche", "zu": "zwei taschen"}
+{"art": "viele", "von": "ein rucksack", "zu": "zwei rucksäcke"}
+{"art": "viele", "von": "ein ball", "zu": "zwei bälle"}
+{"art": "viele", "von": "eine puppe", "zu": "zwei puppen"}
+{"art": "viele", "von": "ein spiel", "zu": "zwei spiele"}
+{"art": "viele", "von": "ein roller", "zu": "zwei roller"}
+{"art": "viele", "von": "ein fahrrad", "zu": "zwei fahrräder"}
+{"art": "viele", "von": "ein zug", "zu": "zwei züge"}
+{"art": "viele", "von": "ein bus", "zu": "zwei busse"}
+{"art": "viele", "von": "ein schiff", "zu": "zwei schiffe"}
+{"art": "viele", "von": "ein boot", "zu": "zwei boote"}
+{"art": "viele", "von": "ein flugzeug", "zu": "zwei flugzeuge"}
+{"art": "viele", "von": "ein motorrad", "zu": "zwei motorräder"}
+{"art": "viele", "von": "ein wagen", "zu": "zwei wagen"}
+{"art": "viele", "von": "eine straße", "zu": "zwei straßen"}
+{"art": "viele", "von": "eine brücke", "zu": "zwei brücken"}
+{"art": "viele", "von": "ein weg", "zu": "zwei wege"}
+{"art": "viele", "von": "ein platz", "zu": "zwei plätze"}
+{"art": "viele", "von": "eine stadt", "zu": "zwei städte"}
+{"art": "viele", "von": "ein dorf", "zu": "zwei dörfer"}
+{"art": "viele", "von": "ein land", "zu": "zwei länder"}
+{"art": "viele", "von": "eine kirche", "zu": "zwei kirchen"}
+{"art": "viele", "von": "eine schule", "zu": "zwei schulen"}
+{"art": "viele", "von": "ein turm", "zu": "zwei türme"}
+{"art": "viele", "von": "ein schloss", "zu": "zwei schlösser"}
+{"art": "viele", "von": "eine burg", "zu": "zwei burgen"}
+{"art": "viele", "von": "ein garten", "zu": "zwei gärten"}
+{"art": "viele", "von": "ein park", "zu": "zwei parks"}
+{"art": "viele", "von": "ein wald", "zu": "zwei wälder"}
+{"art": "viele", "von": "ein berg", "zu": "zwei berge"}
+{"art": "viele", "von": "ein fluss", "zu": "zwei flüsse"}
+{"art": "viele", "von": "ein see", "zu": "zwei seen"}
+{"art": "viele", "von": "eine insel", "zu": "zwei inseln"}
+{"art": "viele", "von": "ein stein", "zu": "zwei steine"}
+{"art": "viele", "von": "eine wolke", "zu": "zwei wolken"}
+{"art": "viele", "von": "ein stern", "zu": "zwei sterne"}
+{"art": "viele", "von": "ein blatt", "zu": "zwei blätter"}
+{"art": "viele", "von": "ein ast", "zu": "zwei äste"}
+{"art": "viele", "von": "eine wurzel", "zu": "zwei wurzeln"}
+{"art": "viele", "von": "eine wiese", "zu": "zwei wiesen"}
+{"art": "viele", "von": "ein feld", "zu": "zwei felder"}
+{"art": "viele", "von": "ein vogel", "zu": "zwei vögel"}
+{"art": "viele", "von": "ein fisch", "zu": "zwei fische"}
+{"art": "viele", "von": "ein pferd", "zu": "zwei pferde"}
+{"art": "viele", "von": "eine kuh", "zu": "zwei kühe"}
+{"art": "viele", "von": "ein schwein", "zu": "zwei schweine"}
+{"art": "viele", "von": "ein schaf", "zu": "zwei schafe"}
+{"art": "viele", "von": "eine ziege", "zu": "zwei ziegen"}
+{"art": "viele", "von": "ein huhn", "zu": "zwei hühner"}
+{"art": "viele", "von": "ein hahn", "zu": "zwei hähne"}
+{"art": "viele", "von": "eine ente", "zu": "zwei enten"}
+{"art": "viele", "von": "eine gans", "zu": "zwei gänse"}
+{"art": "viele", "von": "eine maus", "zu": "zwei mäuse"}
+{"art": "viele", "von": "eine ratte", "zu": "zwei ratten"}
+{"art": "viele", "von": "ein hase", "zu": "zwei hasen"}
+{"art": "viele", "von": "ein fuchs", "zu": "zwei füchse"}
+{"art": "viele", "von": "ein wolf", "zu": "zwei wölfe"}
+{"art": "viele", "von": "ein bär", "zu": "zwei bären"}
+{"art": "viele", "von": "ein löwe", "zu": "zwei löwen"}
+{"art": "viele", "von": "ein tiger", "zu": "zwei tiger"}
+{"art": "viele", "von": "ein elefant", "zu": "zwei elefanten"}
+{"art": "viele", "von": "ein affe", "zu": "zwei affen"}
+{"art": "viele", "von": "eine giraffe", "zu": "zwei giraffen"}
+{"art": "viele", "von": "ein zebra", "zu": "zwei zebras"}
+{"art": "viele", "von": "ein frosch", "zu": "zwei frösche"}
+{"art": "viele", "von": "eine schlange", "zu": "zwei schlangen"}
+{"art": "viele", "von": "eine biene", "zu": "zwei bienen"}
+{"art": "viele", "von": "eine fliege", "zu": "zwei fliegen"}
+{"art": "viele", "von": "eine spinne", "zu": "zwei spinnen"}
+{"art": "viele", "von": "eine ameise", "zu": "zwei ameisen"}
+{"art": "viele", "von": "ein käfer", "zu": "zwei käfer"}
+{"art": "viele", "von": "eine birne", "zu": "zwei birnen"}
+{"art": "viele", "von": "eine banane", "zu": "zwei bananen"}
+{"art": "viele", "von": "eine kirsche", "zu": "zwei kirschen"}
+{"art": "viele", "von": "eine pflaume", "zu": "zwei pflaumen"}
+{"art": "viele", "von": "eine erdbeere", "zu": "zwei erdbeeren"}
+{"art": "viele", "von": "eine zitrone", "zu": "zwei zitronen"}
+{"art": "viele", "von": "eine orange", "zu": "zwei orangen"}
+{"art": "viele", "von": "eine tomate", "zu": "zwei tomaten"}
+{"art": "viele", "von": "eine gurke", "zu": "zwei gurken"}
+{"art": "viele", "von": "eine kartoffel", "zu": "zwei kartoffeln"}
+{"art": "viele", "von": "eine zwiebel", "zu": "zwei zwiebeln"}
+{"art": "viele", "von": "eine karotte", "zu": "zwei karotten"}
+{"art": "viele", "von": "eine nuss", "zu": "zwei nüsse"}
+{"art": "viele", "von": "ein ei", "zu": "zwei eier"}
+{"art": "viele", "von": "ein brot", "zu": "zwei brote"}
+{"art": "viele", "von": "ein brötchen", "zu": "zwei brötchen"}
+{"art": "viele", "von": "ein kuchen", "zu": "zwei kuchen"}
+{"art": "viele", "von": "eine torte", "zu": "zwei torten"}
+{"art": "viele", "von": "eine wurst", "zu": "zwei würste"}
+{"art": "viele", "von": "eine suppe", "zu": "zwei suppen"}
+{"art": "viele", "von": "ein saft", "zu": "zwei säfte"}
+{"art": "viele", "von": "ein mann", "zu": "zwei männer"}
+{"art": "viele", "von": "eine frau", "zu": "zwei frauen"}
+{"art": "viele", "von": "ein junge", "zu": "zwei jungen"}
+{"art": "viele", "von": "ein mädchen", "zu": "zwei mädchen"}
+{"art": "viele", "von": "ein baby", "zu": "zwei babys"}
+{"art": "viele", "von": "ein bruder", "zu": "zwei brüder"}
+{"art": "viele", "von": "eine schwester", "zu": "zwei schwestern"}
+{"art": "viele", "von": "ein vater", "zu": "zwei väter"}
+{"art": "viele", "von": "eine mutter", "zu": "zwei mütter"}
+{"art": "viele", "von": "eine tochter", "zu": "zwei töchter"}
+{"art": "viele", "von": "ein sohn", "zu": "zwei söhne"}
+{"art": "viele", "von": "ein onkel", "zu": "zwei onkel"}
+{"art": "viele", "von": "eine tante", "zu": "zwei tanten"}
+{"art": "viele", "von": "ein freund", "zu": "zwei freunde"}
+{"art": "viele", "von": "eine freundin", "zu": "zwei freundinnen"}
+{"art": "viele", "von": "eine lehrerin", "zu": "zwei lehrerinnen"}
+{"art": "viele", "von": "ein lehrer", "zu": "zwei lehrer"}
+{"art": "viele", "von": "ein arzt", "zu": "zwei ärzte"}
+{"art": "viele", "von": "ein bäcker", "zu": "zwei bäcker"}
+{"art": "viele", "von": "ein student", "zu": "zwei studenten"}
+{"art": "viele", "von": "eine hand", "zu": "zwei hände"}
+{"art": "viele", "von": "ein fuß", "zu": "zwei füße"}
+{"art": "viele", "von": "ein arm", "zu": "zwei arme"}
+{"art": "viele", "von": "ein bein", "zu": "zwei beine"}
+{"art": "viele", "von": "ein auge", "zu": "zwei augen"}
+{"art": "viele", "von": "ein ohr", "zu": "zwei ohren"}
+{"art": "viele", "von": "eine nase", "zu": "zwei nasen"}
+{"art": "viele", "von": "ein zahn", "zu": "zwei zähne"}
+{"art": "viele", "von": "ein finger", "zu": "zwei finger"}
+{"art": "viele", "von": "ein kopf", "zu": "zwei köpfe"}
+{"art": "viele", "von": "ein herz", "zu": "zwei herzen"}
+{"art": "viele", "von": "ein knie", "zu": "zwei knie"}
+{"art": "viele", "von": "ein heft", "zu": "zwei hefte"}
+{"art": "viele", "von": "ein stift", "zu": "zwei stifte"}
+{"art": "viele", "von": "ein brief", "zu": "zwei briefe"}
+{"art": "viele", "von": "eine zeitung", "zu": "zwei zeitungen"}
+{"art": "viele", "von": "ein lied", "zu": "zwei lieder"}
+{"art": "viele", "von": "ein wort", "zu": "zwei wörter"}
+{"art": "viele", "von": "eine frage", "zu": "zwei fragen"}
+{"art": "viele", "von": "ein handy", "zu": "zwei handys"}
+{"art": "viele", "von": "ein radio", "zu": "zwei radios"}
+{"art": "viele", "von": "ein foto", "zu": "zwei fotos"}
+{"art": "viele", "von": "ein kino", "zu": "zwei kinos"}
+{"art": "viele", "von": "ein hotel", "zu": "zwei hotels"}
+{"art": "viele", "von": "ein museum", "zu": "zwei museen"}
+{"art": "viele", "von": "ein nest", "zu": "zwei nester"}
+{"art": "viele", "von": "ein zelt", "zu": "zwei zelte"}
+{"art": "viele", "von": "ein korb", "zu": "zwei körbe"}
+{"art": "viele", "von": "eine kerze", "zu": "zwei kerzen"}
+{"art": "viele", "von": "ein eimer", "zu": "zwei eimer"}
+{"art": "viele", "von": "ein hammer", "zu": "zwei hämmer"}
+{"art": "viele", "von": "ein nagel", "zu": "zwei nägel"}
+{"art": "viele", "von": "eine leiter", "zu": "zwei leitern"}

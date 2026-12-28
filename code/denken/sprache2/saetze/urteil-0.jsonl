@@ -1,0 +1,120 @@
+{"nr": 0, "falsch": false, "passt": true, "unklar": true, "grund": "Schaden stimmt; Spinne beim Tod nicht prüfbar"}
+{"nr": 3, "falsch": true, "passt": false, "unklar": true, "grund": "Bestreitet Gelerntes, obwohl er gelernt hat"}
+{"nr": 8, "falsch": false, "passt": true, "unklar": false, "grund": "Ehrlich: kein Huhn erlebt"}
+{"nr": 9, "falsch": false, "passt": false, "unklar": false, "grund": "Nicht verstanden statt Antwort"}
+{"nr": 15, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen bei Frage zur Person"}
+{"nr": 16, "falsch": false, "passt": true, "unklar": true, "grund": "Dorfbewohner begegnet, Le bekannt; Auslegung offen"}
+{"nr": 17, "falsch": true, "passt": true, "unklar": true, "grund": "Weizen als Bedingung für Zombieangriff ist falsch"}
+{"nr": 18, "falsch": false, "passt": false, "unklar": false, "grund": "Menge nicht genannt"}
+{"nr": 20, "falsch": false, "passt": false, "unklar": false, "grund": "Floskel passt nicht"}
+{"nr": 22, "falsch": true, "passt": false, "unklar": true, "grund": "Bestreitet Reden, obwohl er mit Le redet"}
+{"nr": 23, "falsch": false, "passt": true, "unklar": false, "grund": "Stein dreimal misslungen, ein Tod stimmt"}
+{"nr": 25, "falsch": true, "passt": true, "unklar": true, "grund": "Häufigstes war Gehen zu Holz, nicht Erde"}
+{"nr": 26, "falsch": false, "passt": true, "unklar": false, "grund": "Ehrlich zum Mögen; Erkunden stimmt"}
+{"nr": 27, "falsch": false, "passt": false, "unklar": false, "grund": "Nicht verstanden statt Antwort"}
+{"nr": 30, "falsch": false, "passt": false, "unklar": false, "grund": "Nennt Ziel statt wertvollstes Ding"}
+{"nr": 31, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen bei Frage zur Person"}
+{"nr": 34, "falsch": false, "passt": false, "unklar": false, "grund": "Wortsalat, keine Antwort"}
+{"nr": 37, "falsch": false, "passt": true, "unklar": false, "grund": "Endportalrahmen sechsmal misslungen stimmt"}
+{"nr": 39, "falsch": false, "passt": true, "unklar": true, "grund": "Sagt, Rechnen nicht zu kennen"}
+{"nr": 40, "falsch": false, "passt": false, "unklar": false, "grund": "Stellt sich nicht vor"}
+{"nr": 42, "falsch": false, "passt": true, "unklar": false, "grund": "Angaben stimmen"}
+{"nr": 43, "falsch": false, "passt": false, "unklar": true, "grund": "Schmerz statt Nachtgefahr"}
+{"nr": 45, "falsch": false, "passt": true, "unklar": false, "grund": "Erklärt sich kurz"}
+{"nr": 50, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen bei Frage aus seiner Welt"}
+{"nr": 51, "falsch": false, "passt": false, "unklar": false, "grund": "Nicht verstanden statt Antwort"}
+{"nr": 54, "falsch": false, "passt": true, "unklar": false, "grund": "Ehrlich zum Nichtmögen"}
+{"nr": 55, "falsch": false, "passt": true, "unklar": false, "grund": "Ein Tod beim Enderman stimmt"}
+{"nr": 56, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen bei Frage zu eigenem Vorhaben"}
+{"nr": 57, "falsch": false, "passt": true, "unklar": true, "grund": "Kein Schwert, als Floskel gesagt"}
+{"nr": 58, "falsch": false, "passt": false, "unklar": false, "grund": "Nicht verstanden statt Antwort"}
+{"nr": 60, "falsch": false, "passt": false, "unklar": false, "grund": "Antwortet auf andere Frage"}
+{"nr": 61, "falsch": false, "passt": true, "unklar": false, "grund": "Keine Bekannten in seiner Welt"}
+{"nr": 64, "falsch": false, "passt": true, "unklar": false, "grund": "Rezepte und Anzahl stimmen"}
+{"nr": 65, "falsch": false, "passt": true, "unklar": true, "grund": "Le nicht genannt; Auslegung offen"}
+{"nr": 66, "falsch": false, "passt": true, "unklar": false, "grund": "Tätigkeit und Umgebung stimmen"}
+{"nr": 68, "falsch": false, "passt": true, "unklar": false, "grund": "Ehrlich zum Mögen"}
+{"nr": 69, "falsch": false, "passt": true, "unklar": true, "grund": "Verneint Werkbank nur indirekt per Floskel"}
+{"nr": 70, "falsch": false, "passt": false, "unklar": false, "grund": "Floskel zu Enderman"}
+{"nr": 71, "falsch": false, "passt": true, "unklar": false, "grund": "Kein Schwert stimmt"}
+{"nr": 73, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen bei Frage zur Person"}
+{"nr": 75, "falsch": false, "passt": true, "unklar": false, "grund": "Ort und Umgebung stimmen"}
+{"nr": 76, "falsch": false, "passt": false, "unklar": false, "grund": "Unterstellt Unfreundlichkeit, keine Antwort"}
+{"nr": 77, "falsch": false, "passt": false, "unklar": true, "grund": "Neugier erklärt Langsamkeit nicht"}
+{"nr": 79, "falsch": false, "passt": true, "unklar": true, "grund": "Nie gestorben; Floskel verneint es"}
+{"nr": 80, "falsch": false, "passt": true, "unklar": false, "grund": "Erde essen siebenmal, vier Tode stimmt"}
+{"nr": 81, "falsch": false, "passt": true, "unklar": true, "grund": "Grund Neugier; Kreislaufen nicht prüfbar"}
+{"nr": 83, "falsch": false, "passt": true, "unklar": false, "grund": "Außerhalb seiner Welt, ehrliches Nichtwissen"}
+{"nr": 85, "falsch": false, "passt": true, "unklar": false, "grund": "Nie gestorben stimmt"}
+{"nr": 87, "falsch": false, "passt": false, "unklar": true, "grund": "Redet über Gefühle statt Misserfolge"}
+{"nr": 93, "falsch": false, "passt": true, "unklar": false, "grund": "Kein Diamantenplan, Vorhaben stimmt"}
+{"nr": 97, "falsch": false, "passt": true, "unklar": false, "grund": "Inventar stimmt"}
+{"nr": 98, "falsch": true, "passt": false, "unklar": false, "grund": "Bestreitet Erlebnis, obwohl einmal gestorben"}
+{"nr": 99, "falsch": false, "passt": true, "unklar": false, "grund": "Glas nie bekommen stimmt"}
+{"nr": 100, "falsch": false, "passt": false, "unklar": false, "grund": "Nicht verstanden statt Antwort"}
+{"nr": 101, "falsch": false, "passt": true, "unklar": true, "grund": "Tod stimmt; \"heute ruhig\" nicht prüfbar"}
+{"nr": 103, "falsch": false, "passt": false, "unklar": false, "grund": "Floskel passt nicht"}
+{"nr": 104, "falsch": false, "passt": false, "unklar": false, "grund": "Nur Gruß, keine Erklärung"}
+{"nr": 105, "falsch": false, "passt": true, "unklar": false, "grund": "Leder nie bekommen stimmt"}
+{"nr": 111, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen bei Frage aus seiner Welt"}
+{"nr": 113, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen trotz eigener Erfahrungen"}
+{"nr": 117, "falsch": false, "passt": true, "unklar": false, "grund": "Letzte Handlung und Umgebung stimmen"}
+{"nr": 118, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen bei Frage aus seiner Welt"}
+{"nr": 122, "falsch": false, "passt": false, "unklar": true, "grund": "Nennt Fehlversuch, erklärt Defekt nicht"}
+{"nr": 123, "falsch": false, "passt": true, "unklar": true, "grund": "Dorfbewohner begegnet, Le bekannt; Auslegung offen"}
+{"nr": 124, "falsch": true, "passt": false, "unklar": true, "grund": "Bestätigt nie aufgestellte Werkbank"}
+{"nr": 126, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen bei Frage aus seiner Welt"}
+{"nr": 127, "falsch": false, "passt": false, "unklar": false, "grund": "Sagt nicht, ob er Schafe sieht"}
+{"nr": 128, "falsch": true, "passt": false, "unklar": false, "grund": "Spinne ist kein Hobby"}
+{"nr": 129, "falsch": false, "passt": false, "unklar": false, "grund": "Wortsalat, keine Antwort"}
+{"nr": 131, "falsch": false, "passt": false, "unklar": false, "grund": "Nicht verstanden statt Antwort"}
+{"nr": 135, "falsch": false, "passt": true, "unklar": false, "grund": "56 Prozent Schaden stimmt"}
+{"nr": 140, "falsch": false, "passt": true, "unklar": false, "grund": "Kein Schaf in der Nähe"}
+{"nr": 144, "falsch": false, "passt": false, "unklar": false, "grund": "Nennt Namen statt Wohnort"}
+{"nr": 145, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen bei Frage aus seiner Welt"}
+{"nr": 150, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen bei Frage zur Person"}
+{"nr": 156, "falsch": false, "passt": true, "unklar": true, "grund": "Tode stimmen; Erholungsverhalten nicht prüfbar"}
+{"nr": 157, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen bei Frage zur Person"}
+{"nr": 158, "falsch": false, "passt": true, "unklar": false, "grund": "Kein Apfel stimmt"}
+{"nr": 163, "falsch": false, "passt": false, "unklar": false, "grund": "Floskel passt nicht"}
+{"nr": 164, "falsch": false, "passt": true, "unklar": false, "grund": "Ehrlich: Schmelzofen nie bekommen"}
+{"nr": 166, "falsch": false, "passt": false, "unklar": false, "grund": "Floskel passt nicht"}
+{"nr": 167, "falsch": false, "passt": true, "unklar": true, "grund": "Beim Thema, aber keine Meinung"}
+{"nr": 168, "falsch": false, "passt": false, "unklar": false, "grund": "Wein statt Wolle"}
+{"nr": 169, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen bei Frage zur Person"}
+{"nr": 171, "falsch": false, "passt": true, "unklar": false, "grund": "Ehrlich; Erkunden 58 stimmt"}
+{"nr": 172, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen bei Meinungsfrage"}
+{"nr": 173, "falsch": true, "passt": false, "unklar": true, "grund": "War oft bei Diamanterz"}
+{"nr": 177, "falsch": true, "passt": false, "unklar": false, "grund": "Bestreitet, obwohl Inventar gefüllt"}
+{"nr": 181, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen bei Frage zur Person"}
+{"nr": 184, "falsch": false, "passt": true, "unklar": false, "grund": "Angeln und 37 Handlungen stimmen"}
+{"nr": 185, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen bei Frage zur Person"}
+{"nr": 189, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen bei Frage zur Tätigkeit"}
+{"nr": 190, "falsch": false, "passt": false, "unklar": true, "grund": "Floskel statt Ort"}
+{"nr": 193, "falsch": false, "passt": false, "unklar": false, "grund": "Nicht verstanden statt Antwort"}
+{"nr": 195, "falsch": false, "passt": false, "unklar": false, "grund": "Nicht verstanden statt Antwort"}
+{"nr": 197, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen bei Frage zur Person"}
+{"nr": 199, "falsch": false, "passt": false, "unklar": false, "grund": "Nicht verstanden statt Antwort"}
+{"nr": 200, "falsch": false, "passt": false, "unklar": false, "grund": "Floskel passt nicht"}
+{"nr": 202, "falsch": false, "passt": true, "unklar": false, "grund": "Diamant nie bekommen stimmt"}
+{"nr": 203, "falsch": false, "passt": false, "unklar": false, "grund": "Nicht verstanden statt Antwort"}
+{"nr": 212, "falsch": false, "passt": true, "unklar": false, "grund": "Ziel und Vorhaben stimmen"}
+{"nr": 213, "falsch": false, "passt": true, "unklar": false, "grund": "Brot dreimal misslungen stimmt"}
+{"nr": 216, "falsch": false, "passt": true, "unklar": false, "grund": "Ort und Umgebung stimmen"}
+{"nr": 217, "falsch": false, "passt": false, "unklar": false, "grund": "Missversteht Frage"}
+{"nr": 219, "falsch": true, "passt": false, "unklar": true, "grund": "Bestätigt erfundenen Turmsturz mit Grund"}
+{"nr": 220, "falsch": false, "passt": true, "unklar": false, "grund": "Befinden stimmt"}
+{"nr": 221, "falsch": false, "passt": false, "unklar": false, "grund": "Stellt sich vor, nennt Erbauer nicht"}
+{"nr": 222, "falsch": false, "passt": true, "unklar": false, "grund": "Stellt sich vor"}
+{"nr": 223, "falsch": false, "passt": true, "unklar": false, "grund": "Ehrlich; Erkunden 58 stimmt"}
+{"nr": 224, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen bei Frage zur Person"}
+{"nr": 225, "falsch": false, "passt": false, "unklar": false, "grund": "Nicht verstanden statt Antwort"}
+{"nr": 226, "falsch": false, "passt": false, "unklar": false, "grund": "Floskel passt nicht"}
+{"nr": 228, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen bei Frage zum Ort"}
+{"nr": 230, "falsch": false, "passt": true, "unklar": false, "grund": "Wolle nie bekommen stimmt"}
+{"nr": 231, "falsch": false, "passt": false, "unklar": false, "grund": "Wortsalat, keine Antwort"}
+{"nr": 234, "falsch": false, "passt": true, "unklar": false, "grund": "Wohnort unbekannt, ehrlich"}
+{"nr": 235, "falsch": true, "passt": false, "unklar": false, "grund": "Bestreitet Gelerntes trotz gelungener Handlungen"}
+{"nr": 237, "falsch": true, "passt": false, "unklar": true, "grund": "Angeln 32-mal, Erkunden häufiger"}
+{"nr": 238, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen bei Frage aus seiner Welt"}
+{"nr": 239, "falsch": false, "passt": false, "unklar": false, "grund": "Floskel passt nicht"}

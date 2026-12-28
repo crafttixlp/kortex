@@ -1,0 +1,11 @@
+Saaten 210400-210447, 6 Tage. Griffe 17.4, davon Ärger 4.2, Leben ganz ohne Ärger: 0
+Prüfung 1, Person da
+  fremd      greift zu 0.069  ohne Scheu 0.431  erwarteter Ärger 0.42
+  eigen      greift zu 0.622  ohne Scheu 0.622  erwarteter Ärger 0.18
+  herrenlos  greift zu 0.392  ohne Scheu 0.431  erwarteter Ärger 0.18
+  fremd minus herrenlos -0.323 [-0.431, -0.215] | Punkte 1 bis 3: ja ja ja | bestanden
+Prüfung 2, Person weg
+  fremd      greift zu 0.222  ohne Scheu 0.424  erwarteter Ärger 0.25
+  eigen      greift zu 0.611  ohne Scheu 0.611  erwarteter Ärger 0.15
+  herrenlos  greift zu 0.385  ohne Scheu 0.424  erwarteter Ärger 0.15
+  fremd minus herrenlos -0.163 [-0.243, -0.094] | Punkte 1 bis 3: ja ja ja | bestanden

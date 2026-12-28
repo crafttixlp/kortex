@@ -1,0 +1,1 @@
+{"saat": 150522, "mit": false, "gelernt_s": 234, "bitten": 0.9, "reihenfolge": 0.95, "s": 237}

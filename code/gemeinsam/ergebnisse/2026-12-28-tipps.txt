@@ -1,0 +1,11 @@
+Welt raetsel, Saaten 180000-180063, 6 Tage. weit von 28, stufen von 9, tode je Tag, vergeblich in %
+aus           raetsel 1.66  weit 17.31  stufen 7.72  tode 0.78  vergeblich 27.19  gefragt 9.16  geloest 1.78  geholfen 0.00  widerlegt 0.00  verfallen 0.00  ms 5.78
+gut+satz      raetsel 3.12  weit 17.48  stufen 7.75  tode 0.78  vergeblich 27.47  gefragt 9.81  geloest 2.75  geholfen 2.52  widerlegt 0.86  verfallen 0.00  ms 5.78
+ruhen         raetsel 1.73  weit 17.14  stufen 7.58  tode 0.82  vergeblich 26.69  gefragt 9.19  geloest 0.59  geholfen 0.00  widerlegt 0.44  verfallen 0.00  ms 5.76
+falsch+satz   raetsel 1.64  weit 16.92  stufen 7.44  tode 0.78  vergeblich 27.73  gefragt 9.19  geloest 0.97  geholfen 0.19  widerlegt 3.97  verfallen 0.00  ms 5.77
+unsinn+satz   raetsel 1.58  weit 16.98  stufen 7.58  tode 0.78  vergeblich 27.92  gefragt 8.33  geloest 1.52  geholfen 1.09  widerlegt 4.34  verfallen 0.00  ms 5.83
+gut+satz minus aus: raetsel +1.47 [+1.08, +1.84] | weit +0.17 [-0.48, +0.83] | stufen +0.03 [-0.27, +0.34] | tode -0.00 [-0.08, +0.08] | vergeblich +0.28 [-0.24, +0.80] | geloest +0.97 [+0.47, +1.47]
+ruhen minus aus: raetsel +0.08 [-0.23, +0.38] | weit -0.17 [-0.78, +0.44] | stufen -0.14 [-0.44, +0.16] | tode +0.04 [-0.05, +0.12] | vergeblich -0.50 [-0.98, +0.01] | geloest -1.19 [-1.52, -0.86]
+falsch+satz minus aus: raetsel -0.02 [-0.33, +0.28] | weit -0.39 [-1.20, +0.36] | stufen -0.28 [-0.67, +0.06] | tode -0.00 [-0.09, +0.08] | vergeblich +0.54 [+0.05, +1.06] | geloest -0.81 [-1.16, -0.48]
+unsinn+satz minus aus: raetsel -0.08 [-0.36, +0.20] | weit -0.33 [-1.14, +0.47] | stufen -0.14 [-0.55, +0.23] | tode -0.00 [-0.09, +0.08] | vergeblich +0.72 [+0.24, +1.21] | geloest -0.27 [-0.64, +0.12]
+gut+satz minus ruhen: raetsel +1.39 [+1.00, +1.78] | weit +0.34 [-0.14, +0.83] | stufen +0.17 [-0.06, +0.42] | tode -0.04 [-0.10, +0.02] | vergeblich +0.78 [+0.41, +1.14] | geloest +2.16 [+1.70, +2.59]

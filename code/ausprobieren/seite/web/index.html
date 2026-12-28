@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Kortex ausprobieren</title>
+<meta name="claude:search" content="Testseite für Kortex, ein lernendes Programm. Man schreibt mit ihm, sagt ihm per Knopf, was gut ankam, und sieht an Balken, was er daraus lernt, oder schaut ihm in einer vereinfachten Minecraft-Übungswelt beim Überleben zu. Für das Handy gestaltet, auf Deutsch.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1016);--ink:light-dark(#24121b,#f8ebee);--leise:light-dark(#6d5560,#c3a7b1);--feld:light-dark(#ffe3dc,#3a1d27);--rot:light-dark(#f0533f,#c93a2b);--auf:light-dark(#24121b,#fff);--gut:light-dark(#0b7a75,#4cc9c0);--schlecht:light-dark(#b3261e,#ff9285);--linie:light-dark(#ecd5d1,#4d2d38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,Roboto,sans-serif}
+h1,h2,nav,.tat{font-family:"Familjen Grotesk",system-ui,sans-serif}
+header{background:var(--rot);color:var(--auf);padding:10px 16px 0}
+header>div,main{max-width:1040px;margin:0 auto;width:100%}
+h1{font-size:24px;line-height:1.1;margin:0 0 6px}h2{font-size:17px;margin:0 0 4px}p{margin:0}
+nav{display:flex;gap:4px}
+nav a{padding:10px 14px;min-height:44px;color:inherit;text-decoration:none;font-weight:700;border-radius:10px 10px 0 0}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+button,input,select{font:inherit;color:inherit}
+button,select{min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:10px;background:none;cursor:pointer}
+button.voll{background:var(--ink);color:var(--bg);font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--gut);outline-offset:2px}
+.klein{font-size:14px;color:var(--leise)}
+#laden{margin:auto;padding:24px;max-width:24rem;width:100%}
+#laden i{display:block;height:12px;border-radius:6px;background:var(--feld);margin:12px 0;overflow:hidden}
+#laden b{display:block;height:100%;width:0;background:var(--rot)}
+#schreiben,#welt{flex:1;min-height:0;display:flex;flex-direction:column}
+.kopf{background:var(--feld);padding:10px 16px;max-height:52dvh;overflow-y:auto;flex:none}
+.kopf summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.kopf summary::-webkit-details-marker{display:none}
+.kopf summary span{font-size:14px;text-decoration:underline;flex:none}
+.st{display:grid;grid-template-columns:8.6rem 1fr 3rem;gap:8px;align-items:center;font-size:14px;line-height:21px}
+.st u{position:relative;display:block;height:10px;background:linear-gradient(var(--linie),var(--linie)) 50% 0/2px 100% no-repeat}
+.st u i{position:absolute;top:0;height:10px;border-radius:3px;transition:left .4s,width .4s}
+.st output{text-align:end;font-variant-numeric:tabular-nums}
+.st.wahl{font-weight:700}.st.aus{opacity:.45}
+#verlauf{flex:1;min-height:0;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.ich,.er{max-width:86%;border-radius:14px;padding:9px 13px;overflow-wrap:anywhere}
+.ich{align-self:flex-end;background:var(--ink);color:var(--bg)}
+.er{align-self:flex-start;background:var(--feld)}
+.er strong{display:block}.er em{display:block;font-style:normal}
+.er small{display:block;font-size:13px;color:var(--leise);margin-top:4px}
+.daumen{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.daumen button{background:var(--bg);font-size:15px}
+form{display:flex;gap:8px;padding:10px 16px;border-top:1px solid var(--linie)}
+form input{flex:1;min-height:44px;border:1.5px solid var(--ink);border-radius:10px;padding:0 12px;background:var(--bg)}
+#fuss{padding:0 16px 10px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+#fuss button{border:0;text-decoration:underline;padding:0 4px;flex:none;font-size:14px}
+ul{margin:4px 0 8px;padding-left:1.1rem}
+#welt{overflow-y:auto}
+#karte{width:100%;height:min(74vw,44dvh);display:block;background:var(--feld)}
+.innen{padding:12px 16px 28px;display:flex;flex-direction:column;gap:16px}
+.tat{font-size:23px;line-height:1.15;font-weight:700;min-height:2.3em}
+.werte{display:grid;grid-template-columns:4.5rem 1fr;gap:4px 10px;align-items:center;font-size:14px}
+.werte i{display:block;height:12px;border-radius:6px;background:var(--feld);overflow:hidden}.werte b{display:block;height:100%;background:var(--rot)}
+.knoepfe{display:flex;flex-wrap:wrap;gap:8px}
+ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+ol li{padding:4px 10px;border-radius:8px;border:1.5px dashed var(--linie);color:var(--leise);font-size:14px}
+ol li.da{border:1.5px solid var(--gut);color:var(--ink);font-weight:600}
+@media(max-height:460px) and (max-width:899px){h1,.kopf>:not(summary){display:none}header{padding-top:4px}}
+@media(min-width:900px){#schreiben{display:grid;grid-template:1fr auto auto/360px 1fr}#schreiben .kopf{grid-row:1/4;max-height:none;padding:20px 16px;overflow:auto}#fuss,#schreiben form{grid-column:2}
+#welt{display:grid;grid-template-columns:1.2fr 1fr;align-items:start}#karte{height:min(560px,80dvh)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div><h1>Kortex ausprobieren</h1><nav><a href="#schreiben">Schreiben</a><a href="#ueberleben">Überleben</a></nav></div></header>
+<main>
+<section id="laden"><h2 id="ladetext">Kortex wird geladen</h2><i><b id="balken"></b></i><p class="klein">Hier läuft der echte Kortex auf deinem Gerät. Beim ersten Mal lädt er rund 12 MB.</p></section>
+
+<section id="schreiben" hidden>
+ <details class="kopf" open><summary><h2 id="tontitel">Was bei dir gut ankommt</h2><span id="zu">Einklappen</span></summary>
+  <div id="stile"></div>
+  <p class="klein" id="hinweis"></p>
+  <div id="wissen"></div>
+ </details>
+ <div id="verlauf" aria-live="polite"></div>
+ <form id="form"><input id="text" autocomplete="off" maxlength="1000" placeholder="Schreib Kortex etwas" aria-label="Nachricht an Kortex"><button class="voll">Senden</button></form>
+ <div id="fuss"><p class="klein" id="ort">Gespeichert nur in diesem Browser auf deinem Gerät.</p><button id="weg">Alles löschen</button></div>
+</section>
+
+<section id="welt" hidden>
+ <canvas id="karte" role="img" aria-label="Karte der Übungswelt mit dem Weg von Kortex"></canvas>
+ <div class="innen">
+  <div><p class="tat" id="tat">Drück auf Start, dann lebt er los.</p><p class="klein" id="grund">Er weiß am Anfang nichts und muss alles selbst herausfinden. Sein Ziel ist der Enderdrache.</p></div>
+  <div class="knoepfe"><button class="voll" id="start">Start</button><select id="tempo" aria-label="Tempo"><option value="2">Langsam</option><option value="12" selected>Normal</option><option value="0">So schnell es geht</option></select><button id="neu">Neue Welt</button></div>
+  <div class="werte"><span>Leben</span><i><b id="leben"></b></i><span>Sattheit</span><i><b id="hunger"></b></i></div>
+  <p class="klein" id="zahlen"></p>
+  <div><h2>Geschafft</h2><ol id="meilen"></ol></div>
+  <div><h2>Im Gepäck</h2><p id="inv">Noch nichts</p></div>
+  <p class="klein">Das ist eine vereinfachte Übungswelt, kein echtes Minecraft: nur Orte, Rezepte, Kämpfe, Hunger und Nacht. In meinen 16 Probeläufen hat er den Drachen 6-mal innerhalb von 4000 Schritten besiegt. Auf dieser Seite laufen seine wachsenden Netze nicht mit, sonst ist es derselbe Kortex. Beim Neuladen der Seite beginnt ein neues Leben.</p>
+ </div>
+</section>
+</main>
+<script src="python.js"></script><script src="pyodide.js"></script><script src="seite.js"></script>
+</body></html>

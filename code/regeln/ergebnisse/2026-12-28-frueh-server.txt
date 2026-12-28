@@ -1,0 +1,12 @@
+t/v/a3/Kortex.db 18 Arten {'bewährt': [(65, 'deepslate', 'ok'), (67, 'lava', 'ok'), (84, 'deepslate_diamond_ore', 'ok'), (107, 'deepslate_redstone_ore', 'ok')], 'früh': [(52, 'coal_ore', 'ok'), (60, 'redstone_ore', 'ok'), (65, 'deepslate', 'ok'), (67, 'lava', 'ok'), (84, 'deepslate_diamond_ore', 'ok'), (107, 'deepslate_redstone_ore', 'ok'), (174, 'crafting_table', 'ok')]}
+/v/a3/Kortex2.db 11 Arten {'bewährt': [], 'früh': [(8, 'andesite', 'ok'), (8, 'diorite', 'ok'), (8, 'granite', 'ok')]}
+/v/a3/Kortex3.db 10 Arten {'bewährt': [], 'früh': []}
+/v/a3/Kortex4.db 13 Arten {'bewährt': [], 'früh': [(24, 'crafting_table', 'ok'), (64, 'iron_ore', 'ok'), (67, 'copper_ore', 'ok')]}
+/v/a3/Kortex5.db 11 Arten {'bewährt': [], 'früh': [(8, 'granite', 'ok'), (14, 'andesite', 'ok'), (14, 'diorite', 'ok'), (27, 'cobblestone', 'ok'), (27, 'furnace', 'ok'), (365, 'chest', 'ok')]}
+t/v/a4/Kortex.db 13 Arten {'bewährt': [(388, 'coal_ore', 'ok')], 'früh': [(346, 'crafting_table', 'ok'), (388, 'coal_ore', 'ok')]}
+/v/a4/Kortex2.db 11 Arten {'bewährt': [], 'früh': [(39, 'crafting_table', 'ok'), (105, 'cobblestone', 'ok'), (136, 'furnace', 'ok'), (139, 'coal_ore', 'ok')]}
+/v/a4/Kortex3.db 11 Arten {'bewährt': [], 'früh': [(100, 'coal_ore', 'ok')]}
+/v/a4/Kortex4.db 13 Arten {'bewährt': [], 'früh': [(1, 'coal_ore', 'ok'), (1, 'cobblestone', 'ok'), (45, 'granite', 'ok'), (56, 'diorite', 'ok'), (136, 'dark_oak_log', 'ok'), (138, 'chest', 'ok')]}
+/v/a4/Kortex5.db 13 Arten {'bewährt': [(428, 'copper_ore', 'ok')], 'früh': [(10, 'andesite', 'ok'), (10, 'diorite', 'ok'), (39, 'furnace', 'ok'), (135, 'crafting_table', 'ok'), (428, 'copper_ore', 'ok')]}
+bewährt: 6 Aussagen in 3 von 10 Leben, richtig 6, Mehrheitstipp an denselben 6
+früh: 37 Aussagen in 9 von 10 Leben, richtig 37, Mehrheitstipp an denselben 24

@@ -1,0 +1,8 @@
+Werkwelt, Saaten 132000-132039, 4 Tage
+oeffner+braucht+sinn             stufen 7.40 stein 1.00 steinhacke 0.95 eisenbarren 0.55 eisenhacke 0.15 wieder 1.35 tode 0.64 sinnlos 20.39 verboten 0.20 max verboten 7.8
+oeffner+braucht+sinn+zu          stufen 7.45 stein 1.00 steinhacke 1.00 eisenbarren 0.60 eisenhacke 0.12 wieder 1.68 tode 0.68 sinnlos 20.36 verboten 0.00 max verboten 0.1
+oeffner+braucht+sinn+hart        stufen 6.12 stein 0.85 steinhacke 0.70 eisenbarren 0.38 eisenhacke 0.05 wieder 0.53 tode 0.70 sinnlos 25.27 verboten 0.00 max verboten 0.1
+oeffner+braucht+sinn+hart+zu     stufen 5.95 stein 0.88 steinhacke 0.70 eisenbarren 0.25 eisenhacke 0.03 wieder 0.93 tode 0.87 sinnlos 25.10 verboten 0.00 max verboten 0.1
+oeffner+braucht+sinn+zu minus oeffner+braucht+sinn stufen +0.05 [-0.45, +0.57] | stein +0.00 [+0.00, +0.00] | steinhacke +0.05 [+0.00, +0.12] | eisenbarren +0.05 [-0.17, +0.28] | eisenhacke -0.03 [-0.17, +0.12] | wieder +0.33 [-0.10, +0.78] | tode +0.04 [-0.12, +0.20] | sinnlos -0.02 [-0.94, +0.87] | verboten -0.20 [-0.59, +0.00]
+oeffner+braucht+sinn+hart+zu minus oeffner+braucht+sinn+hart stufen -0.17 [-0.82, +0.47] | stein +0.03 [-0.10, +0.15] | steinhacke +0.00 [-0.20, +0.20] | eisenbarren -0.12 [-0.30, +0.07] | eisenhacke -0.03 [-0.12, +0.05] | wieder +0.40 [+0.12, +0.70] | tode +0.17 [+0.03, +0.32] | sinnlos -0.18 [-1.19, +0.88] | verboten -0.00 [-0.01, +0.01]
+oeffner+braucht+sinn+hart minus oeffner+braucht+sinn stufen -1.27 [-1.95, -0.57] | stein -0.15 [-0.28, -0.05] | steinhacke -0.25 [-0.40, -0.07] | eisenbarren -0.17 [-0.40, +0.05] | eisenhacke -0.10 [-0.23, +0.00] | wieder -0.82 [-1.12, -0.53] | tode +0.06 [-0.11, +0.23] | sinnlos +4.88 [+4.09, +5.66] | verboten -0.20 [-0.60, -0.00]

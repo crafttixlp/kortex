@@ -1,0 +1,15 @@
+5 Kortexe je Welt, Saaten 93000-93007, 6 Tage
+ohne  treffen 25.46  meilen 5.22  tode 0.35  gaben_frueh 0.00  gaben_spaet 0.00  schlaege 37.88  schlaege_spaet 19.00
+erkennttreffen 25.70  meilen 5.47  tode 0.33  gaben_frueh 0.00  gaben_spaet 0.00  schlaege 38.38  schlaege_spaet 19.88
+mit   treffen 25.23  meilen 5.90  tode 0.26  gaben_frueh 42.50  gaben_spaet 35.88  schlaege 29.75  schlaege_spaet 16.12
+  mit minus ohne, treffen: -0.23 [-3.13, +2.07]
+  mit minus ohne, meilen: +0.67 [-0.20, +1.55]
+  mit minus ohne, tode: -0.10 [-0.23, +0.01]
+  mit minus ohne, schlaege: -8.12 [-13.38, -3.00]
+  mit minus ohne, schlaege_spaet: -2.88 [-7.75, +1.50]
+  mit minus erkennt, treffen: -0.48 [-2.83, +2.00]
+  mit minus erkennt, meilen: +0.43 [-0.33, +1.13]
+  mit minus erkennt, tode: -0.08 [-0.16, +0.00]
+  mit minus erkennt, schlaege: -8.62 [-14.12, -3.12]
+  mit minus erkennt, schlaege_spaet: -3.75 [-9.38, +1.88]
+  Gaben spät minus früh: -6.62 [-11.75, -2.25]

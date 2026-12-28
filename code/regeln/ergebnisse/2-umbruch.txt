@@ -1,0 +1,13 @@
+100 Versuche, Umbruch, Saaten 165200-165299
+vergleich übertragen 0.306  regeln 0.212  bewährt 0.209   Sagt etwas zu %, davon falsch %, Welten mit Aberglaube: regeln 26, 5, 8  bewährt 28, 5, 8
+           bewährt minus übertragen: -0.097 [-0.120, -0.076]
+           bewährt minus regeln: -0.003 [-0.006, +0.000]
+schloss   übertragen 0.246  regeln 0.170  bewährt 0.168   Sagt etwas zu %, davon falsch %, Welten mit Aberglaube: regeln 20, 7, 7  bewährt 21, 7, 7
+           bewährt minus übertragen: -0.078 [-0.094, -0.062]
+           bewährt minus regeln: -0.001 [-0.003, +0.000]
+schwelle  übertragen 0.201  regeln 0.183  bewährt 0.178   Sagt etwas zu %, davon falsch %, Welten mit Aberglaube: regeln 19, 9, 14  bewährt 22, 8, 13
+           bewährt minus übertragen: -0.023 [-0.031, -0.016]
+           bewährt minus regeln: -0.006 [-0.009, -0.002]
+keins     übertragen 0.265  regeln 0.267  bewährt 0.267   Sagt etwas zu %, davon falsch %, Welten mit Aberglaube: regeln 1, 45, 8  bewährt 1, 45, 8
+           bewährt minus übertragen: +0.002 [+0.000, +0.004]
+           bewährt minus regeln: -0.000 [-0.000, +0.000]

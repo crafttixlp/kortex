@@ -1,0 +1,52 @@
+--- a/src/koerper.js
++++ b/src/koerper.js
+@@ -64,7 +64,7 @@
+   const frisch = () => {
+     if (!(k.bereit && k.bot.entity && k.bot.health > 0)) return
+     const w = wahrnehmung()
+-    sende({ ...w, braucht: braucht(k.bot, k.gehabt, w.inventar, w.bloecke) })
++    sende({ ...w, braucht: braucht(k.bot, k.gehabt, w.inventar, o.werkzeugMelden ? w.bloecke : []) })
+   }
+   const ergebnis = (id, ok, grund, fehlt) => {
+     sende({ typ: 'ergebnis', id, ok, grund, t: zeit(), fehlt })
+--- a/start.js
++++ b/start.js
+@@ -17,6 +17,7 @@
+   spielerAngreifen: process.env.SPIELER_ANGREIFEN !== 'nein', // auf Wunsch frei; SPIELER_ANGREIFEN=nein sperrt
+   liveOrdner: require('path').join(__dirname, '..', 'daten', 'live'),
+   eigenschaften: process.env.EIGENSCHAFTEN === 'ja', // setzt start.py bei UEBERTRAGEN
++  werkzeugMelden: process.env.WERKZEUG_MELDEN === 'ja', // "braucht" nennt auch das Werkzeug für sichtbare Blöcke; setzt start.py bei WERKZEUG
+   personen: process.env.PERSONEN === 'ja', // Namen, Spielchat hören und Geben
+   spielchat: process.env.SPIELCHAT === 'ja', // im Spielchat schreiben, nur zusammen mit PERSONEN=ja
+   aufmerksamkeit: process.env.AUFMERKSAMKEIT === 'ja',
+--- a/test/stein.js
++++ b/test/stein.js
+@@ -18,7 +18,7 @@
+     'max-entities': 100, version: '1.21.1'
+   })
+   await new Promise((resolve) => serv.once('listening', resolve))
+-  const k = starte({ port: PORT, gehirnPort: 25698 })
++  const k = starte({ port: PORT, gehirnPort: 25698, werkzeugMelden: true })
+   const g = gehirn(25698)
+   for (let i = 0; i < 100 && !g.w; i++) await warte(200)
+   if (!g.w) throw new Error('keine Wahrnehmung')
+@@ -41,6 +41,7 @@
+   melde('graben', r.ok && stufen >= 3 && Math.round(y - bot.entity.position.y) === stufen, { ok: r.ok, grund: r.grund, von: y, bis: bot.entity.position.y })
+   const nach = g.nachrichten.filter((m) => m.typ === 'wahrnehmung' && m.braucht).at(-1)
+   melde('braucht nach ergebnis', !!nach?.braucht.herstellen.stone_pickaxe?.hat.cobblestone, nach?.braucht.herstellen.stone_pickaxe)
++  melde('braucht nennt das Werkzeug', nach?.braucht.abbauen?.stone?.hat.wooden_pickaxe === 1, nach?.braucht.abbauen)
+   melde('Stein wird gemeldet', steine().length > 0 && steine().length <= 3, steine())
+   melde('abbauen stone ist moeglich', g.w.geht.abbauen.includes('stone'), g.w.geht.abbauen)
+ 
+--- a/test/hinaus.js
++++ b/test/hinaus.js
+@@ -42,7 +42,8 @@
+   spieler.inventory.updateSlot(36, null)
+   await warte(1500)
+   melde('Spitzhacke weg, graben gesperrt', g.w.geht.graben?.length === 0, bot.inventory.items().map((i) => i.name))
+-    const tief = () => g.w.geht.hinaus?.length > 0
++    melde('ohne Schalter kein Werkzeug gemeldet', g.nachrichten.every((m) => !m.braucht?.abbauen))
++  const tief = () => g.w.geht.hinaus?.length > 0
+   melde('unter der Erde', tief(), bot.entity.position)
+   for (let i = 0; i < 8 && tief(); i++) {
+     const y = bot.entity.position.y; const t = Date.now()

@@ -1,0 +1,3 @@
+unscharf verblassen  meilen 7.93 tode 1.22
+unscharf heikel      meilen 7.82 tode 1.10
+heikel minus verblassen: meilen -0.11 [-0.37, +0.13] | tode -0.12 [-0.28, +0.04]

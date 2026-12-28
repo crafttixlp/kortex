@@ -1,0 +1,21 @@
+--- a/start.py
++++ b/start.py
+@@ -276,6 +276,9 @@
+         # Post: schreibt von sich aus, zu lesen im Live-Panel. Ändert nichts daran, was er im Spiel tut.
+         if (self.env.get("POST") or "").lower() == "ja":
+             b += ["--post", os.path.join(os.path.dirname(self.tagebuch), "post", self.name + ".jsonl")]
++            # Tipps: probiert aus, was ihm auf seine Post geantwortet wird, und behält es nur, wenn es hilft.
++            if (self.env.get("TIPPS") or "").lower() == "ja":
++                b.append("--tipps")
+         if self.env.get("FERNZIEL"):
+             b += ["--fernziel", self.env["FERNZIEL"]]
+         # Grundwissen gilt nur für ein neues Leben; danach steckt es in dessen Tagebuch.
+@@ -390,7 +393,7 @@
+     env = einstellungen()
+     # Gruppe 2 richtet sich nur nach ihrer eigenen einstellungen.txt, nicht nach den Feldern im Panel.
+     eigene = {"MC_HOST", "MC_PORT", "EIGENER_SERVER", "MC_NAME", "FERNZIEL", "ANZAHL", "SPIELER_ANGREIFEN", "SCHEU", "BEDROHUNG", "AUFTAUCHEN", "WERKZEUG",
+-              "PERSONEN", "UEBERTRAGEN", "REGELN", "POST", "SPIELCHAT", "BESITZ", "MITFUEHLEN", "AUFMERKSAMKEIT", "PANEL", "PANEL_PORT", "PANEL_PROXY"}
++              "PERSONEN", "UEBERTRAGEN", "REGELN", "POST", "TIPPS", "SPIELCHAT", "BESITZ", "MITFUEHLEN", "AUFMERKSAMKEIT", "PANEL", "PANEL_PORT", "PANEL_PROXY"}
+     env2 = {n: w for n, w in os.environ.items() if n not in eigene}
+     env2["PATH"] = os.path.join(NODE_ORDNER, "bin") + os.pathsep + env2.get("PATH", "")
+     alle = {1: Gruppe(1, HIER, dict(os.environ, GRUPPE="1", PANEL="nein"), aus),

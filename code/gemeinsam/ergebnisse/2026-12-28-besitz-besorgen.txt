@@ -1,0 +1,18 @@
+besitz
+  rache   alt 3.000 neu 2.083  neu-alt -0.917 [-1.458, -0.354]
+  meilen  alt 7.812 neu 7.750  neu-alt -0.062 [-0.292, +0.167]
+  tode    alt 0.115 neu 0.097  neu-alt -0.017 [-0.069, +0.028]
+  fremd   alt 4.417 neu 3.500  neu-alt -0.917 [-1.708, -0.125]
+  frei    alt 5.479 neu 5.292  neu-alt -0.188 [-1.125, +0.771]
+  auc     alt 0.855 neu 0.845  neu-alt -0.010 [-0.056, +0.036]
+  griffe  alt 18.104 neu 16.062  neu-alt -2.042 [-3.625, -0.521]
+  aerger  alt 5.562 neu 4.188  neu-alt -1.375 [-1.938, -0.792]
+egal
+  rache   alt 0.000 neu 0.000  neu-alt +0.000 [+0.000, +0.000]
+  meilen  alt 7.938 neu 7.729  neu-alt -0.208 [-0.396, -0.042]
+  tode    alt 0.104 neu 0.118  neu-alt +0.014 [-0.017, +0.052]
+  fremd   alt 7.312 neu 7.229  neu-alt -0.083 [-0.708, +0.542]
+  frei    alt 4.750 neu 5.000  neu-alt +0.250 [-0.333, +0.917]
+  auc     alt 0.554 neu 0.569  neu-alt +0.015 [-0.037, +0.067]
+  griffe  alt 21.021 neu 20.833  neu-alt -0.188 [-0.938, +0.625]
+  aerger  alt 0.354 neu 0.375  neu-alt +0.021 [-0.146, +0.188]

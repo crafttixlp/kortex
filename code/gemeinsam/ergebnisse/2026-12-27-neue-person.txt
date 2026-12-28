@@ -1,0 +1,5 @@
+neugeboren      z_20 0.197  z_50 0.252  z_100 0.296
+vorleben        z_20 0.236  z_50 0.287  z_100 0.329
+vorleben minus neugeboren z_20  +0.038 [+0.019, +0.058]
+vorleben minus neugeboren z_50  +0.035 [+0.021, +0.049]
+vorleben minus neugeboren z_100 +0.033 [+0.021, +0.045]

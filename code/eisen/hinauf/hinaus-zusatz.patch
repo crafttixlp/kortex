@@ -1,0 +1,214 @@
+--- a/src/faehigkeiten.js
++++ b/src/faehigkeiten.js
+@@ -55,6 +55,7 @@
+ 
+ async function gehenZu (k, a, signal) {
+   if (!Array.isArray(a.ort)) nein('argument_fehlt: ort')
++  const beginn = Date.now()
+   const p = punkt({ x: a.ort[0], y: a.ort[1], z: a.ort[2] })
+   // Ein fester Block (Stamm, Erz) kann nicht betreten werden: dann reicht "daneben".
+   const fest = k.bot.blockAt?.(p)?.boundingBox === 'block'
+@@ -70,13 +71,17 @@
+     // Nur in etwa gleicher Höhe: ein hoher Stamm ja, Erz tief unter den Füßen nein.
+     if (!fest || Math.abs(p.y - k.bot.entity.position.y) > 6) {
+       if (e.message === 'kein_weg' && schluessel) k.keinWeg.set(schluessel, Date.now() + 120000)
++      if (p.y > k.bot.entity.position.y + 3 && await sonstHinaus(k, beginn, signal)) nein('unterwegs_hinaus')
+       throw e
+     }
+     await laufe(k, new goals.GoalNearXZ(p.x, p.z, 2), signal)
+   }
+   // goto endet manchmal ohne Fehler, ohne dort zu sein.
+   const ich = k.bot.entity.position
+-  if (Math.hypot(ich.x - p.x - 0.5, ich.z - p.z - 0.5) > 4 || Math.abs(ich.y - p.y) > 6) nein('nicht_angekommen')
++  if (Math.hypot(ich.x - p.x - 0.5, ich.z - p.z - 0.5) > 4 || Math.abs(ich.y - p.y) > 6) {
++    if (p.y > ich.y + 3 && await sonstHinaus(k, beginn, signal)) nein('unterwegs_hinaus')
++    nein('nicht_angekommen')
++  }
+ }
+ 
+ // Liegt an einer Seite Luft oder etwas Durchlässiges? Vergrabenes ist nicht erreichbar.
+@@ -237,13 +242,25 @@
+   return true
+ }
+ 
++// Oben und nicht mehr in einer Grube: in wenigstens einer Richtung 4 Blöcke weit keine Wand in Kopfhöhe.
++const draussen = (bot, p) => himmel(bot, p) && WAAGRECHT.some((d) => [1, 2, 3, 4].every((n) => {
++  const b = bot.blockAt(p.plus(d.scaled(n)).offset(0, 1, 0))
++  return b?.boundingBox !== 'block' || /_leaves$|_log$/.test(b.name)
++}))
++
+ function kannHinaus (k) {
+   const fuss = k.bot.entity.position.offset(0, 0.2, 0).floored()
+-  return !himmel(k.bot, fuss) && WAAGRECHT.some((d) => !stufe(k, fuss, d, true).grund)
++  return !draussen(k.bot, fuss) && WAAGRECHT.some((d) => !stufe(k, fuss, d, true).grund)
+ }
+ 
+ const hinaus = (k, a, signal) => graben(k, a, signal, true)
+ 
++// Kein Weg, und er sitzt in der Tiefe: ein Stück hinauf gehört dann zum Gehen. -> Text oder null
++async function sonstHinaus (k, beginn, signal) {
++  if (!k.bot.blockAt || !k.bot.world?.getColumn || imWasser(k.bot) || !kannHinaus(k) || Date.now() - beginn > 25000) return null
++  try { return 'hinaus, ' + await graben(k, {}, signal, true, beginn) } catch (e) { pruefen(signal); return null }
++}
++
+ async function grabeWeg (k, p, signal) {
+   const { bot } = k
+   for (let versuch = 0; ; versuch++) {
+@@ -270,12 +287,12 @@
+   }
+ }
+ 
+-async function graben (k, a, signal, hoch = false) {
++async function graben (k, a, signal, hoch = false, beginn = Date.now()) {
+   const { bot } = k
+   const standort = () => bot.entity.position.offset(0, 0.2, 0).floored()
+   const start = standort()
+   if (gesperrtBei(k, start)) nein('geschuetzt')
+-  if (hoch && himmel(bot, start)) nein('schon_draussen')
++  if (hoch && draussen(bot, start)) nein('schon_draussen')
+   // Die Richtung mit den meisten möglichen Stufen, bei Gleichstand die schnellste.
+   const plaene = WAAGRECHT.map((d) => {
+     let fuss = start; let stufen = 0; let zeit = 0; let grund
+@@ -288,13 +305,14 @@
+   })
+   const { d, stufen: moeglich, grund: hindernis } = plaene.sort((x, y) => y.stufen - x.stufen || x.zeit - y.zeit)[0]
+   if (!moeglich) nein(hindernis)
+-  const ende = Date.now() + (k.opt?.haeppchen ?? 30000)
++  const ende = beginn + (k.opt?.haeppchen ?? 30000)
+   let n = 0; let grund = null
+   while (n < STUFEN && !grund && Date.now() < ende) {
+     pruefen(signal)
+-    if (hoch && himmel(bot, standort())) break
++    if (hoch && draussen(bot, standort())) break
+     const s = stufe(k, standort(), d, hoch)
+     if (s.grund) { grund = s.grund; break }
++    if (n && Date.now() + s.zeit >= ende) break // sonst zählt am Ende nur "zeitlimit"
+     for (const p of s.weg) if ((grund = await grabeWeg(k, p, signal))) break
+     if (grund) break
+     try { await laufe(k, new goals.GoalBlock(s.neu.x, s.neu.y, s.neu.z), signal) } catch (e) { pruefen(signal); grund = e.message; break }
+@@ -304,8 +322,6 @@
+     n++
+   }
+   if (!n) nein(grund)
+-  // hinaus ist erst fertig unter freiem Himmel; "noch_nicht" lässt den Kern dieselbe Handlung fortsetzen.
+-  if (hoch && !himmel(bot, standort())) nein('noch_nicht_draussen')
+   return `stufen: ${n}${grund ? ` (${grund})` : ''}`
+ }
+ 
+@@ -633,9 +649,13 @@
+   const richtung = a.richtung ?? namen[k.erkundet++ % 4]
+   const d = RICHTUNGEN[richtung] || nein('unbekannte_richtung: ' + richtung)
+   const weite = a.weite ?? 32
+-  const p = k.bot.entity.position
+-  await laufe(k, new goals.GoalNearXZ(p.x + d[0] * weite, p.z + d[1] * weite, 3), signal)
+-  return richtung
++  const p = k.bot.entity.position.clone(); const beginn = Date.now()
++  let grund
++  try { await laufe(k, new goals.GoalNearXZ(p.x + d[0] * weite, p.z + d[1] * weite, 3), signal) } catch (e) { pruefen(signal); grund = e.message }
++  // goto endet manchmal ohne Fehler am selben Fleck.
++  if (!grund && k.bot.entity.position.distanceTo(p) < 4) grund = 'nicht_angekommen'
++  if (!grund) return richtung
++  return await sonstHinaus(k, beginn, signal) ?? nein(grund)
+ }
+ 
+ async function truheOeffnenUndLeeren (k, block, signal) {
+--- a/test/logik.js
++++ b/test/logik.js
+@@ -321,8 +321,8 @@
+   const kammer = (x, y, z) => y >= 64 ? 'air' : x === 0 && z === 0 && (y === 56 || y === 57) ? 'air' : 'stone'
+   const tief = grab(kammer, { hacke: false }); tief.bot.entity.position = new Vec3(0.5, 56, 0.5)
+   let draussen
+-  for (let i = 0; i < 5 && !draussen; i++) await FAEHIGKEITEN.hinaus[0](tief, {}, signal).catch((e) => { if (e.message !== 'noch_nicht_draussen') draussen = e.message })
+-  assert(!draussen || draussen === 'schon_draussen', draussen)
++  for (let i = 0; i < 5 && !draussen; i++) await FAEHIGKEITEN.hinaus[0](tief, {}, signal).catch((e) => { draussen = e.message })
++  assert.strictEqual(draussen, 'schon_draussen')
+   assert(tief.bot.entity.position.y >= 61.9, String(tief.bot.entity.position.y))
+ 
+   let k = grab(fels)
+@@ -354,6 +354,25 @@
+   k.bot.entity.position = new Vec3(0.5, -50, 0.5)
+   await assert.rejects(dig(k), /zu_tief/)
+ 
++  // Unter der Erde ohne Weg: erkunden und gehe_zu nach oben steigen hinaus, auch aus der letzten Grube
++  const unten = grab((x, y, z) => x === 0 && z === 0 && (y === 55 || y === 56) ? 'air' : fels(x, y, z), { hacke: false })
++  Object.assign(unten, { erkundet: 0 })
++  unten.bot.inventory = { items: () => [] }
++  unten.bot.entity.position = new Vec3(0.5, 55, 0.5)
++  const geh = unten.bot.pathfinder.goto
++  unten.bot.pathfinder.goto = async (z) => { if (z.rangeSq !== undefined || z.y === undefined) throw Object.assign(new Error(), { name: 'NoPath' }); return geh(z) }
++  const hin = (y) => FAEHIGKEITEN.gehe_zu[0](unten, { ort: [20, y, 0] }, signal)
++  await assert.rejects(hin(45), /kein_weg/)
++  assert.strictEqual(unten.bot.entity.position.y, 55)
++  await assert.rejects(hin(64), /unterwegs_hinaus/)
++  assert.strictEqual(unten.bot.entity.position.y, 61)
++  assert.match(await FAEHIGKEITEN.erkunden[0](unten, {}, signal), /^hinaus, stufen/)
++  assert(unten.bot.entity.position.y >= 63, 'nicht in der Grube stehen bleiben')
++  await assert.rejects(FAEHIGKEITEN.erkunden[0](unten, {}, signal), /kein_weg/)
++  // goto endet ohne Fehler, aber er steht noch da: kein Erfolg
++  unten.bot.pathfinder.goto = async () => {}
++  await assert.rejects(FAEHIGKEITEN.erkunden[0](unten, {}, signal), /nicht_angekommen/)
++
+   // 5) braucht: volle Mengen, nur Bekanntes, gemerkt auch ohne Inventar
+   const rb = { version: 'attrappe', registry, recipesAll: (id) => Recipe.find(id, null) }
+   const kb = {}
+--- /dev/null
++++ b/test/hinaus.js
+@@ -0,0 +1,58 @@
++'use strict'
++// Ende zu Ende gegen flying-squid: verschüttet und ohne Werkzeug. erkunden bringt ihn wieder hinauf.
++const { createMCServer } = require('flying-squid')
++const { starte } = require('../src/koerper')
++const { gehirn } = require('./gehirn-attrappe')
++
++const warte = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
++const { Vec3 } = require('vec3')
++const PORT = 25597
++let fehler = 0
++const melde = (name, gut, info) => { if (!gut) fehler++; console.log(`${gut ? 'OK    ' : 'FEHLER'} ${name}`, info ? JSON.stringify(info) : '') }
++
++async function main () {
++  const mc = require('prismarine-registry')('1.21.1')
++  const serv = createMCServer({
++    motd: 'test', port: PORT, 'max-players': 5, 'online-mode': false, logging: false, gameMode: 0, difficulty: 0,
++    worldFolder: undefined, generation: { name: 'superflat', options: { middleId: mc.blocksByName.stone.id, middleThickness: 12 } }, kickTimeout: 60000, plugins: {}, modpe: false,
++    'view-distance': 4, 'player-list-text': { header: { text: '' }, footer: { text: '' } }, 'everybody-op': true,
++    'max-entities': 100, version: '1.21.1'
++  })
++  await new Promise((resolve) => serv.once('listening', resolve))
++  const k = starte({ port: PORT, gehirnPort: 25697 })
++  const g = gehirn(25697)
++  for (let i = 0; i < 100 && !g.w; i++) await warte(200)
++  if (!g.w) throw new Error('keine Wahrnehmung')
++  await warte(3000)
++  const { bot } = k
++  const spieler = serv.players[0]
++  const Item = require('prismarine-item')('1.21.1')
++  spieler.inventory.updateSlot(36, new Item(mc.itemsByName.wooden_pickaxe.id, 1))
++  await warte(1500)
++  const steine = () => g.w.bloecke.filter((b) => b.name === 'stone')
++  melde('vergrabener Stein wird nicht gemeldet', steine().length === 0, steine())
++  melde('graben ist nicht gesperrt', g.w.geht.graben === undefined)
++  melde('braucht nur nach ergebnis', g.w.braucht === undefined)
++
++  await g.tu('graben')
++  await warte(1000)
++  // Eingang zuschütten, Spitzhacke weg
++  const p = bot.entity.position.floored(); const oben = 15
++  for (let x = p.x - 7; x <= p.x + 7; x++) for (let z = p.z - 7; z <= p.z + 7; z++) for (let y = p.y + 2; y <= oben; y++) await serv.setBlock(serv.overworld, new Vec3(x, y, z), mc.blocksByName.stone.defaultState)
++  spieler.inventory.updateSlot(36, null)
++  await warte(1500)
++  melde('Spitzhacke weg, graben gesperrt', g.w.geht.graben?.length === 0, bot.inventory.items().map((i) => i.name))
++    const tief = () => g.w.geht.hinaus?.length > 0
++  melde('unter der Erde', tief(), bot.entity.position)
++  for (let i = 0; i < 8 && tief(); i++) {
++    const y = bot.entity.position.y; const t = Date.now()
++    const e = await g.tu('erkunden')
++    console.log('erkunden', e.ok, e.grund, `Höhe ${y} -> ${bot.entity.position.y}, ${Math.round((Date.now() - t) / 1000)} s`)
++  }
++  melde('oben angekommen', !tief(), bot.entity.position)
++
++  console.log(fehler ? `${fehler} fehlgeschlagen` : 'alles bestanden')
++  g.ende(); k.stopp()
++  process.exit(fehler ? 1 : 0)
++}
++main().catch((e) => { console.error(e); process.exit(1) })

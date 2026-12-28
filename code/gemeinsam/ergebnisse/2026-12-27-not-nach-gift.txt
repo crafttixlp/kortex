@@ -1,0 +1,4 @@
+gift, Saaten 50300-50363, 10 Tage. tode je Tag, satt = Tag der ersten Mahlzeit in Not, hungerzeit (Zeit) und sinnlos (Handlungen) in %, abbau = Handlung mit dem ersten gelungenen Abbauen
+koerper               meilen 7.02  tode 0.69  sieg 0.00  satt 0.52  hungerzeit 2.26  sinnlos 9.60  abbau 321.31
+koerper+ruhen+not     meilen 7.25  tode 0.72  sieg 0.00  satt 0.41  hungerzeit 1.73  sinnlos 13.55  abbau 332.64
+koerper+ruhen+not minus koerper: meilen +0.23 [-0.34, +0.81] | tode +0.03 [-0.11, +0.16] | sieg +0.00 [+0.00, +0.00] | satt -0.12 [-0.43, +0.08] | hungerzeit -0.53 [-1.54, +0.48] | sinnlos +3.95 [+2.81, +4.99] | abbau +11.33 [-13.70, +36.89]

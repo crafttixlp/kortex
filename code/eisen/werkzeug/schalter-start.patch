@@ -1,0 +1,21 @@
+--- a/start.py
++++ b/start.py
+@@ -242,6 +242,9 @@
+         # Übertragen (Versuch): UEBERTRAGEN=2,4 wie SCHEU. Nur diese Körper melden Eigenschaften.
+         self.uebertragen = str(nr) in (env.get("UEBERTRAGEN") or "").replace(" ", "").split(",")
+         self.env["EIGENSCHAFTEN"] = "ja" if self.uebertragen else ""
++        # Werkzeug (Versuch): WERKZEUG=1,3 wie SCHEU. Nur diese Körper melden, welches Werkzeug ein sichtbarer Block braucht.
++        # Nie zusammen mit Übertragen: Dort soll er das selbst herausfinden.
++        self.env["WERKZEUG_MELDEN"] = "ja" if not self.uebertragen and str(nr) in (env.get("WERKZEUG") or "").replace(" ", "").split(",") else ""
+         # Spielchat: nur zusammen mit PERSONEN=ja, dann wissen es Körper und Steuerung.
+         self.spielchat = (env.get("SPIELCHAT") or "").lower() == "ja" and (env.get("PERSONEN") or "").lower() == "ja"
+         self.env["SPIELCHAT"] = "ja" if self.spielchat else ""
+@@ -381,7 +384,7 @@
+     mitschreiben(daten, "gruppen.log")
+     env = einstellungen()
+     # Gruppe 2 richtet sich nur nach ihrer eigenen einstellungen.txt, nicht nach den Feldern im Panel.
+-    eigene = {"MC_HOST", "MC_PORT", "EIGENER_SERVER", "MC_NAME", "FERNZIEL", "ANZAHL", "SPIELER_ANGREIFEN", "SCHEU", "BEDROHUNG",
++    eigene = {"MC_HOST", "MC_PORT", "EIGENER_SERVER", "MC_NAME", "FERNZIEL", "ANZAHL", "SPIELER_ANGREIFEN", "SCHEU", "BEDROHUNG", "WERKZEUG",
+               "PERSONEN", "UEBERTRAGEN", "POST", "SPIELCHAT", "AUFMERKSAMKEIT", "PANEL", "PANEL_PORT", "PANEL_PROXY"}
+     env2 = {n: w for n, w in os.environ.items() if n not in eigene}
+     env2["PATH"] = os.path.join(NODE_ORDNER, "bin") + os.pathsep + env2.get("PATH", "")

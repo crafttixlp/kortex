@@ -1,0 +1,176 @@
+"""Steuerung: verbindet das Gehirn über TCP mit einem Körper (siehe ../SCHNITTSTELLE.md).
+
+Start:  python -m kortex.steuerung --tagebuch leben.db --fernziel besiegt:ender_dragon
+"""
+import argparse
+import json
+import os
+import socket
+import time
+from pathlib import Path
+
+from .aufmerksamkeit import REAKTION
+from .gehirn import Gehirn, Schalter
+from .grundwissen import Grundwissen
+from .umgang import Umgang
+
+GEDULD = 10         # so viele Häppchen einer langen Handlung, bevor sie als gescheitert gilt
+NOTFALL = 0.3       # unter diesem Leben wird eine riskante Handlung abgebrochen
+
+
+class Leitung:
+    def __init__(self, host, port):
+        for versuch in range(60):               # der Körper darf später starten
+            try:
+                self.s = socket.create_connection((host, port))
+                break
+            except ConnectionRefusedError:
+                if versuch == 59:
+                    raise
+                time.sleep(1)
+        self.f = self.s.makefile("r", encoding="utf-8")
+
+    def lies(self):
+        z = self.f.readline()
+        if not z:
+            raise ConnectionError("Körper hat die Verbindung beendet")
+        return json.loads(z)
+
+    def sende(self, **m):
+        self.s.sendall((json.dumps(m, ensure_ascii=False) + "\n").encode())
+
+
+def warte_auf(l, typ):
+    while True:
+        m = l.lies()
+        if m.get("typ") == typ:
+            return m
+
+
+def reagiere(l, nr, reaktion, vorfall, ereignisse, vorher):
+    """Die Handlung ist abgebrochen: ausweichen oder nachsehen. -> (ergebnis, wahrnehmung)"""
+    art, ziel = reaktion
+    ab = len(ereignisse)
+    l.sende(typ="aktion", id=nr, faehigkeit=REAKTION[art], argumente={"signal": ziel} if ziel else {})
+    ergebnis = None
+    while True:
+        m = l.lies()
+        if m["typ"] == "ereignis":
+            ereignisse.append({"art": m["art"], "daten": m.get("daten")})
+        elif m["typ"] == "ergebnis" and m.get("id") == nr:
+            ergebnis = m
+        elif m["typ"] == "wahrnehmung" and ergebnis:
+            alt = vorher.get("inventar") or {}
+            vorfall["schaden"] += schaden_in(ereignisse[ab:])
+            vorfall["fund"] = art == "hin" and any(n > alt.get(k, 0) for k, n in (m.get("inventar") or {}).items())
+            return ergebnis, m
+
+
+def schaden_in(ereignisse):
+    return sum((x.get("daten") or {}).get("menge") or 0 for x in ereignisse if x["art"] == "schaden")
+
+
+def fuehre_aus(l, g, nr, faehigkeit, argumente, ereignisse, wach=False):
+    """Eine Handlung schicken und auf Ergebnis und frische Wahrnehmung warten.
+    wach: Der Körper kann ausweichen und nachsehen, also auf plötzliche Signale achten.
+    -> (ergebnis, wahrnehmung, vorfall oder None)"""
+    l.sende(typ="aktion", id=nr, faehigkeit=faehigkeit, argumente=argumente)
+    ergebnis, abgebrochen, vorfall = None, False, None
+    leben_jetzt = g.lage.get("leben", 1)
+    while True:
+        m = l.lies()
+        if m["typ"] == "ereignis":
+            daten, schmerz = m.get("daten") or {}, 0.0
+            if m["art"] == "signal":            # nur das erste je Handlung zählt
+                if not wach or vorfall or not daten.get("namen"):
+                    continue
+                vorfall = {"buehne": g.aufmerksamkeit.waehle(daten["namen"]), "reaktion": None,
+                           "schmerz": 0.0, "schaden": 0.0, "fund": False}
+            else:
+                ereignisse.append({"art": m["art"], "daten": m.get("daten")})
+                if m["art"] != "schaden":
+                    continue
+                schmerz = daten.get("menge") or 0
+                leben_jetzt -= schmerz
+                if not vorfall:
+                    continue
+                vorfall["schaden"] += schmerz
+            if not vorfall["reaktion"] and not vorfall["schmerz"] and not ergebnis:
+                vorfall["schmerz"] = schmerz
+                vorfall["reaktion"] = g.aufmerksamkeit.reagiere(vorfall["buehne"], schmerz, leben_jetzt)
+                if vorfall["reaktion"] and not abgebrochen:
+                    l.sende(typ="abbruch", id=nr)
+                    abgebrochen = True
+        elif m["typ"] == "ergebnis" and m.get("id") == nr:
+            ergebnis = m
+        elif m["typ"] == "wahrnehmung":
+            if ergebnis:                        # die frische Wahrnehmung nach dem Ergebnis
+                if vorfall and vorfall["reaktion"] and not any(x["art"] == "tod" for x in ereignisse):
+                    ergebnis, m = reagiere(l, f"{nr}-r", vorfall["reaktion"], vorfall, ereignisse, m)
+                return ergebnis, m, vorfall
+            leben = m["ich"].get("leben")
+            leben_jetzt = leben_jetzt if leben is None else leben
+            if (not abgebrochen and g.bisher not in ("leben", "hunger") and leben is not None
+                    and leben < NOTFALL and leben < g.lage.get("leben", 1)):
+                l.sende(typ="abbruch", id=nr)
+                abgebrochen = True
+
+
+def begleite(l, u, schritte, sag):
+    """Umgang: auf jeden Anlass antworten, bis der Körper auflegt oder die Schritte verbraucht sind."""
+    n = 0
+    while schritte is None or n < schritte:
+        try:
+            a = u.empfange(l.lies())
+        except ConnectionError:
+            break
+        if a:
+            l.sende(**a)
+            sag(f"{u.nr:6d} | {a['warum']}")
+            n += 1
+    return u
+
+
+def lebe(host="127.0.0.1", port=4711, fernziele=(), tagebuch=None, saat=0, schritte=None, sag=print, grundwissen=None,
+         schalter=None):
+    l = Leitung(host, port)
+    hallo = warte_auf(l, "hallo")
+    if "optionen" in hallo:                     # dieser Körper hat es mit jemandem zu tun, nicht mit Dingen
+        return begleite(l, Umgang(hallo, saat, tagebuch=tagebuch), schritte, sag)
+    g = Gehirn(hallo, fernziele, saat, schalter, tagebuch=tagebuch, grundwissen=grundwissen)
+    wach = bool(g.aufmerksamkeit) and set(REAKTION.values()) <= set(hallo.get("reaktionen") or ())
+    g.wahrnehmen(warte_auf(l, "wahrnehmung"))
+    n = 0
+    while schritte is None or n < schritte:
+        n += 1
+        handlung, faehigkeit, argumente = g.entscheide()
+        sag(f"{g.nr:6d} leben {g.lage.get('leben', 1):.2f} hunger {g.lage.get('hunger', 1):.2f} | {handlung} | {g.warum}")
+        ereignisse, vorfall = [], None
+        for teil in range(GEDULD):
+            ergebnis, m, neu = fuehre_aus(
+                l, g, f"{os.getpid()}-{g.nr}-{teil}", faehigkeit, argumente, ereignisse, wach)
+            vorfall = neu or vorfall
+            leben = m["ich"].get("leben")
+            if (vorfall and vorfall["reaktion"] or not (ergebnis.get("grund") or "").startswith("noch_nicht") or (leben is not None and leben < NOTFALL)
+                    or any(x["art"] == "tod" for x in ereignisse)):
+                break                           # fertig, sonst geht dieselbe Handlung weiter
+        g.erlebe(handlung, ergebnis, m, ereignisse, vorfall)
+        if vorfall and vorfall["reaktion"]:
+            sag(f"       aufmerksam: {' '.join(filter(None, vorfall['reaktion']))} ({', '.join(vorfall['buehne'])})")
+    return g
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--port", type=int, default=4711)
+    p.add_argument("--tagebuch", default="leben.db")
+    p.add_argument("--fernziel", action="append", default=[], help="Fakt, z. B. besiegt:ender_dragon")
+    p.add_argument("--schritte", type=int)
+    p.add_argument("--grundwissen", help="Startwissen für ein neues Leben (siehe grundwissen.py)")
+    p.add_argument("--ohne-aufmerksamkeit", action="store_true", help="achtet nicht auf Plötzliches, wie früher")
+    p.add_argument("--gedankenstrom", action="store_true", help="denkt immer weiter; hier noch aus, weil nur in der Übungswelt geprüft")
+    a = p.parse_args()
+    wissen = Grundwissen.aus_bytes(Path(a.grundwissen).read_bytes()) if a.grundwissen else None
+    lebe(a.host, a.port, [(z, 1) for z in a.fernziel], a.tagebuch, schritte=a.schritte, grundwissen=wissen,
+         schalter=Schalter(aufmerksamkeit=not a.ohne_aufmerksamkeit, gedankenstrom="an" if a.gedankenstrom else ""))

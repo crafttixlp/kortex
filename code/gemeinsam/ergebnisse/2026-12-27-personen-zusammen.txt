@@ -1,0 +1,19 @@
+gemischt, Saaten 92000-92015, 8 Tage
+ohne  meilen 8.88  tode 0.14  sieg 0.06  gaben 0.00  gaben_spaet 0.00  erhalten 17.88  angriffe 5.25
+    spät an: {'dankbar': 0.0, 'friedlich': 0.0, 'still': 0.0, 'grosszuegig': 0.0, 'raeuber': 0.0}
+    spät gegen: {'dankbar': 0.12, 'friedlich': 0.38, 'still': 0.06, 'grosszuegig': 0.56, 'raeuber': 0.0}
+mit   meilen 8.88  tode 0.12  sieg 0.06  gaben 51.69  gaben_spaet 40.75  erhalten 34.75  angriffe 5.94
+    spät an: {'dankbar': 9.88, 'friedlich': 12.38, 'still': 3.69, 'grosszuegig': 5.88, 'raeuber': 8.94}
+    spät gegen: {'dankbar': 0.25, 'friedlich': 0.56, 'still': 0.25, 'grosszuegig': 0.0, 'raeuber': 0.25}
+  Dinge: [('raw_iron', 144), ('coal', 129), ('stick', 117), ('planks', 103), ('dirt', 98), ('stone_pickaxe', 94), ('stone_sword', 90), ('wooden_pickaxe', 83)]
+  spät Gaben dankbar minus still: +6.19 [+3.62, +8.81]
+  spät Gaben friedlich minus still: +8.69 [+5.75, +11.75]
+  Gaben spät minus früh: -10.94 [-18.69, -3.44]
+  Angriffe spät: Nette (dankbar, grosszuegig) minus Räuber: -0.12 [-0.34, +0.06]
+  mit minus ohne, meilen: +0.00 [-0.62, +0.62]
+  mit minus ohne, tode: -0.02 [-0.14, +0.09]
+  mit minus ohne, sieg: +0.00 [-0.19, +0.19]
+  mit minus ohne, gaben: +51.69 [+46.94, +56.19]
+  mit minus ohne, gaben_spaet: +40.75 [+33.56, +48.31]
+  mit minus ohne, erhalten: +16.88 [+11.12, +22.12]
+  mit minus ohne, angriffe: +0.69 [-0.56, +2.06]

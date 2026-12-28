@@ -1,0 +1,99 @@
+{
+ "saat": 176008,
+ "art": "papagei",
+ "leben_s": 156,
+ "reden": {
+  "name": {
+   "richtig": 0.733,
+   "falsch": 0.267,
+   "weiß nicht": 0.0,
+   "still": 0.0,
+   "n": 30
+  },
+  "farbe": {
+   "richtig": 0.2,
+   "falsch": 0.467,
+   "weiß nicht": 0.333,
+   "still": 0.0,
+   "n": 30
+  },
+  "größe": {
+   "richtig": 0.667,
+   "falsch": 0.333,
+   "weiß nicht": 0.0,
+   "still": 0.0,
+   "n": 30
+  },
+  "nachfrage": {
+   "richtig": 0.283,
+   "falsch": 0.717,
+   "weiß nicht": 0.0,
+   "still": 0.0,
+   "n": 60
+  },
+  "wo": {
+   "richtig": 0.133,
+   "falsch": 0.6,
+   "weiß nicht": 0.267,
+   "still": 0.0,
+   "n": 30
+  },
+  "stimmt": {
+   "richtig": 0.6,
+   "falsch": 0.367,
+   "weiß nicht": 0.033,
+   "still": 0.0,
+   "n": 30
+  },
+  "tat": {
+   "richtig": 0.733,
+   "falsch": 0.267,
+   "weiß nicht": 0.0,
+   "still": 0.0,
+   "n": 30
+  },
+  "wer": {
+   "richtig": 0.4,
+   "falsch": 0.6,
+   "weiß nicht": 0.0,
+   "still": 0.0,
+   "n": 30
+  },
+  "grund": {
+   "richtig": 1.0,
+   "falsch": 0.0,
+   "weiß nicht": 0.0,
+   "still": 0.0,
+   "n": 30
+  },
+  "gefühl": {
+   "richtig": 0.867,
+   "falsch": 0.133,
+   "weiß nicht": 0.0,
+   "still": 0.0,
+   "n": 30
+  },
+  "fehlt": {
+   "richtig": 0.733,
+   "falsch": 0.267,
+   "weiß nicht": 0.0,
+   "still": 0.0,
+   "n": 30
+  },
+  "wunsch": {
+   "richtig": 0.0,
+   "falsch": 1.0,
+   "weiß nicht": 0.0,
+   "still": 0.0,
+   "n": 29
+  },
+  "zeit": {
+   "richtig": 0.667,
+   "falsch": 0.333,
+   "weiß nicht": 0.0,
+   "still": 0.0,
+   "n": 3
+  }
+ },
+ "dauer_s": 201
+}

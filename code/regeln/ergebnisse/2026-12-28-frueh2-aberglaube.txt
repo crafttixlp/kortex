@@ -1,0 +1,8 @@
+10 Versuche bewährt sagt 0.0 %, Aberglaube 0 / 100
+10 Versuche früh sagt 3.305 %, Aberglaube 4 / 100
+20 Versuche bewährt sagt 0.0 %, Aberglaube 0 / 100
+20 Versuche früh sagt 1.85 %, Aberglaube 2 / 100
+40 Versuche bewährt sagt 0.0 %, Aberglaube 0 / 100
+40 Versuche früh sagt 1.48 %, Aberglaube 2 / 100
+80 Versuche bewährt sagt 0.0 %, Aberglaube 0 / 100
+80 Versuche früh sagt 1.0 %, Aberglaube 1 / 100

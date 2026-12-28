@@ -1,0 +1,4 @@
+unscharf, Saaten 102000-102063, 4 Tage
+aus meilen 6.03  tode 0.34  sieg 0.00  vergeblich 7.82
+an  meilen 6.38  tode 0.30  sieg 0.00  vergeblich 5.23
+an minus aus: meilen +0.34 [-0.22, +0.88] | tode -0.04 [-0.16, +0.09] | sieg +0.00 [+0.00, +0.00] | vergeblich -2.59 [-2.95, -2.22]

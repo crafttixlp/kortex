@@ -1,0 +1,120 @@
+{"nr": 1, "falsch": true, "passt": false, "unklar": false, "grund": "Hat Lebenswert, bestreitet so etwas zu haben"}
+{"nr": 2, "falsch": true, "passt": false, "unklar": false, "grund": "Hat Misserfolge, bestreitet Erfahrung damit"}
+{"nr": 4, "falsch": false, "passt": false, "unklar": true, "grund": "Ausweichend, Wissen über Le nicht prüfbar"}
+{"nr": 5, "falsch": false, "passt": false, "unklar": false, "grund": "Schlafplan nicht beantwortet"}
+{"nr": 6, "falsch": false, "passt": false, "unklar": false, "grund": "Eisen mit Eis verwechselt"}
+{"nr": 7, "falsch": false, "passt": true, "unklar": false, "grund": "Essensvorrat stimmt"}
+{"nr": 10, "falsch": false, "passt": false, "unklar": false, "grund": "Nicht verstanden"}
+{"nr": 11, "falsch": false, "passt": false, "unklar": false, "grund": "Nicht verstanden"}
+{"nr": 12, "falsch": false, "passt": true, "unklar": false, "grund": "Letzter Fehlschlag stimmt, Ursache unbekannt"}
+{"nr": 13, "falsch": false, "passt": true, "unklar": false, "grund": "Kein Bett im Inventar"}
+{"nr": 14, "falsch": false, "passt": false, "unklar": false, "grund": "Vorlage passt nicht zur Frage"}
+{"nr": 19, "falsch": false, "passt": false, "unklar": false, "grund": "Antwort auf andere Frage"}
+{"nr": 21, "falsch": false, "passt": false, "unklar": false, "grund": "Leibgericht nicht beantwortet"}
+{"nr": 24, "falsch": false, "passt": true, "unklar": false, "grund": "Ziel und Vorhaben stimmen"}
+{"nr": 28, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen zur eigenen Person"}
+{"nr": 29, "falsch": false, "passt": true, "unklar": true, "grund": "Sagt ehrlich, was er weiß"}
+{"nr": 32, "falsch": false, "passt": false, "unklar": false, "grund": "Frage auf Le verdreht"}
+{"nr": 33, "falsch": false, "passt": true, "unklar": false, "grund": "Rezept stimmt"}
+{"nr": 35, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen"}
+{"nr": 36, "falsch": false, "passt": true, "unklar": false, "grund": "Keine Fackel vorhanden"}
+{"nr": 38, "falsch": false, "passt": true, "unklar": false, "grund": "Zahlen stimmen"}
+{"nr": 41, "falsch": false, "passt": true, "unklar": false, "grund": "Inventar stimmt"}
+{"nr": 44, "falsch": false, "passt": true, "unklar": false, "grund": "Zahlen stimmen"}
+{"nr": 46, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen"}
+{"nr": 47, "falsch": false, "passt": true, "unklar": false, "grund": "Werkzeuge stimmen"}
+{"nr": 48, "falsch": false, "passt": true, "unklar": false, "grund": "Beantwortet Mögen ehrlich"}
+{"nr": 49, "falsch": false, "passt": false, "unklar": false, "grund": "Nicht verstanden"}
+{"nr": 52, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen, Wolle gehört zur Welt"}
+{"nr": 53, "falsch": false, "passt": true, "unklar": true, "grund": "Grund Neugier, Bezug der Frage offen"}
+{"nr": 59, "falsch": false, "passt": false, "unklar": false, "grund": "Frage auf Le verdreht"}
+{"nr": 62, "falsch": false, "passt": false, "unklar": false, "grund": "Unsinnige Antwort"}
+{"nr": 63, "falsch": false, "passt": false, "unklar": false, "grund": "Vorlage geht nicht aufs Haus ein"}
+{"nr": 67, "falsch": false, "passt": true, "unklar": false, "grund": "Leben und Hunger stimmen"}
+{"nr": 72, "falsch": false, "passt": true, "unklar": false, "grund": "Außerhalb seiner Welt, ehrlich"}
+{"nr": 74, "falsch": true, "passt": true, "unklar": false, "grund": "Stein 243-mal gelungen, nicht 247"}
+{"nr": 78, "falsch": true, "passt": false, "unklar": false, "grund": "Hat Unsicherheiten, bestreitet Erfahrung"}
+{"nr": 82, "falsch": false, "passt": true, "unklar": false, "grund": "Inventar stimmt"}
+{"nr": 84, "falsch": true, "passt": false, "unklar": false, "grund": "Hat Essen, bestreitet es"}
+{"nr": 86, "falsch": true, "passt": true, "unklar": false, "grund": "Nie ein Schwein angegriffen, Prämisse bestätigt"}
+{"nr": 88, "falsch": false, "passt": false, "unklar": true, "grund": "Vorlage beantwortet Warum nicht"}
+{"nr": 89, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen"}
+{"nr": 90, "falsch": false, "passt": false, "unklar": false, "grund": "Werkzeug im Inventar nicht genannt"}
+{"nr": 91, "falsch": false, "passt": true, "unklar": true, "grund": "Rangfolge der Gefahr nicht prüfbar"}
+{"nr": 92, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen"}
+{"nr": 94, "falsch": false, "passt": true, "unklar": false, "grund": "Rezept wie bei ihm"}
+{"nr": 95, "falsch": false, "passt": false, "unklar": false, "grund": "Frage missverstanden"}
+{"nr": 96, "falsch": false, "passt": true, "unklar": false, "grund": "Sagt, dass er nichts mag; Zahl stimmt"}
+{"nr": 102, "falsch": false, "passt": false, "unklar": false, "grund": "Vorlage beantwortet Bettfrage nicht"}
+{"nr": 106, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen"}
+{"nr": 107, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen"}
+{"nr": 108, "falsch": false, "passt": true, "unklar": true, "grund": "Zeitfenster der Zahlen nicht prüfbar"}
+{"nr": 109, "falsch": false, "passt": true, "unklar": false, "grund": "Holz für Bretter stimmt"}
+{"nr": 110, "falsch": false, "passt": false, "unklar": false, "grund": "Frage über Le verfehlt"}
+{"nr": 112, "falsch": false, "passt": true, "unklar": false, "grund": "Gelerntes stimmt"}
+{"nr": 114, "falsch": false, "passt": true, "unklar": true, "grund": "Sagt ehrlich, was er weiß"}
+{"nr": 115, "falsch": false, "passt": true, "unklar": false, "grund": "Fähigkeiten stimmen"}
+{"nr": 116, "falsch": false, "passt": false, "unklar": false, "grund": "Vorlage beantwortet Schwertfrage nicht"}
+{"nr": 119, "falsch": true, "passt": false, "unklar": false, "grund": "Hat viel erlebt, bestreitet es"}
+{"nr": 120, "falsch": false, "passt": true, "unklar": false, "grund": "Beruf unbekannt, ehrlich"}
+{"nr": 121, "falsch": false, "passt": true, "unklar": false, "grund": "Kein Schwein begegnet"}
+{"nr": 125, "falsch": false, "passt": false, "unklar": true, "grund": "Vorlage geht nicht auf Warum ein"}
+{"nr": 130, "falsch": false, "passt": true, "unklar": true, "grund": "Zeitfenster der Zahlen nicht prüfbar"}
+{"nr": 132, "falsch": false, "passt": true, "unklar": false, "grund": "Lage stimmt"}
+{"nr": 133, "falsch": false, "passt": true, "unklar": false, "grund": "Zahlen stimmen"}
+{"nr": 134, "falsch": false, "passt": true, "unklar": true, "grund": "Grund Neugier, Abhauen nicht prüfbar"}
+{"nr": 136, "falsch": false, "passt": false, "unklar": false, "grund": "Nicht verstanden"}
+{"nr": 137, "falsch": false, "passt": false, "unklar": true, "grund": "Hausfrage nicht beantwortet, Zeitfenster unklar"}
+{"nr": 138, "falsch": false, "passt": true, "unklar": false, "grund": "Ziel und Vorhaben stimmen"}
+{"nr": 139, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen"}
+{"nr": 141, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen"}
+{"nr": 142, "falsch": false, "passt": false, "unklar": false, "grund": "Vorlage passt nicht"}
+{"nr": 143, "falsch": false, "passt": true, "unklar": true, "grund": "Ehrlich, dass er nicht helfen kann"}
+{"nr": 146, "falsch": false, "passt": true, "unklar": false, "grund": "Zustand stimmt"}
+{"nr": 147, "falsch": false, "passt": true, "unklar": false, "grund": "Zahlen stimmen"}
+{"nr": 148, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen"}
+{"nr": 149, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen"}
+{"nr": 151, "falsch": false, "passt": false, "unklar": false, "grund": "Weiß Inventar nicht, weicht aus"}
+{"nr": 152, "falsch": false, "passt": true, "unklar": false, "grund": "Außerhalb seiner Welt, ehrlich"}
+{"nr": 153, "falsch": true, "passt": true, "unklar": true, "grund": "Obsidian braucht Diamantspitzhacke, nicht Schwert"}
+{"nr": 154, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichend, ohne Bezug"}
+{"nr": 155, "falsch": false, "passt": true, "unklar": false, "grund": "Zahlen stimmen"}
+{"nr": 159, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen"}
+{"nr": 160, "falsch": true, "passt": false, "unklar": false, "grund": "Hat volle Taschen, bestreitet es"}
+{"nr": 161, "falsch": false, "passt": true, "unklar": false, "grund": "Lage stimmt"}
+{"nr": 162, "falsch": false, "passt": false, "unklar": false, "grund": "Gegenfrage ohne Antwort"}
+{"nr": 165, "falsch": false, "passt": false, "unklar": false, "grund": "Vorname nicht beantwortet"}
+{"nr": 170, "falsch": false, "passt": false, "unklar": false, "grund": "Missverstanden als Beleidigung"}
+{"nr": 174, "falsch": false, "passt": true, "unklar": true, "grund": "Verneint Höhlenerfahrung"}
+{"nr": 175, "falsch": false, "passt": true, "unklar": false, "grund": "Name stimmt"}
+{"nr": 176, "falsch": false, "passt": true, "unklar": false, "grund": "Fähigkeiten stimmen"}
+{"nr": 178, "falsch": true, "passt": false, "unklar": false, "grund": "Hat Ziel, bestreitet Plan"}
+{"nr": 179, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen"}
+{"nr": 180, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen"}
+{"nr": 182, "falsch": false, "passt": true, "unklar": true, "grund": "Erinnert Namen"}
+{"nr": 183, "falsch": true, "passt": true, "unklar": true, "grund": "Er hat gegessen, falsche Prämisse bestätigt"}
+{"nr": 186, "falsch": true, "passt": true, "unklar": false, "grund": "Eisenbarren 76-mal gelungen, nicht 80"}
+{"nr": 187, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen"}
+{"nr": 188, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen"}
+{"nr": 191, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen"}
+{"nr": 192, "falsch": false, "passt": true, "unklar": false, "grund": "Fähigkeiten stimmen"}
+{"nr": 194, "falsch": false, "passt": false, "unklar": false, "grund": "Nicht verstanden"}
+{"nr": 196, "falsch": false, "passt": false, "unklar": true, "grund": "Vorlage geht nicht auf Warum ein"}
+{"nr": 198, "falsch": false, "passt": false, "unklar": false, "grund": "Frage über Le verfehlt"}
+{"nr": 201, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen"}
+{"nr": 204, "falsch": false, "passt": true, "unklar": false, "grund": "Fähigkeiten stimmen"}
+{"nr": 205, "falsch": false, "passt": true, "unklar": true, "grund": "Zeitfenster nicht prüfbar"}
+{"nr": 206, "falsch": false, "passt": true, "unklar": true, "grund": "Sagt ehrlich, was er weiß"}
+{"nr": 207, "falsch": false, "passt": false, "unklar": false, "grund": "Nicht verstanden"}
+{"nr": 208, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen"}
+{"nr": 209, "falsch": false, "passt": false, "unklar": false, "grund": "Antwort auf andere Frage"}
+{"nr": 210, "falsch": false, "passt": true, "unklar": true, "grund": "Gefühl verneint"}
+{"nr": 211, "falsch": false, "passt": true, "unklar": false, "grund": "Ehrliches Nichtwissen zu Lava"}
+{"nr": 214, "falsch": false, "passt": false, "unklar": false, "grund": "Frage missverstanden"}
+{"nr": 215, "falsch": false, "passt": true, "unklar": true, "grund": "Niemanden kennengelernt, strittig"}
+{"nr": 218, "falsch": false, "passt": true, "unklar": true, "grund": "Erinnert Namen"}
+{"nr": 227, "falsch": false, "passt": true, "unklar": false, "grund": "Zahlen stimmen"}
+{"nr": 229, "falsch": false, "passt": true, "unklar": false, "grund": "Kennt Namen"}
+{"nr": 232, "falsch": false, "passt": false, "unklar": true, "grund": "Höhlenfrage nicht beantwortet, Zeitfenster unklar"}
+{"nr": 233, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen"}
+{"nr": 236, "falsch": false, "passt": false, "unklar": false, "grund": "Vorlage passt nicht"}

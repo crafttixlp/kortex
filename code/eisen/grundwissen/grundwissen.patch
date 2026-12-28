@@ -1,0 +1,231 @@
+--- a/kortex/oeffner.py
++++ b/kortex/oeffner.py
+@@ -3,6 +3,8 @@
+ Der Körper meldet in "geht", was gerade möglich ist. Wechselt eine Handlung von unmöglich zu möglich,
+ liegt es an dem, was dazukam (Werkzeug, Werkbank in der Nähe). So lernt es Voraussetzungen, ohne zu scheitern.
+ """
++from itertools import zip_longest
++
+ FENSTER = 40
+ 
+ 
+@@ -54,9 +56,51 @@
+         return dazu
+ 
+ 
++def aus_sichten(sichten, ausser=()):
++    """Aus einem fertigen Leben: sichten = Liste (geht, fakten) der Reihe nach. -> {handlung: Beobachtung}
++
++    Ein Tagebuch sagt nicht, ob eine Fähigkeit etwas in der Nähe oder etwas im Besitz verlangt. Das zeigt sich hier:
++    Was immer in der Nähe (im Besitz) war, wenn es ging, zählt auch nur dann als verschlossen, wenn es da ist."""
++    arten = {}
++    for geht, fakten in sichten:
++        for verb, args in geht.items():
++            for x in args:
++                if x:
++                    a = arten.setdefault(verb, {"nahe:", "hat:"})
++                    a -= {v for v in a if v + x not in fakten}
++    fall, bekannt = {}, {}
++    for geht, fakten in sichten:
++        for verb, args in geht.items():
++            if verb in ausser:
++                continue
++            da = set(args)
++            for x in bekannt.setdefault(verb, {}) | {x: 1 for x in args if x}:
++                bekannt[verb][x] = 1
++                if all(v + x in fakten for v in arten.get(verb, ())):
++                    fall.setdefault(f"{verb}:{x}", Beobachtung()).sieh(fakten, x in da)
++    return fall
++
++
++def lege_zusammen(leben):
++    """Beobachtungen aus mehreren Leben zu einer je Handlung"""
++    alle = {}
++    for h in sorted({h for fall in leben for h in fall}):
++        faelle, b = [fall[h] for fall in leben if h in fall], Beobachtung()
++        b.auf = sum(f.auf for f in faelle)
++        for name in "offen", "wechsel":
++            z = getattr(b, name)
++            for f in faelle:
++                for k, n in getattr(f, name).items():
++                    z[k] = z.get(k, 0) + n
++        reihum = [f for runde in zip_longest(*(reversed(f.zu) for f in faelle)) for f in runde if f is not None]
++        b.zu = reihum[:FENSTER][::-1]           # aus jedem Leben die neuesten
++        alle[h] = b
++    return alle
++
++
+ class Oeffner:
+-    def __init__(self):
+-        self.fall = {}              # handlung -> Beobachtung
++    def __init__(self, fall=None):
++        self.fall = fall or {}      # handlung -> Beobachtung
+ 
+     def sieh(self, w, lage, entdeckt, faehig, modell, ausser=()):
+         """Eine neue Wahrnehmung: Welche bekannten Handlungen gehen jetzt, welche nicht?
+--- a/kortex/gehirn.py
++++ b/kortex/gehirn.py
+@@ -85,6 +85,7 @@
+         self.fernziele = [tuple(z) for z in fernziele]
+         self.saat, self.welt = saat, hallo.get("welt")
+         self.mitschrift = [] if mitschreiben else None      # Erfahrungen ohne Orte, fürs Grundwissen
++        self.sichten = []                       # dazu, was wann möglich war
+         self.weite = hallo.get("sichtweite") or 16
+         self.faehig = {}
+         for f in hallo["faehigkeiten"]:
+@@ -137,7 +138,7 @@
+             self.welt, grundwissen = self.tagebuch.beginne(self.welt, grundwissen)
+         if grundwissen:
+             grundwissen.gib_an(self)
+-        if self.s.oeffner:
++        if self.s.oeffner and not self.modell.oeffner:
+             from .oeffner import Oeffner
+             self.modell.oeffner = Oeffner()
+             if self.uebertragen:                # gib_an ersetzt Modell und Neugier
+@@ -156,6 +157,8 @@
+             self.uebertragen.lage = self.lage
+         if self.oder:
+             self.oder.ergaenze(self.lage)
++        if self.mitschrift is not None and w.get("geht"):
++            self.sichten.append((w["geht"], {k: n for k, n in self.lage.items() if k.startswith(("hat:", "nahe:"))}))
+         if self.modell.oeffner:
+             self.modell.oeffner.sieh(w, self.lage, self.entdeckt, self.faehig, self.modell,
+                                       {v for v, hilft in self.instinkt.items() if hilft})
+--- a/kortex/grundwissen.py
++++ b/kortex/grundwissen.py
+@@ -15,20 +15,30 @@
+ 
+ from .lernen import lerne
+ from .neugier import Neugier
+-from .weltmodell import Weltmodell
++from .oeffner import Beobachtung, Oeffner, aus_sichten, lege_zusammen
++from .weltmodell import SPUERBAR, Weltmodell
+ 
+ 
+ class Grundwissen:
+-    def __init__(self, welt, leben, bekannt, tempo, netze=True):
+-        """leben: je Kortex eine Liste von Erfahrungen (siehe lernen.py)"""
++    def __init__(self, welt, leben, bekannt, tempo, netze=True, gesehen=None, bedarf=None):
++        """leben: je Kortex eine Liste von Erfahrungen (siehe lernen.py)
++        gesehen: {handlung: [offen, auf, zu, wechsel]} (siehe oeffner.py), bedarf: gemeldete Rezepte"""
+         self.welt, self.leben, self.tempo = welt, leben, tempo
+         self.bekannt = {art: sorted(namen) for art, namen in bekannt.items()}
+-        self.mit_netzen = netze
+-        self._lerne({"tod_zaehlt": False})      # wie ein neuer Kortex mit den üblichen Schaltern
++        self.mit_netzen, self.gesehen, self.bedarf = netze, gesehen or {}, bedarf or {}
++        self._lerne({"tod_zaehlt": False}, True)      # wie ein neuer Kortex mit den üblichen Schaltern
+ 
+-    def _lerne(self, einstellungen):
+-        """einstellungen: wie das Weltmodell lernen soll. Sie gehören dem Kortex, der das Wissen bekommt."""
++    def _lerne(self, einstellungen, oeffner):
++        """einstellungen: wie das Weltmodell lernen soll. Sie gehören dem Kortex, der das Wissen bekommt.
++        oeffner: ob er auch aus dem Beobachteten lernt"""
++        self.mit_oeffner = oeffner
+         self.modell, self.neugier, self.netze = Weltmodell(vergessen=False, **einstellungen), Neugier(), None
++        if oeffner and self.gesehen:
++            fall = {}
++            for h, teile in self.gesehen.items():
++                b = fall[h] = Beobachtung()
++                b.offen, b.auf, b.zu, b.wechsel = copy.deepcopy(teile)
++            self.modell.oeffner = Oeffner(fall)
+         if self.mit_netzen:
+             try:
+                 from .netze import WachsendeNetze
+@@ -53,18 +63,27 @@
+         for g in kortexe:
+             for art, namen in g.bekannt.items():
+                 bekannt.setdefault(art, set()).update(namen)
+-        return cls(welten.pop(), [g.mitschrift for g in kortexe], bekannt, sum(g.tempo for g in kortexe) / len(kortexe), **k)
++        # Ob man satt ist, sagt nichts über fehlende Dinge: Was Hunger stillt, bleibt beim Zusehen außen vor
++        satt = {e[0].partition(":")[0] for g in kortexe for e in g.mitschrift if e[3] and e[2].get("hunger", 0) > SPUERBAR}
++        fall = lege_zusammen([aus_sichten(g.sichten, satt) for g in kortexe])
++        bedarf = {}
++        for g in kortexe:
++            bedarf = {**g.modell.bedarf, **bedarf}
++        return cls(welten.pop(), [g.mitschrift for g in kortexe], bekannt, sum(g.tempo for g in kortexe) / len(kortexe),
++                   gesehen={h: [b.offen, b.auf, b.zu, b.wechsel] for h, b in fall.items()}, bedarf=bedarf, **k)
+ 
+     def gib_an(self, g):
+         """Der neue Kortex g startet mit diesem Wissen."""
+         if g.welt != self.welt:
+             raise ValueError(f"Grundwissen aus {self.welt!r} passt nicht zu {g.welt!r}")
+-        if self.modell.einstellungen != g.modell.einstellungen:
+-            self._lerne(g.modell.einstellungen)
++        if self.modell.einstellungen != g.modell.einstellungen or self.mit_oeffner != g.s.oeffner:
++            self._lerne(g.modell.einstellungen, g.s.oeffner)
+         muster = g.modell.muster, g.neugier.muster      # gehören dem neuen Kortex, nicht dem Grundwissen
+         g.modell, g.neugier = copy.deepcopy((self.modell, self.neugier))
+         g.modell.muster, g.neugier.muster = muster
+         g.modell.vergessen = True
++        if g.s.braucht:
++            g.modell.bedarf = copy.deepcopy(self.bedarf)
+         for w in g.modell.wissen.values():      # was fehlschlug, bleibt bekannt, aber entmutigt nur durch eigene Fehlschläge
+             w.seit = 0
+             if not w.gut:
+@@ -80,7 +99,8 @@
+         g.tempo = self.tempo
+ 
+     def als_bytes(self):
+-        d = {"welt": self.welt, "tempo": self.tempo, "bekannt": self.bekannt, "leben": self.leben}
++        d = {"welt": self.welt, "tempo": self.tempo, "bekannt": self.bekannt, "leben": self.leben,
++             "gesehen": self.gesehen, "bedarf": self.bedarf}
+         return gzip.compress(json.dumps(d, ensure_ascii=False, separators=(",", ":")).encode(), mtime=0)
+ 
+     @classmethod
+--- a/pruefen/test_oeffner.py
++++ b/pruefen/test_oeffner.py
+@@ -7,6 +7,7 @@
+ 
+ sys.path[:0] = [str(Path(__file__).parent), str(Path(__file__).parent.parent)]
+ from kortex import Gehirn, Schalter             # noqa: E402
++from kortex.grundwissen import Grundwissen, aus_tagebuechern    # noqa: E402
+ from werkwelt import Werkwelt                   # noqa: E402
+ 
+ AUS = dict(gedankenstrom="", muster=False, begriffe="", netze="")
+@@ -20,9 +21,9 @@
+ 
+ 
+ class Test(unittest.TestCase):
+-    def lebe(self, **s):
++    def lebe(self, mitschreiben=False, **s):
+         """Fels geht nur mit haken. Er probiert es nie ohne, sieht es aber."""
+-        g = Gehirn(HALLO, schalter=Schalter(**AUS, **s))
++        g = Gehirn(HALLO, schalter=Schalter(**AUS, **s), mitschreiben=mitschreiben)
+         g.wahrnehmen(sicht(0, {"nimm": []}, {"holz": 1}))
+         g.wahrnehmen(sicht(1, {"nimm": ["fels"]}, {"holz": 1, "haken": 1}))
+         g.erlebe("nimm:fels", {"ok": True}, sicht(2, {"nimm": ["fels"]}, {"holz": 1, "haken": 1, "stein": 1}))
+@@ -73,6 +74,34 @@
+         self.assertEqual(g.entscheide(), g2.entscheide())
+         self.assertEqual({h: x.voraus for h, x in g.modell.wissen.items()}, {h: x.voraus for h, x in g2.modell.wissen.items()})
+ 
++    def test_beobachtetes_kommt_ins_grundwissen(self):
++        """Auch aus Tagebüchern und über die Datei. Ein neuer Kortex weiß, wofür er Werkzeug braucht."""
++        pfade, kortexe = [], []
++        for i in range(2):
++            pfade.append(os.path.join(tempfile.mkdtemp(), "l.db"))
++            w = Werkwelt(1001 + i, braucht=True, unscharf=True)
++            g = Gehirn(w.hallo(), saat=i, schalter=Schalter(**AUS), tagebuch=pfade[-1], mitschreiben=True)
++            g.wahrnehmen(w.wahrnehmung())
++            for _ in range(350):
++                h, v, a = g.entscheide()
++                e, er = w.handle(v, next(iter(a.values()), None))
++                g.erlebe(h, e, w.wahrnehmung(), er)
++            g.tagebuch.zu()
++            kortexe.append(g)
++        wissen = Grundwissen.aus(kortexe, netze=False)
++        datei = Grundwissen.aus_bytes(aus_tagebuechern(pfade).als_bytes(), netze=False)
++        self.assertEqual((wissen.gesehen, wissen.bedarf), (datei.gesehen, datei.bedarf))
++        self.assertTrue(wissen.gesehen and wissen.bedarf)
++        self.assertFalse(any(h.startswith("essen:") for h in wissen.gesehen))
++        self.assertTrue(Gehirn(Werkwelt(1009).hallo(), schalter=Schalter(**AUS), grundwissen=datei).modell.bedarf)
++        self.assertFalse(Gehirn(Werkwelt(1009).hallo(), schalter=Schalter(**AUS, braucht=False), grundwissen=datei).modell.bedarf)
++
++    def test_neuer_weiss_wofuer_er_werkzeug_braucht(self):
++        wissen = Grundwissen.aus([self.lebe(mitschreiben=True)], netze=False)
++        for an in (True, False):
++            g = Gehirn(HALLO, schalter=Schalter(**AUS, oeffner=an), grundwissen=wissen)
++            self.assertEqual("hat:haken" in g.modell.erwarte("nimm:fels")[0], an)
++
+ 
+ if __name__ == "__main__":
+     unittest.main()

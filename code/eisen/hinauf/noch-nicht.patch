@@ -1,0 +1,29 @@
+--- a/src/faehigkeiten.js
++++ b/src/faehigkeiten.js
+@@ -253,7 +253,12 @@
+   return !draussen(k.bot, fuss) && WAAGRECHT.some((d) => !stufe(k, fuss, d, true).grund)
+ }
+ 
+-const hinaus = (k, a, signal) => graben(k, a, signal, true)
++// Erst fertig, wenn er draußen ist; "noch_nicht" lässt den Kern dieselbe Handlung fortsetzen.
++async function hinaus (k, a, signal) {
++  const text = await graben(k, a, signal, true)
++  if (!draussen(k.bot, k.bot.entity.position.offset(0, 0.2, 0).floored())) nein('noch_nicht_draussen')
++  return text
++}
+ 
+ // Kein Weg, und er sitzt in der Tiefe: ein Stück hinauf gehört dann zum Gehen. -> Text oder null
+ async function sonstHinaus (k, beginn, signal) {
+--- a/test/logik.js
++++ b/test/logik.js
+@@ -320,8 +320,9 @@
+   // hinaus: aus einer Kammer im Fels Stufen nach oben, auch ohne Werkzeug, bis zum freien Himmel.
+   const kammer = (x, y, z) => y >= 64 ? 'air' : x === 0 && z === 0 && (y === 56 || y === 57) ? 'air' : 'stone'
+   const tief = grab(kammer, { hacke: false }); tief.bot.entity.position = new Vec3(0.5, 56, 0.5)
++  await assert.rejects(FAEHIGKEITEN.hinaus[0](tief, {}, signal), /noch_nicht_draussen/)
+   let draussen
+-  for (let i = 0; i < 5 && !draussen; i++) await FAEHIGKEITEN.hinaus[0](tief, {}, signal).catch((e) => { draussen = e.message })
++  for (let i = 0; i < 5 && !draussen; i++) await FAEHIGKEITEN.hinaus[0](tief, {}, signal).catch((e) => { if (e.message !== 'noch_nicht_draussen') draussen = e.message })
+   assert.strictEqual(draussen, 'schon_draussen')
+   assert(tief.bot.entity.position.y >= 61.9, String(tief.bot.entity.position.y))
+ 

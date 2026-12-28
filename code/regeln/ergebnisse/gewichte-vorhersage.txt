@@ -1,0 +1,13 @@
+100 Versuche, Saaten 160300-160399
+vergleich aus 0.265  übertragen 0.272  leichtgläubig 0.098  regeln 0.140  gewichte 0.164   Sagt etwas zu %, davon falsch %, Welten mit Aberglaube: regeln 32, 3, 2
+           regeln minus übertragen: -0.132 [-0.158, -0.105]
+           regeln minus gewichte: -0.024 [-0.050, +0.002]
+schloss   aus 0.319  übertragen 0.235  leichtgläubig 0.118  regeln 0.149  gewichte 0.157   Sagt etwas zu %, davon falsch %, Welten mit Aberglaube: regeln 19, 1, 1
+           regeln minus übertragen: -0.086 [-0.100, -0.070]
+           regeln minus gewichte: -0.008 [-0.021, +0.007]
+schwelle  aus 0.249  übertragen 0.144  leichtgläubig 0.086  regeln 0.118  gewichte 0.109   Sagt etwas zu %, davon falsch %, Welten mit Aberglaube: regeln 23, 4, 2
+           regeln minus übertragen: -0.027 [-0.035, -0.018]
+           regeln minus gewichte: +0.008 [-0.003, +0.020]
+keins     aus 0.260  übertragen 0.270  leichtgläubig 0.307  regeln 0.271  gewichte 0.327   Sagt etwas zu %, davon falsch %, Welten mit Aberglaube: regeln 0, 50, 2
+           regeln minus übertragen: +0.001 [+0.000, +0.002]
+           regeln minus gewichte: -0.056 [-0.064, -0.048]

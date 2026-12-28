@@ -1,0 +1,7 @@
+Neuer Kortex mit Wissen von drei anderen, 40 Versuche ab 13100, 3 Tage. wann_stein = Tag der ersten Steinspitzhacke
+ohne  stufen 6.95  steinhacke 0.88  eisenhacke 0.12  wann_stein 1.20  tode 0.72  sinnlos 21.69
+alt  stufen 6.75  steinhacke 0.75  eisenhacke 0.15  wann_stein 2.11  tode 0.49  sinnlos 15.09
+neu  stufen 7.33  steinhacke 0.82  eisenhacke 0.35  wann_stein 1.69  tode 0.47  sinnlos 14.91
+neu minus alt: stufen +0.57 [-0.20, +1.35] | steinhacke +0.07 [-0.12, +0.25] | eisenhacke +0.20 [+0.07, +0.35] | wann_stein -0.42 [-0.84, -0.00] | tode -0.03 [-0.18, +0.15] | sinnlos -0.18 [-0.84, +0.50]
+neu minus ohne: stufen +0.38 [-0.30, +1.02] | steinhacke -0.05 [-0.20, +0.10] | eisenhacke +0.23 [+0.03, +0.42] | wann_stein +0.48 [+0.01, +0.94] | tode -0.26 [-0.45, -0.06] | sinnlos -6.78 [-7.52, -6.09]
+alt minus ohne: stufen -0.20 [-0.85, +0.47] | steinhacke -0.12 [-0.30, +0.05] | eisenhacke +0.03 [-0.15, +0.17] | wann_stein +0.90 [+0.51, +1.27] | tode -0.23 [-0.47, -0.00] | sinnlos -6.60 [-7.46, -5.76]

@@ -1,0 +1,76 @@
+--- a/kortex/oeffner.py	2026-12-27 20:44:57.707920000 +0000
++++ b/kortex/oeffner.py	2026-12-27 20:46:53.535958178 +0000
+@@ -58,12 +58,14 @@
+     def __init__(self):
+         self.fall = {}              # handlung -> Beobachtung
+ 
+-    def sieh(self, w, lage, entdeckt, faehig, modell):
+-        """Eine neue Wahrnehmung: Welche bekannten Handlungen gehen jetzt, welche nicht?"""
++    def sieh(self, w, lage, entdeckt, faehig, modell, ausser=()):
++        """Eine neue Wahrnehmung: Welche bekannten Handlungen gehen jetzt, welche nicht?
++
++        ausser: Fähigkeiten gegen eine Not. Ob sie gehen, liegt am Körper (satt), nicht an fehlenden Dingen."""
+         fakten = None
+         for verb, args in (w.get("geht") or {}).items():
+             a = faehig.get(verb)
+-            if not a or a["art"] not in ("block", "gegenstand"):
++            if verb in ausser or not a or a["art"] not in ("block", "gegenstand"):
+                 continue
+             geht = set(args)
+             if fakten is None:
+--- a/kortex/weltmodell.py	2026-12-27 20:44:57.766077000 +0000
++++ b/kortex/weltmodell.py	2026-12-27 20:45:56.486053487 +0000
+@@ -132,7 +132,7 @@
+                 break
+             voraus[best] = max(voraus.get(best, 0), menge)
+             offen = [f for f in offen if f.get(best, 0) >= menge]
+-        if self.gesehen:
++        if self.gesehen and "hunger" not in self.folgen:      # satt geht Essen nicht: Da fehlt kein Ding
+             voraus.update(self.gesehen.erklaere(voraus, "nahe:" + self.arg))
+         self.voraus = voraus
+         passend = [ok for u, ok, hunger in self.letzte if ok or self._sollte_gehen(u, hunger)]
+--- a/kortex/gehirn.py	2026-12-27 20:44:57.685934000 +0000
++++ b/kortex/gehirn.py	2026-12-27 20:46:53.536520136 +0000
+@@ -157,7 +157,8 @@
+         if self.oder:
+             self.oder.ergaenze(self.lage)
+         if self.modell.oeffner:
+-            self.modell.oeffner.sieh(w, self.lage, self.entdeckt, self.faehig, self.modell)
++            self.modell.oeffner.sieh(w, self.lage, self.entdeckt, self.faehig, self.modell,
++                                      {v for v, hilft in self.instinkt.items() if hilft})
+         if self.s.braucht:
+             for verb, dinge in (w.get("braucht") or {}).items():
+                 for x, b in dinge.items():
+--- a/pruefen/test_oeffner.py	2026-12-27 20:44:57.826501000 +0000
++++ b/pruefen/test_oeffner.py	2026-12-27 20:46:53.536897271 +0000
+@@ -34,6 +34,19 @@
+         self.assertNotIn("hat:holz", self.lebe().modell.erwarte("nimm:fels")[0])
+         self.assertNotIn("hat:haken", self.lebe(oeffner=False).modell.erwarte("nimm:fels")[0])
+ 
++    def test_satt_ist_kein_fehlendes_ding(self):
++        """Brot geht satt nicht. Daraus darf nicht werden: Brot essen braucht einen Stock."""
++        hallo = {"welt": "t", "faehigkeiten": [{"name": "iss", "argumente": [{"name": "g", "art": "gegenstand"}], "hilft": ["hunger"]}]}
++        for hilft in (["hunger"], []):
++            hallo["faehigkeiten"][0]["hilft"] = hilft
++            g = Gehirn(hallo, schalter=Schalter(**AUS))
++            hungrig = sicht(0, {"iss": ["brot"]}, {"brot": 3, "stock": 1})
++            hungrig["ich"]["hunger"] = 0.4
++            g.wahrnehmen(hungrig)
++            g.erlebe("iss:brot", {"ok": True}, sicht(1, {"iss": []}, {"brot": 2, "stock": 1}))
++            g.wahrnehmen(sicht(2, {"iss": []}, {"brot": 2}))
++            self.assertEqual(g.modell.erwarte("iss:brot")[0], {"hat:brot": 1})
++
+     def test_braucht(self):
+         w = sicht(0, {"mach": []}, {"holz": 1}, braucht={"mach": {"beil": {"hat": {"holz": 2}, "nahe": ["bank"]}}})
+         for an in (True, False):
+--- a/pruefen/werkwelt.py	2026-12-27 20:44:57.936967000 +0000
++++ b/pruefen/werkwelt.py	2026-12-27 20:45:56.464504395 +0000
+@@ -62,7 +62,7 @@
+     def wahrnehmung(self):
+         w = super().wahrnehmung()
+         self.gehabt |= self.inv.keys()
+-        w["geht"].update(herstellen=[d for d in self.rezept if self._machbar(d)], platzieren=[d for d in self.inv if d in self.setzbar])
++        w["geht"].update(essen=[d for d in self.inv if d in self.essbar] if self.hunger <= 0.98 else [], herstellen=[d for d in self.rezept if self._machbar(d)], platzieren=[d for d in self.inv if d in self.setzbar])
+         w["bloecke"] = w["bloecke"][:60]
+         if self.braucht:
+             b = w["braucht"] = {"herstellen": {}}

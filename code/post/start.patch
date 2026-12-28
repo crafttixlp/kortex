@@ -1,0 +1,25 @@
+diff -ru a/einstellungen.txt b/einstellungen.txt
+--- a/einstellungen.txt	2026-12-27 20:52:37.454968730 +0000
++++ b/einstellungen.txt	2026-12-27 20:52:37.469256093 +0000
+@@ -14,6 +14,8 @@
+ SCHEU=
+ # Andere am Namen erkennen, Chat lesen, Dinge geben: ja oder leer
+ PERSONEN=
++# Kortex schreibt von sich aus, zu lesen im Live-Panel: ja oder leer
++POST=
+ # nein = Live-Panel aus
+ PANEL=
+ PANEL_PORT=14684
+diff -ru a/start.py b/start.py
+--- a/start.py	2026-12-27 20:52:37.454928476 +0000
++++ b/start.py	2026-12-27 20:52:37.469113980 +0000
+@@ -218,6 +218,9 @@
+             sag(f"{self.name}: mit Scheu")
+         if (self.env.get("PERSONEN") or "").lower() == "ja":
+             b.append("--personen")
++        # Post: schreibt von sich aus, zu lesen im Live-Panel. Ändert nichts daran, was er im Spiel tut.
++        if (self.env.get("POST") or "").lower() == "ja":
++            b += ["--post", os.path.join(os.path.dirname(self.tagebuch), "post", self.name + ".jsonl")]
+         if self.env.get("FERNZIEL"):
+             b += ["--fernziel", self.env["FERNZIEL"]]
+         # Grundwissen gilt nur für ein neues Leben; danach steckt es in dessen Tagebuch.

@@ -1,0 +1,1 @@
+{"saat": 150507, "weg": 0.9, "weg nie gehört": 1.0, "neben usw.": 0.875, "nur ding": 0.6, "ort": 0.75, "mama": 1.0, "blind": {"weg": 0.9, "weg nie gehört": 1.0, "neben usw.": 0.175, "nur ding": 0.025, "ort": 0.475}, "alt vorher": 0.8875, "alt nachher": 0.85, "folge vorher": 0.925, "folge nachher": 0.9625, "s": 391}

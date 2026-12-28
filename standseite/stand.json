@@ -1,0 +1,130 @@
+{
+ "stand": "27.12.2026, 19:20 Uhr",
+ "satz": "Kortex ist jetzt auf deinem echten Minecraft-Server: Er überlebt und isst, baut aber noch nichts ab und stellt nichts her.",
+ "wartet": [],
+ "naechstes": [
+  "Kortex soll in Minecraft Holz abbauen, Bretter und Werkzeug herstellen. Die Fassung dafür ist noch nicht auf dem Server.",
+  "Danach laufen 2 bis 3 Kortexe, später 10. Ihr Wissen wird Startwissen für neue.",
+  "Läuft gerade: Testen, welche Denkweisen beim Sprechen und Spielen am meisten bringen."
+ ],
+ "teile": [
+  {
+   "name": "Kern (das Gehirn)",
+   "status": "fertig",
+   "kurz": "Erste Ausbaustufe geschafft.",
+   "mehr": "In der einfachen Übungswelt besiegte die erste Fassung den Enderdrachen in 12 von 20 unbekannten Welten, Zufall in keiner. In späteren, größeren Tests waren es weniger (zusammen 28 von 70). Kleine Lernnetze sind zusammen mit mehr Vorsicht eingebaut und helfen etwas."
+  },
+  {
+   "name": "Geteiltes Startwissen",
+   "status": "fertig",
+   "kurz": "Hilft deutlich.",
+   "mehr": "Ein neuer Kortex bekommt Erfahrungen von anderen mit. In der schwierigeren Übungswelt schaffte er den Drachen dann in 65 statt 34 von 100 Fällen. In der leichteren Welt war der Unterschied beim Drachen nicht sicher."
+  },
+  {
+   "name": "Neugier",
+   "status": "fertig",
+   "kurz": "Lernt viel schneller als Zufall.",
+   "mehr": "In einer kleinen Blockwelt lernte die neue Neugier 93 % des Wissens, bloßes Ausprobieren 20 %. Dieser Baustein steckt noch nicht im Kern, der nutzt eine eigene Neugier."
+  },
+  {
+   "name": "Aufmerksamkeit",
+   "status": "fertig",
+   "kurz": "Überarbeitet. In Minecraft vorerst aus.",
+   "mehr": "In der Übungswelt starb Kortex mit der ersten Fassung etwa ein Viertel seltener. Auf dem echten Server brach sie aber fast alle Wege ab. Die überarbeitete Fassung wurde nur in der Übungswelt getestet."
+  },
+  {
+   "name": "Selbstbild und Wagemut",
+   "status": "fertig",
+   "kurz": "Weniger Tode in der Übungswelt.",
+   "mehr": "Er schätzt ein, was er kann, und wie viel er riskieren will. Ohne Aufmerksamkeit starb er damit seltener (unscharfe Übungswelt: 1,0 statt 1,4 Tode je 1000 Schritte) und kam gleich weit. Meldet das Spiel Signale für die Aufmerksamkeit, hält sich der Wagemut zurück, weil beides zusammen weniger weit kam."
+  },
+  {
+   "name": "Gedankenstrom",
+   "status": "fertig",
+   "kurz": "Eingebaut. Dass Grübeln selbst hilft, ist nicht belegt.",
+   "mehr": "In der Übungswelt kam er früher voran. Ein ganz einfacher Trick schaffte aber genauso viel. In Minecraft ist der Gedankenstrom vorerst aus."
+  },
+  {
+   "name": "Chatten",
+   "status": "läuft",
+   "kurz": "Spricht jetzt in einer ersten Fassung ohne fremdes Sprachmodell.",
+   "mehr": "Dafür gibt es eine eigene Seite. Bei 577 Testsätzen, die Claude geschrieben hat, verstand er etwa 73 statt 60 von 100. Ins gemeinsame Gehirn ist das noch nicht eingebaut. Früher gemessen: Er trifft den Schreibstil besser als das alte Stammtisch-Gehirn (nur erfundene Nutzer)."
+  },
+  {
+   "name": "Minecraft-Spielfigur",
+   "status": "läuft",
+   "kurz": "Läuft auf deinem Server, noch ohne Abbauen und Herstellen.",
+   "mehr": "Dritte Fassung seit 19:01 Uhr: in den ersten 10 Minuten kein Tod, drei Kühe erlegt und gegessen. Abbauen oder Herstellen hat er nicht versucht, und manche Wege schafft er nicht. Die Fassung davor starb fünfmal in 10 Minuten."
+  },
+  {
+   "name": "Träumen im Schlaf",
+   "status": "verworfen",
+   "kurz": "Brachte keinen Nutzen und ist aus.",
+   "mehr": "In 150 Testwelten gab es keinen messbaren Unterschied bei Drachen, Fortschritt oder Toden."
+  },
+  {
+   "name": "Eigene Begriffe",
+   "status": "verworfen",
+   "kurz": "Kein Nutzen belegt, deshalb aus.",
+   "mehr": "Auch die Nachprüfung konnte den Vorteil nicht bestätigen."
+  }
+ ],
+ "verlauf": [
+  {
+   "wann": "27.12.",
+   "was": "Dritte Fassung auf dem echten Server: kein Tod in 10 Minuten"
+  },
+  {
+   "wann": "27.12.",
+   "was": "Erste Läufe auf deinem Minecraft-Server"
+  },
+  {
+   "wann": "27.12.",
+   "was": "Selbstbild und Gedankenstrom eingebaut"
+  },
+  {
+   "wann": "27.12.",
+   "was": "Sprechen ohne Sprachmodell, eigene Seite"
+  },
+  {
+   "wann": "27.12.",
+   "was": "Aufmerksamkeit eingebaut"
+  },
+  {
+   "wann": "27.12.",
+   "was": "Testseite zum Selbstausprobieren erstellt"
+  },
+  {
+   "wann": "27.12.",
+   "was": "Chat: entscheidet in Gruppen, wann er etwas sagt"
+  },
+  {
+   "wann": "27.12.",
+   "was": "Chat: nutzt bei neuen Personen Wissen von anderen"
+  },
+  {
+   "wann": "27.12.",
+   "was": "Chat-Teil gebaut und gemessen"
+  },
+  {
+   "wann": "26.12.",
+   "was": "Träumen getestet und verworfen"
+  },
+  {
+   "wann": "26.12.",
+   "was": "Paket für Pterodactyl mit neuem Kern"
+  },
+  {
+   "wann": "26.12.",
+   "was": "Geteiltes Wissen getestet und eingebaut"
+  },
+  {
+   "wann": "26.12.",
+   "was": "Gehirn, Minecraft-Figur und Neugier gebaut"
+  },
+  {
+   "wann": "26.12.",
+   "was": "Deine zwei Pakete gelesen und die Versuche wiederholt"
+  }
+ ]
+}

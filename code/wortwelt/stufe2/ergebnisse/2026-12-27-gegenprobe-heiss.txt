@@ -1,0 +1,7 @@
+heiß|klein: erstes angefasst in 6 von 12
+zweites angefasst in 12 von 12
+klein|heiß: erstes angefasst in 12 von 12
+zweites angefasst in 6 von 12
+klein|klein: erstes angefasst in 12 von 12
+zweites angefasst in 12 von 12
+(['apfel', 'tasse', 'groß', 'gelbe', 'heiß'], {'heiß': 0.2, 'klein': 0.0, 'das': 0.003, 'ist': 0.003}) (['das', 'da', 'eine', 'der', 'korb'], {'heiß': None, 'klein': 0.0, 'das': 0.001, 'ist': 0.001})

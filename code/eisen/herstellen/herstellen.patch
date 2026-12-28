@@ -1,0 +1,87 @@
+--- a/src/faehigkeiten.js
++++ b/src/faehigkeiten.js
+@@ -390,10 +390,23 @@
+   if (bot.inventory.count(id(name), null) <= vorher) nein('server_lehnt_ab')
+ }
+ 
++// Was im Herstellfeld oder an der Hand hängt, zurück ins Inventar, dann den wahren Bestand vom Server holen.
++// Ohne das verschwanden auf dem Server beim Herstellen oft Material und Ergebnis, und das nächste ging auch schief.
++async function aufraeumen (k) {
++  const { bot } = k
++  if (!bot._syncWindow || bot.currentWindow) return
++  bot._client.write('close_window', { windowId: 0 })
++  let uhr
++  await Promise.race([bot._syncWindow(bot.inventory).catch(() => {}), new Promise((resolve) => { uhr = setTimeout(resolve, k.opt?.abgleich ?? 3000) })])
++  clearTimeout(uhr)
++}
++
+ async function herstellen (k, a, signal) {
+   const { bot } = k
+   const item = itemName(k, a.gegenstand)
+   const anzahl = a.anzahl ?? 1
++  await aufraeumen(k)
++  pruefen(signal)
+   if (Object.hasOwn(SCHMELZEN, item.name)) return schmelzen(k, item.name, anzahl, signal)
+   let tisch = null
+   let rezept = bot.recipesFor(item.id, null, 1, null)[0]
+@@ -407,17 +420,30 @@
+     }
+     await laufe(k, new goals.GoalNear(tisch.position.x, tisch.position.y, tisch.position.z, 3), signal)
+   }
+-  const vorher = bot.inventory.count?.(item.id, null) ?? 0
++  const da = () => bot.inventory.count?.(item.id, null) ?? 0
++  const vorher = da()
+   const mal = Math.ceil(anzahl / rezept.result.count)
+   for (let i = 0; i < mal; i++) {
+-    pruefen(signal)
+-    const r = bot.recipesFor(item.id, null, 1, tisch)[0]
+-    if (!r) nein(`material_fehlt (nur ${i * rezept.result.count} von ${anzahl})`)
+-    await bot.craft(r, 1, tisch)
++    for (let versuch = 1; ; versuch++) {
++      pruefen(signal)
++      const r = bot.recipesFor(item.id, null, 1, tisch)[0]
++      if (!r) nein(`material_fehlt (nur ${i * rezept.result.count} von ${anzahl})`)
++      const stand = da()
++      let fehler
++      try {
++        await bot.craft(r, 1, tisch)
++      } catch (e) {
++        if (/windowOpen/.test(e.message)) throw e // die Werkbank geht nicht auf: Wiederholen hilft nicht
++        fehler = e
++      }
++      await aufraeumen(k)
++      if (!bot.inventory.count || da() > stand) break
++      if (versuch === 3) { if (fehler) throw fehler; nein('server_lehnt_ab') }
++    }
+   }
+   await warten(k.opt?.pruefpause ?? 1500, signal)
+   pruefen(signal)
+-  if (bot.inventory.count && bot.inventory.count(item.id, null) <= vorher) nein('server_lehnt_ab')
++  if (bot.inventory.count && da() <= vorher) nein('server_lehnt_ab')
+ }
+ 
+ const RUESTUNG = [[/_helmet$/, 'head'], [/_chestplate$|^elytra$/, 'torso'], [/_leggings$/, 'legs'], [/_boots$/, 'feet'], [/^shield$/, 'off-hand']]
+--- a/test/logik.js
++++ b/test/logik.js
+@@ -27,6 +27,21 @@
+   await FAEHIGKEITEN.herstellen[0]({ bot }, { gegenstand: 'oak_planks' }, signal)
+   assert.strictEqual(gebaut, 1)
+   await assert.rejects(FAEHIGKEITEN.herstellen[0]({ bot }, { gegenstand: 'oak_planks' }, signal), (e) => e.message === 'material_fehlt' && e.fehlt.oak_log === 1)
++  // Material bleibt im Herstellfeld hängen: erst "Fenster schließen" bringt es zurück, dann klappt es noch einmal
++  for (const [pannen, klappt] of [[2, true], [9, false]]) {
++    let da = 1; let feld = 1; let bretter = 0; let n = 0
++    const haengt = {
++      ...bot,
++      _client: { write: (name, p) => { if (name === 'close_window' && p.windowId === 0) { da += feld; feld = 0 } } },
++      _syncWindow: async () => {},
++      inventory: { items: () => [], count: (id) => id === ids.oak_log.id ? da : bretter },
++      recipesFor: () => da ? [rezept] : [],
++      craft: async () => { da--; if (feld || n++ < pannen) feld++; else bretter += 4 }
++    }
++    const lauf = FAEHIGKEITEN.herstellen[0]({ bot: haengt, opt: { pruefpause: 1 } }, { gegenstand: 'oak_planks' }, signal)
++    if (klappt) await lauf; else await assert.rejects(lauf, /server_lehnt_ab/)
++    assert.deepStrictEqual([da, feld, bretter], klappt ? [1, 0, 4] : [2, 0, 0])
++  }
+   for (const n of FAEHIGKEITEN.herstellen[1][0].werte) assert(ids[n], n)
+   // Truhe leeren und Dorf plündern
+   const { Vec3 } = require('vec3')

@@ -1,0 +1,4 @@
+karg, Saaten 102000-102063, 4 Tage
+aus meilen 6.16  tode 0.78  sieg 0.00  vergeblich 7.34
+an  meilen 5.88  tode 0.84  sieg 0.00  vergeblich 5.64
+an minus aus: meilen -0.28 [-0.89, +0.33] | tode +0.05 [-0.12, +0.21] | sieg +0.00 [+0.00, +0.00] | vergeblich -1.70 [-2.07, -1.33]

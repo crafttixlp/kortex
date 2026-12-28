@@ -1,0 +1,8 @@
+unscharf, Saaten 50400-50463, 4 Tage. tode je Tag, sieg = Anteil, schwach (Leben unter 35 %) und vergeblich in % der Handlungen
+ohne        meilen 6.09  tode 0.28  sieg 0.00  schwach 3.45  vergeblich 11.46 | Tode bei [('angreifen neugier', 41), ('angreifen schwach leben', 6), ('gehe_zu schwach neugier', 5), ('angreifen schwach neugier', 4), ('erkunden schwach neugier', 4), ('abbauen schwach neugier', 3)]
+scheu       meilen 5.98  tode 0.24  sieg 0.00  schwach 2.15  vergeblich 11.47 | Tode bei [('angreifen neugier', 39), ('angreifen schwach leben', 5), ('erkunden schwach neugier', 5), ('gehe_zu schwach neugier', 3), ('warten schwach leben', 2), ('benutzen schwach neugier', 2)]
+genau       meilen 6.52  tode 0.23  sieg 0.00  schwach 2.31  vergeblich 7.65 | Tode bei [('angreifen neugier', 36), ('angreifen schwach leben', 5), ('angreifen leben', 5), ('warten schwach leben', 4), ('erkunden schwach neugier', 3), ('angreifen schwach neugier', 3)]
+scheu+genau meilen 6.53  tode 0.20  sieg 0.00  schwach 2.83  vergeblich 7.83 | Tode bei [('angreifen neugier', 21), ('angreifen schwach leben', 11), ('erkunden schwach neugier', 4), ('angreifen schwach neugier', 3), ('erkunden schwach leben', 3), ('angreifen leben', 3)]
+scheu minus ohne: meilen -0.11 [-0.58, +0.39] | tode -0.04 [-0.13, +0.04] | sieg +0.00 [+0.00, +0.00] | schwach -1.30 [-2.66, +0.08] | vergeblich +0.00 [-0.59, +0.57]
+genau minus ohne: meilen +0.42 [-0.06, +0.92] | tode -0.05 [-0.14, +0.04] | sieg +0.00 [+0.00, +0.00] | schwach -1.14 [-2.48, +0.03] | vergeblich -3.82 [-4.30, -3.34]
+scheu+genau minus ohne: meilen +0.44 [-0.11, +0.98] | tode -0.08 [-0.18, +0.02] | sieg +0.00 [+0.00, +0.00] | schwach -0.62 [-2.21, +0.88] | vergeblich -3.63 [-4.10, -3.18]

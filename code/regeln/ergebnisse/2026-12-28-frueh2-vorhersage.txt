@@ -1,0 +1,21 @@
+40 Versuche, Saaten 168200-168249
+vergleich aus 0.271  übertragen 0.276  leichtgläubig 0.165  regeln 0.232  gewichte 0.189  bewährt 0.228  früh 0.210   Sagt etwas zu %, davon falsch %, Welten mit Aberglaube: regeln 13, 6, 0  bewährt 15, 6, 0  früh 26, 6, 1
+           bewährt minus übertragen: -0.047 [-0.076, -0.024]
+           bewährt minus regeln: -0.004 [-0.011, +0.002]
+           bewährt minus gewichte: +0.039 [+0.011, +0.066]
+           früh minus bewährt: -0.018 [-0.035, -0.005]
+schloss   aus 0.273  übertragen 0.220  leichtgläubig 0.158  regeln 0.198  gewichte 0.183  bewährt 0.196  früh 0.153   Sagt etwas zu %, davon falsch %, Welten mit Aberglaube: regeln 7, 10, 1  bewährt 8, 9, 1  früh 23, 4, 1
+           bewährt minus übertragen: -0.024 [-0.040, -0.009]
+           bewährt minus regeln: -0.002 [-0.005, +0.000]
+           bewährt minus gewichte: +0.013 [-0.004, +0.030]
+           früh minus bewährt: -0.043 [-0.062, -0.025]
+schwelle  aus 0.247  übertragen 0.173  leichtgläubig 0.108  regeln 0.154  gewichte 0.153  bewährt 0.155  früh 0.132   Sagt etwas zu %, davon falsch %, Welten mit Aberglaube: regeln 11, 2, 0  bewährt 13, 3, 0  früh 30, 3, 0
+           bewährt minus übertragen: -0.018 [-0.031, -0.008]
+           bewährt minus regeln: +0.001 [-0.003, +0.005]
+           bewährt minus gewichte: +0.002 [-0.017, +0.020]
+           früh minus bewährt: -0.023 [-0.034, -0.012]
+keins     aus 0.263  übertragen 0.267  leichtgläubig 0.281  regeln 0.267  gewichte 0.323  bewährt 0.267  früh 0.267   Sagt etwas zu %, davon falsch %, Welten mit Aberglaube: regeln 0, 47, 1  bewährt 0, 47, 1  früh 0, 47, 1
+           bewährt minus übertragen: -0.000 [-0.000, +0.000]
+           bewährt minus regeln: +0.000 [+0.000, +0.000]
+           bewährt minus gewichte: -0.056 [-0.067, -0.045]
+           früh minus bewährt: +0.000 [+0.000, +0.000]

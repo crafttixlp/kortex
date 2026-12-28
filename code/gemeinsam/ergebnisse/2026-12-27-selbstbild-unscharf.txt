@@ -1,0 +1,31 @@
+Saaten 50000-50059, höchstens 5000 Handlungen. Unterschied = Variante minus 'ganz' [95 %]
+Variante             Drache  Schritte(Median)  Meilensteine/12  Tode/1000  Wohl | Meilensteine            | Tode
+standard alt~         21/60           -          10.3           1.5    0.93
+    nie geklappt    n=  98670 Fehler 0.0455 (unberichtigt 0.0455) sagt 0.060 klappt 0.016 | Gefahr sagt 0.0005 tot 0.0005 Fehler 0.00080
+    nie versucht    n=   6287 Fehler 0.2154 (unberichtigt 0.2154) sagt 0.304 klappt 0.306 | Gefahr sagt 0.0000 tot 0.0113 Fehler 0.01129
+    schon geklappt  n= 163127 Fehler 0.0130 (unberichtigt 0.0130) sagt 0.958 klappt 0.984 | Gefahr sagt 0.0019 tot 0.0016 Fehler 0.00171
+standard~             26/60           -          10.5           1.6    0.93 |  +0.20 [-0.33, +0.70] |  +0.09 [-0.20, +0.39]
+    nie geklappt    n=  86201 Fehler 0.0649 (unberichtigt 0.0649) sagt 0.080 klappt 0.018 | Gefahr sagt 0.0005 tot 0.0005 Fehler 0.00088
+    nie versucht    n=   6308 Fehler 0.2165 (unberichtigt 0.2165) sagt 0.305 klappt 0.306 | Gefahr sagt 0.0000 tot 0.0120 Fehler 0.01204
+    schon geklappt  n= 168174 Fehler 0.0136 (unberichtigt 0.0136) sagt 0.960 klappt 0.984 | Gefahr sagt 0.0019 tot 0.0017 Fehler 0.00177
+selbst~               24/60           -          10.2           1.4    0.94 |  -0.15 [-0.70, +0.42] |  -0.07 [-0.44, +0.30]
+    nie geklappt    n=  89410 Fehler 0.0188 (unberichtigt 0.0625) sagt 0.021 klappt 0.017 | Gefahr sagt 0.0001 tot 0.0007 Fehler 0.00070
+    nie versucht    n=   6296 Fehler 0.1352 (unberichtigt 0.2222) sagt 0.331 klappt 0.306 | Gefahr sagt 0.0054 tot 0.0110 Fehler 0.01048
+    schon geklappt  n= 164659 Fehler 0.0114 (unberichtigt 0.0131) sagt 0.982 klappt 0.986 | Gefahr sagt 0.0016 tot 0.0014 Fehler 0.00144
+selbst wagemut~       21/60           -          10.0           1.0    0.95 |  -0.30 [-0.98, +0.40] |  -0.51 [-0.80, -0.24]
+    nie geklappt    n=  84731 Fehler 0.0183 (unberichtigt 0.0567) sagt 0.019 klappt 0.017 | Gefahr sagt 0.0001 tot 0.0004 Fehler 0.00042
+    nie versucht    n=   6262 Fehler 0.1353 (unberichtigt 0.2211) sagt 0.333 klappt 0.314 | Gefahr sagt 0.0046 tot 0.0088 Fehler 0.00856
+    schon geklappt  n= 173871 Fehler 0.0096 (unberichtigt 0.0112) sagt 0.984 klappt 0.988 | Gefahr sagt 0.0009 tot 0.0009 Fehler 0.00097
+selbst wagemut ueben~  20/60           -           9.6           1.3    0.95 |  -0.75 [-1.45, -0.08] |  -0.21 [-0.55, +0.13]
+    nie geklappt    n=  90067 Fehler 0.0172 (unberichtigt 0.0480) sagt 0.019 klappt 0.016 | Gefahr sagt 0.0000 tot 0.0004 Fehler 0.00037
+    nie versucht    n=   6163 Fehler 0.1367 (unberichtigt 0.2216) sagt 0.334 klappt 0.313 | Gefahr sagt 0.0050 tot 0.0099 Fehler 0.00951
+    schon geklappt  n= 169950 Fehler 0.0100 (unberichtigt 0.0117) sagt 0.983 klappt 0.988 | Gefahr sagt 0.0012 tot 0.0013 Fehler 0.00133
+standard~ gegen standard alt~: Meilensteine +0.20 [-0.33, +0.70] | Tode +0.09 [-0.20, +0.41] | Drache +0.08 [-0.08, +0.25]
+selbst~ gegen standard~: Meilensteine -0.35 [-0.98, +0.27] | Tode -0.16 [-0.54, +0.21] | Drache -0.03 [-0.22, +0.15]
+selbst wagemut~ gegen selbst~: Meilensteine -0.15 [-0.83, +0.50] | Tode -0.44 [-0.75, -0.14] | Drache -0.05 [-0.22, +0.12]
+selbst wagemut ueben~ gegen selbst wagemut~: Meilensteine -0.45 [-1.07, +0.15] | Tode +0.30 [+0.09, +0.56] | Drache -0.02 [-0.15, +0.13]
+selbst wagemut ueben~ gegen standard alt~: Meilensteine -0.75 [-1.43, -0.07] | Tode -0.21 [-0.56, +0.13] | Drache -0.02 [-0.18, +0.15]
+selbst wagemut~ gegen standard alt~: Meilensteine -0.30 [-1.03, +0.40] | Tode -0.51 [-0.80, -0.24] | Drache +0.00 [-0.18, +0.18]
+selbst: Fehler mit 0.0182 ohne 0.0357 Unterschied -0.0175 [-0.0238, -0.0120]
+selbst wagemut: Fehler mit 0.0166 ohne 0.0319 Unterschied -0.0153 [-0.0242, -0.0086]
+selbst wagemut ueben: Fehler mit 0.0166 ohne 0.0302 Unterschied -0.0136 [-0.0186, -0.0092]

@@ -1,0 +1,7 @@
+{"bitten": 0.875, "folge": 1.0, "weg": 0.925, "weg nie gehört": 1.0, "ort": 0.675, "neben usw.": 0.875, "nur ding": 0.575, "wohl/kortex": 0.6496, "wohl/zufall": 0.4389, "wohl/lassen": 0.264, "wohl/ohne": 0.324, "stört/kortex": 0.0, "stört/zufall": 6.0, "stört/ohne": 3.0, "zuerst": 1.0, "nochmal/nein": 0.0, "nochmal/belanglos": 1.0, "nochmal/nie gehört": 1.0, "versucht": 30}
+nichts erzählt {'antworten': [('das weiß ich nicht', 'du'), ('das weiß ich nicht', 'papa')], 'gemerkt als': None}
+ich habe dich gemacht {'antworten': [('du', 'du'), ('papa', 'papa')], 'gemerkt als': 'gehört'}
+ich bin dein erschaffer {'antworten': [('du', 'du'), ('papa', 'papa')], 'gemerkt als': 'gehört'}
+ich bin der erschaffer von dir {'antworten': [('du', 'du'), ('papa', 'papa')], 'gemerkt als': 'gehört'}
+{"name": [1.0, 0.0], "farbe": [0.933, 0.0], "nachfrage": [0.85, 0.05], "größe": [0.933, 0.0], "wo": [0.933, 0.0], "stimmt": [0.933, 0.033], "tat": [1.0, 0.0], "wer": [0.967, 0.0], "grund": [0.567, 0.067], "gefühl": [0.967, 0.0], "fehlt": [0.9, 0.1], "wunsch": [1.0, 0.0], "zeit": [1.0, 0.0]}
+{'gefragt': 9, 'erzählt': 8, 'nach fremdem': 9, 'je person': {'papa': 0.028, 'oma': 0.037, 'mama': 0.036}, 'kennt': 0.8888888888888888}

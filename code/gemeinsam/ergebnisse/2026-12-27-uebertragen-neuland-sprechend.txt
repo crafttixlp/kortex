@@ -1,0 +1,11 @@
+sprechend, Saaten 100000-100059, die ersten 150 Handlungen im Neuland
+aus     erst 42.81  schaden 5.26  tode 1.28  gelungen 15.13  vergeblich 24.02  verkannt 70.25  nochmal 17.58  versucht 32.22
+namen   erst 51.55  schaden 5.04  tode 0.82  gelungen 17.83  vergeblich 18.20  verkannt 69.94  nochmal 14.15  versucht 30.57
+gleich  erst 53.97  schaden 4.32  tode 0.53  gelungen 16.15  vergeblich 16.80  verkannt 52.76  nochmal 11.58  versucht 26.48
+an      erst 60.80  schaden 4.19  tode 0.58  gelungen 16.88  vergeblich 14.90  verkannt 54.48  nochmal 11.22  versucht 25.52
+namen minus aus: erst +8.75 [+5.71, +11.66] | schaden -0.22 [-0.71, +0.31] | tode -0.47 [-0.72, -0.23] | gelungen +2.70 [+1.87, +3.55] | vergeblich -5.82 [-7.68, -3.92] | verkannt -0.31 [-7.50, +6.88] | nochmal -3.43 [-5.88, -1.05]
+gleich minus aus: erst +11.17 [+7.35, +14.93] | schaden -0.95 [-1.54, -0.34] | tode -0.75 [-1.05, -0.47] | gelungen +1.02 [-0.07, +2.13] | vergeblich -7.22 [-9.26, -5.13] | verkannt -17.49 [-24.97, -9.95] | nochmal -6.00 [-8.42, -3.70]
+gleich minus namen: erst +2.42 [-0.81, +5.83] | schaden -0.73 [-1.29, -0.16] | tode -0.28 [-0.53, -0.03] | gelungen -1.68 [-2.77, -0.58] | vergeblich -1.40 [-3.13, +0.27] | verkannt -17.18 [-24.39, -10.19] | nochmal -2.57 [-4.23, -0.95]
+an minus aus: erst +17.99 [+14.70, +21.31] | schaden -1.08 [-1.65, -0.51] | tode -0.70 [-1.03, -0.37] | gelungen +1.75 [+0.77, +2.80] | vergeblich -9.12 [-11.18, -7.00] | verkannt -15.77 [-23.47, -8.51] | nochmal -6.37 [-8.63, -4.18]
+an minus namen: erst +9.24 [+5.98, +12.49] | schaden -0.85 [-1.32, -0.41] | tode -0.23 [-0.52, +0.05] | gelungen -0.95 [-1.73, -0.12] | vergeblich -3.30 [-5.08, -1.61] | verkannt -15.46 [-23.49, -7.41] | nochmal -2.93 [-4.62, -1.18]
+an minus gleich: erst +6.82 [+4.18, +9.49] | schaden -0.13 [-0.58, +0.32] | tode +0.05 [-0.18, +0.28] | gelungen +0.73 [-0.12, +1.58] | vergeblich -1.90 [-3.38, -0.46] | verkannt +1.72 [-3.63, +7.17] | nochmal -0.37 [-1.65, +0.97]

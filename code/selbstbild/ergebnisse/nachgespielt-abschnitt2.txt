@@ -1,0 +1,6 @@
+Handlungen: {'Kortex': 16582, 'Kortex10': 477, 'Kortex2': 1089, 'Kortex3': 441, 'Kortex4': 3579, 'Kortex5': 441, 'Kortex6': 579, 'Kortex7': 381, 'Kortex8': 371, 'Kortex9': 433} zusammen 24373
+Gelingen, Fehlerquadrat, verblassen gegen bisher: 0.1316 statt 0.1462, Unterschied -0.0146 [-0.0209, -0.0089], kleiner bei 10 von 10
+Todesgefahr, Log-Fehler, je Zustand gegen bisher: 0.0615 statt 0.1084, Unterschied -0.0469 [-0.0661, -0.0264], kleiner bei 10 von 10
+Todesgefahr, Log-Fehler, je Zustand gegen nur Leben: 0.0615 statt 0.0670, Unterschied -0.0055 [-0.0087, -0.0024], kleiner bei 9 von 10
+Unter 20 % Leben, 1051 Handlungen: bisher gesagt 0.021, je Zustand gesagt 0.099, gestorben 0.105
+Tode: 124 davon unter 20 % Leben: 110

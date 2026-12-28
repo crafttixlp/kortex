@@ -1,0 +1,31 @@
+{
+ "zufall": {
+  "gebiet": 0.05
+ },
+ "fehler": {
+  "weg": 4.0,
+  "gebiet": 0.6,
+  "rate": 0.1
+ },
+ "uneinig": {
+  "weg": 12.0,
+  "gebiet": 0.6,
+  "rate": 0.1
+ },
+ "fortschritt": {
+  "weg": 4.0,
+  "gebiet": 0.6,
+  "rate": 0.3
+ },
+ "neu_lernbar": {
+  "weg": 4.0,
+  "gebiet": 0.6,
+  "rate": 0.1
+ },
+ "neu_lernbar_probe": {
+  "weg": 4.0,
+  "gebiet": 0.6,
+  "rate": 0.1,
+  "vertrauen": 1.0
+ }
+}

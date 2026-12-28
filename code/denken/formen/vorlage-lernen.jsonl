@@ -1,0 +1,50 @@
+{"fakt": ["mag_nicht", "rosenkohl"], "art": "essen", "ort": "aufnehmen", "kortex": "Rosenkohl also lieber nicht.", "nr": 0}
+{"fakt": ["mag", "rock"], "art": "musikart", "ort": "aufnehmen", "kortex": "Rock magst du also.", "nr": 1}
+{"fakt": ["macht", "cello"], "art": "instrument", "ort": "aufnehmen", "kortex": "Cello also.", "nr": 2}
+{"fakt": ["macht", "boxen"], "art": "sport", "ort": "ueber", "kortex": "Boxen gehört zu dem, was du machst.", "nr": 3}
+{"fakt": ["mag_nicht", "techno"], "art": "musikart", "ort": "aufnehmen", "kortex": "Techno also lieber nicht.", "nr": 4}
+{"fakt": ["mag", "rock"], "art": "musikart", "ort": "ueber", "kortex": "Du magst Rock.", "nr": 5}
+{"fakt": ["mag_nicht", "spinat"], "art": "essen", "ort": "aufnehmen", "kortex": "Spinat also lieber nicht.", "nr": 6}
+{"fakt": ["mag", "friends"], "art": "serie", "ort": "ueber", "kortex": "Du magst Friends.", "nr": 7}
+{"fakt": ["macht", "trompete"], "art": "instrument", "ort": "ueber", "kortex": "Trompete gehört zu dem, was du machst.", "nr": 8}
+{"fakt": ["hat", "auto"], "art": "gegenstand", "ort": "aufnehmen", "kortex": "Auto, das merke ich mir.", "nr": 9}
+{"fakt": ["macht", "handball"], "art": "sport", "ort": "ueber", "kortex": "Handball gehört zu dem, was du machst.", "nr": 10}
+{"fakt": ["wohnt", "graz"], "art": "ort", "ort": "ueber", "kortex": "Du wohnst in Graz.", "nr": 11}
+{"fakt": ["mag", "friends"], "art": "serie", "ort": "aufnehmen", "kortex": "Friends magst du also.", "nr": 12}
+{"fakt": ["mag_nicht", "jazz"], "art": "musikart", "ort": "ueber", "kortex": "Jazz ist nichts für dich.", "nr": 13}
+{"fakt": ["mag", "jazz"], "art": "musikart", "ort": "aufnehmen", "kortex": "Jazz magst du also.", "nr": 14}
+{"fakt": ["mag", "tennis"], "art": "sport", "ort": "aufnehmen", "kortex": "Tennis magst du also.", "nr": 15}
+{"fakt": ["mag_nicht", "jazz"], "art": "musikart", "ort": "aufnehmen", "kortex": "Jazz also lieber nicht.", "nr": 16}
+{"fakt": ["macht", "valorant"], "art": "spiel", "ort": "aufnehmen", "kortex": "Valorant also.", "nr": 17}
+{"fakt": ["hat", "katze"], "art": "tier", "ort": "aufnehmen", "kortex": "Katze, das merke ich mir.", "nr": 18}
+{"fakt": ["ist", "tischler"], "art": "beruf", "ort": "ueber", "kortex": "Du bist Tischler.", "nr": 19}
+{"fakt": ["ist", "maurer"], "art": "beruf", "ort": "aufnehmen", "kortex": "Maurer bist du also.", "nr": 20}
+{"fakt": ["hat", "pferd"], "art": "tier", "ort": "ueber", "kortex": "Bei dir gibt es Pferd.", "nr": 21}
+{"fakt": ["mag", "jazz"], "art": "musikart", "ort": "ueber", "kortex": "Du magst Jazz.", "nr": 22}
+{"fakt": ["macht", "klettern"], "art": "sport", "ort": "ueber", "kortex": "Klettern gehört zu dem, was du machst.", "nr": 23}
+{"fakt": ["macht", "lesen"], "art": "hobby", "ort": "ueber", "kortex": "Lesen gehört zu dem, was du machst.", "nr": 24}
+{"fakt": ["macht", "schach"], "art": "spiel", "ort": "ueber", "kortex": "Schach gehört zu dem, was du machst.", "nr": 25}
+{"fakt": ["macht", "gärtnern"], "art": "hobby", "ort": "aufnehmen", "kortex": "Gärtnern also.", "nr": 26}
+{"fakt": ["wohnt", "bern"], "art": "ort", "ort": "aufnehmen", "kortex": "Bern, das merke ich mir.", "nr": 27}
+{"fakt": ["mag_nicht", "spinat"], "art": "essen", "ort": "ueber", "kortex": "Spinat ist nichts für dich.", "nr": 28}
+{"fakt": ["hat", "hamster"], "art": "tier", "ort": "aufnehmen", "kortex": "Hamster, das merke ich mir.", "nr": 29}
+{"fakt": ["mag_nicht", "metal"], "art": "musikart", "ort": "ueber", "kortex": "Metal ist nichts für dich.", "nr": 30}
+{"fakt": ["mag", "cola"], "art": "getränk", "ort": "ueber", "kortex": "Du magst Cola.", "nr": 31}
+{"fakt": ["mag_nicht", "metal"], "art": "musikart", "ort": "aufnehmen", "kortex": "Metal also lieber nicht.", "nr": 32}
+{"fakt": ["macht", "flöte"], "art": "instrument", "ort": "aufnehmen", "kortex": "Flöte also.", "nr": 33}
+{"fakt": ["macht", "gitarre"], "art": "instrument", "ort": "ueber", "kortex": "Gitarre gehört zu dem, was du machst.", "nr": 34}
+{"fakt": ["ist", "bäcker"], "art": "beruf", "ort": "ueber", "kortex": "Du bist Bäcker.", "nr": 35}
+{"fakt": ["hat", "laptop"], "art": "gegenstand", "ort": "ueber", "kortex": "Bei dir gibt es Laptop.", "nr": 36}
+{"fakt": ["hat", "papagei"], "art": "tier", "ort": "ueber", "kortex": "Bei dir gibt es Papagei.", "nr": 37}
+{"fakt": ["mag", "tatort"], "art": "serie", "ort": "aufnehmen", "kortex": "Tatort magst du also.", "nr": 38}
+{"fakt": ["mag", "kaffee"], "art": "getränk", "ort": "aufnehmen", "kortex": "Kaffee magst du also.", "nr": 39}
+{"fakt": ["will", "portugal"], "art": "ort", "ort": "ueber", "kortex": "Dein Wunsch: Portugal.", "nr": 40}
+{"fakt": ["hat", "fahrrad"], "art": "gegenstand", "ort": "ueber", "kortex": "Bei dir gibt es Fahrrad.", "nr": 41}
+{"fakt": ["will", "japan"], "art": "ort", "ort": "aufnehmen", "kortex": "Japan, das ist ein guter Plan.", "nr": 42}
+{"fakt": ["macht", "yoga"], "art": "sport", "ort": "ueber", "kortex": "Yoga gehört zu dem, was du machst.", "nr": 43}
+{"fakt": ["macht", "ukulele"], "art": "instrument", "ort": "ueber", "kortex": "Ukulele gehört zu dem, was du machst.", "nr": 44}
+{"fakt": ["hat", "handy"], "art": "gegenstand", "ort": "ueber", "kortex": "Bei dir gibt es Handy.", "nr": 45}
+{"fakt": ["mag", "döner"], "art": "essen", "ort": "ueber", "kortex": "Du magst Döner.", "nr": 46}
+{"fakt": ["will", "norwegen"], "art": "ort", "ort": "ueber", "kortex": "Dein Wunsch: Norwegen.", "nr": 47}
+{"fakt": ["mag_nicht", "pilze"], "art": "essen", "ort": "ueber", "kortex": "Pilze ist nichts für dich.", "nr": 48}
+{"fakt": ["mag_nicht", "leberkäse"], "art": "essen", "ort": "ueber", "kortex": "Leberkäse ist nichts für dich.", "nr": 49}

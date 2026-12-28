@@ -1,0 +1,8 @@
+10 bekannte Blöcke: aus 0.207  namen 0.197  gleich 0.121  an 0.107
+  an minus aus: -0.100 [-0.106, -0.094]
+  an minus namen: -0.090 [-0.097, -0.083]
+  an minus gleich: -0.014 [-0.017, -0.012]
+30 bekannte Blöcke: aus 0.201  namen 0.175  gleich 0.114  an 0.091
+  an minus aus: -0.109 [-0.114, -0.104]
+  an minus namen: -0.084 [-0.089, -0.079]
+  an minus gleich: -0.022 [-0.024, -0.021]

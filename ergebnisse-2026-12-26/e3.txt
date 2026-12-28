@@ -1,0 +1,3 @@
+0 [Wueste,Kueste] nach Wueste [0.985, 0.014] | dann Kueste ohne Wiederholen [0.979, 0.973] | + 10% alte Erinnerungen [0.977, 0.963] | + alle alten [0.99, 0.975]
+1 [Wueste,Kueste] nach Wueste [0.991, 0.013] | dann Kueste ohne Wiederholen [0.84, 0.973] | + 10% alte Erinnerungen [0.991, 0.977] | + alle alten [0.992, 0.967]
+2 [Wueste,Kueste] nach Wueste [0.988, 0.013] | dann Kueste ohne Wiederholen [0.958, 0.975] | + 10% alte Erinnerungen [0.971, 0.976] | + alle alten [0.991, 0.974]

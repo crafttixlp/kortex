@@ -1,0 +1,78 @@
+-~Ich bin der Toni, 61, und geh im Frühjahr in Pension, dann wird nur noch gefischt.~aussage~heisst=toni;alter=61;will=fischen~ziel
+-~mei name is resi, i wohn in straubing und hab a kleine änderungsschneiderei~aussage~heisst=resi;wohnt=straubing;hat=änderungsschneiderei~arbeit
+arbeit~Fleischermeister, seit 1998, mit eigenem Laden am Hauptplatz.~aussage~ist=fleischermeister;hat=laden~arbeit
+-~Wenn ich nach dem Dienst heimkomm, setz ich mich ans Klavier und klimper, bis der Kopf leer ist.~aussage~macht=klavier~musik
+musik~STS, Fürstenfeld, da krieg ich jedes Mal Gänsehaut.~aussage~mag=sts~musik
+-~Unser Ältester studiert jetzt in Salzburg, das Haus ist auf einmal so still.~aussage~hat=sohn~null
+spiel~Tarock, das lernen die Jungen leider nimmer.~aussage~mag=tarock~spiel
+-~Ein Melkroboter ist eine Maschine, die die Kühe von selber melkt, wir haben jetzt einen.~aussage~ist_ein=melkroboter>maschine;hat=melkroboter~arbeit
+serie~Grey's Anatomy schau ich, obwohl ich als Schwester bei jeder zweiten Szene den Kopf schüttel.~aussage~mag=grey's anatomy;ist=krankenschwester~serie
+-~Ich würde gern einmal nach Island, Vulkane und heiße Quellen anschauen.~aussage~will=island~urlaub
+essen~Currywurst an der Bude nach der Schicht, da bin ich ganz Ruhrpott.~aussage~mag=currywurst~essen
+-~Ich bin seit zwölf Jahren Tagesvater, als Mann wirst da schon schräg angeschaut.~aussage~ist=tagesvater~arbeit
+tier~Bienen zählen die auch? Sonst nur ein fauler Kater namens Moritz.~aussage~hat=kater~tier
+-~Mei Frau und i gehn jeden Mittwoch zum Zwiefachen tanzen.~aussage~hat=frau;macht=tanzen~hobby
+wohnort~Ein Weiler mit sechs Häusern bei Freistadt, Internet nur wenn das Wetter passt.~aussage~wohnt=freistadt~wohnort
+-~Ich hab mir vorgenommen, jeden Abend mit den Kindern ohne Fernseher zu essen.~aussage~will=essen;hat=kind~ziel
+sport~Yoga, seit die Physio gemeint hat, mein Kreuz schaut aus wie mit achtzig.~aussage~macht=yoga~sport
+-~Als Spengler bin ich oft am Dach, Höhenangst darfst da keine haben.~aussage~ist=spengler~arbeit
+morgen~Ich steh freiwillig um fünf auf, die Ruhe vor den Kindern ist Gold wert.~aussage~ist=frühaufsteher;hat=kind~morgen
+-~Ich sticke Monogramme auf Geschirrtücher, total altmodisch, ich weiß.~aussage~macht=sticken~hobby
+essen~Fisch mag ich gar ned, nicht einmal den Karpfen zu Weihnachten.~aussage~mag_nicht=fisch~essen
+-~Wir haben keinen Fernseher, dafür fünf Kinder und jede Menge Lärm.~aussage~hat_nicht=fernseher;hat=kind~serie
+urlaub~Zu meiner Schwester nach Bozen, mehr ist heuer nicht drin.~aussage~hat=schwester;will=bozen~urlaub
+-~Ich engagier mich im Pfarrgemeinderat und organisier jedes Jahr den Adventbasar.~aussage~macht=pfarrgemeinderat~hobby
+arbeit~Malerin und Lackiererin, grad streichen wir eine ganze Schule in den Ferien.~aussage~ist=malerin~arbeit
+-~Nach der Nachtschicht frühstücke ich Schnitzel, mein Magen hat eine eigene Zeitzone.~aussage~macht=nachtschicht~essen
+hobby~Segelfliegen, wenn das Wetter am Wochenende mitspielt.~aussage~macht=segelfliegen~hobby
+-~Ich bin Legasthenikerin, also bitte nicht über meine Rechtschreibung wundern.~aussage~ist=legasthenikerin~null
+tier~Ziegen wollt ich immer, jetzt hab ich sie und weiß warum alle abgeraten haben.~aussage~hat=ziege~tier
+-~Mit 38 hab ich angefangen Schlagzeug zu lernen, die Nachbarn sind begeistert.~aussage~alter=38;macht=schlagzeug~musik
+sport~Ich boxe, zum Abreagieren nach den Elterngesprächen.~aussage~macht=boxen~sport
+-~Ich mag den ersten Schnee, obwohl er für mich als Winterdienstfahrer drei Uhr aufstehen heißt.~aussage~mag=schnee;ist=winterdienstfahrer~arbeit
+spiel~Kartenspielen mit der Schwiegermutter, ich lass sie heimlich gewinnen.~aussage~macht=kartenspielen;hat=schwiegermutter~spiel
+-~Ich will im Sommer endlich meinen Motorradschein machen, meine Kinder finden das peinlich.~aussage~will=motorradschein;hat=kind~ziel
+essen~Schlutzkrapfen mit brauner Butter, seit dem Urlaub in Südtirol koch ich die selber.~aussage~mag=schlutzkrapfen~essen
+-~Ich bin halt ein Morgenmuffel, vor dem zweiten Häferl redet mich besser keiner an.~aussage~ist=morgenmuffel~morgen
+wohnort~Direkt überm Stall, im Sommer riecht man das auch.~aussage~hat=stall~wohnort
+-~Ich bin Diabetiker und muss auf der Baustelle immer was Süßes eingesteckt haben.~aussage~ist=diabetiker~null
+hobby~Pilze bestimmen, ich mach grad die Prüfung zur Beraterin.~aussage~macht=pilze bestimmen~hobby
+-~Unsere Hündin hat sechs Welpen bekommen, alle wohlauf!~freude~hat=hündin~tier
+-~Mein Mann ist auf Kur, ich genieß die Ruhe mehr als ich zugeben sollte.~freude~hat=mann;fühlt=entspannt~null
+-~Ich fahr einen alten Unimog, der säuft Diesel, aber ich geb ihn nicht her.~aussage~hat=unimog~hobby
+-~Ich kann mit Fußball nix anfangen, was in unserem Dorf fast verboten ist.~aussage~mag_nicht=fußball~sport
+arbeit~I schaff im Sägewerk, seit i fuffzehn bin.~aussage~macht=sägewerk~arbeit
+-~Montags hab ich immer Papa-Tag, da gehts mit dem Lukas in die Bücherei.~aussage~ist=vater;macht=bücherei~null
+musik~Zither, hab ich von meiner Oma gelernt und spiel sie heute noch.~aussage~macht=zither~musik
+-~Ich hab eine kleine Obstwiese gepachtet und press im Herbst eigenen Most.~aussage~hat=obstwiese;macht=most pressen~hobby
+-~Am liebsten arbeite ich allein, deswegen passt mir die Forstarbeit so gut.~aussage~macht=forstarbeit~arbeit
+tier~Schildkröte, die ist älter als meine Kinder und wird uns alle überleben.~aussage~hat=schildkröte;hat=kind~tier
+-~Ich bin Ärztin im Turnus und hab seit drei Tagen kein warmes Essen gesehen.~klage~ist=ärztin~arbeit
+morgen~Nachteule, die Wäsche macht sich am besten um elf am Abend.~aussage~ist=nachteule~morgen
+-~Bei uns gibts am Freitag immer Mehlspeise, das war schon bei meiner Mutter so.~aussage~mag=mehlspeise~essen
+-~Ich habe zwei Pflegekinder aufgenommen, die Große will Tierärztin werden.~aussage~hat=pflegekinder~null
+sport~Ich kletter seit kurzem, mit dem Junior in der Halle.~aussage~macht=klettern;hat=sohn~sport
+-~Lieber nicht, das ist mir zu persönlich.~ausweichen~~null
+essen~Puh, keine Ahnung, such dir was aus.~ausweichen~~null
+-~Ich will heut einfach nix mehr erzählen.~ausweichen~~null
+arbeit~Frag mich das bitte ein andermal.~ausweichen~~null
+-~Das muss ich dir doch nicht sagen, oder?~ausweichen~~null
+tier~hm, da sag ich jetzt nix dazu~ausweichen~~null
+wohnort~Irgendwo in Österreich, das muss reichen.~ausweichen~~null
+-~Wurscht, red ma über was anderes.~ausweichen~~null
+ziel~Och nö, Vorsätze sind grad kein gutes Thema.~ausweichen~~null
+-~Kommt drauf an, wer fragt, gell.~ausweichen~~null
+-~Kannst du dir eigentlich merken, was ich gestern geschrieben hab?~frage~~null
+-~Wie alt bist du überhaupt, wenn ich fragen darf?~frage~~null
+-~Moizeit, i hob grad Mittagspause.~gruss~~null
+-~Schönen Sonntag wünsch ich dir!~gruss~~null
+-~So, ich pack zusammen, mach's gut.~abschied~~null
+-~Danke fürs Zuhören, das war nett.~dank~~null
+-~merci, des rezept schreib i ma auf~dank~~null
+-~Tausend Dank, du hast mir den Abend gerettet.~dank~~null
+-~Du gehst mir sowas von auf den Zeiger.~beleidigung~~null
+-~so a bledsinn, du depp~beleidigung~~null
+-~Was für ein dämliches Programm du bist.~beleidigung~~null
+-~nein, das passt so nicht~nein~~null
+-~Ich heiß Waltraud und führ seit dreißig Jahren die Trafik in unserem Ort.~aussage~heisst=waltraud;hat=trafik~arbeit
+-~A Hoagarten is, wenn ma zsammsitzt, redt und musiziert, da bin i oft dabei.~aussage~ist_ein=hoagarten>treffen;macht=hoagarten~hobby

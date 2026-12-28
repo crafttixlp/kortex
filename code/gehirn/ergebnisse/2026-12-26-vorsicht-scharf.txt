@@ -1,0 +1,6 @@
+Saaten 7000-7049, höchstens 5000 Handlungen. Unterschied = Variante minus 'ganz' [95 %]
+Variante             Drache  Schritte(Median)  Meilensteine/12  Tode/1000  Wohl | Meilensteine            | Tode
+ganz                  17/50           -          10.1           0.9    0.95
+ganz+v                13/50           -          10.2           0.7    0.94 |  +0.10 [-0.42, +0.62] |  -0.12 [-0.40, +0.16]
+wachsend+v            21/50           -          10.5           0.8    0.95 |  +0.40 [-0.10, +0.88] |  -0.11 [-0.37, +0.16]
+immer+v               26/50        4561          10.6           1.6    0.94 |  +0.46 [-0.18, +1.10] |  +0.72 [+0.28, +1.16]

@@ -1,0 +1,28 @@
+180 Zeilen
+einer nacheinander       {'blaze': 19, 'ender_eye': 8, 'end_portal_frame': 4, 'ender_dragon': 3} von 20 Universen kennen es
+einer, neugier frisch    {'blaze': 18, 'ender_eye': 9, 'end_portal_frame': 9, 'ender_dragon': 9} von 20 Universen kennen es
+acht getrennt            {'blaze': 20, 'ender_eye': 15, 'end_portal_frame': 7, 'ender_dragon': 7} von 20 Universen kennen es
+acht geteilt             {'blaze': 20, 'ender_eye': 17, 'end_portal_frame': 13, 'ender_dragon': 13} von 20 Universen kennen es
+einer, neugier frisch: Drache 0.225 Meilen 10.025 Tode/Leben 5.1
+frisch minus einer nacheinander {'sieg': (0.04, -0.09, 0.17), 'meilen': (0.28, 0.03, 0.56), 'tode_n': (1.52, 0.07, 3.01)}
+acht getrennt minus frisch {'sieg': (0.38, 0.24, 0.52), 'meilen': (1.38, 0.82, 1.95), 'tode_n': (-1.16, -3.94, 1.46)}
+acht geteilt minus frisch {'sieg': (0.39, 0.16, 0.59), 'meilen': (1.16, 0.35, 1.9), 'tode_n': (-1.4, -3.89, 0.89)}
+frisch minus null {'sieg': (-0.07, -0.24, 0.12), 'meilen': (0.24, -0.42, 0.95), 'tode_n': (-2.76, -4.7, -0.36)}
+Siegquote je nachdem, ob das Grundwissen das Endportal schon kennt:
+   einer nacheinander kennt 4 Universen 0.38
+   einer nacheinander kennt nicht 16 Universen 0.14
+   acht getrennt kennt 7 Universen 0.69
+   acht getrennt kennt nicht 13 Universen 0.56
+   acht geteilt kennt 13 Universen 0.77
+   acht geteilt kennt nicht 7 Universen 0.33
+Nachgesehen, kein Beleg. Gleiche Welten wie die Messung, 20 Universen je 6 Welten.
+einer nacheinander gemischt 120 Drache 0.133 Meilen 9.73 Tode/Leben 4.34 Tode/1000 0.93
+einer lang gemischt 120 Drache 0.233 Meilen 9.87 Tode/Leben 4.26 Tode/1000 0.98
+einer nacheinander gemischt minus einer nacheinander {'sieg': (-0.05, -0.12, 0.02), 'meilen': (-0.02, -0.21, 0.15), 'tode_n': (0.76, -0.94, 2.61), 'tode': (-0.04, -0.36, 0.29)}
+einer lang gemischt minus einer lang {'sieg': (0.02, -0.03, 0.07), 'meilen': (0.07, -0.07, 0.25), 'tode_n': (0.48, -1.4, 1.92), 'tode': (0.13, -0.29, 0.5)}
+einer nacheinander gemischt minus null {'sieg': (-0.16, -0.29, -0.02), 'meilen': (-0.05, -0.64, 0.62), 'tode_n': (-3.52, -5.65, -1.21), 'tode': (-0.84, -1.28, -0.35)}
+einer lang gemischt minus null {'sieg': (-0.06, -0.21, 0.09), 'meilen': (0.08, -0.52, 0.64), 'tode_n': (-3.6, -5.37, -1.73), 'tode': (-0.78, -1.14, -0.41)}
+acht geteilt minus einer nacheinander gemischt {'sieg': (0.48, 0.28, 0.66), 'meilen': (1.45, 0.65, 2.13), 'tode_n': (-0.64, -2.88, 1.27), 'tode': (0.65, 0.05, 1.28)}
+acht getrennt minus einer nacheinander gemischt {'sieg': (0.47, 0.34, 0.6), 'meilen': (1.68, 1.13, 2.21), 'tode_n': (-0.4, -2.93, 1.85), 'tode': (0.54, -0.08, 1.17)}
+acht geteilt minus einer lang gemischt {'sieg': (0.38, 0.17, 0.58), 'meilen': (1.32, 0.55, 2.02), 'tode_n': (-0.56, -2.27, 1.06), 'tode': (0.6, 0.02, 1.23)}
+acht charaktere minus einer nacheinander gemischt {'sieg': (0.57, 0.42, 0.71), 'meilen': (1.83, 1.25, 2.41), 'tode_n': (-0.04, -2.77, 2.98), 'tode': (0.6, -0.02, 1.22)}

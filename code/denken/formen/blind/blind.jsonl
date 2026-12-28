@@ -1,0 +1,92 @@
+{"nr": 0, "fakt": ["mag", "döner"], "A": "Du stehst auf Döner.", "B": "Du magst Döner."}
+{"nr": 1, "fakt": ["mag", "schnitzel"], "A": "Du magst Schnitzel.", "B": "Du stehst auf Schnitzel."}
+{"nr": 2, "fakt": ["mag", "schnitzel"], "A": "Du magst Schnitzel.", "B": "Du isst gern Schnitzel."}
+{"nr": 3, "fakt": ["mag", "pizza"], "A": "Du isst gern Pizza.", "B": "Du magst Pizza."}
+{"nr": 4, "fakt": ["mag", "kaffee"], "A": "Ah, du trinkst gern Kaffee.", "B": "Kaffee magst du also."}
+{"nr": 5, "fakt": ["mag", "kakao"], "A": "Kakao magst du also.", "B": "Ah, du trinkst gern Kakao."}
+{"nr": 6, "fakt": ["macht", "schlagzeug"], "A": "Schlagzeug gehört zu dem, was du machst.", "B": "Du spielst Schlagzeug."}
+{"nr": 7, "fakt": ["macht", "klavier"], "A": "Klavier gehört zu dem, was du machst.", "B": "Du spielst Klavier."}
+{"nr": 8, "fakt": ["mag", "lasagne"], "A": "Du isst gern Lasagne.", "B": "Du magst Lasagne."}
+{"nr": 9, "fakt": ["mag", "döner"], "A": "Du isst gern Döner.", "B": "Du magst Döner."}
+{"nr": 10, "fakt": ["macht", "gitarre"], "A": "Ah, du spielst Gitarre.", "B": "Gitarre also."}
+{"nr": 11, "fakt": ["macht", "geige"], "A": "Ah, du spielst Geige.", "B": "Geige also."}
+{"nr": 12, "fakt": ["mag", "kakao"], "A": "Du trinkst gern Kakao.", "B": "Du magst Kakao."}
+{"nr": 13, "fakt": ["mag", "cola"], "A": "Du trinkst gern Cola.", "B": "Du magst Cola."}
+{"nr": 14, "fakt": ["macht", "minecraft"], "A": "Du zockst Minecraft.", "B": "Minecraft gehört zu dem, was du machst."}
+{"nr": 15, "fakt": ["macht", "valorant"], "A": "Valorant gehört zu dem, was du machst.", "B": "Du zockst Valorant."}
+{"nr": 16, "fakt": ["macht", "handball"], "A": "Handball also.", "B": "Du machst also Handball."}
+{"nr": 17, "fakt": ["mag", "lasagne"], "A": "Du magst Lasagne.", "B": "Du liebst Lasagne."}
+{"nr": 18, "fakt": ["mag", "schnitzel"], "A": "Du magst Schnitzel.", "B": "Du liebst Schnitzel."}
+{"nr": 19, "fakt": ["will", "kanada"], "A": "Dein Wunsch: Kanada.", "B": "Du willst mal nach Kanada."}
+{"nr": 20, "fakt": ["macht", "tennis"], "A": "Aha, du machst Tennis.", "B": "Tennis also."}
+{"nr": 21, "fakt": ["macht", "fußball"], "A": "Aha, du machst Fußball.", "B": "Fußball also."}
+{"nr": 22, "fakt": ["macht", "boxen"], "A": "Boxen gehört zu dem, was du machst.", "B": "Du gehst boxen."}
+{"nr": 23, "fakt": ["macht", "fortnite"], "A": "Fortnite also.", "B": "Du spielst also Fortnite."}
+{"nr": 24, "fakt": ["macht", "minecraft"], "A": "Du spielst also Minecraft.", "B": "Minecraft also."}
+{"nr": 25, "fakt": ["wohnt", "graz"], "A": "Graz, das merke ich mir.", "B": "Ah, du wohnst in Graz."}
+{"nr": 26, "fakt": ["mag", "friends"], "A": "Du magst Friends.", "B": "Du schaust gern Friends."}
+{"nr": 27, "fakt": ["mag", "tatort"], "A": "Du schaust gern Tatort.", "B": "Du magst Tatort."}
+{"nr": 28, "fakt": ["will", "island"], "A": "Dein Wunsch: Island.", "B": "Du würdest gern mal nach Island."}
+{"nr": 29, "fakt": ["mag", "döner"], "A": "Ah, du isst also gern Döner.", "B": "Döner magst du also."}
+{"nr": 30, "fakt": ["mag", "sushi"], "A": "Ah, du isst also gern Sushi.", "B": "Sushi magst du also."}
+{"nr": 31, "fakt": ["mag", "schnitzel"], "A": "Schnitzel magst du also.", "B": "Du magst also Schnitzel."}
+{"nr": 32, "fakt": ["mag", "pizza"], "A": "Du magst also Pizza.", "B": "Pizza magst du also."}
+{"nr": 33, "fakt": ["macht", "fußball"], "A": "Fußball also.", "B": "Ah, du spielst Fußball."}
+{"nr": 34, "fakt": ["macht", "yoga"], "A": "Ah, du spielst Yoga.", "B": "Yoga also."}
+{"nr": 35, "fakt": ["macht", "klavier"], "A": "Oh, du spielst Klavier.", "B": "Klavier also."}
+{"nr": 36, "fakt": ["macht", "ukulele"], "A": "Oh, du spielst Ukulele.", "B": "Ukulele also."}
+{"nr": 37, "fakt": ["mag", "friends"], "A": "Friends magst du also.", "B": "Du bist also Fan von Friends."}
+{"nr": 38, "fakt": ["mag", "tatort"], "A": "Du bist also Fan von Tatort.", "B": "Tatort magst du also."}
+{"nr": 39, "fakt": ["mag", "lasagne"], "A": "Lasagne magst du also.", "B": "Du magst also Lasagne."}
+{"nr": 40, "fakt": ["mag", "pommes"], "A": "Pommes magst du also.", "B": "Du magst also Pommes."}
+{"nr": 41, "fakt": ["ist", "maurer"], "A": "Du arbeitest als Maurer.", "B": "Du bist Maurer."}
+{"nr": 42, "fakt": ["ist", "koch"], "A": "Du arbeitest als Koch.", "B": "Du bist Koch."}
+{"nr": 43, "fakt": ["mag", "schlager"], "A": "Du hörst gern Schlager.", "B": "Du magst Schlager."}
+{"nr": 44, "fakt": ["mag", "klassik"], "A": "Du magst Klassik.", "B": "Du hörst gern Klassik."}
+{"nr": 45, "fakt": ["will", "kanada"], "A": "Du willst also nach Kanada.", "B": "Kanada, das ist ein guter Plan."}
+{"nr": 46, "fakt": ["macht", "fußball"], "A": "Fußball gehört zu dem, was du machst.", "B": "Du spielst Fußball."}
+{"nr": 47, "fakt": ["ist", "bäcker"], "A": "Bäcker bist du also.", "B": "Ah, du bist also Bäcker."}
+{"nr": 48, "fakt": ["ist", "lehrer"], "A": "Ah, du bist also Lehrer.", "B": "Lehrer bist du also."}
+{"nr": 49, "fakt": ["wohnt", "salzburg"], "A": "Du wohnst in Salzburg.", "B": "Du lebst in Salzburg."}
+{"nr": 50, "fakt": ["macht", "ukulele"], "A": "Du spielst Ukulele.", "B": "Ukulele gehört zu dem, was du machst."}
+{"nr": 51, "fakt": ["macht", "flöte"], "A": "Du spielst Flöte.", "B": "Flöte gehört zu dem, was du machst."}
+{"nr": 52, "fakt": ["mag", "sushi"], "A": "Du isst gern Sushi.", "B": "Du magst Sushi."}
+{"nr": 53, "fakt": ["macht", "gitarre"], "A": "Gitarre also.", "B": "Du spielst Gitarre."}
+{"nr": 54, "fakt": ["macht", "ukulele"], "A": "Du spielst Ukulele.", "B": "Ukulele also."}
+{"nr": 55, "fakt": ["ist", "koch"], "A": "Koch bist du also.", "B": "Du arbeitest also als Koch."}
+{"nr": 56, "fakt": ["ist", "tischler"], "A": "Tischler bist du also.", "B": "Du arbeitest also als Tischler."}
+{"nr": 57, "fakt": ["mag", "kakao"], "A": "Kakao magst du also.", "B": "Du trinkst gern Kakao."}
+{"nr": 58, "fakt": ["mag", "tee"], "A": "Tee magst du also.", "B": "Du trinkst gern Tee."}
+{"nr": 59, "fakt": ["mag", "schnitzel"], "A": "Aha, du stehst auf Schnitzel.", "B": "Schnitzel magst du also."}
+{"nr": 60, "fakt": ["mag", "pizza"], "A": "Pizza magst du also.", "B": "Aha, du stehst auf Pizza."}
+{"nr": 61, "fakt": ["macht", "valorant"], "A": "Valorant also.", "B": "Du spielst also Valorant."}
+{"nr": 62, "fakt": ["mag", "kaffee"], "A": "Du trinkst gern Kaffee.", "B": "Du magst Kaffee."}
+{"nr": 63, "fakt": ["mag", "rock"], "A": "Du hörst gern Rock.", "B": "Rock magst du also."}
+{"nr": 64, "fakt": ["mag", "techno"], "A": "Techno magst du also.", "B": "Du hörst gern Techno."}
+{"nr": 65, "fakt": ["mag", "schlager"], "A": "Schlager magst du also.", "B": "Du hörst also gern Schlager."}
+{"nr": 66, "fakt": ["mag", "jazz"], "A": "Du hörst also gern Jazz.", "B": "Jazz magst du also."}
+{"nr": 67, "fakt": ["ist", "maurer"], "A": "Ach, du bist Maurer.", "B": "Maurer bist du also."}
+{"nr": 68, "fakt": ["ist", "koch"], "A": "Ach, du bist Koch.", "B": "Koch bist du also."}
+{"nr": 69, "fakt": ["macht", "valorant"], "A": "Du spielst Valorant.", "B": "Valorant gehört zu dem, was du machst."}
+{"nr": 70, "fakt": ["macht", "minecraft"], "A": "Du spielst Minecraft.", "B": "Minecraft gehört zu dem, was du machst."}
+{"nr": 71, "fakt": ["macht", "trompete"], "A": "Trompete also.", "B": "Du spielst Trompete."}
+{"nr": 72, "fakt": ["macht", "cello"], "A": "Du spielst Cello.", "B": "Cello also."}
+{"nr": 73, "fakt": ["wohnt", "graz"], "A": "Du lebst also in Graz.", "B": "Graz, das merke ich mir."}
+{"nr": 74, "fakt": ["wohnt", "salzburg"], "A": "Du lebst also in Salzburg.", "B": "Salzburg, das merke ich mir."}
+{"nr": 75, "fakt": ["ist", "lehrer"], "A": "Lehrer bist du also.", "B": "Du bist Lehrer."}
+{"nr": 76, "fakt": ["ist", "tischler"], "A": "Du bist Tischler.", "B": "Tischler bist du also."}
+{"nr": 77, "fakt": ["mag", "dark"], "A": "Du magst Dark.", "B": "Du schaust gern Dark."}
+{"nr": 78, "fakt": ["mag", "klassik"], "A": "Du magst Klassik.", "B": "Du stehst auf Klassik."}
+{"nr": 79, "fakt": ["mag", "jazz"], "A": "Du magst Jazz.", "B": "Du stehst auf Jazz."}
+{"nr": 80, "fakt": ["wohnt", "graz"], "A": "Du wohnst in Graz.", "B": "Graz, das merke ich mir."}
+{"nr": 81, "fakt": ["wohnt", "hamburg"], "A": "Hamburg, das merke ich mir.", "B": "Du wohnst in Hamburg."}
+{"nr": 82, "fakt": ["will", "portugal"], "A": "Du willst mal nach Portugal.", "B": "Dein Wunsch: Portugal."}
+{"nr": 83, "fakt": ["will", "island"], "A": "Du willst mal nach Island.", "B": "Dein Wunsch: Island."}
+{"nr": 84, "fakt": ["macht", "handball"], "A": "Du spielst Handball.", "B": "Handball also."}
+{"nr": 85, "fakt": ["macht", "tennis"], "A": "Tennis also.", "B": "Du spielst Tennis."}
+{"nr": 86, "fakt": ["macht", "schach"], "A": "Schach also.", "B": "Du spielst also Schach."}
+{"nr": 87, "fakt": ["macht", "valorant"], "A": "Du spielst Valorant.", "B": "Valorant also."}
+{"nr": 88, "fakt": ["macht", "tetris"], "A": "Du spielst Tetris.", "B": "Tetris also."}
+{"nr": 89, "fakt": ["macht", "geige"], "A": "Geige gehört zu dem, was du machst.", "B": "Du spielst Geige."}
+{"nr": 90, "fakt": ["macht", "gitarre"], "A": "Du spielst Gitarre.", "B": "Gitarre gehört zu dem, was du machst."}
+{"nr": 91, "fakt": ["wohnt", "hamburg"], "A": "Aha, du wohnst in Hamburg.", "B": "Hamburg, das merke ich mir."}

@@ -1,0 +1,100 @@
+wer|bro bist du ein bot
+wer|wer hat dich eigentlich programmiert
+wer|bist du chatgpt oder was
+wer|wie funktionierst du so intern
+wer|antwortet hier ne ki oder sitzt da einer
+geht|alles fit bei dir
+geht|wie viele herzen hast du noch|herz
+geht|bist du low hp
+geht|na wie läufts bei dir so
+geht|biste grad am verhungern oder gehts|hunger
+jetzt|was geht ab, was treibst du
+jetzt|wo steckst du gerade digga
+jetzt|sag mal deine koordinaten|koordinate
+jetzt|was hast du grad im blick
+jetzt|bist du afk
+jetzt|stehst du immer noch beim fluss|fluss
+jetzt|irgendwas spannendes in deiner nähe?
+jetzt|bist du unter der erde oder oben
+vorhaben|was ist dein ziel für heute
+vorhaben|gehst du bald minen
+vorhaben|willst du irgendwann in den nether|nether
+vorhaben|was steht als nächstes auf der liste
+vorhaben|hast du vor den drachen zu legen|drache
+vorhaben|craftest du dir jetzt ne eisenrüstung|eisenrüstung
+vorhaben|was machste nachher so
+vorhaben|willst du ne farm anlegen|farm
+erlebt|was hab ich verpasst
+erlebt|wie oft bist du schon verreckt lol
+erlebt|wer oder was hat dich gekillt
+erlebt|hast du heute irgendwas gerissen
+erlebt|ey erzähl mal die krasseste story
+erlebt|hat der creeper dich echt weggesprengt|creeper
+erlebt|hast dus geschafft ne spitzhacke zu bauen|spitzhacke
+erlebt|wie war deine erste nacht|nacht
+kann|kannst du redstone|redstone
+kann|schaffst du nen skelett 1 gegen 1|skelett
+kann|kannst du verzaubern|verzauberung
+kann|worin bist du am besten
+kann|kriegst du ein portal gebaut|portal
+kann|kannst du tiere züchten|tier
+kann|biste wenigstens gut im bauen
+kann|kannst du mir folgen
+kann_nicht|wobei failst du immer
+kann_nicht|was checkst du einfach nicht
+kann_nicht|bist du dir da überhaupt sicher
+kann_nicht|kriegst dus nicht hin oder was
+kann_nicht|was war dein dümmster fehler
+kann_nicht|kommst du mit dem kämpfen nicht klar|kämpfen
+kann_nicht|wo hängst du grad fest
+warum|wieso zur hölle gräbst du senkrecht nach unten
+warum|warum hast du das gemacht man
+warum|wieso hat das mit dem eisen nicht geklappt|eisen
+warum|warum gehst du nachts raus du genie|nacht
+warum|hä wieso sammelst du so viel dreck|dreck
+warum|weshalb bist du weggerannt vorm zombie|zombie
+warum|warum antwortest du so komisch
+besitz|was is in deinem inventar
+besitz|hast du eisen dabei|eisen
+besitz|wieviel kohle hast du gebunkert|kohle
+besitz|besitzt du schon nen bogen|bogen
+besitz|haste pfeile|pfeil
+besitz|drop mal deine stats, was hast du alles
+besitz|hast du noch platz im rucksack|rucksack
+wie|wie craftet man nen schild|schild
+wie|wie komm ich an obsidian|obsidian
+wie|rezept für ne schere?|schere
+wie|wie tötet man am besten nen enderman|enderman
+wie|was muss man machen um leder zu kriegen|leder
+wie|wie schmilzt man erz|erz
+wie|wo findet man redstone|redstone
+wie|sag mal wie man ne leiter baut|leiter
+gelernt|was hast du neu gecheckt
+gelernt|wirst du eigentlich schlauer mit der zeit
+gelernt|was weißt du jetzt das du gestern nicht wusstest
+gelernt|hast du aus deinem tod was gelernt|tod
+gefahr|was ist das gefährlichste hier
+gefahr|vor welchem mob hast du am meisten schiss
+gefahr|worauf muss man nachts aufpassen|nacht
+gefahr|sind wölfe eigentlich gefährlich|wolf
+gefahr|kann man im wasser ertrinken hier|wasser
+personen|mit wem chattest du sonst so
+personen|kennst du den steve|steve
+personen|wer war vorhin noch da
+personen|hat dir einer was geschenkt
+personen|was weißt du über den lukas|lukas
+ueber_mich|was hab ich dir vorhin erzählt
+ueber_mich|erinnerst du dich an mich bro
+ueber_mich|was weißt du alles über mich
+ueber_mich|hab ich dir schon mal geholfen
+was_ist|was is eig netherite|netherite
+was_ist|kennst du das wort sus|sus
+was_ist|wtf ist ein ghast|ghast
+was_ist|sagt dir beacon was|beacon
+meinung|was ist dein lieblingsblock|block
+meinung|findest du minecraft besser als fortnite|fortnite
+meinung|feierst du das mining
+meinung|welches tier findest du am nervigsten|tier
+anderes|wer hat gestern das fußballspiel gewonnen|fußball
+anderes|mach mal meine mathe hausaufgaben|hausaufgabe
+anderes|lol ok

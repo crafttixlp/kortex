@@ -1,0 +1,600 @@
+{"text": "bist du ein echter mensch?", "absicht": "wer", "was": null}
+{"text": "wie heißt du denn", "absicht": "wer", "was": null}
+{"text": "bist du ein roboter oder so", "absicht": "wer", "was": null}
+{"text": "sag mal was bist du eigentlich", "absicht": "wer", "was": null}
+{"text": "hast du auch ein gehirn", "absicht": "wer", "was": null}
+{"text": "gehts dir gut", "absicht": "geht", "was": null}
+{"text": "hast du aua", "absicht": "geht", "was": null}
+{"text": "bist du müde kleiner", "absicht": "geht", "was": null}
+{"text": "hast du großen hunger??", "absicht": "geht", "was": "hunger"}
+{"text": "tut dir was weh", "absicht": "geht", "was": null}
+{"text": "was machst du grad", "absicht": "jetzt", "was": null}
+{"text": "wo bist du denn hingegangen", "absicht": "jetzt", "was": null}
+{"text": "siehst du ein schaf", "absicht": "jetzt", "was": "schaf"}
+{"text": "was ist da vor dir", "absicht": "jetzt", "was": null}
+{"text": "bist du grad im wald", "absicht": "jetzt", "was": "wald"}
+{"text": "zeig mir was du tust", "absicht": "jetzt", "was": null}
+{"text": "ist es bei dir schon dunkel", "absicht": "jetzt", "was": "nacht"}
+{"text": "und was machst du da gerade so", "absicht": "jetzt", "was": null}
+{"text": "was willst du als nächstes bauen", "absicht": "vorhaben", "was": null}
+{"text": "baust du ein haus??", "absicht": "vorhaben", "was": "haus"}
+{"text": "gehst du heute noch in die höhle", "absicht": "vorhaben", "was": "höhle"}
+{"text": "was ist dein plan", "absicht": "vorhaben", "was": null}
+{"text": "willst du einen hund haben", "absicht": "vorhaben", "was": "hund"}
+{"text": "und danach?", "absicht": "vorhaben", "was": null}
+{"text": "fängst du dir ein pferd", "absicht": "vorhaben", "was": "pferd"}
+{"text": "was wünschst du dir", "absicht": "vorhaben", "was": null}
+{"text": "erzähl mir eine geschichte von dir", "absicht": "erlebt", "was": null}
+{"text": "bist du schon mal gestorben", "absicht": "erlebt", "was": null}
+{"text": "hat dich ein zombie gebissen", "absicht": "erlebt", "was": "zombie"}
+{"text": "was war heute das coolste", "absicht": "erlebt", "was": null}
+{"text": "hast du schon diamanten gefunden", "absicht": "erlebt", "was": "diamant"}
+{"text": "bist du runtergefallen", "absicht": "erlebt", "was": null}
+{"text": "hast du ein schwein getötet", "absicht": "erlebt", "was": "schwein"}
+{"text": "erzähl mal was passiert ist", "absicht": "erlebt", "was": null}
+{"text": "kannst du schwimmen", "absicht": "kann", "was": null}
+{"text": "kannst du mir ein schloss bauen", "absicht": "kann", "was": "schloss"}
+{"text": "kannst du fliegen wie ein vogel", "absicht": "kann", "was": null}
+{"text": "was kannst du alles", "absicht": "kann", "was": null}
+{"text": "kannst du kuchen backen", "absicht": "kann", "was": "kuchen"}
+{"text": "kannst du auf bäume klettern", "absicht": "kann", "was": "baum"}
+{"text": "kannst du angeln", "absicht": "kann", "was": "angel"}
+{"text": "bist du gut im kämpfen", "absicht": "kann", "was": null}
+{"text": "was kannst du noch nicht", "absicht": "kann_nicht", "was": null}
+{"text": "ist das schwer für dich", "absicht": "kann_nicht", "was": null}
+{"text": "fällt dir was schwer", "absicht": "kann_nicht", "was": null}
+{"text": "klappt das nicht mit dem haus", "absicht": "kann_nicht", "was": "haus"}
+{"text": "hast du was falsch gemacht", "absicht": "kann_nicht", "was": null}
+{"text": "schaffst du irgendwas gar nicht", "absicht": "kann_nicht", "was": null}
+{"text": "verläufst du dich manchmal", "absicht": "kann_nicht", "was": null}
+{"text": "warum haust du den baum", "absicht": "warum", "was": "baum"}
+{"text": "wieso bist du gestorben", "absicht": "warum", "was": null}
+{"text": "warum läufst du weg", "absicht": "warum", "was": null}
+{"text": "wieso isst du das fleisch nicht", "absicht": "warum", "was": "fleisch"}
+{"text": "warum gräbst du ein loch", "absicht": "warum", "was": "loch"}
+{"text": "weshalb stehst du da so rum", "absicht": "warum", "was": null}
+{"text": "warum hast du kein bett", "absicht": "warum", "was": "bett"}
+{"text": "was hast du in deinen taschen", "absicht": "besitz", "was": null}
+{"text": "hast du äpfel", "absicht": "besitz", "was": "apfel"}
+{"text": "wie viel holz hast du", "absicht": "besitz", "was": "holz"}
+{"text": "hast du ein schwert", "absicht": "besitz", "was": "schwert"}
+{"text": "zeig mal deine sachen", "absicht": "besitz", "was": null}
+{"text": "hast du was zu essen für mich", "absicht": "besitz", "was": "essen"}
+{"text": "wieviele steine sind das bei dir", "absicht": "besitz", "was": "stein"}
+{"text": "wie macht man eine tür", "absicht": "wie", "was": "tür"}
+{"text": "wie baut man ein bett", "absicht": "wie", "was": "bett"}
+{"text": "wie kriegt man wolle", "absicht": "wie", "was": "wolle"}
+{"text": "was braucht man für eine fackel", "absicht": "wie", "was": "fackel"}
+{"text": "zeig mir wie man holz hackt", "absicht": "wie", "was": "holz"}
+{"text": "wie geht das mit der werkbank", "absicht": "wie", "was": "werkbank"}
+{"text": "wie fängt man ein huhn", "absicht": "wie", "was": "huhn"}
+{"text": "woher bekommt man milch", "absicht": "wie", "was": "milch"}
+{"text": "was hast du heute gelernt", "absicht": "gelernt", "was": null}
+{"text": "weißt du jetzt was neues", "absicht": "gelernt", "was": null}
+{"text": "lernst du auch wie in der schule", "absicht": "gelernt", "was": null}
+{"text": "hast du was dazugelernt", "absicht": "gelernt", "was": null}
+{"text": "hast du angst im dunkeln", "absicht": "gefahr", "was": "dunkelheit"}
+{"text": "sind spinnen böse", "absicht": "gefahr", "was": "spinne"}
+{"text": "wovor hast du angst", "absicht": "gefahr", "was": null}
+{"text": "ist lava heiß", "absicht": "gefahr", "was": "lava"}
+{"text": "pass auf sind da monster", "absicht": "gefahr", "was": "monster"}
+{"text": "hast du freunde", "absicht": "personen", "was": null}
+{"text": "wer ist dein bester freund", "absicht": "personen", "was": null}
+{"text": "kennst du meine schwester", "absicht": "personen", "was": null}
+{"text": "wer hat dir das brot gegeben", "absicht": "personen", "was": "brot"}
+{"text": "hat dich jemand geärgert", "absicht": "personen", "was": null}
+{"text": "weißt du wer ich bin", "absicht": "ueber_mich", "was": null}
+{"text": "kennst du mich noch", "absicht": "ueber_mich", "was": null}
+{"text": "weißt du wie alt ich bin", "absicht": "ueber_mich", "was": null}
+{"text": "hab ich dir schon meinen namen gesagt", "absicht": "ueber_mich", "was": "name"}
+{"text": "was ist ein creeper", "absicht": "was_ist", "was": "creeper"}
+{"text": "was ist denn ein amboss", "absicht": "was_ist", "was": "amboss"}
+{"text": "weißt du was ein einhorn ist", "absicht": "was_ist", "was": "einhorn"}
+{"text": "was heißt ofen", "absicht": "was_ist", "was": "ofen"}
+{"text": "magst du katzen", "absicht": "meinung", "was": "katze"}
+{"text": "was ist deine lieblingsfarbe", "absicht": "meinung", "was": "farbe"}
+{"text": "findest du kühe süß", "absicht": "meinung", "was": "kuh"}
+{"text": "was isst du am liebsten", "absicht": "meinung", "was": "essen"}
+{"text": "erzähl mal einen witz", "absicht": "anderes", "was": "witz"}
+{"text": "sing mir was vor", "absicht": "anderes", "was": "lied"}
+{"text": "kommt morgen der osterhase", "absicht": "anderes", "was": "osterhase"}
+{"text": "bro bist du ein bot", "absicht": "wer", "was": null}
+{"text": "wer hat dich eigentlich programmiert", "absicht": "wer", "was": null}
+{"text": "bist du chatgpt oder was", "absicht": "wer", "was": null}
+{"text": "wie funktionierst du so intern", "absicht": "wer", "was": null}
+{"text": "antwortet hier ne ki oder sitzt da einer", "absicht": "wer", "was": null}
+{"text": "alles fit bei dir", "absicht": "geht", "was": null}
+{"text": "wie viele herzen hast du noch", "absicht": "geht", "was": "herz"}
+{"text": "bist du low hp", "absicht": "geht", "was": null}
+{"text": "na wie läufts bei dir so", "absicht": "geht", "was": null}
+{"text": "biste grad am verhungern oder gehts", "absicht": "geht", "was": "hunger"}
+{"text": "was geht ab, was treibst du", "absicht": "jetzt", "was": null}
+{"text": "wo steckst du gerade digga", "absicht": "jetzt", "was": null}
+{"text": "sag mal deine koordinaten", "absicht": "jetzt", "was": "koordinate"}
+{"text": "was hast du grad im blick", "absicht": "jetzt", "was": null}
+{"text": "bist du afk", "absicht": "jetzt", "was": null}
+{"text": "stehst du immer noch beim fluss", "absicht": "jetzt", "was": "fluss"}
+{"text": "irgendwas spannendes in deiner nähe?", "absicht": "jetzt", "was": null}
+{"text": "bist du unter der erde oder oben", "absicht": "jetzt", "was": null}
+{"text": "was ist dein ziel für heute", "absicht": "vorhaben", "was": null}
+{"text": "gehst du bald minen", "absicht": "vorhaben", "was": null}
+{"text": "willst du irgendwann in den nether", "absicht": "vorhaben", "was": "nether"}
+{"text": "was steht als nächstes auf der liste", "absicht": "vorhaben", "was": null}
+{"text": "hast du vor den drachen zu legen", "absicht": "vorhaben", "was": "drache"}
+{"text": "craftest du dir jetzt ne eisenrüstung", "absicht": "vorhaben", "was": "eisenrüstung"}
+{"text": "was machste nachher so", "absicht": "vorhaben", "was": null}
+{"text": "willst du ne farm anlegen", "absicht": "vorhaben", "was": "farm"}
+{"text": "was hab ich verpasst", "absicht": "erlebt", "was": null}
+{"text": "wie oft bist du schon verreckt lol", "absicht": "erlebt", "was": null}
+{"text": "wer oder was hat dich gekillt", "absicht": "erlebt", "was": null}
+{"text": "hast du heute irgendwas gerissen", "absicht": "erlebt", "was": null}
+{"text": "ey erzähl mal die krasseste story", "absicht": "erlebt", "was": null}
+{"text": "hat der creeper dich echt weggesprengt", "absicht": "erlebt", "was": "creeper"}
+{"text": "hast dus geschafft ne spitzhacke zu bauen", "absicht": "erlebt", "was": "spitzhacke"}
+{"text": "wie war deine erste nacht", "absicht": "erlebt", "was": "nacht"}
+{"text": "kannst du redstone", "absicht": "kann", "was": "redstone"}
+{"text": "schaffst du nen skelett 1 gegen 1", "absicht": "kann", "was": "skelett"}
+{"text": "kannst du verzaubern", "absicht": "kann", "was": "verzauberung"}
+{"text": "worin bist du am besten", "absicht": "kann", "was": null}
+{"text": "kriegst du ein portal gebaut", "absicht": "kann", "was": "portal"}
+{"text": "kannst du tiere züchten", "absicht": "kann", "was": "tier"}
+{"text": "biste wenigstens gut im bauen", "absicht": "kann", "was": null}
+{"text": "kannst du mir folgen", "absicht": "kann", "was": null}
+{"text": "wobei failst du immer", "absicht": "kann_nicht", "was": null}
+{"text": "was checkst du einfach nicht", "absicht": "kann_nicht", "was": null}
+{"text": "bist du dir da überhaupt sicher", "absicht": "kann_nicht", "was": null}
+{"text": "kriegst dus nicht hin oder was", "absicht": "kann_nicht", "was": null}
+{"text": "was war dein dümmster fehler", "absicht": "kann_nicht", "was": null}
+{"text": "kommst du mit dem kämpfen nicht klar", "absicht": "kann_nicht", "was": "kämpfen"}
+{"text": "wo hängst du grad fest", "absicht": "kann_nicht", "was": null}
+{"text": "wieso zur hölle gräbst du senkrecht nach unten", "absicht": "warum", "was": null}
+{"text": "warum hast du das gemacht man", "absicht": "warum", "was": null}
+{"text": "wieso hat das mit dem eisen nicht geklappt", "absicht": "warum", "was": "eisen"}
+{"text": "warum gehst du nachts raus du genie", "absicht": "warum", "was": "nacht"}
+{"text": "hä wieso sammelst du so viel dreck", "absicht": "warum", "was": "dreck"}
+{"text": "weshalb bist du weggerannt vorm zombie", "absicht": "warum", "was": "zombie"}
+{"text": "warum antwortest du so komisch", "absicht": "warum", "was": null}
+{"text": "was is in deinem inventar", "absicht": "besitz", "was": null}
+{"text": "hast du eisen dabei", "absicht": "besitz", "was": "eisen"}
+{"text": "wieviel kohle hast du gebunkert", "absicht": "besitz", "was": "kohle"}
+{"text": "besitzt du schon nen bogen", "absicht": "besitz", "was": "bogen"}
+{"text": "haste pfeile", "absicht": "besitz", "was": "pfeil"}
+{"text": "drop mal deine stats, was hast du alles", "absicht": "besitz", "was": null}
+{"text": "hast du noch platz im rucksack", "absicht": "besitz", "was": "rucksack"}
+{"text": "wie craftet man nen schild", "absicht": "wie", "was": "schild"}
+{"text": "wie komm ich an obsidian", "absicht": "wie", "was": "obsidian"}
+{"text": "rezept für ne schere?", "absicht": "wie", "was": "schere"}
+{"text": "wie tötet man am besten nen enderman", "absicht": "wie", "was": "enderman"}
+{"text": "was muss man machen um leder zu kriegen", "absicht": "wie", "was": "leder"}
+{"text": "wie schmilzt man erz", "absicht": "wie", "was": "erz"}
+{"text": "wo findet man redstone", "absicht": "wie", "was": "redstone"}
+{"text": "sag mal wie man ne leiter baut", "absicht": "wie", "was": "leiter"}
+{"text": "was hast du neu gecheckt", "absicht": "gelernt", "was": null}
+{"text": "wirst du eigentlich schlauer mit der zeit", "absicht": "gelernt", "was": null}
+{"text": "was weißt du jetzt das du gestern nicht wusstest", "absicht": "gelernt", "was": null}
+{"text": "hast du aus deinem tod was gelernt", "absicht": "gelernt", "was": "tod"}
+{"text": "was ist das gefährlichste hier", "absicht": "gefahr", "was": null}
+{"text": "vor welchem mob hast du am meisten schiss", "absicht": "gefahr", "was": null}
+{"text": "worauf muss man nachts aufpassen", "absicht": "gefahr", "was": "nacht"}
+{"text": "sind wölfe eigentlich gefährlich", "absicht": "gefahr", "was": "wolf"}
+{"text": "kann man im wasser ertrinken hier", "absicht": "gefahr", "was": "wasser"}
+{"text": "mit wem chattest du sonst so", "absicht": "personen", "was": null}
+{"text": "kennst du den steve", "absicht": "personen", "was": "steve"}
+{"text": "wer war vorhin noch da", "absicht": "personen", "was": null}
+{"text": "hat dir einer was geschenkt", "absicht": "personen", "was": null}
+{"text": "was weißt du über den lukas", "absicht": "personen", "was": "lukas"}
+{"text": "was hab ich dir vorhin erzählt", "absicht": "ueber_mich", "was": null}
+{"text": "erinnerst du dich an mich bro", "absicht": "ueber_mich", "was": null}
+{"text": "was weißt du alles über mich", "absicht": "ueber_mich", "was": null}
+{"text": "hab ich dir schon mal geholfen", "absicht": "ueber_mich", "was": null}
+{"text": "was is eig netherite", "absicht": "was_ist", "was": "netherite"}
+{"text": "kennst du das wort sus", "absicht": "was_ist", "was": "sus"}
+{"text": "wtf ist ein ghast", "absicht": "was_ist", "was": "ghast"}
+{"text": "sagt dir beacon was", "absicht": "was_ist", "was": "beacon"}
+{"text": "was ist dein lieblingsblock", "absicht": "meinung", "was": "block"}
+{"text": "findest du minecraft besser als fortnite", "absicht": "meinung", "was": "fortnite"}
+{"text": "feierst du das mining", "absicht": "meinung", "was": null}
+{"text": "welches tier findest du am nervigsten", "absicht": "meinung", "was": "tier"}
+{"text": "wer hat gestern das fußballspiel gewonnen", "absicht": "anderes", "was": "fußball"}
+{"text": "mach mal meine mathe hausaufgaben", "absicht": "anderes", "was": "hausaufgabe"}
+{"text": "lol ok", "absicht": "anderes", "was": null}
+{"text": "Hallo, mit wem spreche ich denn hier?", "absicht": "wer", "was": null}
+{"text": "Sag mal, bist du ein Computerprogramm?", "absicht": "wer", "was": null}
+{"text": "Mein Sohn redet ständig mit dir, was bist du genau", "absicht": "wer", "was": null}
+{"text": "Wer steckt hinter diesem Programm", "absicht": "wer", "was": null}
+{"text": "Kannst du dich kurz vorstellen", "absicht": "wer", "was": null}
+{"text": "Wie geht es dir heute?", "absicht": "geht", "was": null}
+{"text": "Hast du auch ordentlich gegessen", "absicht": "geht", "was": "essen"}
+{"text": "Bist du verletzt?", "absicht": "geht", "was": null}
+{"text": "Alles in Ordnung bei dir, du wirkst so still", "absicht": "geht", "was": null}
+{"text": "Brauchst du was, gehts dir schlecht", "absicht": "geht", "was": null}
+{"text": "Womit bist du gerade beschäftigt?", "absicht": "jetzt", "was": null}
+{"text": "Beschreib mir bitte deine Umgebung", "absicht": "jetzt", "was": null}
+{"text": "Wo befindest du dich im Moment", "absicht": "jetzt", "was": null}
+{"text": "Was läuft denn da gerade bei dir", "absicht": "jetzt", "was": null}
+{"text": "Ist jemand bei dir in der Nähe", "absicht": "jetzt", "was": null}
+{"text": "regnet es bei dir in der Spielwelt", "absicht": "jetzt", "was": "regen"}
+{"text": "Sitzt du immer noch in der Hütte", "absicht": "jetzt", "was": "hütte"}
+{"text": "was kannst du von deinem platz aus sehen", "absicht": "jetzt", "was": null}
+{"text": "Was hast du dir für später vorgenommen?", "absicht": "vorhaben", "was": null}
+{"text": "Willst du nicht langsam mal schlafen gehen", "absicht": "vorhaben", "was": "schlafen"}
+{"text": "Hast du ein großes Ziel", "absicht": "vorhaben", "was": null}
+{"text": "Was kommt bei dir als Nächstes dran", "absicht": "vorhaben", "was": null}
+{"text": "Planst du, einen Garten anzulegen?", "absicht": "vorhaben", "was": "garten"}
+{"text": "Gehst du morgen wieder auf die Jagd", "absicht": "vorhaben", "was": "jagd"}
+{"text": "erzähl mir was du noch so vorhast", "absicht": "vorhaben", "was": null}
+{"text": "möchtest du irgendwann ans meer", "absicht": "vorhaben", "was": "meer"}
+{"text": "Wie war dein Tag so?", "absicht": "erlebt", "was": null}
+{"text": "Was hast du alles geschafft, während ich kochen war", "absicht": "erlebt", "was": null}
+{"text": "Ist dir heute was Schlimmes passiert", "absicht": "erlebt", "was": null}
+{"text": "Woran bist du denn gestorben?", "absicht": "erlebt", "was": null}
+{"text": "Berichte doch mal von deinem Ausflug", "absicht": "erlebt", "was": "ausflug"}
+{"text": "Hast du dein Haus fertig bekommen", "absicht": "erlebt", "was": "haus"}
+{"text": "Musstest du neu anfangen", "absicht": "erlebt", "was": null}
+{"text": "was hast du seit gestern gemacht", "absicht": "erlebt", "was": null}
+{"text": "Kannst du eigentlich Brot backen?", "absicht": "kann", "was": "brot"}
+{"text": "Bist du in der Lage, Weizen anzubauen", "absicht": "kann", "was": "weizen"}
+{"text": "Was beherrschst du denn schon", "absicht": "kann", "was": null}
+{"text": "Kannst du meinem Kind das Bauen beibringen", "absicht": "kann", "was": "bauen"}
+{"text": "Kannst du auch lesen und schreiben", "absicht": "kann", "was": null}
+{"text": "Schaffst du es, ein Boot zu bauen?", "absicht": "kann", "was": "boot"}
+{"text": "Verstehst du mich, wenn ich Dialekt schreibe", "absicht": "kann", "was": "dialekt"}
+{"text": "kannst du kochen", "absicht": "kann", "was": null}
+{"text": "Gibt es etwas, das dir Mühe macht?", "absicht": "kann_nicht", "was": null}
+{"text": "Was geht bei dir immer wieder schief", "absicht": "kann_nicht", "was": null}
+{"text": "Wo bist du noch unsicher", "absicht": "kann_nicht", "was": null}
+{"text": "Bekommst du das mit dem Ofen nicht hin?", "absicht": "kann_nicht", "was": "ofen"}
+{"text": "Womit hast du Probleme", "absicht": "kann_nicht", "was": null}
+{"text": "Machst du oft Fehler", "absicht": "kann_nicht", "was": null}
+{"text": "ist dir das zu kompliziert", "absicht": "kann_nicht", "was": null}
+{"text": "Warum hast du denn nichts gegessen?", "absicht": "warum", "was": "essen"}
+{"text": "Wieso läufst du immer im Kreis herum", "absicht": "warum", "was": null}
+{"text": "Weshalb hat das mit der Werkbank nicht funktioniert", "absicht": "warum", "was": "werkbank"}
+{"text": "Aus welchem Grund fällst du so viele Bäume", "absicht": "warum", "was": "baum"}
+{"text": "Warum bist du schon wieder ins Wasser gefallen", "absicht": "warum", "was": "wasser"}
+{"text": "wieso machst du das eigentlich so umständlich", "absicht": "warum", "was": null}
+{"text": "Und warum ausgerechnet Sandsteine", "absicht": "warum", "was": "sandstein"}
+{"text": "Was trägst du gerade bei dir?", "absicht": "besitz", "was": null}
+{"text": "Hast du genug Vorräte für die Nacht", "absicht": "besitz", "was": "vorrat"}
+{"text": "Wie viel Brot ist noch übrig", "absicht": "besitz", "was": "brot"}
+{"text": "Hast du eine Lampe oder so dabei", "absicht": "besitz", "was": "lampe"}
+{"text": "Besitzt du inzwischen eine Axt?", "absicht": "besitz", "was": "axt"}
+{"text": "Zähl mal auf, was du alles hast", "absicht": "besitz", "was": null}
+{"text": "sind dir die bretter ausgegangen", "absicht": "besitz", "was": "brett"}
+{"text": "Wie stellt man denn Glas her?", "absicht": "wie", "was": "glas"}
+{"text": "Was braucht es für einen Zaun", "absicht": "wie", "was": "zaun"}
+{"text": "Erklär mir bitte, wie man Zucker bekommt", "absicht": "wie", "was": "zucker"}
+{"text": "Wie macht man aus Weizen Brot", "absicht": "wie", "was": "brot"}
+{"text": "Wie zündet man ein Lagerfeuer an", "absicht": "wie", "was": "lagerfeuer"}
+{"text": "Womit baut man Eisen ab", "absicht": "wie", "was": "eisen"}
+{"text": "Mein Sohn will wissen wie man eine Truhe macht", "absicht": "wie", "was": "truhe"}
+{"text": "wie überlebt man die erste nacht", "absicht": "wie", "was": "nacht"}
+{"text": "Hast du heute etwas Neues gelernt?", "absicht": "gelernt", "was": null}
+{"text": "Was hast du inzwischen begriffen", "absicht": "gelernt", "was": null}
+{"text": "Merkst du dir, was man dir beibringt", "absicht": "gelernt", "was": null}
+{"text": "welche erkenntnisse hast du gesammelt", "absicht": "gelernt", "was": null}
+{"text": "Gibt es da etwas, wovor ich mein Kind warnen sollte", "absicht": "gefahr", "was": null}
+{"text": "Ist es gefährlich, was du da machst?", "absicht": "gefahr", "was": null}
+{"text": "Wovor nimmst du dich in Acht", "absicht": "gefahr", "was": null}
+{"text": "Fürchtest du dich vor Gewitter", "absicht": "gefahr", "was": "gewitter"}
+{"text": "Sind diese Skelette sehr schlimm", "absicht": "gefahr", "was": "skelett"}
+{"text": "Mit wem bist du befreundet?", "absicht": "personen", "was": null}
+{"text": "Kennst du meinen Sohn Jonas", "absicht": "personen", "was": "jonas"}
+{"text": "Wer hat dir denn das Holz gebracht", "absicht": "personen", "was": "holz"}
+{"text": "Gibt es Leute, die gemein zu dir waren", "absicht": "personen", "was": null}
+{"text": "erzähl mir von den leuten die du kennst", "absicht": "personen", "was": null}
+{"text": "Weißt du noch, wie ich heiße?", "absicht": "ueber_mich", "was": "name"}
+{"text": "Was hast du dir über mich gemerkt", "absicht": "ueber_mich", "was": null}
+{"text": "Haben wir uns schon einmal unterhalten", "absicht": "ueber_mich", "was": null}
+{"text": "Kannst du dich erinnern, was ich gern mag", "absicht": "ueber_mich", "was": null}
+{"text": "Was ist eigentlich eine Werkbank?", "absicht": "was_ist", "was": "werkbank"}
+{"text": "Sag mir, was Respawn bedeutet", "absicht": "was_ist", "was": "respawn"}
+{"text": "Kennst du den Begriff Biom", "absicht": "was_ist", "was": "biom"}
+{"text": "Was soll denn ein Enderman sein", "absicht": "was_ist", "was": "enderman"}
+{"text": "Was gefällt dir am besten an deiner Welt?", "absicht": "meinung", "was": "welt"}
+{"text": "Magst du Kinder", "absicht": "meinung", "was": "kind"}
+{"text": "Wie findest du Regenwetter", "absicht": "meinung", "was": "regen"}
+{"text": "Hast du eine Lieblingsbeschäftigung", "absicht": "meinung", "was": null}
+{"text": "Kannst du meinem Kind sagen, dass jetzt Schlafenszeit ist", "absicht": "anderes", "was": "schlafenszeit"}
+{"text": "Wie spät ist es eigentlich", "absicht": "anderes", "was": null}
+{"text": "Danke, dass du so lieb mit ihr redest", "absicht": "anderes", "was": null}
+{"text": "bist leicht du a mensch oder a maschin", "absicht": "wer", "was": null}
+{"text": "wos bist du eigentlich für ana", "absicht": "wer", "was": null}
+{"text": "wia haaßt du", "absicht": "wer", "was": null}
+{"text": "sog amoi, wer bist du", "absicht": "wer", "was": null}
+{"text": "lebst du wirklich oder tust nur so", "absicht": "wer", "was": null}
+{"text": "servus, wia gehts da", "absicht": "geht", "was": null}
+{"text": "hast an hunger", "absicht": "geht", "was": "hunger"}
+{"text": "bist eh net verletzt", "absicht": "geht", "was": null}
+{"text": "oida du schaust fertig aus, alles ok", "absicht": "geht", "was": null}
+{"text": "is da koid", "absicht": "geht", "was": "kälte"}
+{"text": "wos tuast grod", "absicht": "jetzt", "was": null}
+{"text": "wo bist denn jetzt umadum", "absicht": "jetzt", "was": null}
+{"text": "siagst du irgendwo a kuah", "absicht": "jetzt", "was": "kuh"}
+{"text": "bist no am hackln", "absicht": "jetzt", "was": null}
+{"text": "wos is um di herum", "absicht": "jetzt", "was": null}
+{"text": "stehst du schon wieder vorm berg", "absicht": "jetzt", "was": "berg"}
+{"text": "wos treibst, erzähl", "absicht": "jetzt", "was": null}
+{"text": "bist daham oder draußen", "absicht": "jetzt", "was": null}
+{"text": "wos host heit no vor", "absicht": "vorhaben", "was": null}
+{"text": "wüst du dir a hüttn baun", "absicht": "vorhaben", "was": "hütte"}
+{"text": "gehst jetzt eh schlofn", "absicht": "vorhaben", "was": "schlafen"}
+{"text": "wos kummt ois nächstes", "absicht": "vorhaben", "was": null}
+{"text": "host leicht an plan", "absicht": "vorhaben", "was": null}
+{"text": "gehst später erdäpfel anbauen", "absicht": "vorhaben", "was": "kartoffel"}
+{"text": "wo wüst denn hin", "absicht": "vorhaben", "was": null}
+{"text": "möchtest amoi an turm baun", "absicht": "vorhaben", "was": "turm"}
+{"text": "wos is da heit passiert", "absicht": "erlebt", "was": null}
+{"text": "bist scho wieder gstorben", "absicht": "erlebt", "was": null}
+{"text": "host wos gfundn in da höhle", "absicht": "erlebt", "was": "höhle"}
+{"text": "erzähl amoi von gestern", "absicht": "erlebt", "was": null}
+{"text": "host den baam umghaut", "absicht": "erlebt", "was": "baum"}
+{"text": "wer hat di dawischt", "absicht": "erlebt", "was": null}
+{"text": "wos host ois zsammbracht", "absicht": "erlebt", "was": null}
+{"text": "is dir scho amoi a spinne begegnet", "absicht": "erlebt", "was": "spinne"}
+{"text": "kannst du a semmel backen", "absicht": "kann", "was": "semmel"}
+{"text": "kannst ma a brettljausn richten", "absicht": "kann", "was": "jause"}
+{"text": "wos kannst leicht alles", "absicht": "kann", "was": null}
+{"text": "kannst du schiaßn mit pfeil und bogen", "absicht": "kann", "was": "bogen"}
+{"text": "kriagst du des hin mit dem ofen", "absicht": "kann", "was": "ofen"}
+{"text": "kannst schafe scheren", "absicht": "kann", "was": "schaf"}
+{"text": "kannst du jodeln", "absicht": "kann", "was": "jodeln"}
+{"text": "bist guat beim sammeln", "absicht": "kann", "was": null}
+{"text": "wos geht bei dir ned", "absicht": "kann_nicht", "was": null}
+{"text": "bei wos tuast da schwa", "absicht": "kann_nicht", "was": null}
+{"text": "klappt des ned gscheit", "absicht": "kann_nicht", "was": null}
+{"text": "host di verrennt", "absicht": "kann_nicht", "was": null}
+{"text": "gibts wos wo du di ned auskennst", "absicht": "kann_nicht", "was": null}
+{"text": "bist du z'deppat zum schwimmen oder wos", "absicht": "kann_nicht", "was": "schwimmen"}
+{"text": "wos hat heit ned funktioniert", "absicht": "kann_nicht", "was": null}
+{"text": "warum tuast du des", "absicht": "warum", "was": null}
+{"text": "wieso host ka hoiz mehr", "absicht": "warum", "was": "holz"}
+{"text": "zwegn wos bist davongrennt", "absicht": "warum", "was": null}
+{"text": "warum isst du nix, spinnst", "absicht": "warum", "was": "essen"}
+{"text": "wieso hupfst die ganze zeit", "absicht": "warum", "was": null}
+{"text": "wos soll des, warum gräbst du do", "absicht": "warum", "was": "graben"}
+{"text": "warum is dei haus abbrennt", "absicht": "warum", "was": "haus"}
+{"text": "wos host alles eingsteckt", "absicht": "besitz", "was": null}
+{"text": "host a hackn dabei", "absicht": "besitz", "was": "axt"}
+{"text": "wie vü eisen host scho", "absicht": "besitz", "was": "eisen"}
+{"text": "host no a brot", "absicht": "besitz", "was": "brot"}
+{"text": "hast du a fackel einstecken", "absicht": "besitz", "was": "fackel"}
+{"text": "is dei inventar voi", "absicht": "besitz", "was": "inventar"}
+{"text": "hättst an apfel übrig", "absicht": "besitz", "was": "apfel"}
+{"text": "wia macht ma a spitzhackn", "absicht": "wie", "was": "spitzhacke"}
+{"text": "wia kummt ma zu kohle", "absicht": "wie", "was": "kohle"}
+{"text": "wos braucht ma für a bett", "absicht": "wie", "was": "bett"}
+{"text": "sog ma wia ma fleisch brat", "absicht": "wie", "was": "fleisch"}
+{"text": "wia baut ma an zaun um die viecha", "absicht": "wie", "was": "zaun"}
+{"text": "wo kriagt ma an sand her", "absicht": "wie", "was": "sand"}
+{"text": "wia melkt ma a kuah", "absicht": "wie", "was": "kuh"}
+{"text": "wia mocht ma papier", "absicht": "wie", "was": "papier"}
+{"text": "host wos glernt heit", "absicht": "gelernt", "was": null}
+{"text": "bist jetzt gscheiter wia vorher", "absicht": "gelernt", "was": null}
+{"text": "wos waaßt jetzt neues", "absicht": "gelernt", "was": null}
+{"text": "erzähl wos da beigebracht worden is", "absicht": "gelernt", "was": null}
+{"text": "vor wos fürchtst di", "absicht": "gefahr", "was": null}
+{"text": "is des ned gfährlich do obn", "absicht": "gefahr", "was": null}
+{"text": "gibts do wölfe die beißen", "absicht": "gefahr", "was": "wolf"}
+{"text": "host schiss vorm creeper", "absicht": "gefahr", "was": "creeper"}
+{"text": "wo sollt ma besser ned hingehn", "absicht": "gefahr", "was": null}
+{"text": "wen kennst denn so", "absicht": "personen", "was": null}
+{"text": "kennst du den franzi", "absicht": "personen", "was": "franzi"}
+{"text": "wer is dei haberer", "absicht": "personen", "was": null}
+{"text": "hat da wer wos gstohln", "absicht": "personen", "was": null}
+{"text": "wos waaßt über die resi", "absicht": "personen", "was": "resi"}
+{"text": "kennst mi no", "absicht": "ueber_mich", "was": null}
+{"text": "wos waaßt über mi", "absicht": "ueber_mich", "was": null}
+{"text": "host dir gmerkt wo i herkumm", "absicht": "ueber_mich", "was": null}
+{"text": "waaßt no wos i da gsogt hob", "absicht": "ueber_mich", "was": null}
+{"text": "wos is a lohe", "absicht": "was_ist", "was": "lohe"}
+{"text": "waaßt du wos a paradeiser is", "absicht": "was_ist", "was": "paradeiser"}
+{"text": "wos bedeutet craften", "absicht": "was_ist", "was": "craften"}
+{"text": "wos is des, a komposter", "absicht": "was_ist", "was": "komposter"}
+{"text": "magst a schnitzel", "absicht": "meinung", "was": "schnitzel"}
+{"text": "wos taugt da am meisten", "absicht": "meinung", "was": null}
+{"text": "findst die gegend do schen", "absicht": "meinung", "was": "gegend"}
+{"text": "wos is dei liebstes viech", "absicht": "meinung", "was": "tier"}
+{"text": "wia is des wetter in wien", "absicht": "anderes", "was": "wetter"}
+{"text": "pfiat di, bis morgen", "absicht": "anderes", "was": null}
+{"text": "hau an schmäh raus", "absicht": "anderes", "was": null}
+{"text": "yo bist du npc oder spieler", "absicht": "wer", "was": null}
+{"text": "läuft bei dir ein neuronales netz oder nur if abfragen", "absicht": "wer", "was": null}
+{"text": "wie alt ist dein code eigentlich", "absicht": "wer", "was": null}
+{"text": "bist du so ein llm ding", "absicht": "wer", "was": null}
+{"text": "erklär mal wie du denkst", "absicht": "wer", "was": null}
+{"text": "hp check", "absicht": "geht", "was": null}
+{"text": "wie steht deine hungerleiste", "absicht": "geht", "was": "hunger"}
+{"text": "hast du schaden kassiert", "absicht": "geht", "was": "schaden"}
+{"text": "gehts noch oder bist du gleich tot", "absicht": "geht", "was": null}
+{"text": "nervlich alles stabil bei dir?", "absicht": "geht", "was": null}
+{"text": "statusbericht bitte", "absicht": "jetzt", "was": null}
+{"text": "bist du grad am farmen", "absicht": "jetzt", "was": null}
+{"text": "gegen wen kämpfst du da", "absicht": "jetzt", "was": null}
+{"text": "in welchem biom hängst du rum", "absicht": "jetzt", "was": "biom"}
+{"text": "hast du grad mobs um dich", "absicht": "jetzt", "was": "mob"}
+{"text": "was ist deine aktuelle aufgabe", "absicht": "jetzt", "was": null}
+{"text": "liegt neben dir irgendwo erz", "absicht": "jetzt", "was": "erz"}
+{"text": "was passiert grad auf deinem screen", "absicht": "jetzt", "was": null}
+{"text": "nächster schritt?", "absicht": "vorhaben", "was": null}
+{"text": "rushst du jetzt diamanten", "absicht": "vorhaben", "was": "diamant"}
+{"text": "willst du endlich mal ne base bauen", "absicht": "vorhaben", "was": "base"}
+{"text": "gehst du looten", "absicht": "vorhaben", "was": null}
+{"text": "wann machst du das netherportal", "absicht": "vorhaben", "was": "netherportal"}
+{"text": "was willst du heute noch grinden", "absicht": "vorhaben", "was": null}
+{"text": "speedrun oder chillen, was hast du vor", "absicht": "vorhaben", "was": null}
+{"text": "holst du dir als nächstes kohle", "absicht": "vorhaben", "was": "kohle"}
+{"text": "wie viele zombies hast du schon gelegt", "absicht": "erlebt", "was": "zombie"}
+{"text": "death count?", "absicht": "erlebt", "was": null}
+{"text": "hast du irgendwelche achievements geholt", "absicht": "erlebt", "was": null}
+{"text": "gg, was ist da grad abgegangen", "absicht": "erlebt", "was": null}
+{"text": "bist du in lava gelandet rip", "absicht": "erlebt", "was": "lava"}
+{"text": "schon irgendwas legendäres erlebt", "absicht": "erlebt", "was": null}
+{"text": "hat das mit dem ofen am ende geklappt", "absicht": "erlebt", "was": "ofen"}
+{"text": "was hast du in der session so gemacht", "absicht": "erlebt", "was": null}
+{"text": "kannst du pvp", "absicht": "kann", "was": null}
+{"text": "kannst du mlg water bucket", "absicht": "kann", "was": "wassereimer"}
+{"text": "beherrschst du strip mining", "absicht": "kann", "was": "mining"}
+{"text": "kannst du tnt bauen", "absicht": "kann", "was": "tnt"}
+{"text": "packst du den wither", "absicht": "kann", "was": "wither"}
+{"text": "kannst du sprinten", "absicht": "kann", "was": null}
+{"text": "kannst du nen eimer craften", "absicht": "kann", "was": "eimer"}
+{"text": "hast du irgendwelche skills", "absicht": "kann", "was": null}
+{"text": "wo suckst du am meisten", "absicht": "kann_nicht", "was": null}
+{"text": "was kriegst du partout nicht gebacken", "absicht": "kann_nicht", "was": null}
+{"text": "bugst du gerade rum", "absicht": "kann_nicht", "was": null}
+{"text": "bist du etwa lost", "absicht": "kann_nicht", "was": null}
+{"text": "triffst du überhaupt was mit dem bogen", "absicht": "kann_nicht", "was": "bogen"}
+{"text": "welche sachen verkackst du regelmäßig", "absicht": "kann_nicht", "was": null}
+{"text": "fehleranalyse bitte, was lief mies", "absicht": "kann_nicht", "was": null}
+{"text": "wieso nimmst du ein holzschwert gegen nen creeper", "absicht": "warum", "was": "holzschwert"}
+{"text": "warum farmst du nicht einfach", "absicht": "warum", "was": null}
+{"text": "erklär mir den move gerade eben", "absicht": "warum", "was": null}
+{"text": "wieso hast du die spitzhacke kaputt gemacht", "absicht": "warum", "was": "spitzhacke"}
+{"text": "why bist du gestorben", "absicht": "warum", "was": null}
+{"text": "weshalb baust du aus dreck, ernsthaft", "absicht": "warum", "was": "dreck"}
+{"text": "warum ignorierst du das eisen da", "absicht": "warum", "was": "eisen"}
+{"text": "loot zeigen", "absicht": "besitz", "was": null}
+{"text": "hast du diamanten am start", "absicht": "besitz", "was": "diamant"}
+{"text": "wie viele blöcke hast du noch", "absicht": "besitz", "was": "block"}
+{"text": "ender perlen vorhanden?", "absicht": "besitz", "was": "enderperle"}
+{"text": "hast du gold", "absicht": "besitz", "was": "gold"}
+{"text": "was für waffen trägst du", "absicht": "besitz", "was": "waffe"}
+{"text": "wie voll sind deine taschen mit cobble", "absicht": "besitz", "was": "bruchstein"}
+{"text": "wie macht man nen brautstand", "absicht": "wie", "was": "braustand"}
+{"text": "beste methode um an fäden zu kommen", "absicht": "wie", "was": "faden"}
+{"text": "wie baut man ne druckplatte", "absicht": "wie", "was": "druckplatte"}
+{"text": "was brauch ich für ne angel", "absicht": "wie", "was": "angel"}
+{"text": "tutorial für eisenschwert pls", "absicht": "wie", "was": "eisenschwert"}
+{"text": "wie komm ich ins end", "absicht": "wie", "was": "end"}
+{"text": "wie pflanzt man zuckerrohr", "absicht": "wie", "was": "zuckerrohr"}
+{"text": "wie zähmt man wölfe", "absicht": "wie", "was": "wolf"}
+{"text": "hast du was neues freigeschaltet im kopf", "absicht": "gelernt", "was": null}
+{"text": "lernst du aus deinen fails", "absicht": "gelernt", "was": null}
+{"text": "was war deine letzte erkenntnis", "absicht": "gelernt", "was": null}
+{"text": "seit dem letzten tod schlauer geworden?", "absicht": "gelernt", "was": null}
+{"text": "größte bedrohung aktuell?", "absicht": "gefahr", "was": null}
+{"text": "wie gefährlich ist der warden für dich", "absicht": "gefahr", "was": "warden"}
+{"text": "hast du respekt vor hexen", "absicht": "gefahr", "was": "hexe"}
+{"text": "welche gegend meidest du lieber", "absicht": "gefahr", "was": null}
+{"text": "kann dich fallschaden killen", "absicht": "gefahr", "was": "fallschaden"}
+{"text": "hast du nen teampartner", "absicht": "personen", "was": null}
+{"text": "kennst du noch andere spieler hier", "absicht": "personen", "was": null}
+{"text": "wer hat dich zuletzt gehauen", "absicht": "personen", "was": null}
+{"text": "ist der nico dein kumpel", "absicht": "personen", "was": "nico"}
+{"text": "weißt du meinen gamertag noch", "absicht": "ueber_mich", "was": "gamertag"}
+{"text": "was für ein spielertyp bin ich denn", "absicht": "ueber_mich", "was": null}
+{"text": "hab ich dich schon mal verprügelt", "absicht": "ueber_mich", "was": null}
+{"text": "sagt dir mein name was", "absicht": "ueber_mich", "was": null}
+{"text": "was ist ein spawner", "absicht": "was_ist", "was": "spawner"}
+{"text": "weißt du was lag ist", "absicht": "was_ist", "was": "lag"}
+{"text": "was sind shulker", "absicht": "was_ist", "was": "shulker"}
+{"text": "definiere griefing", "absicht": "was_ist", "was": "griefing"}
+{"text": "team schwert oder team axt", "absicht": "meinung", "was": null}
+{"text": "was ist dein liebstes biom", "absicht": "meinung", "was": "biom"}
+{"text": "nervt dich das grinden", "absicht": "meinung", "was": null}
+{"text": "wie findest du creeper so", "absicht": "meinung", "was": "creeper"}
+{"text": "was hältst du von der neuen grafikkarte", "absicht": "anderes", "was": "grafikkarte"}
+{"text": "gib mir mal nen like", "absicht": "anderes", "was": null}
+{"text": "xD du bist so random", "absicht": "anderes", "was": null}
+{"text": "Entschuldigung, bist du ein lebendiger Mensch?", "absicht": "wer", "was": null}
+{"text": "Mein Enkel hat mir das hier eingerichtet, wer bist du denn", "absicht": "wer", "was": null}
+{"text": "Wie nennt man dich, junger Mann", "absicht": "wer", "was": null}
+{"text": "Bist du so eine künstliche Intelligenz aus dem Fernsehen", "absicht": "wer", "was": null}
+{"text": "Denkst du selber oder liest du nur was vor", "absicht": "wer", "was": null}
+{"text": "Na, mein Lieber, wie ist das werte Befinden", "absicht": "geht", "was": null}
+{"text": "Hast du Schmerzen?", "absicht": "geht", "was": null}
+{"text": "Du hast doch hoffentlich keinen Hunger", "absicht": "geht", "was": "hunger"}
+{"text": "Fühlst du dich einsam", "absicht": "geht", "was": null}
+{"text": "Bist du wieder gesund nach dem Sturz", "absicht": "geht", "was": "sturz"}
+{"text": "Was treibst du denn Schönes", "absicht": "jetzt", "was": null}
+{"text": "Wo hast du dich denn jetzt hinbegeben", "absicht": "jetzt", "was": null}
+{"text": "Siehst du Blumen dort, wo du bist", "absicht": "jetzt", "was": "blume"}
+{"text": "Ist bei dir gerade Tag oder Nacht", "absicht": "jetzt", "was": "tag"}
+{"text": "Arbeitest du noch oder machst du Pause", "absicht": "jetzt", "was": null}
+{"text": "Schau dich mal um und sag mir was du siehst", "absicht": "jetzt", "was": null}
+{"text": "Was tust du in diesem Augenblick", "absicht": "jetzt", "was": null}
+{"text": "sind da tiere bei dir", "absicht": "jetzt", "was": "tier"}
+{"text": "Was nimmst du dir für die kommende Woche vor", "absicht": "vorhaben", "was": null}
+{"text": "Willst du den Acker heute noch bestellen", "absicht": "vorhaben", "was": "acker"}
+{"text": "Hast du Wünsche für die Zukunft", "absicht": "vorhaben", "was": null}
+{"text": "Und was machst du, wenn es dunkel wird", "absicht": "vorhaben", "was": "dunkelheit"}
+{"text": "Wirst du dir ein ordentliches Dach bauen", "absicht": "vorhaben", "was": "dach"}
+{"text": "Magst du mir deine Pläne verraten", "absicht": "vorhaben", "was": null}
+{"text": "Ziehst du bald weiter", "absicht": "vorhaben", "was": null}
+{"text": "Was soll aus deiner Hütte noch werden", "absicht": "vorhaben", "was": "hütte"}
+{"text": "Erzähl einer alten Frau, was du erlebt hast", "absicht": "erlebt", "was": null}
+{"text": "Ist seit unserem letzten Gespräch etwas vorgefallen", "absicht": "erlebt", "was": null}
+{"text": "Hast du heute fleißig gearbeitet", "absicht": "erlebt", "was": null}
+{"text": "Stimmt es, dass du gestorben bist?", "absicht": "erlebt", "was": null}
+{"text": "Hast du die Schafe wiedergefunden", "absicht": "erlebt", "was": "schaf"}
+{"text": "Was war denn das Schönste bisher", "absicht": "erlebt", "was": null}
+{"text": "Hat dich das Ungeheuer erwischt", "absicht": "erlebt", "was": "monster"}
+{"text": "Bist du gut durch die Nacht gekommen", "absicht": "erlebt", "was": "nacht"}
+{"text": "Verstehst du etwas vom Gärtnern?", "absicht": "kann", "was": "gärtnern"}
+{"text": "Kannst du Suppe kochen", "absicht": "kann", "was": "suppe"}
+{"text": "Kannst du mir auch zuhören", "absicht": "kann", "was": null}
+{"text": "Ob du wohl ein Fenster einbauen kannst", "absicht": "kann", "was": "fenster"}
+{"text": "Kannst du Kürbisse ziehen", "absicht": "kann", "was": "kürbis"}
+{"text": "Beherrschst du ein Handwerk", "absicht": "kann", "was": null}
+{"text": "Kannst du reiten, so wie ich früher", "absicht": "kann", "was": "reiten"}
+{"text": "Kannst du Karten spielen", "absicht": "kann", "was": "kartenspiel"}
+{"text": "Was will dir einfach nicht gelingen", "absicht": "kann_nicht", "was": null}
+{"text": "Tust du dich beim Bauen schwer", "absicht": "kann_nicht", "was": "bauen"}
+{"text": "Gibt es Dinge, die über deinen Verstand gehen", "absicht": "kann_nicht", "was": null}
+{"text": "Ist dir etwas missglückt", "absicht": "kann_nicht", "was": null}
+{"text": "Hast du dich vielleicht geirrt", "absicht": "kann_nicht", "was": null}
+{"text": "Womit kommst du gar nicht zurecht", "absicht": "kann_nicht", "was": null}
+{"text": "Findest du manchmal den Heimweg nicht", "absicht": "kann_nicht", "was": "heimweg"}
+{"text": "Warum um Himmels willen kletterst du da hinauf", "absicht": "warum", "was": null}
+{"text": "Weshalb hast du das Feld zertrampelt", "absicht": "warum", "was": "feld"}
+{"text": "Wie kommt es, dass du kein Licht gemacht hast", "absicht": "warum", "was": "licht"}
+{"text": "Wieso hast du deine Sachen verloren", "absicht": "warum", "was": "sache"}
+{"text": "Aus welchem Grund schlägst du die armen Schweine", "absicht": "warum", "was": "schwein"}
+{"text": "Warum bist du heute so langsam", "absicht": "warum", "was": null}
+{"text": "Woran lag es denn, dass es misslungen ist", "absicht": "warum", "was": null}
+{"text": "Hast du auch eine warme Decke", "absicht": "besitz", "was": "decke"}
+{"text": "Wie viele Eier hast du gesammelt", "absicht": "besitz", "was": "ei"}
+{"text": "Was liegt in deiner Vorratskiste", "absicht": "besitz", "was": "vorratskiste"}
+{"text": "Hast du ein Werkzeug zur Hand", "absicht": "besitz", "was": "werkzeug"}
+{"text": "Ist noch Fleisch da", "absicht": "besitz", "was": "fleisch"}
+{"text": "Trägst du eigentlich Schuhe", "absicht": "besitz", "was": "schuh"}
+{"text": "Hast du Samen eingesteckt", "absicht": "besitz", "was": "samen"}
+{"text": "Wie fertigt man eigentlich einen Eimer", "absicht": "wie", "was": "eimer"}
+{"text": "Sag mir doch, wie man Wolle färbt", "absicht": "wie", "was": "wolle"}
+{"text": "Was muss man tun, damit der Weizen wächst", "absicht": "wie", "was": "weizen"}
+{"text": "Wie baut man so eine Treppe", "absicht": "wie", "was": "treppe"}
+{"text": "Womit macht man Feuer", "absicht": "wie", "was": "feuer"}
+{"text": "Wie kommt man zu Lehm für Ziegel", "absicht": "wie", "was": "lehm"}
+{"text": "Wie pflanzt man einen neuen Baum", "absicht": "wie", "was": "baum"}
+{"text": "Wie bereitet man Pilzsuppe zu", "absicht": "wie", "was": "pilzsuppe"}
+{"text": "Was hast du Kluges dazugelernt", "absicht": "gelernt", "was": null}
+{"text": "Hat dir heute jemand etwas Neues gezeigt", "absicht": "gelernt", "was": null}
+{"text": "Weißt du inzwischen mehr über die Welt da drin", "absicht": "gelernt", "was": null}
+{"text": "Behältst du das Gelernte auch im Kopf", "absicht": "gelernt", "was": null}
+{"text": "Lauern dort böse Gestalten", "absicht": "gefahr", "was": null}
+{"text": "Wovor muss man sich bei dir hüten", "absicht": "gefahr", "was": null}
+{"text": "Ängstigt dich die Finsternis", "absicht": "gefahr", "was": null}
+{"text": "Ist der Fluss tief und gefährlich", "absicht": "gefahr", "was": "fluss"}
+{"text": "Gib acht, hast du keine Angst vor Schlangen", "absicht": "gefahr", "was": "schlange"}
+{"text": "Hast du jemanden, der auf dich aufpasst", "absicht": "personen", "was": null}
+{"text": "Kennst du meinen Enkel, den Maxi", "absicht": "personen", "was": "maxi"}
+{"text": "Wer hat dir so etwas Gutes geschenkt", "absicht": "personen", "was": null}
+{"text": "Hast du Nachbarn", "absicht": "personen", "was": null}
+{"text": "Von wem sprichst du am liebsten", "absicht": "personen", "was": null}
+{"text": "Weißt du noch, dass ich Gertrud bin", "absicht": "ueber_mich", "was": "gertrud"}
+{"text": "Was habe ich dir letztens anvertraut", "absicht": "ueber_mich", "was": null}
+{"text": "Hast du mich schon wieder vergessen", "absicht": "ueber_mich", "was": null}
+{"text": "Kennst du eigentlich meinen Geburtstag", "absicht": "ueber_mich", "was": "geburtstag"}
+{"text": "Was bitte ist ein Kriepa", "absicht": "was_ist", "was": "creeper"}
+{"text": "Was versteht man unter einer Lore", "absicht": "was_ist", "was": "lore"}
+{"text": "Kennst du eine Sense", "absicht": "was_ist", "was": "sense"}
+{"text": "Was meint mein Enkel mit Nether", "absicht": "was_ist", "was": "nether"}
+{"text": "Hast du eine Lieblingsblume", "absicht": "meinung", "was": "blume"}
+{"text": "Gefällt dir Volksmusik", "absicht": "meinung", "was": "volksmusik"}
+{"text": "Was hältst du vom Frühaufstehen", "absicht": "meinung", "was": "frühaufstehen"}
+{"text": "Schmeckt dir das Brot eigentlich", "absicht": "meinung", "was": "brot"}
+{"text": "Früher hatten wir sowas nicht, weißt du", "absicht": "anderes", "was": null}
+{"text": "Ich wünsche dir eine gute Nacht", "absicht": "anderes", "was": null}
+{"text": "Kennst du ein gutes Rezept für Apfelstrudel", "absicht": "anderes", "was": "apfelstrudel"}
+{"text": "hast du heute jemanden getroffen", "absicht": "personen", "was": null}

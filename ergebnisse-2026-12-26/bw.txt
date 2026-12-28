@@ -1,0 +1,11 @@
+7512405
+Schritte/s, 1 Kern: 82782
+Schritte/s, 1 Kern: 77970
+Schritte/s, 1 Kern: 83902
+Weltsatz 0: 'nichts aendert sich' trifft 99.86% aller Bloecke, 0% der Aenderungen; 1.18 Aenderungen/Schritt, in 54% der Schritte
+Weltsatz 1: 'nichts aendert sich' trifft 99.86% aller Bloecke, 0% der Aenderungen; 1.18 Aenderungen/Schritt, in 54% der Schritte
+Weltsatz 2: 'nichts aendert sich' trifft 99.86% aller Bloecke, 0% der Aenderungen; 1.17 Aenderungen/Schritt, in 54% der Schritte
+
+real	0m47.919s
+user	0m47.907s
+sys	0m0.004s

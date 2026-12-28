@@ -1,0 +1,4 @@
+karg, Saaten 51200-51263, 4 Tage. tode und gegessen je Tag, hungerzeit = Zeit mit Hunger unter 35 % in %, schwach = Handlungen mit Leben unter 35 % in %
+jetzt             meilen 6.06  tode 0.89  hungerzeit 7.46  schwach 10.36  gegessen 8.00
+hingehen+faehrte  meilen 5.80  tode 0.70  hungerzeit 5.44  schwach 8.71  gegessen 8.39
+hingehen+faehrte minus jetzt: meilen -0.27 [-0.73, +0.19] | tode -0.19 [-0.33, -0.05] | hungerzeit -2.02 [-4.11, +0.07] | schwach -1.65 [-3.94, +0.60] | gegessen +0.38 [-0.21, +0.99]

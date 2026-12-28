@@ -1,0 +1,6 @@
+standard          60 Leben | Meilensteine 11.25 | Tode  0.72 | Drache  0.62 | mit Oder 0, mit Und 0, 28 s
+standard~         60 Leben | Meilensteine 10.68 | Tode  1.66 | Drache  0.50 | mit Oder 0, mit Und 0, 30 s
+und               60 Leben | Meilensteine 11.42 | Tode  0.73 | Drache  0.73 | mit Oder 0, mit Und 24, 30 s
+und~              60 Leben | Meilensteine 10.82 | Tode  1.78 | Drache  0.55 | mit Oder 0, mit Und 40, 37 s
+und~ gegen standard~ (60): Meilensteine +0.13 [-0.28, +0.60] | Tode +0.12 [-0.13, +0.37] | Drache +0.05 [-0.08, +0.20]
+und gegen standard (60): Meilensteine +0.17 [-0.03, +0.38] | Tode +0.01 [-0.05, +0.06] | Drache +0.12 [+0.03, +0.22]

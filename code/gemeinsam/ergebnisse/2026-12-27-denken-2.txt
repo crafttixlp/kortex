@@ -1,0 +1,10 @@
+muster+begriffe              120 Leben | Meilensteine   10.92 | Tode/1000    0.45 | Drache    0.64 | Schritte 3556.25 | 22 s
+muster+begriffe~             120 Leben | Meilensteine   10.62 | Tode/1000    0.95 | Drache    0.47 | Schritte 4024.97 | 27 s
+standard                     120 Leben | Meilensteine   10.76 | Tode/1000    0.37 | Drache    0.51 | Schritte 4022.74 | 16 s
+standard~                    120 Leben | Meilensteine   10.14 | Tode/1000    1.07 | Drache    0.37 | Schritte 4343.08 | 17 s
+muster+begriffe gegen standard (120): Meilensteine +0.16 [-0.20, +0.48] | Tode/1000 +0.08 [+0.00, +0.15] | Drache +0.13 [+0.01, +0.25] | Schritte -466.49 [-755.24, -174.16]
+muster+begriffe~ gegen standard~ (120): Meilensteine +0.48 [+0.12, +0.84] | Tode/1000 -0.12 [-0.29, +0.06] | Drache +0.11 [-0.01, +0.22] | Schritte -318.11 [-574.33, -58.22]
+muster+begriffe gegen standard (240 Paare)
+   Meilensteine  10.45 -> 10.77  +0.32  95 % [+0.07, +0.57]  97,5 % [+0.03, +0.61]
+   Tode/1000     0.72 -> 0.70  -0.02  95 % [-0.12, +0.08]  97,5 % [-0.13, +0.10]
+   Drache        0.44 -> 0.56  +0.12  95 % [+0.04, +0.20]  97,5 % [+0.03, +0.21]

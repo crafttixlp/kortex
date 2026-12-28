@@ -1,0 +1,588 @@
+{"frage_davor": null, "text": "bin dachdecker und heut war's oben auf dem first so windig, jetzt bin ich einfach nur müde", "art": "aussage", "fakten": [["ist", "dachdecker"], ["fühlt", "müde"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "Wir haben seit 1998 dieselbe Schildkröte im Garten, die überlebt uns noch alle.", "art": "aussage", "fakten": [["hat", "schildkröte"]], "thema": "tier"}
+{"frage_davor": null, "text": "es geht nix über a gscheite suppn mit kaspressknödel, da leg i mi nieder", "art": "aussage", "fakten": [["mag", "kaspressknödel"]], "thema": "essen"}
+{"frage_davor": null, "text": "Rosenkohl kannst du mir vom Leib halten, echt jetzt", "art": "aussage", "fakten": [["mag_nicht", "rosenkohl"]], "thema": "essen"}
+{"frage_davor": "arbeit", "text": "Ich bin Hebamme, meistens nachts unterwegs und immer mit kaltem Kaffee", "art": "aussage", "fakten": [["ist", "hebamme"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "am wochenende geh ich geocaching mit zwei kumpels, letztens haben wir eine dose unter ner brücke gesucht, drei stunden!", "art": "aussage", "fakten": [["macht", "geocaching"]], "thema": "hobby"}
+{"frage_davor": null, "text": "ich hab seit gestern abend zahnschmerzen und der zahnarzt hat erst donnerstag was frei", "art": "klage", "fakten": [["fühlt", "zahnschmerzen"]], "thema": null}
+{"frage_davor": null, "text": "Prüfung bestanden!!! ich bin jetzt offiziell Lokführer", "art": "freude", "fakten": [["ist", "lokführer"]], "thema": "arbeit"}
+{"frage_davor": "hobby", "text": "Töpfern, aber die Tassen werden alle schief", "art": "aussage", "fakten": [["macht", "töpfern"]], "thema": "hobby"}
+{"frage_davor": null, "text": "Moin, ich wohn in Flensburg und könnte ohne das Meer nicht mehr leben glaub ich", "art": "aussage", "fakten": [["wohnt", "flensburg"], ["mag", "meer"]], "thema": "wohnort"}
+{"frage_davor": null, "text": "Ich heiße Rosalie, bin 67 und mein Enkel hat mir das hier eingerichtet.", "art": "aussage", "fakten": [["heisst", "rosalie"], ["alter", "67"], ["hat", "enkel"]], "thema": null}
+{"frage_davor": "serie", "text": "dark. hab ich 3mal geguckt und immer noch nich alles gerafft", "art": "aussage", "fakten": [["mag", "dark"]], "thema": "serie"}
+{"frage_davor": null, "text": "puh das is mir jetzt zu privat, lass mal", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": "essen", "text": "Bin seit vier Jahren Veganer, also am liebsten Falafel, die von dem Imbiss am Bahnhof", "art": "aussage", "fakten": [["ist", "veganer"], ["mag", "falafel"]], "thema": "essen"}
+{"frage_davor": null, "text": "dreimal die Woche sitz ich um sechs im Boot, Rudern macht süchtig sag ich dir", "art": "aussage", "fakten": [["macht", "rudern"]], "thema": "sport"}
+{"frage_davor": null, "text": "unser Kater ist gestern eingeschläfert worden, ich bin so traurig", "art": "klage", "fakten": [["fühlt", "traurig"]], "thema": "tier"}
+{"frage_davor": null, "text": "irgendwann will ich mal nach island, polarlichter und so, aber das kostet ja ein vermögen", "art": "aussage", "fakten": [["will", "island"]], "thema": "urlaub"}
+{"frage_davor": "morgen", "text": "vor mitternacht krieg ich eh nix gebacken, also eule würd ich sagen", "art": "aussage", "fakten": [["ist", "nachteule"]], "thema": "morgen"}
+{"frage_davor": null, "text": "grias di, na wia schauts aus bei dir", "art": "gruss", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "i spü tuba bei der blosmusi, seit i zehn bin", "art": "aussage", "fakten": [["macht", "tuba"]], "thema": "musik"}
+{"frage_davor": null, "text": "Ich spiele Klavier, am liebsten Chopin, obwohl die Nachbarn da vermutlich anderer Meinung sind.", "art": "aussage", "fakten": [["macht", "klavier"], ["mag", "chopin"]], "thema": "musik"}
+{"frage_davor": null, "text": "Meine Schwester ist Pilotin und schickt mir ständig Fotos aus Hotels.", "art": "aussage", "fakten": [["hat", "schwester"]], "thema": null}
+{"frage_davor": "ziel", "text": "ja ich will endlich mit dem rauchen aufhören, versuch nummer fünf lol", "art": "aussage", "fakten": [["will", "rauchen aufhören"]], "thema": "ziel"}
+{"frage_davor": null, "text": "Kubb ist ein Wurfspiel aus Schweden, da wirft man mit Stöcken Holzklötze um", "art": "aussage", "fakten": [["ist_ein", "kubb", "wurfspiel"]], "thema": "sport"}
+{"frage_davor": null, "text": "stardew valley is so entspannt, ich lieb das spiel einfach", "art": "aussage", "fakten": [["mag", "stardew valley"]], "thema": "spiel"}
+{"frage_davor": "spiel", "text": "Schafkopf! Aber bitte mit gscheiten Leit und um Geld", "art": "aussage", "fakten": [["mag", "schafkopf"]], "thema": "spiel"}
+{"frage_davor": null, "text": "ich hab übrigens keinen führerschein, bin 41 und komm trotzdem überall hin", "art": "aussage", "fakten": [["hat_nicht", "führerschein"]], "thema": null}
+{"frage_davor": null, "text": "merci dir, des war echt liab von dir", "art": "dank", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "Als Erzieherin hab ich den ganzen Tag Kinder um mich und daheim wartet dann noch mein eigener Sohn, der auch was will.", "art": "aussage", "fakten": [["ist", "erzieherin"], ["hat", "sohn"]], "thema": "arbeit"}
+{"frage_davor": "tier", "text": "zwei achatschnecken, die heißen turbo und blitz", "art": "aussage", "fakten": [["hat", "achatschnecke"]], "thema": "tier"}
+{"frage_davor": null, "text": "Lakritz. Salzig. Je schlimmer desto besser, alle hier finden das eklig", "art": "aussage", "fakten": [["mag", "lakritz"]], "thema": "essen"}
+{"frage_davor": null, "text": "Seit letztem Frühjahr imkere ich ein bisschen, hab drei Bienenvölker hinterm Schuppen stehen.", "art": "aussage", "fakten": [["macht", "imkern"], ["hat", "bienenvolk"]], "thema": "hobby"}
+{"frage_davor": "wohnort", "text": "na im wedding, wo sonst, dit is dit einzig wahre berlin", "art": "aussage", "fakten": [["wohnt", "wedding"]], "thema": "wohnort"}
+{"frage_davor": null, "text": "hab heut die kündigung bekommen, nach elf jahren. einfach so per brief", "art": "klage", "fakten": [], "thema": "arbeit"}
+{"frage_davor": null, "text": "bin total erkältet und lieg mit wärmflasche aufm sofa", "art": "aussage", "fakten": [["fühlt", "erkältet"]], "thema": null}
+{"frage_davor": "musik", "text": "Rammstein laut im Auto, und wehe einer macht Schlager an", "art": "aussage", "fakten": [["mag", "rammstein"], ["mag_nicht", "schlager"]], "thema": "musik"}
+{"frage_davor": null, "text": "früher hab ich handball gespielt aber mein knie macht das nicht mehr mit", "art": "aussage", "fakten": [], "thema": "sport"}
+{"frage_davor": null, "text": "Hotels sind nichts für mich, ich mag Camping, Gaskocher an und fertig", "art": "aussage", "fakten": [["mag", "camping"], ["mag_nicht", "hotel"]], "thema": "urlaub"}
+{"frage_davor": "arbeit", "text": "bin noch student, maschinenbau im 7. semester, frag nicht", "art": "aussage", "fakten": [["ist", "student"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "ich bin tante geworden!! die nichte wiegt 3200 gramm und hat ganz viele haare", "art": "freude", "fakten": [["hat", "nichte"]], "thema": null}
+{"frage_davor": "hobby", "text": "stricken und häkeln, momentan eine decke die nie fertig wird", "art": "aussage", "fakten": [["macht", "stricken"], ["macht", "häkeln"]], "thema": "hobby"}
+{"frage_davor": null, "text": "Ich würd ja so gern mal schweißen lernen, dann bau ich mir einen eigenen Grill", "art": "aussage", "fakten": [["will", "schweißen lernen"]], "thema": "hobby"}
+{"frage_davor": "sport", "text": "sport ist mord, ich hasse sport und zwar jeden", "art": "aussage", "fakten": [["mag_nicht", "sport"]], "thema": "sport"}
+{"frage_davor": null, "text": "um fünf klingelt bei mir nix, da bin ich eh schon wach und mit dem hund draussen, frühaufsteher halt", "art": "aussage", "fakten": [["ist", "frühaufsteher"], ["hat", "hund"]], "thema": "morgen"}
+{"frage_davor": null, "text": "sonntags wird bei uns Tatort geschaut, das ist Gesetz und ich liebe es", "art": "aussage", "fakten": [["mag", "tatort"]], "thema": "serie"}
+{"frage_davor": "ziel", "text": "sag ich nicht, bringt sonst unglück", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "Hab mir ein altes Motorrad in die Garage gestellt, läuft noch nicht, aber es ist wunderschön.", "art": "aussage", "fakten": [["hat", "motorrad"]], "thema": null}
+{"frage_davor": null, "text": "labskaus sieht aus wie schon mal gegessen aber ich mag dat", "art": "aussage", "fakten": [["mag", "labskaus"]], "thema": "essen"}
+{"frage_davor": "urlaub", "text": "japan zur kirschblüte wär der traum", "art": "aussage", "fakten": [["will", "japan"]], "thema": "urlaub"}
+{"frage_davor": null, "text": "so ich muss los, der bus kommt gleich. bis denne!", "art": "abschied", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "mein pferd steht in nem offenstall und ich reite fast jeden tag, auch bei regen", "art": "aussage", "fakten": [["hat", "pferd"], ["macht", "reiten"]], "thema": "tier"}
+{"frage_davor": null, "text": "ich hab Zwillinge, zweieinhalb, frag mich nicht wann ich das letzte mal durchgeschlafen hab", "art": "aussage", "fakten": [["hat", "zwilling"]], "thema": null}
+{"frage_davor": "essen", "text": "lasagne von meiner oma, da kommt keiner ran", "art": "aussage", "fakten": [["mag", "lasagne"], ["hat", "oma"]], "thema": "essen"}
+{"frage_davor": null, "text": "irgendwie fühl ich mich grad ziemlich einsam, alle sind weggezogen", "art": "klage", "fakten": [["fühlt", "einsam"]], "thema": null}
+{"frage_davor": "tier", "text": "kein haustier leider, mein vermieter erlaubt nix", "art": "aussage", "fakten": [["hat_nicht", "haustier"]], "thema": "tier"}
+{"frage_davor": null, "text": "Ich bin Linkshänder und Dosenöffner sind mein natürlicher Feind.", "art": "aussage", "fakten": [["ist", "linkshänder"]], "thema": null}
+{"frage_davor": null, "text": "techno, vor allem alles aus detroit. ich leg auch selber auf, aber nur in der wg küche", "art": "aussage", "fakten": [["mag", "techno"], ["macht", "auflegen"]], "thema": "musik"}
+{"frage_davor": "wohnort", "text": "in graz, aber ned in der stadt direkt, eher am rand draußn", "art": "aussage", "fakten": [["wohnt", "graz"]], "thema": "wohnort"}
+{"frage_davor": null, "text": "doppelkopf ist ein kartenspiel für vier, bei dem man anfangs nicht weiß wer mit wem spielt", "art": "aussage", "fakten": [["ist_ein", "doppelkopf", "kartenspiel"]], "thema": "spiel"}
+{"frage_davor": null, "text": "Heute zum ersten Mal zehn Kilometer am Stück gelaufen, ich laufe erst seit Januar!!", "art": "freude", "fakten": [["macht", "laufen"]], "thema": "sport"}
+{"frage_davor": null, "text": "Mein Sauerteig heißt Günther und ich backe jeden Samstag, ja ich bin so einer geworden, ich lieb Sauerteig", "art": "aussage", "fakten": [["macht", "backen"], ["mag", "sauerteig"]], "thema": "essen"}
+{"frage_davor": "arbeit", "text": "reden wir lieber nich über arbeit ok?", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "schieb grad die vierte nachtschicht hintereinander, bin total kaputt", "art": "aussage", "fakten": [["macht", "nachtschicht"], ["fühlt", "kaputt"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "ich will sooo gern einen hund aber mein freund sagt nein", "art": "aussage", "fakten": [["will", "hund"], ["hat", "freund"]], "thema": null}
+{"frage_davor": "serie", "text": "bridgerton, und nein ich schäm mich nicht", "art": "aussage", "fakten": [["mag", "bridgerton"]], "thema": "serie"}
+{"frage_davor": null, "text": "und du, was treibst du so den ganzen tag?", "art": "frage", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "Ich sammle Briefmarken aus Ländern, die es gar nicht mehr gibt. DDR, Jugoslawien, sowas.", "art": "aussage", "fakten": [["macht", "briefmarken sammeln"]], "thema": "hobby"}
+{"frage_davor": "morgen", "text": "Eindeutig Frühaufsteher, um halb sechs steh ich in der Küche und keiner nervt", "art": "aussage", "fakten": [["ist", "frühaufsteher"]], "thema": "morgen"}
+{"frage_davor": null, "text": "hi ich bin der cem aus mannheim", "art": "aussage", "fakten": [["heisst", "cem"], ["wohnt", "mannheim"]], "thema": null}
+{"frage_davor": "hobby", "text": "hatte mal viele, seit die kinder da sind keins mehr", "art": "aussage", "fakten": [["hat", "kind"]], "thema": "hobby"}
+{"frage_davor": null, "text": "Wer Koriander ins Essen tut gehört eingesperrt, schmeckt doch wie Seife, ich hasse das Zeug", "art": "aussage", "fakten": [["mag_nicht", "koriander"]], "thema": "essen"}
+{"frage_davor": null, "text": "jetzt ham se mir dit auto uffjebrochen, scheibe weg, radio weg, allet weg", "art": "klage", "fakten": [["hat", "auto"]], "thema": null}
+{"frage_davor": null, "text": "Krähen find ich super, die sind schlauer als manche Kollegen von mir", "art": "aussage", "fakten": [["mag", "krähe"]], "thema": "tier"}
+{"frage_davor": "urlaub", "text": "immer nordsee, seit zwanzig jahren dieselbe ferienwohnung und ich freu mich jedes mal", "art": "aussage", "fakten": [["mag", "nordsee"]], "thema": "urlaub"}
+{"frage_davor": null, "text": "nächstes jahr will ich den marathon in hamburg packen, trainingsplan hängt am kühlschrank", "art": "aussage", "fakten": [["will", "marathon"]], "thema": "ziel"}
+{"frage_davor": null, "text": "bin lehrer, hab 28 mathearbeiten vor mir liegen und bin jetzt schon genervt", "art": "aussage", "fakten": [["ist", "lehrer"], ["fühlt", "genervt"]], "thema": "arbeit"}
+{"frage_davor": "sport", "text": "zwei mal die woche schwimmen, wegen rücken", "art": "aussage", "fakten": [["macht", "schwimmen"]], "thema": "sport"}
+{"frage_davor": null, "text": "Meine Tochter zieht mit dem Schwiegersohn nach Kanada, das muss ich erst mal verdauen.", "art": "aussage", "fakten": [["hat", "tochter"], ["hat", "schwiegersohn"]], "thema": null}
+{"frage_davor": null, "text": "moin moin, bin wieder da", "art": "gruss", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "wenn adele läuft heul ich, aber genau deswegen mag ich sie ja", "art": "aussage", "fakten": [["mag", "adele"]], "thema": "musik"}
+{"frage_davor": "spiel", "text": "Tetris auf dem alten Gameboy, alles danach war Quatsch", "art": "aussage", "fakten": [["mag", "tetris"]], "thema": "spiel"}
+{"frage_davor": null, "text": "Ich flieg Drohne, also nur kleine, und hauptsächlich in Bäume rein.", "art": "aussage", "fakten": [["macht", "drohne fliegen"]], "thema": "hobby"}
+{"frage_davor": "essen", "text": "sushi! und jetz halt dich fest, pizza mag ich gar nicht", "art": "aussage", "fakten": [["mag", "sushi"], ["mag_nicht", "pizza"]], "thema": "essen"}
+{"frage_davor": null, "text": "wohn aufm dorf mit 300 leuten und 2000 kühen, aber die ruhe is toll", "art": "aussage", "fakten": [["wohnt", "dorf"], ["mag", "ruhe"]], "thema": "wohnort"}
+{"frage_davor": null, "text": "danke danke danke, du hast mir grad echt den abend gerettet", "art": "dank", "fakten": [], "thema": null}
+{"frage_davor": "ziel", "text": "Spanisch lernen, damit ich mit den Schwiegereltern reden kann", "art": "aussage", "fakten": [["will", "spanisch lernen"], ["hat", "schwiegereltern"]], "thema": "ziel"}
+{"frage_davor": null, "text": "die schwiegereltern kommen morgen und bei uns siehts aus wie sau", "art": "aussage", "fakten": [["hat", "schwiegereltern"]], "thema": null}
+{"frage_davor": "tier", "text": "eine bartagame, sie heißt chantal und guckt immer beleidigt", "art": "aussage", "fakten": [["hat", "bartagame"]], "thema": "tier"}
+{"frage_davor": null, "text": "WIR HABEN DIE WOHNUNG!!! nach 43 besichtigungen, ich fass es nicht", "art": "freude", "fakten": [["hat", "wohnung"]], "thema": null}
+{"frage_davor": null, "text": "darts wm läuft, ich bin da voll der fan und mag darts sogar mehr als fußball", "art": "aussage", "fakten": [["mag", "darts"]], "thema": "sport"}
+{"frage_davor": "arbeit", "text": "Bestatter. Und ja, der Job ist weniger gruselig als alle denken", "art": "aussage", "fakten": [["ist", "bestatter"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "will mich selbstständig machen mit nem kleinen fahrradladen, mal sehn ob die bank mitspielt", "art": "aussage", "fakten": [["will", "selbstständig machen"]], "thema": "arbeit"}
+{"frage_davor": "musik", "text": "ich sing im kirchenchor, alt, seit fast dreissig jahren", "art": "aussage", "fakten": [["macht", "singen"]], "thema": "musik"}
+{"frage_davor": null, "text": "Birke, Gräser, alles. Von März bis Juli hab ich Heuschnupfen und bestehe nur aus Taschentüchern", "art": "aussage", "fakten": [["hat", "heuschnupfen"]], "thema": null}
+{"frage_davor": null, "text": "halt die klappe du blechdepp", "art": "beleidigung", "fakten": [], "thema": null}
+{"frage_davor": "wohnort", "text": "warum willst denn des wissn? sag i ned", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "abends sitz ich auf der veranda und schnitze löffel, das beruhigt ungemein", "art": "aussage", "fakten": [["macht", "schnitzen"]], "thema": "hobby"}
+{"frage_davor": null, "text": "Bin Krankenpfleger auf der Intensiv, und trotz allem was man so hört mag ich meinen Beruf.", "art": "aussage", "fakten": [["ist", "krankenpfleger"], ["mag", "beruf"]], "thema": "arbeit"}
+{"frage_davor": "serie", "text": "ich kann mit serien nix anfangen, da schlaf ich immer ein", "art": "aussage", "fakten": [["mag_nicht", "serie"]], "thema": "serie"}
+{"frage_davor": null, "text": "unsere hühner legen grad wie verrückt, sieben eier heut, wer soll das alles essn", "art": "aussage", "fakten": [["hat", "huhn"]], "thema": "tier"}
+{"frage_davor": null, "text": "39,2 fieber und die kinder toben durch die bude", "art": "klage", "fakten": [["fühlt", "fieber"], ["hat", "kind"]], "thema": null}
+{"frage_davor": null, "text": "Bei mir wird auch im Januar gegrillt, ich steh dann in Skijacke da. Rippchen sind das Beste, was es gibt.", "art": "aussage", "fakten": [["macht", "grillen"], ["mag", "rippchen"]], "thema": "essen"}
+{"frage_davor": "hobby", "text": "sterne beobachten, ich hab ein teleskop auf dem balkon stehen, die nachbarn denken ich spanne", "art": "aussage", "fakten": [["macht", "sterne beobachten"], ["hat", "teleskop"]], "thema": "hobby"}
+{"frage_davor": null, "text": "Mein Name ist Ottokar, kein Scherz, meine Eltern hatten Humor.", "art": "aussage", "fakten": [["heisst", "ottokar"]], "thema": null}
+{"frage_davor": "morgen", "text": "weder noch, ich bin permanent müde haha", "art": "aussage", "fakten": [], "thema": "morgen"}
+{"frage_davor": null, "text": "Schottland war der Hammer, ich liebe das Land. als nächstes will ich nach irland", "art": "aussage", "fakten": [["mag", "schottland"], ["will", "irland"]], "thema": "urlaub"}
+{"frage_davor": null, "text": "ich bin vater von drei mädels und ehrlich gesagt ziemlich glücklich damit", "art": "aussage", "fakten": [["ist", "vater"], ["fühlt", "glücklich"]], "thema": null}
+{"frage_davor": null, "text": "Jazz hab ich erst mit vierzig entdeckt, jetzt läuft hier nichts anderes mehr, find ich herrlich.", "art": "aussage", "fakten": [["mag", "jazz"]], "thema": "musik"}
+{"frage_davor": null, "text": "schach im park jeden mittwoch mit den alten herren, die ziehen mich ab ohne ende. aber i mog des", "art": "aussage", "fakten": [["mag", "schach"], ["macht", "schach"]], "thema": "spiel"}
+{"frage_davor": "arbeit", "text": "zurzeit arbeitslos, war vorher in ner druckerei", "art": "aussage", "fakten": [["ist", "arbeitslos"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "Chef hat mir heute die Gehaltserhöhung zugesagt, einfach so, ohne dass ich betteln musste", "art": "freude", "fakten": [], "thema": "arbeit"}
+{"frage_davor": null, "text": "bei uns im waldviertel, wo i daham bin, gibts mohnzelten und die san a traum", "art": "aussage", "fakten": [["mag", "mohnzelten"], ["wohnt", "waldviertel"]], "thema": "essen"}
+{"frage_davor": null, "text": "Ich hab vier Brüder und keine einzige Schwester, bei uns wars immer laut", "art": "aussage", "fakten": [["hat", "bruder"], ["hat_nicht", "schwester"]], "thema": null}
+{"frage_davor": "urlaub", "text": "Hauptsache mit dem Zug, fliegen mag ich überhaupt nicht", "art": "aussage", "fakten": [["mag_nicht", "fliegen"]], "thema": "urlaub"}
+{"frage_davor": null, "text": "hab nen schrebergarten und gärtner da jede freie minute, dieses jahr zucchini bis zum abwinken", "art": "aussage", "fakten": [["macht", "gärtnern"], ["hat", "schrebergarten"]], "thema": "hobby"}
+{"frage_davor": null, "text": "kein kommentar :D", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": "spiel", "text": "minecraft, ich hab sogar nen eigenen server mit freunden", "art": "aussage", "fakten": [["mag", "minecraft"], ["hat", "server"]], "thema": "spiel"}
+{"frage_davor": null, "text": "bin azubi im zweiten lehrjahr, tischlerei, und muss immer fegen", "art": "aussage", "fakten": [["ist", "azubi"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "Mein Fahrrad ist geklaut worden, direkt vorm Supermarkt, am hellichten Tag.", "art": "klage", "fakten": [], "thema": null}
+{"frage_davor": "wohnort", "text": "Zürich, viel zu teuer aber schön", "art": "aussage", "fakten": [["wohnt", "zürich"]], "thema": "wohnort"}
+{"frage_davor": null, "text": "noch wohnen wir in leipzig aber eigentlich will ich aufs land, garten, ruhe, ein paar ziegen", "art": "aussage", "fakten": [["wohnt", "leipzig"], ["will", "land"]], "thema": "wohnort"}
+{"frage_davor": "sport", "text": "Yoga, wenn das zählt. Meine Kollegin sagt ja nein", "art": "aussage", "fakten": [["macht", "yoga"]], "thema": "sport"}
+{"frage_davor": null, "text": "ich hab ein tattoo von nem krokodil aufm schienbein, wette verloren", "art": "aussage", "fakten": [["hat", "tattoo"]], "thema": null}
+{"frage_davor": null, "text": "bin Diabetiker, deshalb hab ich immer Traubenzucker in jeder Jackentasche", "art": "aussage", "fakten": [["ist", "diabetiker"]], "thema": null}
+{"frage_davor": "musik", "text": "heavy metal!! iron maiden, priest, das volle programm", "art": "aussage", "fakten": [["mag", "heavy metal"]], "thema": "musik"}
+{"frage_davor": null, "text": "Star Trek lief bei uns immer beim Abendbrot, ich mag das bis heute, vor allem die alten Folgen mit Spock.", "art": "aussage", "fakten": [["mag", "star trek"]], "thema": "serie"}
+{"frage_davor": null, "text": "Guten Abend, lieber Kortex.", "art": "gruss", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "Angeln zählt für mich als Sport, ich bin jeden Sonntag am Kanal", "art": "aussage", "fakten": [["macht", "angeln"]], "thema": "sport"}
+{"frage_davor": null, "text": "spinnen gehen gar nicht!!! da zieh ich eher aus", "art": "aussage", "fakten": [["mag_nicht", "spinne"]], "thema": "tier"}
+{"frage_davor": "arbeit", "text": "softwareentwickler, sitz also den ganzen tag vorm rechner und abends wieder", "art": "aussage", "fakten": [["ist", "softwareentwickler"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "ohne kaffee bin ich kein mensch, ich trink den so gern, ich glaub in mir fließt schon espresso", "art": "aussage", "fakten": [["mag", "kaffee"]], "thema": "essen"}
+{"frage_davor": null, "text": "hast du eigentlich schon mal echten schnee gesehen?", "art": "frage", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "meine Oma liegt im Krankenhaus und ich bin total besorgt", "art": "aussage", "fakten": [["hat", "oma"], ["fühlt", "besorgt"]], "thema": null}
+{"frage_davor": "essen", "text": "Grünkohl mit Pinkel, aber erst nach dem ersten Frost, sonst schmeckt dat nich", "art": "aussage", "fakten": [["mag", "grünkohl"]], "thema": "essen"}
+{"frage_davor": null, "text": "der tierarzt sagt es ist nix schlimmes, mein hund wird wieder gesund! mir fällt so ein stein vom herzen", "art": "freude", "fakten": [["hat", "hund"]], "thema": null}
+{"frage_davor": "hobby", "text": "lesen lesen lesen, am liebsten krimis aus schweden wo alle depressiv sind", "art": "aussage", "fakten": [["macht", "lesen"], ["mag", "krimi"]], "thema": "hobby"}
+{"frage_davor": null, "text": "padel is so ein ballsport, bissl wie tennis und squash zusammen", "art": "aussage", "fakten": [["ist_ein", "padel", "ballsport"]], "thema": "sport"}
+{"frage_davor": null, "text": "bin 19 und furchtbar ungeduldig, sagt jedenfalls meine mama und sie hat recht", "art": "aussage", "fakten": [["alter", "19"], ["ist", "ungeduldig"], ["hat", "mama"]], "thema": null}
+{"frage_davor": "tier", "text": "rennmäuse, vier stück. nachts drehen die völlig durch", "art": "aussage", "fakten": [["hat", "rennmaus"]], "thema": "tier"}
+{"frage_davor": null, "text": "Ich spiele Cello und mein Bruder Geige, Weihnachten ist bei uns also anstrengend.", "art": "aussage", "fakten": [["macht", "cello"], ["hat", "bruder"]], "thema": "musik"}
+{"frage_davor": null, "text": "pfiat di, i hau mi jetzt in die hapfn", "art": "abschied", "fakten": [], "thema": null}
+{"frage_davor": "serie", "text": "The Bear, danach hab ich immer Hunger und Puls", "art": "aussage", "fakten": [["mag", "the bear"]], "thema": "serie"}
+{"frage_davor": null, "text": "wir haben uns ein wohnmobil gekauft und im sommer wollen wir damit nach norwegen hoch", "art": "aussage", "fakten": [["will", "norwegen"], ["hat", "wohnmobil"]], "thema": "urlaub"}
+{"frage_davor": "morgen", "text": "nachteule, um 3 schreib ich meine besten texte", "art": "aussage", "fakten": [["ist", "nachteule"]], "thema": "morgen"}
+{"frage_davor": null, "text": "Pilze kann ich nicht ausstehen und gegen Nüsse bin ich auch noch allergisch, mit mir essen gehen macht Spaß", "art": "aussage", "fakten": [["mag_nicht", "pilz"], ["ist", "allergisch"]], "thema": "essen"}
+{"frage_davor": null, "text": "Kreuz tut weh, komm kaum ausm Bett, diese Rückenschmerzen machen mich fertig", "art": "klage", "fakten": [["fühlt", "rückenschmerzen"]], "thema": null}
+{"frage_davor": "spiel", "text": "egal was, nur nicht monopoly, das kann ich nicht leiden, das endet immer im streit", "art": "aussage", "fakten": [["mag_nicht", "monopoly"]], "thema": "spiel"}
+{"frage_davor": null, "text": "Bin Bäcker, um zwei Uhr nachts geht der Wecker. Also Frühaufsteher von Beruf quasi.", "art": "aussage", "fakten": [["ist", "bäcker"], ["ist", "frühaufsteher"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "einen fernseher hab ich nicht, wozu auch", "art": "aussage", "fakten": [["hat_nicht", "fernseher"]], "thema": null}
+{"frage_davor": "urlaub", "text": "ich spar auf peru, machu picchu und so. zwei jahre noch", "art": "aussage", "fakten": [["will", "peru"]], "thema": "urlaub"}
+{"frage_davor": null, "text": "so ein nutzloser schrotthaufen, du kannst ja gar nix", "art": "beleidigung", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "im winter san ma jeden samstag am teich eisstockschießen, da gibts dann a an glühwein", "art": "aussage", "fakten": [["macht", "eisstockschießen"]], "thema": "sport"}
+{"frage_davor": "arbeit", "text": "geh noch zur schule, bin schülerin in der 9. klasse, aber später will ich tierärztin werden", "art": "aussage", "fakten": [["ist", "schülerin"], ["will", "tierärztin"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "Ich bin eigentlich eher schüchtern, beim Schreiben merkt man das nur nicht so.", "art": "aussage", "fakten": [["ist", "schüchtern"]], "thema": null}
+{"frage_davor": null, "text": "mhm. themawechsel bitte", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "koch jeden abend frisch, auch nur für mich alleine, das lass ich mir nicht nehmen", "art": "aussage", "fakten": [["macht", "kochen"]], "thema": "essen"}
+{"frage_davor": "musik", "text": "helene fischer, und jeder der lacht fliegt raus", "art": "aussage", "fakten": [["mag", "helene fischer"]], "thema": "musik"}
+{"frage_davor": null, "text": "Mein Enkel hat heute das erste Mal Opa gesagt, mir sind fast die Tränen gekommen!", "art": "freude", "fakten": [["hat", "enkel"]], "thema": null}
+{"frage_davor": null, "text": "Puzzeln tu ich viel, grad liegen 3000 teile auf dem esstisch, wir essen seit wochen im wohnzimmer", "art": "aussage", "fakten": [["macht", "puzzeln"]], "thema": "hobby"}
+{"frage_davor": "wohnort", "text": "Hamburg, und den Regen mag ich ehrlich gesagt immer noch nicht, nach 12 Jahren", "art": "aussage", "fakten": [["wohnt", "hamburg"], ["mag_nicht", "regen"]], "thema": "wohnort"}
+{"frage_davor": null, "text": "Eines Tages schreib ich ein Buch, das will ich schon seit der schulzeit. Titel hab ich schon, mehr aber nich", "art": "aussage", "fakten": [["will", "buch schreiben"]], "thema": "ziel"}
+{"frage_davor": null, "text": "der papagei hat von mir das fluchen gelernt und jetzt kann ich keinen besuch mehr einladen", "art": "aussage", "fakten": [["hat", "papagei"]], "thema": "tier"}
+{"frage_davor": "sport", "text": "kreisliga fußball, linker verteidiger, mehr bier als tore", "art": "aussage", "fakten": [["macht", "fußball"]], "thema": "sport"}
+{"frage_davor": null, "text": "hab morgen vorstellungsgespräch und bin mega aufgeregt", "art": "aussage", "fakten": [["fühlt", "aufgeregt"]], "thema": null}
+{"frage_davor": null, "text": "Vielen Dank für die nette Unterhaltung.", "art": "dank", "fakten": [], "thema": null}
+{"frage_davor": "essen", "text": "schokolade in jeder form, tafel, kuchen, vom boden, egal", "art": "aussage", "fakten": [["mag", "schokolade"]], "thema": "essen"}
+{"frage_davor": null, "text": "mein chef ist ein vollpfosten, ich kann den echt nich leiden", "art": "aussage", "fakten": [["mag_nicht", "chef"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "ich mach larp, also so rollenspiel in echt im wald, meistens bin ich ein ork", "art": "aussage", "fakten": [["macht", "larp"]], "thema": "hobby"}
+{"frage_davor": "tier", "text": "nur ein aquarium mit guppys, streicheln kann man die schlecht", "art": "aussage", "fakten": [["hat", "aquarium"]], "thema": "tier"}
+{"frage_davor": null, "text": "scheiß tag. erst regen, dann bahn verpasst, dann handy im klo", "art": "klage", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "Schlagzeug will ich haben seit ich zwölf bin, aber in einer Mietwohnung, vergiss es", "art": "aussage", "fakten": [["will", "schlagzeug"]], "thema": "musik"}
+{"frage_davor": "hobby", "text": "poker, einmal im monat mit den jungs, um centbeträge", "art": "aussage", "fakten": [["macht", "poker"]], "thema": "hobby"}
+{"frage_davor": null, "text": "ich will meine freundin heiraten, sie weiß es nur noch nicht, also psst", "art": "aussage", "fakten": [["hat", "freundin"], ["will", "heiraten"]], "thema": null}
+{"frage_davor": "ziel", "text": "nee eigentlich nicht, ich lass alles auf mich zukommen", "art": "aussage", "fakten": [], "thema": "ziel"}
+{"frage_davor": null, "text": "Zelda ist für mich Kindheit pur, ich mag eigentlich jeden Teil davon.", "art": "aussage", "fakten": [["mag", "zelda"]], "thema": "spiel"}
+{"frage_davor": null, "text": "auf gar keinen fall", "art": "nein", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "döner geht immer, auch zum frühstück, da kenn ich nix", "art": "aussage", "fakten": [["mag", "döner"]], "thema": "essen"}
+{"frage_davor": "morgen", "text": "I steh um fünfe auf, freiwillig. Die Frau sagt i spinn.", "art": "aussage", "fakten": [["ist", "frühaufsteher"], ["hat", "frau"]], "thema": "morgen"}
+{"frage_davor": null, "text": "Ich leb auf nem Hausboot, im Winter arschkalt, im Sommer das Paradies", "art": "aussage", "fakten": [["wohnt", "hausboot"]], "thema": "wohnort"}
+{"frage_davor": null, "text": "lottogewinn!!! ok nur 38 euro aber ich nehms", "art": "freude", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "Skifoan is des Leiwandste, zwoa Brettl und a gfiahriger Schnee, i mog nix liaber", "art": "aussage", "fakten": [["mag", "skifahren"]], "thema": "sport"}
+{"frage_davor": null, "text": "Meine Mutter ist 91 und jätet immer noch mit mir im Garten, den ich eigentlich allein machen wollte.", "art": "aussage", "fakten": [["hat", "mutter"], ["hat", "garten"]], "thema": null}
+{"frage_davor": "arbeit", "text": "fahr bus in kassel, also busfahrer. die leute grüßen nie zurück", "art": "aussage", "fakten": [["ist", "busfahrer"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "male aquarell, landschaften meistens, aber das wasser macht was es will", "art": "aussage", "fakten": [["macht", "aquarell malen"]], "thema": "hobby"}
+{"frage_davor": null, "text": "mir ist so langweilig, bin gelangweilt hoch zehn und es regnet auch noch", "art": "aussage", "fakten": [["fühlt", "gelangweilt"]], "thema": null}
+{"frage_davor": null, "text": "Schornsteinfeger bin ich, und jeder will an meine Knöpfe fassen, wegen Glück und so", "art": "aussage", "fakten": [["ist", "schornsteinfeger"]], "thema": "arbeit"}
+{"frage_davor": "urlaub", "text": "balkonien, am schönsten isses daheim und das bier ist kalt", "art": "aussage", "fakten": [["mag", "balkonien"]], "thema": "urlaub"}
+{"frage_davor": null, "text": "ich fahr einrad, sogar zur arbeit, und nein ich bin nicht beim zirkus", "art": "aussage", "fakten": [["macht", "einrad fahren"]], "thema": "sport"}
+{"frage_davor": null, "text": "Seit Wochen nur Überstunden, ich bin so erschöpft, dass ich gestern an der roten Ampel fast eingeschlafen bin.", "art": "klage", "fakten": [["fühlt", "erschöpft"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "die meerschweinchen gehören eigentlich meiner tochter, aber wer macht sauber? ich", "art": "aussage", "fakten": [["hat", "meerschweinchen"], ["hat", "tochter"]], "thema": "tier"}
+{"frage_davor": "essen", "text": "Käsespätzle mit richtig viel Röstzwiebeln, da sag ich nie nein", "art": "aussage", "fakten": [["mag", "käsespätzle"]], "thema": "essen"}
+{"frage_davor": null, "text": "das geht dich ehrlich gesagt nichts an", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "Fiete mein Name, Kapitän auf ner kleinen Fähre, zehn Minuten hin zehn Minuten zurück, den ganzen Tag", "art": "aussage", "fakten": [["heisst", "fiete"], ["ist", "kapitän"]], "thema": null}
+{"frage_davor": null, "text": "hab in der reha mit ukulele angefangen und spiel jetzt jeden tag", "art": "aussage", "fakten": [["macht", "ukulele"]], "thema": "musik"}
+{"frage_davor": "hobby", "text": "zaubern! kartentricks hauptsächlich, meine frau kanns nicht mehr sehen", "art": "aussage", "fakten": [["macht", "zaubern"], ["hat", "frau"]], "thema": "hobby"}
+{"frage_davor": null, "text": "a brezn und a weißwurscht vor zwölfe, mehr brauch i ned zum glücklich sei", "art": "aussage", "fakten": [["mag", "brezel"], ["mag", "weißwurst"]], "thema": "essen"}
+{"frage_davor": null, "text": "sprich mich vor neun bloß nicht an, ich bin so ein morgenmuffel", "art": "aussage", "fakten": [["ist", "morgenmuffel"]], "thema": "morgen"}
+{"frage_davor": null, "text": "AUFSTIEG!!! nach 14 jahren sind wir wieder drin, die ganze stadt dreht durch", "art": "freude", "fakten": [], "thema": "sport"}
+{"frage_davor": "tier", "text": "noch keins, aber ich will mal nen papagei haben", "art": "aussage", "fakten": [["will", "papagei"]], "thema": "tier"}
+{"frage_davor": null, "text": "münzen sammel ich, vor allem römische, die sind gar nich so teuer wie man denkt", "art": "aussage", "fakten": [["macht", "münzen sammeln"]], "thema": "hobby"}
+{"frage_davor": null, "text": "huhu kortex, da bin ich", "art": "gruss", "fakten": [], "thema": null}
+{"frage_davor": "wohnort", "text": "Wohne in Bremen, Viertel, dritter Stock ohne Aufzug", "art": "aussage", "fakten": [["wohnt", "bremen"]], "thema": "wohnort"}
+{"frage_davor": null, "text": "hab wieder migräne, rolläden unten, handy ganz dunkel", "art": "aussage", "fakten": [["fühlt", "migräne"]], "thema": null}
+{"frage_davor": null, "text": "breaking bad ist mit abstand das beste. dokus dagegen, nee, find ich öde, mag ich nich", "art": "aussage", "fakten": [["mag", "breaking bad"], ["mag_nicht", "doku"]], "thema": "serie"}
+{"frage_davor": null, "text": "Ich bin Übersetzerin für Finnisch, weil ich Sprachen liebe, die sonst keiner lernt.", "art": "aussage", "fakten": [["ist", "übersetzerin"], ["mag", "sprache"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "Biathlon ist ein Wintersport, Langlauf mit Schießen, falls du das nicht kennst", "art": "aussage", "fakten": [["ist_ein", "biathlon", "wintersport"]], "thema": "sport"}
+{"frage_davor": null, "text": "Tschüss, bis morgen vielleicht!", "art": "abschied", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "marmelade koch ich jeden sommer ein, dieses mal 40 gläser erdbeer rhabarber", "art": "aussage", "fakten": [["macht", "marmelade kochen"]], "thema": "essen"}
+{"frage_davor": null, "text": "Ich bin Vegetarier, mein Mann isst für zwei Fleisch, passt also im Schnitt.", "art": "aussage", "fakten": [["ist", "vegetarier"], ["hat", "mann"]], "thema": null}
+{"frage_davor": "spiel", "text": "weiß nich, keine lust jetzt drüber zu reden", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "meine Freundin hat Schluss gemacht, per WhatsApp, nach sechs Jahren", "art": "klage", "fakten": [], "thema": null}
+{"frage_davor": "musik", "text": "klassik halt, bach und mozart, da kann ich denken", "art": "aussage", "fakten": [["mag", "mozart"], ["mag", "bach"]], "thema": "musik"}
+{"frage_davor": null, "text": "wohn jetzt in wien, bin student und zahl für 14 quadratmeter ein vermögen", "art": "aussage", "fakten": [["wohnt", "wien"], ["ist", "student"]], "thema": "wohnort"}
+{"frage_davor": null, "text": "fledermäuse sind total unterschätzt, ich find die sowas von süß", "art": "aussage", "fakten": [["mag", "fledermaus"]], "thema": "tier"}
+{"frage_davor": "sport", "text": "bouldern in der halle, und mitm radl fahr ich eh überall hin", "art": "aussage", "fakten": [["macht", "bouldern"], ["macht", "radfahren"]], "thema": "sport"}
+{"frage_davor": null, "text": "gleich kommt mein erstes date seit der scheidung, ich bin so nervös", "art": "aussage", "fakten": [["fühlt", "nervös"]], "thema": null}
+{"frage_davor": null, "text": "weißt du noch was ich dir gestern erzählt hab?", "art": "frage", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "Am Strand rumliegen mag ich nicht, da werd ich verrückt. Ich brauch Berge, die liebe ich.", "art": "aussage", "fakten": [["mag_nicht", "strand"], ["mag", "berg"]], "thema": "urlaub"}
+{"frage_davor": "hobby", "text": "ich näh meine klamotten selber, nich alle, aber die hosen", "art": "aussage", "fakten": [["macht", "nähen"]], "thema": "hobby"}
+{"frage_davor": null, "text": "kinder hab ich keine und nein das wird auch nix mehr", "art": "aussage", "fakten": [["hat_nicht", "kind"]], "thema": null}
+{"frage_davor": null, "text": "dankeschön!! das hilft mir weiter", "art": "dank", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "Bin Landwirt, hab 80 Kühe im Stall, Urlaub kenn ich nur ausm Fernsehen", "art": "aussage", "fakten": [["ist", "landwirt"], ["hat", "kuh"]], "thema": "arbeit"}
+{"frage_davor": "essen", "text": "kommt drauf an, im sommer was anderes als im winter", "art": "aussage", "fakten": [], "thema": "essen"}
+{"frage_davor": null, "text": "ja lacht ruhig, ich steh auf schlager, da kann man wenigstens mitsingen", "art": "aussage", "fakten": [["mag", "schlager"]], "thema": "musik"}
+{"frage_davor": null, "text": "führerschein geschafft beim dritten anlauf yeeees", "art": "freude", "fakten": [["hat", "führerschein"]], "thema": "ziel"}
+{"frage_davor": "serie", "text": "pff muss ich dir das jetzt sagen? nö oder", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "im herbst geh ich pilze sammeln, die besten stellen verrat ich aber keinem", "art": "aussage", "fakten": [["macht", "pilze sammeln"]], "thema": "hobby"}
+{"frage_davor": null, "text": "also ich bin mareike, 34, und hab einen sohn der grad in der trotzphase steckt", "art": "aussage", "fakten": [["heisst", "mareike"], ["alter", "34"], ["hat", "sohn"]], "thema": null}
+{"frage_davor": null, "text": "man bist du blöd ey, zisch ab du scheiß bot", "art": "beleidigung", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "gitarre lernen will ich schon ewig, die von meinem vater hängt seit jahren an der wand", "art": "aussage", "fakten": [["will", "gitarre lernen"], ["hat", "vater"]], "thema": "ziel"}
+{"frage_davor": "tier", "text": "zwei Kaninchen, Hugo und Frau Schmidt", "art": "aussage", "fakten": [["hat", "kaninchen"]], "thema": "tier"}
+{"frage_davor": null, "text": "hunger hab ich grad keinen, aber erdbeeren mag ich so gern, die gehn immer noch rein", "art": "aussage", "fakten": [["mag", "erdbeere"]], "thema": "essen"}
+{"frage_davor": null, "text": "waschmaschine ausgelaufen, der ganze keller steht unter wasser, ich könnt heulen", "art": "klage", "fakten": [["hat", "waschmaschine"], ["hat", "keller"]], "thema": null}
+{"frage_davor": "urlaub", "text": "Portugal, da will ich im Mai hin und endlich mal surfen", "art": "aussage", "fakten": [["will", "portugal"], ["will", "surfen"]], "thema": "urlaub"}
+{"frage_davor": null, "text": "ohne meine brille bin ich blind wie n maulwurf, und die such ich grade", "art": "aussage", "fakten": [["hat", "brille"]], "thema": null}
+{"frage_davor": null, "text": "hab früher als kellnerin gearbeitet, nie wieder sag ich dir", "art": "aussage", "fakten": [], "thema": "arbeit"}
+{"frage_davor": "wohnort", "text": "a kloans dorf in oberbayern, kennst eh ned", "art": "aussage", "fakten": [["wohnt", "oberbayern"]], "thema": "wohnort"}
+{"frage_davor": null, "text": "Im Laientheater spiele ich seit Jahren Theater, meistens die Leiche oder den Butler.", "art": "aussage", "fakten": [["macht", "theater spielen"]], "thema": "hobby"}
+{"frage_davor": null, "text": "leber? niemals, da dreht sich mir der magen um, mag ich seit der kindheit nich", "art": "aussage", "fakten": [["mag_nicht", "leber"]], "thema": "essen"}
+{"frage_davor": null, "text": "jo klar, immer", "art": "ja", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "donnerstag ist d&d abend, mein zwerg ist level 9 und hat ein alkoholproblem, das spielen wir jede woche", "art": "aussage", "fakten": [["macht", "d&d"]], "thema": "spiel"}
+{"frage_davor": "ziel", "text": "a haus wü i, mit an kachelofen, irgendwann amoi", "art": "aussage", "fakten": [["will", "haus"]], "thema": "ziel"}
+{"frage_davor": null, "text": "meine schwester hat mein auto zerkratzt und sagt nix, bin richtig sauer", "art": "aussage", "fakten": [["hat", "schwester"], ["fühlt", "sauer"]], "thema": null}
+{"frage_davor": null, "text": "Formel 1 guck ich jeden Sonntag, meine Frau geht dann demonstrativ spazieren, aber ich liebe es.", "art": "aussage", "fakten": [["mag", "formel 1"], ["hat", "frau"]], "thema": "sport"}
+{"frage_davor": null, "text": "ein theremin ist ein instrument das man spielt ohne es anzufassen, echt spooky", "art": "aussage", "fakten": [["ist_ein", "theremin", "instrument"]], "thema": "musik"}
+{"frage_davor": null, "text": "ich bin schwanger!!! in der achten woche, weiß noch fast keiner", "art": "freude", "fakten": [["ist", "schwanger"]], "thema": null}
+{"frage_davor": "spiel", "text": "catan mit den kindern, skat mit den großen, mag ich beides", "art": "aussage", "fakten": [["mag", "catan"], ["mag", "skat"], ["hat", "kind"]], "thema": "spiel"}
+{"frage_davor": null, "text": "wir ham zwei esel zuhause, die san gscheiter als ma glaubt und sturer sowieso", "art": "aussage", "fakten": [["hat", "esel"]], "thema": "tier"}
+{"frage_davor": null, "text": "ich mag gewitter total, sitz dann am offenen fenster mit tee", "art": "aussage", "fakten": [["mag", "gewitter"]], "thema": null}
+{"frage_davor": "musik", "text": "is doch egal, nächste frage", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "Tee ja, literweise, den liebe ich. Kaffee mag ich dagegen nicht mal riechen.", "art": "aussage", "fakten": [["mag", "tee"], ["mag_nicht", "kaffee"]], "thema": "essen"}
+{"frage_davor": null, "text": "heut wär mein opa 80 geworden. bin traurig, er fehlt mir halt", "art": "klage", "fakten": [["fühlt", "traurig"]], "thema": null}
+{"frage_davor": null, "text": "repariere alte röhrenradios, also radios basteln ist mein ding, der keller ist voll damit", "art": "aussage", "fakten": [["macht", "radio basteln"]], "thema": "hobby"}
+{"frage_davor": "serie", "text": "babylon berlin find ich toll, allein schon wegen der musik", "art": "aussage", "fakten": [["mag", "babylon berlin"]], "thema": "serie"}
+{"frage_davor": null, "text": "mit der Transsib einmal quer durch, das will ich noch erleben bevor ich umfalle", "art": "aussage", "fakten": [["will", "transsib"]], "thema": "urlaub"}
+{"frage_davor": null, "text": "möcht ich lieber nicht sagen, sorry", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": "essen", "text": "ramen, seit ich diesen laden in düsseldorf kenn. gibt nix besseres", "art": "aussage", "fakten": [["mag", "ramen"]], "thema": "essen"}
+{"frage_davor": null, "text": "parkour mach ich seit ich 14 bin, zwei mal arm gebrochen, trotzdem", "art": "aussage", "fakten": [["macht", "parkour"]], "thema": "sport"}
+{"frage_davor": null, "text": "Ich bin eindeutig ein Hundemensch, mit Katzen werd ich nicht warm.", "art": "aussage", "fakten": [["ist", "hundemensch"]], "thema": null}
+{"frage_davor": "arbeit", "text": "tätowierer, und ja meine mutter findets schlimm", "art": "aussage", "fakten": [["ist", "tätowierer"], ["hat", "mutter"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "servus beinand", "art": "gruss", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "die katze ist wieder da!! nach neun tagen, dünn aber putzmunter", "art": "freude", "fakten": [["hat", "katze"]], "thema": "tier"}
+{"frage_davor": null, "text": "mein kleiner zockt nur noch fortnite, ich kann das spiel nicht ausstehen", "art": "aussage", "fakten": [["mag_nicht", "fortnite"]], "thema": "spiel"}
+{"frage_davor": "morgen", "text": "keine ahnung ist doch wurscht", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "Tagsüber bin ich Juristin im Hosenanzug, abends geh ich zum Kickboxen, das gleicht sich aus.", "art": "aussage", "fakten": [["ist", "juristin"], ["macht", "kickboxen"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "bin dann mal off, gn8", "art": "abschied", "fakten": [], "thema": null}
+{"frage_davor": "sport", "text": "tischtennis im verein, bezirksklasse, liebs einfach", "art": "aussage", "fakten": [["mag", "tischtennis"], ["macht", "tischtennis"]], "thema": "sport"}
+{"frage_davor": null, "text": "bin letztes jahr nach rostock gezogen und versteh immer noch kein wort plattdeutsch", "art": "aussage", "fakten": [["wohnt", "rostock"]], "thema": "wohnort"}
+{"frage_davor": null, "text": "mir ist so übel, ich glaub der kartoffelsalat war nicht mehr gut", "art": "klage", "fakten": [["fühlt", "übel"]], "thema": null}
+{"frage_davor": null, "text": "sag mal kann man mit dir auch über politik reden?", "art": "frage", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "den segelschein will ich diesen sommer machen, theorie kann ich schon halb", "art": "aussage", "fakten": [["will", "segelschein"]], "thema": "ziel"}
+{"frage_davor": "wohnort", "text": "Kölle natürlich! un karneval is für mich dat schönste im janzen jahr", "art": "aussage", "fakten": [["wohnt", "köln"], ["mag", "karneval"]], "thema": "wohnort"}
+{"frage_davor": null, "text": "nein, überhaupt nicht", "art": "nein", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "heut hat einfach alles geklappt, sonne, freier parkplatz, beste laune", "art": "freude", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "Vier Stunden an der Tabelle gesessen und dann stürzt der blöde Rechner ab. Alles weg.", "art": "klage", "fakten": [], "thema": "arbeit"}
+{"frage_davor": null, "text": "joar... schwieriges thema, überspringen wir", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": "hobby", "text": "verrat ich dir vielleicht später mal", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "Darüber möchte ich gerade nicht sprechen.", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "mama ist aus dem krankenhaus raus und schimpft schon wieder, alles beim alten, bin so froh", "art": "freude", "fakten": [["hat", "mama"]], "thema": null}
+{"frage_davor": "arbeit", "text": "ach irgendwas halt, unwichtig", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "kreuzband gerissen beim kicken, saison vorbei, op in zwei wochen", "art": "klage", "fakten": [], "thema": "sport"}
+{"frage_davor": null, "text": "wie spät is es bei dir grad", "art": "frage", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "Darf ich dich mal was fragen, bist du manchmal traurig?", "art": "frage", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "thx bro", "art": "dank", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "Dank dir recht schön, des is wirklich nett gwesn!", "art": "dank", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "schlaf gut kortex, ich mach den laptop jetzt zu", "art": "abschied", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "Hallöchen, na, alles fit?", "art": "gruss", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "red ned so an schaß daher, du trottel", "art": "beleidigung", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "Sie sind ja völlig unfähig, eine Zumutung ist das!", "art": "beleidigung", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "ja genau so isses", "art": "ja", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "hab karten für die ärzte bekommen, ausverkauft nach vier minuten und ICH hab welche", "art": "freude", "fakten": [["hat", "karte"]], "thema": "musik"}
+{"frage_davor": null, "text": "mein soufflé ist nicht zusammengefallen, ich wiederhole NICHT ZUSAMMENGEFALLEN", "art": "freude", "fakten": [], "thema": "essen"}
+{"frage_davor": "tier", "text": "nächste frage bitte, das tut noch weh", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "Die Miete steigt schon wieder um 120 Euro, ich weiß langsam nicht mehr weiter", "art": "klage", "fakten": [], "thema": "wohnort"}
+{"frage_davor": null, "text": "bachelorarbeit abgegeben!! 74 seiten, zwei minuten vor schluss, jetz wird gefeiert", "art": "freude", "fakten": [], "thema": "ziel"}
+{"frage_davor": null, "text": "moin, bin dachdecker hier in kiel und steh bei jedem schietwetter oben", "art": "aussage", "fakten": [["ist", "dachdecker"], ["wohnt", "kiel"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "Seit dem Ruhestand imkere ich, drüben hinterm Schrebergarten stehen meine Völker.", "art": "aussage", "fakten": [["macht", "imkern"]], "thema": "hobby"}
+{"frage_davor": null, "text": "unsere schildkröte heißt brösel und ist vermutlich älter wie ich", "art": "aussage", "fakten": [["hat", "schildkröte"]], "thema": "tier"}
+{"frage_davor": null, "text": "also koriander geht gar nicht, schmeckt für mich wie spülmittel", "art": "aussage", "fakten": [["mag_nicht", "koriander"]], "thema": "essen"}
+{"frage_davor": null, "text": "hi ich bin milena, 19, und hab grad null plan vom leben lol", "art": "aussage", "fakten": [["heisst", "milena"], ["alter", "19"]], "thema": null}
+{"frage_davor": null, "text": "Zweimal die Woche übe ich Cello, meine Nachbarn ertragen es mit Fassung.", "art": "aussage", "fakten": [["macht", "cello"]], "thema": "musik"}
+{"frage_davor": null, "text": "i wohn jetz seit a paar wochen in graz, gleich neben der mur", "art": "aussage", "fakten": [["wohnt", "graz"]], "thema": "wohnort"}
+{"frage_davor": null, "text": "nachtdienst wieder. als krankenschwester gewöhnt man sich an alles, außer an den automatenkaffee", "art": "aussage", "fakten": [["ist", "krankenschwester"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "Schach liebe ich sehr, jeden Abend mache ich eine Partie gegen den Computer.", "art": "aussage", "fakten": [["mag", "schach"], ["macht", "schach"]], "thema": "spiel"}
+{"frage_davor": null, "text": "geh seit nem jahr regelmäßig bouldern, meine unterarme sehen inzwischen lächerlich aus", "art": "aussage", "fakten": [["macht", "bouldern"]], "thema": "sport"}
+{"frage_davor": null, "text": "Irgendwann will ich unbedingt nach Island, allein wegen der heißen Quellen.", "art": "aussage", "fakten": [["will", "island"]], "thema": "urlaub"}
+{"frage_davor": null, "text": "sonntags gibts bei mir tatort, da geht kein telefon, basta", "art": "aussage", "fakten": [["mag", "tatort"]], "thema": "serie"}
+{"frage_davor": null, "text": "ick hab fünf hühner hinterm haus und verkloppe die eier an die nachbarn", "art": "aussage", "fakten": [["hat", "huhn"]], "thema": "tier"}
+{"frage_davor": null, "text": "um halb fünf bin ich wach, ganz ohne wecker, war schon immer so", "art": "aussage", "fakten": [["ist", "frühaufsteher"]], "thema": "morgen"}
+{"frage_davor": null, "text": "Seit März bin ich Vater von Zwillingen, Schlaf ist nur noch ein Gerücht.", "art": "aussage", "fakten": [["ist", "vater"], ["hat", "zwilling"]], "thema": null}
+{"frage_davor": null, "text": "ernähre mich vegetarisch, schon seit der schulzeit eigentlich", "art": "aussage", "fakten": [["ist", "vegetarier"]], "thema": "essen"}
+{"frage_davor": null, "text": "mittwochs töpfern, donnerstags die schiefen tassen verschenken. läuft bei mir", "art": "aussage", "fakten": [["macht", "töpfern"]], "thema": "hobby"}
+{"frage_davor": null, "text": "Rammstein geht immer, auch wenn meine Freundin dann die Augen verdreht", "art": "aussage", "fakten": [["mag", "rammstein"]], "thema": "musik"}
+{"frage_davor": null, "text": "falls du das nicht kennst, boßeln ist so ein sport wo man ne kugel die landstraße langwirft", "art": "aussage", "fakten": [["ist_ein", "boßeln", "sport"]], "thema": null}
+{"frage_davor": null, "text": "bin landwirt, achtzig küh im stall, urlaub kenn i nur vom hörensagen", "art": "aussage", "fakten": [["ist", "landwirt"], ["hat", "kuh"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "heuer will i endlich an marathon schaffn, zumindest ankumma", "art": "aussage", "fakten": [["will", "marathon"]], "thema": "ziel"}
+{"frage_davor": null, "text": "Am Freitag wird im Wirtshaus tarockiert, das lass ich mir nicht nehmen.", "art": "aussage", "fakten": [["macht", "tarock"]], "thema": "spiel"}
+{"frage_davor": null, "text": "haustier hab ich keins, der vermieter erlaubt nix", "art": "aussage", "fakten": [["hat_nicht", "haustier"]], "thema": "tier"}
+{"frage_davor": null, "text": "für an kaiserschmarrn mit zwetschkenröster würd i fast alles tun", "art": "aussage", "fakten": [["mag", "kaiserschmarrn"]], "thema": "essen"}
+{"frage_davor": null, "text": "studier in jena, irgendwas mit geologie, hauptsächlich steine anschauen", "art": "aussage", "fakten": [["ist", "student"], ["wohnt", "jena"]], "thema": null}
+{"frage_davor": null, "text": "wir sind am wochenende immer geocachen, mein sohn findet die dosen schneller als ich", "art": "aussage", "fakten": [["macht", "geocaching"]], "thema": "hobby"}
+{"frage_davor": null, "text": "joggen ist die hölle, ich versteh nicht wie leute das freiwillig machen", "art": "aussage", "fakten": [["mag_nicht", "joggen"]], "thema": "sport"}
+{"frage_davor": null, "text": "meine Schwester spielt Querflöte und probt natürlich immer genau wenn ich lernen will", "art": "aussage", "fakten": [["hat", "schwester"]], "thema": "musik"}
+{"frage_davor": null, "text": "krimis les und schau ich für mein leben gern, je verzwickter desto besser", "art": "aussage", "fakten": [["mag", "krimi"]], "thema": "serie"}
+{"frage_davor": null, "text": "wohne auf einem kaff, der bus kommt zweimal am tag wenn er lust hat", "art": "aussage", "fakten": [["wohnt", "dorf"]], "thema": "wohnort"}
+{"frage_davor": null, "text": "Ich arbeite als Erzieherin in einer Kita, heute hat mir einer eine Schnecke geschenkt.", "art": "aussage", "fakten": [["ist", "erzieherin"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "Gestatten, Herbert, 72 Jahre alt und neugierig auf diese Technik.", "art": "aussage", "fakten": [["alter", "72"], ["heisst", "herbert"]], "thema": null}
+{"frage_davor": null, "text": "mit meinem hund spazieren ist für mich das schönste am ganzen tag, mag die langen spaziergänge echt", "art": "aussage", "fakten": [["hat", "hund"], ["mag", "spaziergang"]], "thema": "tier"}
+{"frage_davor": null, "text": "häkel gerade an einer decke, seit drei monaten, sie ist jetzt so groß wie ein waschlappen", "art": "aussage", "fakten": [["macht", "häkeln"]], "thema": "hobby"}
+{"frage_davor": null, "text": "minecraft zock ich immer noch, obwohl ich eigentlich zu alt dafür sein sollte", "art": "aussage", "fakten": [["mag", "minecraft"]], "thema": "spiel"}
+{"frage_davor": null, "text": "Jeden Samstag backe ich Sauerteigbrot, der Teig hat sogar einen Namen.", "art": "aussage", "fakten": [["macht", "backen"]], "thema": "essen"}
+{"frage_davor": null, "text": "meine tochter hat mir die app aufs handy gemacht, jetz probier ich halt mal", "art": "aussage", "fakten": [["hat", "tochter"]], "thema": null}
+{"frage_davor": null, "text": "spiel tischtennis im verein, kreisliga, also nix wildes", "art": "aussage", "fakten": [["macht", "tischtennis"]], "thema": "sport"}
+{"frage_davor": null, "text": "zelten is das beste, kein hotel der welt kommt da ran, ich liebe camping einfach", "art": "aussage", "fakten": [["mag", "camping"]], "thema": "urlaub"}
+{"frage_davor": null, "text": "vor elf am vormittag bin ich nicht ansprechbar, dafür nachts um drei topfit", "art": "aussage", "fakten": [["ist", "nachteule"]], "thema": "morgen"}
+{"frage_davor": null, "text": "i steh voll auf schlager, lach ruhig", "art": "aussage", "fakten": [["mag", "schlager"]], "thema": "musik"}
+{"frage_davor": null, "text": "Ich fahr Bus in Essen, die Linie mit den meisten Kurven, ehrlich.", "art": "aussage", "fakten": [["ist", "busfahrer"], ["wohnt", "essen"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "sitz am liebsten stundenlang mit der angel am kanal, fang fast nie was", "art": "aussage", "fakten": [["macht", "angeln"]], "thema": "hobby"}
+{"frage_davor": null, "text": "seit neustem hab ich ne brille und ich hasse das ding", "art": "aussage", "fakten": [["hat", "brille"], ["mag_nicht", "brille"]], "thema": null}
+{"frage_davor": null, "text": "will dieses jahr spanisch lernen, die vokabelapp nervt mich aber jetzt schon", "art": "aussage", "fakten": [["will", "spanisch"]], "thema": "ziel"}
+{"frage_davor": null, "text": "zwei rennmäuse wohnen bei mir, die buddeln alles kurz und klein", "art": "aussage", "fakten": [["hat", "rennmaus"]], "thema": "tier"}
+{"frage_davor": null, "text": "nach der schicht n döner mit allem und scharf, mehr brauch ich nich", "art": "aussage", "fakten": [["mag", "döner"]], "thema": "essen"}
+{"frage_davor": null, "text": "als linkshänder schmier ich mir beim schreiben immer die ganze hand voll", "art": "aussage", "fakten": [["ist", "linkshänder"]], "thema": null}
+{"frage_davor": null, "text": "Mit meinem Enkel puzzle ich gern, gerade ein Leuchtturm mit tausend Teilen.", "art": "aussage", "fakten": [["macht", "puzzle"], ["hat", "enkel"]], "thema": "spiel"}
+{"frage_davor": null, "text": "fußball is mein ding, vor allem schauen, laufen solln die andern", "art": "aussage", "fakten": [["mag", "fußball"]], "thema": "sport"}
+{"frage_davor": null, "text": "zieh mir gerade jeden abend anime rein, bis die augen brennen", "art": "aussage", "fakten": [["macht", "anime"]], "thema": "serie"}
+{"frage_davor": null, "text": "in hamburg hab ich immerhin nen balkon, zwei quadratmeter luxus", "art": "aussage", "fakten": [["wohnt", "hamburg"], ["hat", "balkon"]], "thema": "wohnort"}
+{"frage_davor": null, "text": "Als Bäcker fange ich an, wenn andere gerade ins Bett gehen.", "art": "aussage", "fakten": [["ist", "bäcker"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "ich sammle briefmarken, ja wirklich, so jemanden gibt es noch", "art": "aussage", "fakten": [["macht", "briefmarken sammeln"]], "thema": "hobby"}
+{"frage_davor": null, "text": "singe im kirchenchor, nicht weil ich so fromm bin sondern wegen der leute", "art": "aussage", "fakten": [["macht", "chor"]], "thema": "musik"}
+{"frage_davor": null, "text": "yusuf hier, azubi zum mechatroniker, erstes lehrjahr", "art": "aussage", "fakten": [["heisst", "yusuf"], ["ist", "azubi"]], "thema": null}
+{"frage_davor": null, "text": "spinnen sind der grund warum ich nie in den keller gehe, ich kann die viecher nicht ab", "art": "aussage", "fakten": [["mag_nicht", "spinne"]], "thema": "tier"}
+{"frage_davor": null, "text": "erdbeeren find ich so lecker, blöderweise hab ich ne allergie dagegen", "art": "aussage", "fakten": [["hat", "allergie"], ["mag", "erdbeere"]], "thema": "essen"}
+{"frage_davor": null, "text": "spare grad für japan, will einmal die kirschblüte sehen", "art": "aussage", "fakten": [["will", "japan"]], "thema": "urlaub"}
+{"frage_davor": null, "text": "jeden morgen vor der arbeit schwimm ich meine bahnen, sonst werd ich unausstehlich", "art": "aussage", "fakten": [["macht", "schwimmen"]], "thema": "sport"}
+{"frage_davor": null, "text": "monopoly kann mir gestohlen bleiben, da streiten bei uns immer alle", "art": "aussage", "fakten": [["mag_nicht", "monopoly"]], "thema": "spiel"}
+{"frage_davor": null, "text": "fotografiere am liebsten bei nebel, liebe diese stimmung in der früh", "art": "aussage", "fakten": [["macht", "fotografieren"], ["mag", "nebel"]], "thema": "hobby"}
+{"frage_davor": null, "text": "bin seit august rentner und hab weniger zeit wie vorher, verrückt", "art": "aussage", "fakten": [["ist", "rentner"]], "thema": null}
+{"frage_davor": null, "text": "programmiererin, home office, die jogginghose ist meine dienstkleidung", "art": "aussage", "fakten": [["ist", "programmiererin"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "hab mir vorgenommen mit dem rauchen aufzuhören, tag vier, frag nicht", "art": "aussage", "fakten": [["will", "rauchen aufhören"]], "thema": "ziel"}
+{"frage_davor": null, "text": "in wien daheim, favoriten, und na, so schlimm wies heißt is es ned", "art": "aussage", "fakten": [["wohnt", "wien"]], "thema": "wohnort"}
+{"frage_davor": null, "text": "die katze liegt grad auf meiner tastatur, falls komische zeichen kommen war das sie", "art": "aussage", "fakten": [["hat", "katze"]], "thema": "tier"}
+{"frage_davor": "arbeit", "text": "tischler, meister sogar, riech den ganzen tag nach leim und fichte", "art": "aussage", "fakten": [["ist", "tischler"]], "thema": "arbeit"}
+{"frage_davor": "arbeit", "text": "Grundschullehrerin. Ja, ich weiß, die Ferien, spar dir den Spruch.", "art": "aussage", "fakten": [["ist", "lehrerin"]], "thema": "arbeit"}
+{"frage_davor": "arbeit", "text": "derzeit gar nix, bin zwischen zwei sachen sozusagen", "art": "aussage", "fakten": [], "thema": "arbeit"}
+{"frage_davor": "hobby", "text": "modellbau, hauptsächlich schiffe, die sind mein ein und alles", "art": "aussage", "fakten": [["macht", "modellbau"], ["mag", "schiff"]], "thema": "hobby"}
+{"frage_davor": "hobby", "text": "im garten wühlen, tomaten, zucchini, das übliche eben, jeden tag", "art": "aussage", "fakten": [["macht", "gärtnern"]], "thema": "hobby"}
+{"frage_davor": "hobby", "text": "Zeichnen und lesen, meistens abwechselnd in der S-Bahn.", "art": "aussage", "fakten": [["macht", "zeichnen"], ["macht", "lesen"]], "thema": "hobby"}
+{"frage_davor": "essen", "text": "omas linsensuppe, da kommt nix dran", "art": "aussage", "fakten": [["mag", "linsensuppe"]], "thema": "essen"}
+{"frage_davor": "essen", "text": "sushi, könnt ich mich reinsetzen, leider teuer", "art": "aussage", "fakten": [["mag", "sushi"]], "thema": "essen"}
+{"frage_davor": "essen", "text": "knödel in jeder form, nur bei leber bin ich raus, die mag ich gar ned", "art": "aussage", "fakten": [["mag_nicht", "leber"], ["mag", "knödel"]], "thema": "essen"}
+{"frage_davor": "musik", "text": "seit ich vierzehn bin die ärzte, hat sich nie geändert", "art": "aussage", "fakten": [["mag", "ärzte"]], "thema": "musik"}
+{"frage_davor": "musik", "text": "Am ehesten Jazz, gern die alten Platten meines Vaters.", "art": "aussage", "fakten": [["mag", "jazz"]], "thema": "musik"}
+{"frage_davor": "musik", "text": "ich trommel selber, schlagzeug in ner kleinen band im proberaum vom jugendzentrum", "art": "aussage", "fakten": [["macht", "schlagzeug"], ["hat", "band"]], "thema": "musik"}
+{"frage_davor": "serie", "text": "meistens dokus über die tiefsee, find ich mega", "art": "aussage", "fakten": [["mag", "doku"]], "thema": "serie"}
+{"frage_davor": "serie", "text": "im moment schau ich eigentlich gar nix, der fernseher staubt ein", "art": "aussage", "fakten": [], "thema": "serie"}
+{"frage_davor": "spiel", "text": "zelda, ganz klar, ich renn da stundenlang nur rum und koch zeug", "art": "aussage", "fakten": [["mag", "zelda"]], "thema": "spiel"}
+{"frage_davor": "spiel", "text": "Skat! Mit meinen alten Kollegen, jeden ersten Montag.", "art": "aussage", "fakten": [["mag", "skat"]], "thema": "spiel"}
+{"frage_davor": "tier", "text": "ja ein pferd, eine alte stute namens luzi, frisst mir die haare vom kopf", "art": "aussage", "fakten": [["hat", "pferd"]], "thema": "tier"}
+{"frage_davor": "tier", "text": "otter. die halten beim schlafen händchen, mehr muss man nicht wissen, ich mag sie", "art": "aussage", "fakten": [["mag", "otter"]], "thema": "tier"}
+{"frage_davor": "tier", "text": "nee bei uns gibts kein einziges tier, nichtmal n goldfisch", "art": "aussage", "fakten": [["hat_nicht", "tier"]], "thema": "tier"}
+{"frage_davor": "wohnort", "text": "rostock, fast am wasser, bei ostwind riecht man die ostsee", "art": "aussage", "fakten": [["wohnt", "rostock"]], "thema": "wohnort"}
+{"frage_davor": "wohnort", "text": "im allgäu dahoim, wo die küah mehr sind wie d leit", "art": "aussage", "fakten": [["wohnt", "allgäu"]], "thema": "wohnort"}
+{"frage_davor": "wohnort", "text": "Leipzig, und ich würde um nichts in der Welt wegziehen, ich liebe die Stadt.", "art": "aussage", "fakten": [["wohnt", "leipzig"], ["mag", "leipzig"]], "thema": "wohnort"}
+{"frage_davor": "urlaub", "text": "norwegen mit dem wohnmobil wär der traum", "art": "aussage", "fakten": [["will", "norwegen"]], "thema": "urlaub"}
+{"frage_davor": "urlaub", "text": "berge, immer berge, am strand wird mir nach ner stunde fad", "art": "aussage", "fakten": [["mag", "berge"]], "thema": "urlaub"}
+{"frage_davor": "urlaub", "text": "letztes jahr waren wir in kroatien, war ganz nett", "art": "aussage", "fakten": [], "thema": "urlaub"}
+{"frage_davor": "sport", "text": "bissi yoga am abend, mehr macht mein rücken nicht mit", "art": "aussage", "fakten": [["macht", "yoga"]], "thema": "sport"}
+{"frage_davor": "sport", "text": "sport und ich sind keine freunde, ich kanns nicht ausstehen", "art": "aussage", "fakten": [["mag_nicht", "sport"]], "thema": "sport"}
+{"frage_davor": "sport", "text": "judo, seit ich klein bin, inzwischen bin ich selber trainerin", "art": "aussage", "fakten": [["macht", "judo"], ["ist", "trainerin"]], "thema": "sport"}
+{"frage_davor": "morgen", "text": "eule durch und durch, mein hirn geht erst gegen zehn abends an", "art": "aussage", "fakten": [["ist", "nachteule"]], "thema": "morgen"}
+{"frage_davor": "morgen", "text": "lerche! um sechs hab ich schon die halbe wohnung geputzt, ich steh einfach gern früh auf", "art": "aussage", "fakten": [["ist", "frühaufsteher"]], "thema": "morgen"}
+{"frage_davor": "morgen", "text": "ausgeschlafen bin ich nie vor zehn, also rate mal", "art": "aussage", "fakten": [["ist", "nachteule"]], "thema": "morgen"}
+{"frage_davor": "ziel", "text": "klavier lernen, das ding steht seit jahren nur rum", "art": "aussage", "fakten": [["will", "klavier"]], "thema": "ziel"}
+{"frage_davor": "ziel", "text": "den führerschein endlich packen, dritter anlauf", "art": "aussage", "fakten": [["will", "führerschein"]], "thema": "ziel"}
+{"frage_davor": "ziel", "text": "nö, vorsätze halten bei mir eh nie, also lass ichs", "art": "aussage", "fakten": [], "thema": "ziel"}
+{"frage_davor": "ziel", "text": "abnehmen. wie jedes jahr. diesmal aber wirklich", "art": "aussage", "fakten": [["will", "abnehmen"]], "thema": "ziel"}
+{"frage_davor": "hobby", "text": "wir tanzen, standard und latein, mein mann leidet tapfer", "art": "aussage", "fakten": [["macht", "tanzen"]], "thema": "hobby"}
+{"frage_davor": "arbeit", "text": "polizist, schichtdienst, mehr erzähl ich aus dienstlichen gründen nicht", "art": "aussage", "fakten": [["ist", "polizist"]], "thema": "arbeit"}
+{"frage_davor": "essen", "text": "labskaus, und wer die nase rümpft hat keine ahnung", "art": "aussage", "fakten": [["mag", "labskaus"]], "thema": "essen"}
+{"frage_davor": null, "text": "Vogelbeobachtung ist mein Steckenpferd, gestern saß ein Eisvogel am Bach.", "art": "aussage", "fakten": [["macht", "vogelbeobachtung"]], "thema": "hobby"}
+{"frage_davor": null, "text": "bin übrigens veganer, sag das aber nicht bei jeder gelegenheit, nur bei jeder zweiten", "art": "aussage", "fakten": [["ist", "veganer"]], "thema": null}
+{"frage_davor": null, "text": "mein chef is so ein kontrollfreak, ich kann den typen echt nimmer sehen", "art": "aussage", "fakten": [["hat", "chef"], ["mag_nicht", "chef"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "ein auto hab ich nicht, ich radel alles, auch im januar", "art": "aussage", "fakten": [["hat_nicht", "auto"], ["macht", "radfahren"]], "thema": null}
+{"frage_davor": null, "text": "hab mir ne ukulele geholt und klimper jetz täglich, die wg liebt mich", "art": "aussage", "fakten": [["macht", "ukulele"]], "thema": "musik"}
+{"frage_davor": null, "text": "ohne kaffee läuft bei mir gar nichts, ich lieb das zeug", "art": "aussage", "fakten": [["mag", "kaffee"]], "thema": "essen"}
+{"frage_davor": null, "text": "am aquarium kann ich ewig sitzen, meine fische beruhigen mich total, mag die kleinen sehr", "art": "aussage", "fakten": [["hat", "aquarium"], ["mag", "fisch"]], "thema": "tier"}
+{"frage_davor": null, "text": "mein bruder ist pilot und gibt damit bei jedem familienessen an", "art": "aussage", "fakten": [["hat", "bruder"]], "thema": null}
+{"frage_davor": null, "text": "schnitz abends kloane figuren aus zirbenholz, meistens werdns schwammerl", "art": "aussage", "fakten": [["macht", "schnitzen"]], "thema": "hobby"}
+{"frage_davor": null, "text": "wohn in neukölln, also berlin, falls dir dit wat sagt", "art": "aussage", "fakten": [["wohnt", "berlin"]], "thema": "wohnort"}
+{"frage_davor": null, "text": "Unser größter Wunsch wäre ein eigener Garten, nur ein kleiner.", "art": "aussage", "fakten": [["will", "garten"]], "thema": "ziel"}
+{"frage_davor": null, "text": "discgolf is n sport mit frisbees die man in körbe wirft, spiel ich jeden sonntag", "art": "aussage", "fakten": [["ist_ein", "discgolf", "sport"], ["macht", "discgolf"]], "thema": null}
+{"frage_davor": null, "text": "dienstag und freitag handballtraining, samstag spiel, sonntag blaue flecken", "art": "aussage", "fakten": [["macht", "handball"]], "thema": "sport"}
+{"frage_davor": null, "text": "Kletzenbrot ist übrigens ein Gebäck mit Dörrbirnen, das gibts bei uns im Advent.", "art": "aussage", "fakten": [["ist_ein", "kletzenbrot", "gebäck"]], "thema": null}
+{"frage_davor": null, "text": "ein sudoku zum frühstück muss sein, die schweren sind mir die liebsten", "art": "aussage", "fakten": [["mag", "sudoku"]], "thema": "spiel"}
+{"frage_davor": null, "text": "ich heiße Annegret und komme aus Münster, schreib bitte langsam, haha", "art": "aussage", "fakten": [["heisst", "annegret"], ["wohnt", "münster"]], "thema": null}
+{"frage_davor": null, "text": "florist. ja als mann. nein ich find das nicht komisch", "art": "aussage", "fakten": [["ist", "florist"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "reality-tv kann ich nicht ertragen, da krieg ich fremdschämen bis in die zehen", "art": "aussage", "fakten": [["mag_nicht", "reality-tv"]], "thema": "serie"}
+{"frage_davor": null, "text": "stricke gerade socken für die enkelin, die wachsen schneller als ich nadeln kann", "art": "aussage", "fakten": [["macht", "stricken"], ["hat", "enkelin"]], "thema": "hobby"}
+{"frage_davor": null, "text": "bin 15 und eigentlich soll ich grad hausaufgaben machen", "art": "aussage", "fakten": [["alter", "15"]], "thema": null}
+{"frage_davor": null, "text": "kochen entspannt mich, ich steh jeden abend am herd und hab richtig spaß dran", "art": "aussage", "fakten": [["macht", "kochen"], ["mag", "kochen"]], "thema": "essen"}
+{"frage_davor": null, "text": "schottland reizt mich sehr, die burgen, der regen, alles, da will ich hin", "art": "aussage", "fakten": [["will", "schottland"]], "thema": "urlaub"}
+{"frage_davor": null, "text": "bei techno krieg ich die krise, das ist doch nur ein kaputter kühlschrank", "art": "aussage", "fakten": [["mag_nicht", "techno"]], "thema": "musik"}
+{"frage_davor": null, "text": "meine kornnatter ist wieder ausgebüxt und lag im wäschekorb, typisch für diese schlange", "art": "aussage", "fakten": [["hat", "schlange"]], "thema": "tier"}
+{"frage_davor": null, "text": "ich arbeite in wechselschicht, mein körper weiß nicht mehr welcher tag ist", "art": "aussage", "fakten": [["macht", "wechselschicht"]], "thema": null}
+{"frage_davor": null, "text": "bin so erschöpft, drei doppelschichten hintereinander und morgen wieder", "art": "klage", "fakten": [["fühlt", "erschöpft"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "unser alter kater ist heute nacht gestorben. ich bin so traurig grad", "art": "klage", "fakten": [["fühlt", "traurig"]], "thema": "tier"}
+{"frage_davor": null, "text": "seit mittag kopfschmerzen, des föhnwetter bringt mi um", "art": "klage", "fakten": [["fühlt", "kopfschmerzen"]], "thema": null}
+{"frage_davor": null, "text": "sie haben mir heute gekündigt, einfach so, nach elf jahren", "art": "klage", "fakten": [], "thema": "arbeit"}
+{"frage_davor": null, "text": "kreuzbandriss, saison gelaufen, ich könnt heulen", "art": "klage", "fakten": [["hat", "kreuzbandriss"]], "thema": "sport"}
+{"frage_davor": null, "text": "bei uns ist der keller abgesoffen, alle fotoalben nass, so ein mist", "art": "klage", "fakten": [], "thema": "wohnort"}
+{"frage_davor": null, "text": "an solchen abenden fühl ich mich ziemlich einsam, seit sie ausgezogen ist", "art": "klage", "fakten": [["fühlt", "einsam"]], "thema": null}
+{"frage_davor": null, "text": "mir is so übel, der fischsalat von gestern war wohl keine gute idee", "art": "klage", "fakten": [["fühlt", "übel"]], "thema": "essen"}
+{"frage_davor": null, "text": "jetzt ist mir die große vase beim brennen zersprungen, wochenlange arbeit für die tonne", "art": "klage", "fakten": [], "thema": "hobby"}
+{"frage_davor": null, "text": "das baby zahnt und ich hab vielleicht zwei stunden geschlafen, so müde war ich noch nie", "art": "klage", "fakten": [["fühlt", "müde"]], "thema": null}
+{"frage_davor": null, "text": "mein spielstand ist weg, achtzig stunden futsch, ich bin so genervt", "art": "klage", "fakten": [["fühlt", "genervt"]], "thema": "spiel"}
+{"frage_davor": null, "text": "verschlafen, zug weg, termin verpasst, der tag kann mich mal", "art": "klage", "fakten": [], "thema": "morgen"}
+{"frage_davor": null, "text": "flug gestrichen, wir hocken seit sechs stunden am gate und keiner sagt was", "art": "klage", "fakten": [], "thema": "urlaub"}
+{"frage_davor": null, "text": "erkältet, nase zu, stimme weg, ich klinge wie ein nebelhorn", "art": "klage", "fakten": [["fühlt", "erkältet"]], "thema": null}
+{"frage_davor": null, "text": "auf der bühne is mir die saite gerissen, mitten im solo, peinlicher gehts ned", "art": "klage", "fakten": [], "thema": "musik"}
+{"frage_davor": null, "text": "im büro brennt die hütte, totaler stress seit montag und kein ende in sicht", "art": "klage", "fakten": [["fühlt", "stress"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "mein hund humpelt seit gestern und ich mach mir echt sorgen", "art": "klage", "fakten": [["hat", "hund"]], "thema": "tier"}
+{"frage_davor": null, "text": "morgen wurzelbehandlung, ich hab solche angst davor", "art": "klage", "fakten": [["fühlt", "angst"]], "thema": null}
+{"frage_davor": null, "text": "ICH HAB DIE STELLE!!! gerade kam der anruf", "art": "freude", "fakten": [], "thema": "arbeit"}
+{"frage_davor": null, "text": "wir sind aufgestiegen, erstes mal in der vereinsgeschichte, bin mega stolz", "art": "freude", "fakten": [["fühlt", "stolz"]], "thema": "sport"}
+{"frage_davor": null, "text": "Heute Nacht ist unser erster Enkel geboren worden, alles gesund!", "art": "freude", "fakten": [["hat", "enkel"]], "thema": null}
+{"frage_davor": null, "text": "prüfung bestanden, mit zwei komma null, hätt i nie dacht", "art": "freude", "fakten": [], "thema": "ziel"}
+{"frage_davor": null, "text": "wir haben endlich die wohnung bekommen, ich bin so glücklich", "art": "freude", "fakten": [["fühlt", "glücklich"]], "thema": "wohnort"}
+{"frage_davor": null, "text": "die zugelaufene katze bleibt jetzt bei uns, die besitzer gibts wohl nicht", "art": "freude", "fakten": [["hat", "katze"]], "thema": "tier"}
+{"frage_davor": null, "text": "mein bild hängt ab morgen in einer echten ausstellung, ich fass es nicht", "art": "freude", "fakten": [], "thema": "hobby"}
+{"frage_davor": null, "text": "urlaub genehmigt, drei wochen am stück, jetzt kanns losgehen", "art": "freude", "fakten": [], "thema": "urlaub"}
+{"frage_davor": null, "text": "erstes mal baklava selber gemacht und es ist wirklich was geworden!", "art": "freude", "fakten": [], "thema": "essen"}
+{"frage_davor": null, "text": "der befund war harmlos, mir fällt ein riesen stein vom herzen, so erleichtert", "art": "freude", "fakten": [["fühlt", "erleichtert"]], "thema": null}
+{"frage_davor": null, "text": "hab meinen vater endlich im schach geschlagen, nach ungefähr zwanzig jahren", "art": "freude", "fakten": [], "thema": "spiel"}
+{"frage_davor": null, "text": "karten fürs konzert ergattert, in zehn minuten war alles ausverkauft", "art": "freude", "fakten": [], "thema": "musik"}
+{"frage_davor": "arbeit", "text": "super grad, seit heute hab ich die beförderung schriftlich", "art": "freude", "fakten": [], "thema": "arbeit"}
+{"frage_davor": "sport", "text": "heut zum ersten mal fünf kilometer ohne pause durchgelaufen, wahnsinn", "art": "freude", "fakten": [], "thema": "sport"}
+{"frage_davor": "tier", "text": "jaaa, seit samstag ein welpe! er pinkelt überall hin und ich freu mich trotzdem", "art": "freude", "fakten": [["hat", "welpe"]], "thema": "tier"}
+{"frage_davor": "ziel", "text": "das hab ich schon geschafft, hundert tage ohne zigarette, yeah", "art": "freude", "fakten": [], "thema": "ziel"}
+{"frage_davor": null, "text": "endlich kommt die neue staffel, ich hab so lang gewartet, bester tag", "art": "freude", "fakten": [], "thema": "serie"}
+{"frage_davor": null, "text": "lottogewinn! okay, nur vierzig euro, aber immerhin", "art": "freude", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "das geht dich ehrlich gesagt nix an", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": "wohnort", "text": "meine adresse bekommt keine maschine von mir", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": "arbeit", "text": "über den job mag ich grad nicht reden, anderes thema", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "keine lust auf fragerei heute, erzähl lieber du was", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": "morgen", "text": "puh, kommt drauf an, lass ma das", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": "essen", "text": "sag ich nicht, sonst hältst du mich für komisch", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": "ziel", "text": "das bleibt vorerst mein geheimnis", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": "hobby", "text": "ach, nicht so wichtig, reden wir über was anderes", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": "musik", "text": "hm, da halt ich mich lieber bedeckt", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "wieso willst du das alles wissen, des sag i dir ned", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": "tier", "text": "möcht ich nicht drüber sprechen, ist noch zu frisch", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": "serie", "text": "frag mich später, jetz nich", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": "urlaub", "text": "schau ma mal, da leg ich mich noch nicht fest und will auch ned drüber redn", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": "spiel", "text": "das erzähl ich lieber keinem, schon gar nicht einem programm", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "mein alter verrat ich grundsätzlich nicht, junger freund", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": "wohnort", "text": "irgendwo in deutschland, genauer wirds nich", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": "arbeit", "text": "datenschutz, mein lieber, datenschutz", "art": "ausweichen", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "sag mal, merkst du dir eigentlich was ich dir erzähl?", "art": "frage", "fakten": [], "thema": null}
+{"frage_davor": "hobby", "text": "wieso, hast du denn selber eins?", "art": "frage", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "bist du a echter mensch oder a programm", "art": "frage", "fakten": [], "thema": null}
+{"frage_davor": "essen", "text": "kannst du überhaupt was essen?", "art": "frage", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "kennst du dich mit blumen aus, mir geht da was ein", "art": "frage", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "servus beinand, griaß di", "art": "gruss", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "guten morgen du, auch schon wach?", "art": "gruss", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "moin moin, alles klar", "art": "gruss", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "huhu, da bin ich wieder", "art": "gruss", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "Einen schönen guten Abend wünsche ich.", "art": "gruss", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "so ich pack mas, baba", "art": "abschied", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "muss los, die bahn kommt, bis später", "art": "abschied", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "gute nacht, ich fall jetzt ins bett", "art": "abschied", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "Auf Wiedersehen und bis zum nächsten Mal.", "art": "abschied", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "tschüssi, mach keinen unsinn", "art": "abschied", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "bin dann mal offline, hau rein", "art": "abschied", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "vergelts gott, liab von dir", "art": "dank", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "merci fürs zuhören, tat gut", "art": "dank", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "Herzlichen Dank für die nette Unterhaltung.", "art": "dank", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "thx, bist a schatz", "art": "dank", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "halt doch die klappe du blechdepp", "art": "beleidigung", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "was für ein nutzloses schrottprogramm", "art": "beleidigung", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "du nervst, du vollpfosten", "art": "beleidigung", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "so a bleda bot, zu nix zum brauchen", "art": "beleidigung", "fakten": [], "thema": null}
+{"frage_davor": "tier", "text": "jo klar, sicher", "art": "ja", "fakten": [], "thema": null}
+{"frage_davor": "sport", "text": "ja schon, warum", "art": "ja", "fakten": [], "thema": null}
+{"frage_davor": "urlaub", "text": "mhm, auf jeden fall", "art": "ja", "fakten": [], "thema": null}
+{"frage_davor": "morgen", "text": "nö, weder noch", "art": "nein", "fakten": [], "thema": null}
+{"frage_davor": null, "text": "Als Apothekerin entziffere ich Rezepte, die aussehen wie EKG-Kurven.", "art": "aussage", "fakten": [["ist", "apothekerin"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "bin alleinerziehende mutter, mein sohn kommt nächstes jahr in die schule", "art": "aussage", "fakten": [["ist", "mutter"], ["hat", "sohn"]], "thema": null}
+{"frage_davor": null, "text": "flohmärkte sind meine schwäche, ich komm nie ohne krempel heim und lieb es, auf den flohmarkt zu gehen", "art": "aussage", "fakten": [["mag", "flohmarkt"]], "thema": "hobby"}
+{"frage_davor": null, "text": "reit zweimal die woche auf einem pflegepferd, sonst wär ich längst durchgedreht", "art": "aussage", "fakten": [["macht", "reiten"]], "thema": "sport"}
+{"frage_davor": null, "text": "unsere meerschweinchen quieken sobald der kühlschrank aufgeht", "art": "aussage", "fakten": [["hat", "meerschweinchen"]], "thema": "tier"}
+{"frage_davor": null, "text": "schwammerl? bäh. ich mag keine pilze, egal wie man sie zubereitet", "art": "aussage", "fakten": [["mag_nicht", "pilz"]], "thema": "essen"}
+{"frage_davor": null, "text": "a gscheide blasmusik im bierzelt, des taugt ma richtig", "art": "aussage", "fakten": [["mag", "blasmusik"]], "thema": "musik"}
+{"frage_davor": null, "text": "44, verheiratet, meine frau sagt ich red zu wenig, deshalb üb ich hier", "art": "aussage", "fakten": [["alter", "44"], ["hat", "frau"]], "thema": null}
+{"frage_davor": null, "text": "donnerstags dart in der kneipe, meine trefferquote sinkt mit jedem bier", "art": "aussage", "fakten": [["macht", "dart"]], "thema": "spiel"}
+{"frage_davor": null, "text": "bin postbote und mag hunde überhaupt nicht, frag nicht warum", "art": "aussage", "fakten": [["ist", "postbote"], ["mag_nicht", "hund"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "hab seit gestern mein erstes tattoo, ein kleiner anker am knöchel", "art": "aussage", "fakten": [["hat", "tattoo"]], "thema": null}
+{"frage_davor": null, "text": "programmiere abends an nem eigenen kleinen spiel, das will ich irgendwann rausbringen", "art": "aussage", "fakten": [["macht", "programmieren"], ["will", "spiel"]], "thema": "hobby"}
+{"frage_davor": null, "text": "in Innsbruck lebt sichs schön, ich liebe die Berge direkt vor der Haustür", "art": "aussage", "fakten": [["wohnt", "innsbruck"], ["mag", "berge"]], "thema": "wohnort"}
+{"frage_davor": null, "text": "kannst mich kevin nennen, witze dazu kenn ich alle", "art": "aussage", "fakten": [["heisst", "kevin"]], "thema": null}
+{"frage_davor": null, "text": "schokolade versteck ich vor meinen kindern weil ich sie so gern mag", "art": "aussage", "fakten": [["mag", "schokolade"]], "thema": "essen"}
+{"frage_davor": null, "text": "je gruseliger desto besser, horrorfilme sind genau meins", "art": "aussage", "fakten": [["mag", "horrorfilm"]], "thema": "serie"}
+{"frage_davor": null, "text": "wir haben n kleines boot am ratzeburger see und segeln sobald wind is", "art": "aussage", "fakten": [["macht", "segeln"], ["hat", "boot"]], "thema": "sport"}
+{"frage_davor": null, "text": "mir ist gerade so langweilig dass ich mit dir schreibe", "art": "aussage", "fakten": [["fühlt", "langweilig"]], "thema": null}
+{"frage_davor": null, "text": "irgendwann soll ein hund her, aber erst wenn ich mehr zeit hab", "art": "aussage", "fakten": [["will", "hund"]], "thema": "tier"}
+{"frage_davor": null, "text": "friseurin seit 20 jahren, ich kenn jedes geheimnis im viertel", "art": "aussage", "fakten": [["ist", "friseurin"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "spiel laientheater, heuer bin ich die böse schwiegermutter", "art": "aussage", "fakten": [["macht", "theater"]], "thema": "hobby"}
+{"frage_davor": null, "text": "einen fernseher besitze ich seit jahren nicht mehr und vermisse nichts", "art": "aussage", "fakten": [["hat_nicht", "fernseher"]], "thema": null}
+{"frage_davor": null, "text": "i spiel a bissl gitarre, am liebsten beim lagerfeuer, des mog i", "art": "aussage", "fakten": [["macht", "gitarre"], ["mag", "lagerfeuer"]], "thema": "musik"}
+{"frage_davor": null, "text": "angegrillt wird bei mir auch bei schnee, grill läuft das ganze jahr", "art": "aussage", "fakten": [["macht", "grillen"]], "thema": "essen"}
+{"frage_davor": null, "text": "schreibe seit ewig an einem buch und will es heuer endlich fertig kriegen", "art": "aussage", "fakten": [["will", "buch"]], "thema": "ziel"}
+{"frage_davor": null, "text": "um vier trage ich zeitungen aus, bin halt frühaufsteher", "art": "aussage", "fakten": [["ist", "frühaufsteher"], ["macht", "zeitung austragen"]], "thema": null}
+{"frage_davor": null, "text": "Brettspiele mag ich wahnsinnig gern, wir haben ein ganzes Regal voll.", "art": "aussage", "fakten": [["mag", "brettspiel"]], "thema": "spiel"}
+{"frage_davor": null, "text": "mit meinem teleskop guck ich bei klarem himmel die sterne an, saturn war der hammer", "art": "aussage", "fakten": [["macht", "sterne beobachten"], ["hat", "teleskop"]], "thema": "hobby"}
+{"frage_davor": null, "text": "meine oma ist 96 und schlägt mich beim rommé", "art": "aussage", "fakten": [["hat", "oma"]], "thema": null}
+{"frage_davor": null, "text": "koch im altenheim, pürieren kann ich inzwischen im schlaf", "art": "aussage", "fakten": [["ist", "koch"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "skifoahrn is des leiwandste, sobald der erste schnee liegt bin i weg", "art": "aussage", "fakten": [["mag", "skifahren"]], "thema": "sport"}
+{"frage_davor": null, "text": "peinlich aber wahr, ich bin nichtschwimmer", "art": "aussage", "fakten": [["ist", "nichtschwimmer"]], "thema": null}
+{"frage_davor": null, "text": "unser papagei macht die türklingel nach und wir fallen jedes mal drauf rein", "art": "aussage", "fakten": [["hat", "papagei"]], "thema": "tier"}
+{"frage_davor": null, "text": "fliegen mag ich überhaupt nicht, wir fahren lieber mit dem nachtzug", "art": "aussage", "fakten": [["mag_nicht", "fliegen"]], "thema": "urlaub"}
+{"frage_davor": null, "text": "morgen erstes date seit ewigkeiten, bin total aufgeregt", "art": "aussage", "fakten": [["fühlt", "aufgeregt"]], "thema": null}
+{"frage_davor": null, "text": "pfannkuchen mit apfelmus könnt ich jeden tag essen", "art": "aussage", "fakten": [["mag", "pfannkuchen"]], "thema": "essen"}
+{"frage_davor": null, "text": "fliesenleger. das ewige knien hass ich, meine knie auch", "art": "aussage", "fakten": [["ist", "fliesenleger"], ["mag_nicht", "knien"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "Ich bin seit vier Jahren Witwe und der Garten hält mich auf Trab.", "art": "aussage", "fakten": [["ist", "witwe"], ["hat", "garten"]], "thema": null}
+{"frage_davor": null, "text": "baue lego, die großen sets, meine frau nennt es spielzeug, ich nenne es kunst", "art": "aussage", "fakten": [["macht", "lego"]], "thema": "hobby"}
+{"frage_davor": null, "text": "fledermäuse find ich total faszinierend, die werden so unterschätzt", "art": "aussage", "fakten": [["mag", "fledermaus"]], "thema": "tier"}
+{"frage_davor": null, "text": "bin diabetiker, also beim kuchen muss ich bissl aufpassen", "art": "aussage", "fakten": [["ist", "diabetiker"]], "thema": "essen"}
+{"frage_davor": null, "text": "jeden zweiten samstag geh ich kegeln mit den damen vom stammtisch", "art": "aussage", "fakten": [["macht", "kegeln"]], "thema": "sport"}
+{"frage_davor": null, "text": "Aylin, aus Dortmund, und ich tipp das grad in der U-Bahn", "art": "aussage", "fakten": [["heisst", "aylin"], ["wohnt", "dortmund"]], "thema": null}
+{"frage_davor": null, "text": "hör fast nur hiphop, am liebsten den alten kram aus den neunzigern", "art": "aussage", "fakten": [["mag", "hiphop"]], "thema": "musik"}
+{"frage_davor": null, "text": "arbeite als gärtnerin in einer baumschule, im frühling weiß ich nicht wo mir der kopf steht", "art": "aussage", "fakten": [["ist", "gärtnerin"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "ich hab höhenangst, schon auf der zweiten leitersprosse wirds mir anders", "art": "aussage", "fakten": [["hat", "höhenangst"]], "thema": null}
+{"frage_davor": null, "text": "neuerdings siede ich seife, das ganze bad riecht nach lavendel", "art": "aussage", "fakten": [["macht", "seife sieden"]], "thema": "hobby"}
+{"frage_davor": null, "text": "wir leben auf nem hausboot, im winter schweinekalt aber unbezahlbar", "art": "aussage", "fakten": [["wohnt", "hausboot"]], "thema": "wohnort"}
+{"frage_davor": null, "text": "jeden morgen mach ich das kreuzworträtsel, mit kuli, ohne gnade", "art": "aussage", "fakten": [["macht", "kreuzworträtsel"]], "thema": "spiel"}
+{"frage_davor": null, "text": "maultaschen, geschmälzt, da werd ich schwach, mag ich für mein leben gern", "art": "aussage", "fakten": [["mag", "maultasche"]], "thema": "essen"}
+{"frage_davor": null, "text": "als hebamme klingelt bei mir das telefon wann die babys wollen, nicht wann ich will", "art": "aussage", "fakten": [["ist", "hebamme"]], "thema": null}
+{"frage_davor": null, "text": "bei uns im garten überwintert ein igel, ich stell ihm jeden abend futter raus", "art": "aussage", "fakten": [["macht", "igel füttern"]], "thema": "tier"}
+{"frage_davor": null, "text": "surfen würd ich so gern mal lernen, einmal auf ner welle stehen", "art": "aussage", "fakten": [["will", "surfen"]], "thema": "sport"}
+{"frage_davor": null, "text": "geh noch in die schule, neunte klasse, mathe kann ich auf den tod nicht leiden", "art": "aussage", "fakten": [["ist", "schüler"], ["mag_nicht", "mathe"]], "thema": null}
+{"frage_davor": null, "text": "In die Oper gehe ich für mein Leben gern, auch allein.", "art": "aussage", "fakten": [["mag", "oper"]], "thema": "musik"}
+{"frage_davor": null, "text": "i bin lokführer, den sonnenaufgang von vorn kriegt sonst kaum wer", "art": "aussage", "fakten": [["ist", "lokführer"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "wir haben drillinge daheim, frag nicht wie die wäscheberge ausschauen", "art": "aussage", "fakten": [["hat", "drilling"]], "thema": null}
+{"frage_davor": null, "text": "mal seit kurzem aquarell, bis jetz sieht alles nach pfütze aus", "art": "aussage", "fakten": [["macht", "aquarell"]], "thema": "hobby"}
+{"frage_davor": null, "text": "will heuer den ganzen jakobsweg wandern, zumindest ist das der plan", "art": "aussage", "fakten": [["will", "wandern"]], "thema": "ziel"}
+{"frage_davor": null, "text": "jeden sommer koch ich marmelade ein, der keller reicht für drei familien", "art": "aussage", "fakten": [["macht", "marmelade kochen"]], "thema": "essen"}
+{"frage_davor": null, "text": "hab so einen hunger und der kühlschrank gibt nur senf her", "art": "aussage", "fakten": [["fühlt", "hunger"]], "thema": null}
+{"frage_davor": null, "text": "alte western, die mit den langen blicken, die liebe ich", "art": "aussage", "fakten": [["mag", "western"]], "thema": "serie"}
+{"frage_davor": null, "text": "schuhplattln is a tanz wo ma si auf schenkel und sohlen haut, falls ds ned kennst", "art": "aussage", "fakten": [["ist_ein", "plattln", "tanz"]], "thema": null}
+{"frage_davor": null, "text": "boxtraining montags, hab gemerkt dass ich das zum runterkommen brauch, ich box jetzt fix", "art": "aussage", "fakten": [["macht", "boxen"]], "thema": "sport"}
+{"frage_davor": null, "text": "am wochenende hüte ich meine nichte, die erklärt mir dann alle dinosaurier", "art": "aussage", "fakten": [["hat", "nichte"]], "thema": null}
+{"frage_davor": null, "text": "Steuerberaterin, und nein, ich mache das nicht kostenlos nebenbei.", "art": "aussage", "fakten": [["ist", "steuerberaterin"]], "thema": "arbeit"}
+{"frage_davor": null, "text": "zwei ziegen haben wir seit ostern, die fressen alles außer das was sie sollen", "art": "aussage", "fakten": [["hat", "ziege"]], "thema": "tier"}
+{"frage_davor": null, "text": "der herbst ist meine zeit, den mag ich. den sommer mit der hitze halt ich nicht aus und mag ihn nicht", "art": "aussage", "fakten": [["mag", "herbst"], ["mag_nicht", "sommer"]], "thema": null}
+{"frage_davor": null, "text": "bin bei der freiwilligen feuerwehr, seit ich sechzehn bin", "art": "aussage", "fakten": [["macht", "freiwillige feuerwehr"]], "thema": "hobby"}
+{"frage_davor": null, "text": "fifa mit den jungs bis spät in die nacht, find ich immer noch geil", "art": "aussage", "fakten": [["mag", "fifa"]], "thema": "spiel"}
+{"frage_davor": null, "text": "brillenträger im winter, rein in die bäckerei und blind, grad voll genervt davon", "art": "aussage", "fakten": [["ist", "brillenträger"], ["fühlt", "genervt"]], "thema": null}
+{"frage_davor": "hobby", "text": "mitm rennrad raus, so oft das wetter mitspielt", "art": "aussage", "fakten": [["macht", "radfahren"]], "thema": "hobby"}
+{"frage_davor": "essen", "text": "käse. jeder. auch der der schon fast alleine läuft", "art": "aussage", "fakten": [["mag", "käse"]], "thema": "essen"}
+{"frage_davor": "musik", "text": "ehrlich gesagt kann ich mit musik wenig anfangen, stille is mir lieber und musik nervt mich", "art": "aussage", "fakten": [["mag_nicht", "musik"]], "thema": "musik"}
+{"frage_davor": "wohnort", "text": "mitten im schwarzwald, handyempfang nur am küchenfenster", "art": "aussage", "fakten": [["wohnt", "schwarzwald"]], "thema": "wohnort"}
+{"frage_davor": "serie", "text": "statt serien hör ich lieber podcasts, jeden tag beim abwasch", "art": "aussage", "fakten": [["macht", "podcast hören"]], "thema": "serie"}
+{"frage_davor": "urlaub", "text": "peru steht ganz oben auf der liste, machu picchu will ich sehen", "art": "aussage", "fakten": [["will", "peru"]], "thema": "urlaub"}
+{"frage_davor": "sport", "text": "eishockey, zweimal die woche spät abends weil da das eis billiger is", "art": "aussage", "fakten": [["macht", "eishockey"]], "thema": "sport"}
+{"frage_davor": "tier", "text": "frettchen, zwei stück, die klauen mir die socken", "art": "aussage", "fakten": [["hat", "frettchen"]], "thema": "tier"}
+{"frage_davor": "arbeit", "text": "sitz an der kasse beim supermarkt, kassiererin halt, piep piep den ganzen tag", "art": "aussage", "fakten": [["ist", "kassiererin"]], "thema": "arbeit"}
+{"frage_davor": "morgen", "text": "definitiv früh, um fünf sitz ich schon mit tee am fenster", "art": "aussage", "fakten": [["ist", "frühaufsteher"]], "thema": "morgen"}
+{"frage_davor": "spiel", "text": "tetris, das alte, mehr hirn braucht man nicht und ich mags immer noch", "art": "aussage", "fakten": [["mag", "tetris"]], "thema": "spiel"}

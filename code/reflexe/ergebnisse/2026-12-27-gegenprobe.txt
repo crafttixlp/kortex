@@ -1,0 +1,5 @@
+eimer niedrig    heil 98.2 Eimer wieder voll 100.0 nahm Boot 0
+eimer hoch       heil 98.6 Eimer wieder voll 100.0 nahm Boot 0
+boot niedrig     heil 96.5 Eimer wieder voll 0.0 nahm Boot 1000
+beides, Laub     heil 95.8 Eimer wieder voll 100.0 nahm Boot 1000
+ohne Reflexe      heil 0

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kortex live</title>
+<link rel="icon" href="/symbol.svg">
+<link rel="stylesheet" href="/panel.css">
+</head>
+<body>
+<main id="tor" hidden>
+  <form id="torform">
+    <h1>Kortex live</h1>
+    <p id="tortext"></p>
+    <label id="codefeld" hidden>Einrichtungscode<input id="code" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+    <input id="nutzer" autocomplete="username" value="kortex" hidden>
+    <label>Passwort<input id="passwort" type="password" required></label>
+    <label id="nochmalfeld" hidden>Passwort wiederholen<input id="nochmal" type="password" autocomplete="new-password"></label>
+    <p id="torfehler" role="alert"></p>
+    <button id="torknopf">Anmelden</button>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <header>
+    <h1>Kortex live</h1>
+    <p id="lage" aria-live="off"></p>
+    <nav id="gruppen" aria-label="Gruppen" hidden></nav>
+    <p id="alt" role="status" hidden></p>
+    <button id="abmelden" class="leise">Abmelden</button>
+  </header>
+  <div id="flaeche">
+    <section id="kartenteil" aria-label="Karte">
+      <canvas id="karte" tabindex="0" aria-label="Karte der Kortexe, Norden oben"></canvas>
+      <div id="kartenknoepfe">
+        <button id="naeher" aria-label="Näher heran">+</button>
+        <button id="weiter" aria-label="Weiter weg">−</button>
+        <button id="alles">Alle zeigen</button>
+      </div>
+      <p id="legende"></p>
+    </section>
+    <div id="rechts">
+      <section id="rang" aria-labelledby="rangtitel">
+        <h2 id="rangtitel"></h2>
+        <ol id="rangliste"></ol>
+        <button id="ganzerrang" aria-expanded="false">Ganze Rangliste</button>
+        <p class="leise">Oben steht, wer am weitesten gekommen ist. Sind zwei gleich weit, zählt, wer seltener stirbt. Es zählt nur, was einer selbst abgebaut oder hergestellt hat.</p>
+      </section>
+      <section id="liste" aria-label="Alle Kortexe"></section>
+    </div>
+    <section id="einzeln" hidden></section>
+    <section id="post" hidden>
+      <h2 id="posttitel">Post</h2>
+      <p class="leise">Kortex schreibt, wenn ihm etwas wichtig ist. Deine Antworten werden auf dem Server gespeichert. Er lernt daraus, wovon er dir schreibt. Im Spiel steuern sie nichts.</p>
+      <ol id="briefe"></ol>
+      <button id="mehrpost" hidden>Ältere zeigen</button>
+    </section>
+    <section id="protokollteil">
+      <div class="kopf"><h2 id="protokolltitel">Protokoll</h2><label><input type="checkbox" id="mitlaufen" checked> mitlaufen</label></div>
+      <ol id="protokoll" tabindex="0"></ol>
+    </section>
+    <section id="rechner"></section>
+  </div>
+</div>
+<script src="/worte.js"></script>
+<script src="/panel.js"></script>
+</body>
+</html>

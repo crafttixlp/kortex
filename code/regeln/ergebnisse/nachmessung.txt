@@ -1,0 +1,4 @@
+schwelle geht, Saaten 162100-162219
+  an            erst 86.92  gelungen 14.75  frueh 10.47  hart 0.00  hfrueh 0.00  vergeblich 2.69  tode 0.00  zeit 1.91
+  regeln        erst 87.14  gelungen 14.72  frueh 10.48  hart 0.00  hfrueh 0.00  vergeblich 2.71  tode 0.00  zeit 3.13  Regeln 2.4, sagt etwas zu 70 %, davon falsch 3 %, Welten mit Aberglaube 0
+  regeln minus an: erst +0.22 [-0.04, +0.52] | gelungen -0.03 [-0.07, +0.00] | frueh +0.01 [-0.01, +0.02] | hart +0.00 [+0.00, +0.00] | hfrueh +0.00 [+0.00, +0.00] | vergeblich +0.01 [-0.08, +0.10] | tode +0.00 [+0.00, +0.00]

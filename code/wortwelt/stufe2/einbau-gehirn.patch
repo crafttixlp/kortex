@@ -1,0 +1,55 @@
+--- /mnt/project-files/kortex/code/gemeinsam/kortex/gehirn.py	2026-12-28 05:16:17.073433000 +0000
++++ kortex/gehirn.py	2026-12-28 05:20:11.733763699 +0000
+@@ -64,6 +64,7 @@
+     mitgefuehl: bool = True    # scheut sich, anderen anzutun, was ihm selbst wehtat (nur mit besitz)
+     uebertragen: str = ""       # überträgt Gelerntes nach Eigenschaften, die der Körper meldet: "" aus, "an", Vergleich: "gleich" (alle zählen gleich)
+     worte: bool = False         # lernt Wörter durch Erleben, wenn der Körper meldet, was gesagt wird
++    sagen: bool = False         # ... und sagt selbst etwas, wenn etwas nicht klappt; nur mit worte und wenn der Körper sprechen kann
+     begriffe: str = "und"       # eigene Begriffe: "" aus, "oder", "und", "beide"
+ 
+ 
+@@ -154,7 +155,7 @@
+         self.worte = None
+         if self.s.worte:
+             from .worte import Worte
+-            self.worte = Worte(self.faehig, saat)
++            self.worte = Worte(self.faehig, saat, sprache=hallo.get("sprache") if self.s.sagen else None)
+         self.feinde = set()                     # Arten, die der Körper als feindlich meldet
+         self.besiegt, self.bekannt = {}, {"block": set(), "wesen": set(), "gegenstand": set()}
+         self.tempo = 5.0                        # Ticks je Block, wird gelernt
+@@ -252,7 +253,8 @@
+         self.gedacht = 0
+         if self.w is None or self.w["t"] != e["vor"]["t"]:
+             self.wahrnehmen(e["vor"])
+-        if e["handlung"].partition(":")[0] not in self.faehig:      # Tagebuch aus einem neueren Körper: Das kann dieser nicht
++        verb = e["handlung"].partition(":")[0]
++        if verb not in self.faehig and not (self.worte and self.worte.sprechen and verb == self.worte.sprechen.faehigkeit):      # Tagebuch aus einem neueren Körper: Das kann dieser nicht
+             self.wahrnehmen(e["nach"])
+             self.nr += 1
+             self.orte.nr = self.nr
+@@ -285,7 +287,9 @@
+             self.selbst.erlebt(vor.get("leben", 1), h.partition(":")[0], tot, weg)
+         if self.worte:
+             self.worte.erlebe(w0, h, bool(erg["ok"]) and not tot, e["ereignisse"], e["nach"], sum(
+-                (x.get("daten") or {}).get("menge") or 0 for x in e["ereignisse"] if x["art"] == "schaden"), self.nr, self.arten)
++                (x.get("daten") or {}).get("menge") or 0 for x in e["ereignisse"] if x["art"] == "schaden"), self.nr, self.arten, erg.get("grund"))
++            if self.worte.sprechen and h.partition(":")[0] == self.worte.sprechen.faehigkeit:
++                return                          # was darauf geschieht, tun andere; das merkt sich sprechen.py
+         vorfall, erklaert = e.get("vorfall"), 0.0
+         fremd = [x["daten"] for x in e["ereignisse"] if x["art"] == "von_person"] if self.bekannte else []
+         if self.besitz:
+@@ -551,6 +555,14 @@
+             verb, _, arg = b.partition(":")
+             self.bisher, self.warum = "bitte", f"bitte: {' '.join(self.worte.bitte['worte'])} -> {self.worte.bitte['meint']}"
+             return b, verb, {self.faehig[verb]["name"]: arg} if arg else {}
++        if self.worte and self.worte.sprechen and (b := self.worte.sprechen.nochmal()):
++            verb, _, arg = b.partition(":")
++            self.bisher, self.warum = "sprechen", f"sprechen: jetzt nochmal {b}"
++            return b, verb, {self.faehig[verb]["name"]: arg}
++        if self.worte and self.worte.sprechen and (rede := self.worte.sprechen.will(self.w, self.arten, self.nr)):
++            verlangt, satz = rede
++            self.bisher, self.warum = "sprechen", f"sprechen: {' '.join(satz)}, will {' '.join(self.worte.sprechen.wunsch[:2])}"
++            return f"{self.worte.sprechen.faehigkeit}:{verlangt}|{' '.join(satz)}", self.worte.sprechen.faehigkeit, {"worte": satz}
+         plan = Plan(self.lage, self._optionen(), self.s.billig_zuerst) if self.s.weltmodell else None
+         if gabe := self._geben(plan):
+             return gabe

@@ -1,0 +1,3 @@
+viele: 137, getraut 0.83, davon richtig 0.798, stur 0.350, Unterschied über alle +0.314 [+0.241, +0.394]
+erfunden: 150, getraut 0.76, davon richtig 0.912, stur 0.107, Unterschied über alle +0.587 [+0.493, +0.673]
+verlernt nach einer Berichtigung 150/150

@@ -1,0 +1,25 @@
+aus           hand 0.321  holz 0.092  eisen 0.022  alle 0.145
+übertragen    hand 0.092  holz 0.096  eisen 0.291  alle 0.160
+leichtgläubig hand 0.077  holz 0.098  eisen 0.278  alle 0.151
+regeln        hand 0.069  holz 0.078  eisen 0.117  alle 0.088
+gewichte      hand 0.067  holz 0.056  eisen 0.039  alle 0.054
+bewährt       hand 0.074  holz 0.062  eisen 0.052  alle 0.063
+früh          hand 0.108  holz 0.060  eisen 0.050  alle 0.073
+bewährt minus übertragen: hand -0.019 [-0.028, -0.011] | holz -0.034 [-0.042, -0.025] | eisen -0.239 [-0.265, -0.211] | alle -0.097 [-0.108, -0.086]
+bewährt minus regeln: hand +0.005 [+0.000, +0.010] | holz -0.016 [-0.023, -0.010] | eisen -0.065 [-0.090, -0.041] | alle -0.025 [-0.035, -0.016]
+bewährt minus gewichte: hand +0.007 [-0.002, +0.015] | holz +0.006 [-0.001, +0.014] | eisen +0.013 [-0.002, +0.029] | alle +0.009 [+0.001, +0.016]
+Beispiel:
+  abbauen: Wenn stoff des Dings mineable/pickaxe ist und ich nicht etwas mit werkzeug mineable/pickaxe habe, klappt es nicht. (3 von 4 Vorhersagen richtig)
+  abbauen: Wenn stoff des Dings mineable/pickaxe ist und ich nichts habe, dessen haltbar mindestens so groß ist wie haerte des Dings, klappt es nicht. (3 von 4 Vorhersagen richtig)
+  abbauen: Wenn stoff des Dings mineable/pickaxe ist und ich nichts habe, dessen haltbar mindestens so groß ist wie licht des Dings, klappt es nicht. (3 von 4 Vorhersagen richtig)
+  abbauen: Wenn stoff des Dings mineable/pickaxe ist und ich nichts habe, dessen tempo mindestens so groß ist wie licht des Dings, klappt es nicht. (3 von 4 Vorhersagen richtig)
+  abbauen: Wenn stoff des Dings mineable/pickaxe ist und ich nichts habe, dessen tempo mindestens so groß ist wie haerte des Dings, klappt es nicht. (3 von 4 Vorhersagen richtig)
+Beispiel:
+  abbauen: Wenn ich etwas habe, dessen tempo mindestens so groß ist wie haerte des Dings, klappt es. (11 von 11 Vorhersagen richtig)
+  abbauen: Wenn stoff des Dings nicht mineable/pickaxe ist, klappt es. (10 von 10 Vorhersagen richtig)
+Beispiel:
+  abbauen: Wenn stoff des Dings mineable/pickaxe ist und ich nichts habe, dessen tempo mindestens so groß ist wie haerte des Dings, klappt es nicht. (7 von 8 Vorhersagen richtig)
+  abbauen: Wenn stoff des Dings mineable/pickaxe ist und ich nicht etwas mit werkzeug mineable/pickaxe habe, klappt es nicht. (6 von 7 Vorhersagen richtig)
+  abbauen: Wenn stoff des Dings mineable/pickaxe ist und ich nichts habe, dessen haltbar mindestens so groß ist wie haerte des Dings, klappt es nicht. (6 von 7 Vorhersagen richtig)
+  abbauen: Wenn stoff des Dings mineable/pickaxe ist und ich nichts habe, dessen haltbar mindestens so groß ist wie licht des Dings, klappt es nicht. (6 von 7 Vorhersagen richtig)
+  abbauen: Wenn stoff des Dings mineable/pickaxe ist und ich wooden_pickaxe nicht dabeihabe, klappt es nicht. (6 von 7 Vorhersagen richtig)
