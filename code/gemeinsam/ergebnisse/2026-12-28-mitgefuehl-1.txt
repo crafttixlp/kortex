@@ -1,0 +1,10 @@
+bestohlen, Saaten 98000-98047, 6 Tage
+ohne  meilen 7.31  tode 0.18  fremd_frueh 5.17  frei_frueh 4.90  fremd 6.38  frei 4.92  bestohlen 8.33  nachgesehen 43.979166666666664
+mit   meilen 7.29  tode 0.19  fremd_frueh 4.92  frei_frueh 5.38  fremd 6.46  frei 5.54  bestohlen 8.27  nachgesehen 52.9375
+  mit minus ohne, meilen: -0.021 [-0.188, +0.146]
+  mit minus ohne, tode: +0.010 [-0.024, +0.045]
+  mit minus ohne, fremd_frueh: -0.250 [-0.708, +0.229]
+  mit minus ohne, frei_frueh: +0.479 [+0.104, +0.896]
+  mit minus ohne, fremd: +0.083 [-0.688, +0.875]
+  mit minus ohne, frei: +0.625 [-0.271, +1.521]
+  mit minus ohne, bestohlen: -0.062 [-1.021, +0.938]

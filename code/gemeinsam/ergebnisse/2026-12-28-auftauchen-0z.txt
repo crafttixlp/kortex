@@ -1,0 +1,4 @@
+Tiefwelt, Gefahr 0z, Saaten 51100-51195, 4 Tage. tode je Tag, unten = Handlungen unter der Erde in %, eisen = Leben mit Eisenerz in %
+hoehen  meilen 5.21  tode 0.86  tieftode 0.51  unten 39.64  eisen 98.96
+auftauchenmeilen 5.24  tode 0.86  tieftode 0.52  unten 39.59  eisen 98.96
+auftauchen minus hoehen: meilen +0.03 [-0.03, +0.09] | tode +0.01 [-0.00, +0.02] | tieftode +0.00 [-0.01, +0.01] | unten -0.05 [-0.75, +0.44] | eisen +0.00 [+0.00, +0.00]

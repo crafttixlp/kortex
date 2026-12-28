@@ -1,0 +1,25 @@
+verletzt x nah {(False, '<4'): '33/169=0.20', (False, 'sonst'): '28/326=0.09', (True, '<4'): '26/101=0.26', (True, 'sonst'): '16/93=0.17'}
+art x verletzt {('abbauen', False): '16/49=0.33', ('abbauen', True): '6/15=0.40', ('angreifen', False): '10/20=0.50', ('angreifen', True): '4/24=0.17', ('fliehen', False): '0/5=0.00', ('fliehen', True): '2/4=0.50', ('gehen', False): '13/120=0.11', ('gehen', True): '17/48=0.35', ('im Stand', False): '22/301=0.07', ('im Stand', True): '13/103=0.13'}
+art x nah {('abbauen', '<4'): '11/28=0.39', ('abbauen', 'sonst'): '11/36=0.31', ('angreifen', '<4'): '9/20=0.45', ('angreifen', 'sonst'): '5/24=0.21', ('fliehen', '<4'): '1/2=0.50', ('fliehen', 'sonst'): '1/7=0.14', ('gehen', '<4'): '19/35=0.54', ('gehen', 'sonst'): '11/133=0.08', ('im Stand', '<4'): '19/185=0.10', ('im Stand', 'sonst'): '16/219=0.07'}
+hing fest {'haengt_fest': '4/31=0.13', 'sonst': '99/658=0.15'}
+nichts             0.427
+Leben<10           0.4218
+verletzt           0.4198
+Monster<4          0.4179
+Art                0.4095
+Faehigkeit         0.4305
+verletzt+Monster   0.4134
+verletzt+Art       0.3988
+Monster+Art        0.3855
+alle drei          0.3834
+Dauer in s je Art und Naehe, Tode je Minute
+('abbauen', '<4') Median 0.6 s Tode/min 12.05
+('abbauen', 'sonst') Median 0.1 s Tode/min 5.56
+('angreifen', '<4') Median 1.1 s Tode/min 10.95
+('angreifen', 'sonst') Median 0.9 s Tode/min 5.60
+('fliehen', '<4') Median 2.6 s Tode/min 17.39
+('fliehen', 'sonst') Median 0.1 s Tode/min 30.77
+('gehen', '<4') Median 1.8 s Tode/min 4.11
+('gehen', 'sonst') Median 1.0 s Tode/min 0.77
+('im Stand', '<4') Median 0.1 s Tode/min 10.95
+('im Stand', 'sonst') Median 0.1 s Tode/min 14.11

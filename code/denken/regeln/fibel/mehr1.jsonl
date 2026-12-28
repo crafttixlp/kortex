@@ -1,0 +1,520 @@
+{"art": "du", "von": "ich lese jeden abend ein buch", "zu": "du liest jeden abend ein buch"}
+{"art": "du", "von": "ich lese die zeitung", "zu": "du liest die zeitung"}
+{"art": "du", "von": "ich sehe den turm von hier", "zu": "du siehst den turm von hier"}
+{"art": "du", "von": "ich seh dich morgen", "zu": "du siehst mich morgen"}
+{"art": "du", "von": "ich gebe dir mein wort", "zu": "du gibst mir dein wort"}
+{"art": "du", "von": "ich geb dem kellner trinkgeld", "zu": "du gibst dem kellner trinkgeld"}
+{"art": "du", "von": "ich nehme den frühen zug", "zu": "du nimmst den frühen zug"}
+{"art": "du", "von": "ich nehm mir ein stück kuchen", "zu": "du nimmst dir ein stück kuchen"}
+{"art": "du", "von": "ich esse gern suppe", "zu": "du isst gern suppe"}
+{"art": "du", "von": "ich ess mein brot im büro", "zu": "du isst dein brot im büro"}
+{"art": "du", "von": "ich vergesse oft meinen schlüssel", "zu": "du vergisst oft deinen schlüssel"}
+{"art": "du", "von": "ich vergess nie ein gesicht", "zu": "du vergisst nie ein gesicht"}
+{"art": "du", "von": "ich fresse vor wut mein kissen", "zu": "du frisst vor wut dein kissen"}
+{"art": "du", "von": "ich fress die ganze tüte leer", "zu": "du frisst die ganze tüte leer"}
+{"art": "du", "von": "ich messe das zimmer aus", "zu": "du misst das zimmer aus"}
+{"art": "du", "von": "ich mess mein fieber", "zu": "du misst dein fieber"}
+{"art": "du", "von": "ich trete leise ins zimmer", "zu": "du trittst leise ins zimmer"}
+{"art": "du", "von": "ich tret in die pedale", "zu": "du trittst in die pedale"}
+{"art": "du", "von": "ich treffe meine freunde am brunnen", "zu": "du triffst deine freunde am brunnen"}
+{"art": "du", "von": "ich treff mich mit paul", "zu": "du triffst dich mit paul"}
+{"art": "du", "von": "ich spreche ein bisschen französisch", "zu": "du sprichst ein bisschen französisch"}
+{"art": "du", "von": "ich sprech mit meinem chef", "zu": "du sprichst mit deinem chef"}
+{"art": "du", "von": "ich verspreche dir nichts", "zu": "du versprichst mir nichts"}
+{"art": "du", "von": "ich versprech mich ständig", "zu": "du versprichst dich ständig"}
+{"art": "du", "von": "ich breche die schokolade in stücke", "zu": "du brichst die schokolade in stücke"}
+{"art": "du", "von": "ich brech mir noch das bein", "zu": "du brichst dir noch das bein"}
+{"art": "du", "von": "ich steche mit der nadel durch den stoff", "zu": "du stichst mit der nadel durch den stoff"}
+{"art": "du", "von": "ich stech die plätzchen aus", "zu": "du stichst die plätzchen aus"}
+{"art": "du", "von": "ich werfe den ball zurück", "zu": "du wirfst den ball zurück"}
+{"art": "du", "von": "ich werf den müll weg", "zu": "du wirfst den müll weg"}
+{"art": "du", "von": "ich helfe meiner mutter beim kochen", "zu": "du hilfst deiner mutter beim kochen"}
+{"art": "du", "von": "ich helf dir gern", "zu": "du hilfst mir gern"}
+{"art": "du", "von": "ich sterbe vor neugier", "zu": "du stirbst vor neugier"}
+{"art": "du", "von": "ich sterb gleich vor hunger", "zu": "du stirbst gleich vor hunger"}
+{"art": "du", "von": "ich stehle niemandem die zeit", "zu": "du stiehlst niemandem die zeit"}
+{"art": "du", "von": "ich stehl mich heimlich davon", "zu": "du stiehlst dich heimlich davon"}
+{"art": "du", "von": "ich empfehle den apfelkuchen", "zu": "du empfiehlst den apfelkuchen"}
+{"art": "du", "von": "ich empfehl dir meinen zahnarzt", "zu": "du empfiehlst mir deinen zahnarzt"}
+{"art": "du", "von": "ich fahre mit dem rad zur arbeit", "zu": "du fährst mit dem rad zur arbeit"}
+{"art": "du", "von": "ich fahr nach hause", "zu": "du fährst nach hause"}
+{"art": "du", "von": "ich schlafe bei offenem fenster", "zu": "du schläfst bei offenem fenster"}
+{"art": "du", "von": "ich schlaf heute auf dem sofa", "zu": "du schläfst heute auf dem sofa"}
+{"art": "du", "von": "ich trage meine neue jacke", "zu": "du trägst deine neue jacke"}
+{"art": "du", "von": "ich trag dir die tasche", "zu": "du trägst mir die tasche"}
+{"art": "du", "von": "ich wasche mein auto", "zu": "du wäschst dein auto"}
+{"art": "du", "von": "ich wasch mir die haare", "zu": "du wäschst dir die haare"}
+{"art": "du", "von": "ich wachse jeden tag ein stück", "zu": "du wächst jeden tag ein stück"}
+{"art": "du", "von": "ich wachs langsam aus meinen sachen raus", "zu": "du wächst langsam aus deinen sachen raus"}
+{"art": "du", "von": "ich lade das handy auf", "zu": "du lädst das handy auf"}
+{"art": "du", "von": "ich lad die kisten ins auto", "zu": "du lädst die kisten ins auto"}
+{"art": "du", "von": "ich lade meine nachbarn zum grillen ein", "zu": "du lädst deine nachbarn zum grillen ein"}
+{"art": "du", "von": "ich lad dich ein", "zu": "du lädst mich ein"}
+{"art": "du", "von": "ich halte die leiter fest", "zu": "du hältst die leiter fest"}
+{"art": "du", "von": "ich halt mich am geländer fest", "zu": "du hältst dich am geländer fest"}
+{"art": "du", "von": "ich behalte das geheimnis für mich", "zu": "du behältst das geheimnis für dich"}
+{"art": "du", "von": "ich behalt mein altes fahrrad", "zu": "du behältst dein altes fahrrad"}
+{"art": "du", "von": "ich rate einfach mal", "zu": "du rätst einfach mal"}
+{"art": "du", "von": "ich rat dir davon ab", "zu": "du rätst mir davon ab"}
+{"art": "du", "von": "ich brate mir ein ei", "zu": "du brätst dir ein ei"}
+{"art": "du", "von": "ich brat die kartoffeln in butter", "zu": "du brätst die kartoffeln in butter"}
+{"art": "du", "von": "ich falle müde ins bett", "zu": "du fällst müde ins bett"}
+{"art": "du", "von": "ich fall gleich vom stuhl", "zu": "du fällst gleich vom stuhl"}
+{"art": "du", "von": "ich gefalle mir in dem kleid", "zu": "du gefällst dir in dem kleid"}
+{"art": "du", "von": "ich gefall dir wohl nicht", "zu": "du gefällst mir wohl nicht"}
+{"art": "du", "von": "ich lasse mein auto stehen", "zu": "du lässt dein auto stehen"}
+{"art": "du", "von": "ich lass mich überraschen", "zu": "du lässt dich überraschen"}
+{"art": "du", "von": "ich verlasse das haus um acht", "zu": "du verlässt das haus um acht"}
+{"art": "du", "von": "ich verlass mich auf dich", "zu": "du verlässt dich auf mich"}
+{"art": "du", "von": "ich blase die kerzen aus", "zu": "du bläst die kerzen aus"}
+{"art": "du", "von": "ich blas den staub vom regal", "zu": "du bläst den staub vom regal"}
+{"art": "du", "von": "ich fange den ball mit einer hand", "zu": "du fängst den ball mit einer hand"}
+{"art": "du", "von": "ich fang eine maus im keller", "zu": "du fängst eine maus im keller"}
+{"art": "du", "von": "ich fange morgen damit an", "zu": "du fängst morgen damit an"}
+{"art": "du", "von": "ich fang schon mal an", "zu": "du fängst schon mal an"}
+{"art": "du", "von": "ich laufe jeden morgen durch den park", "zu": "du läufst jeden morgen durch den park"}
+{"art": "du", "von": "ich lauf schnell zum bäcker", "zu": "du läufst schnell zum bäcker"}
+{"art": "du", "von": "ich stoße mit dir an", "zu": "du stößt mit mir an"}
+{"art": "du", "von": "ich stoß mir ständig den kopf", "zu": "du stößt dir ständig den kopf"}
+{"art": "du", "von": "ich erschrecke bei jedem knall", "zu": "du erschrickst bei jedem knall"}
+{"art": "du", "von": "ich erschreck nicht so leicht", "zu": "du erschrickst nicht so leicht"}
+{"art": "du", "von": "ich schmelze in der sonne", "zu": "du schmilzt in der sonne"}
+{"art": "du", "von": "ich schmelz bei dem anblick dahin", "zu": "du schmilzt bei dem anblick dahin"}
+{"art": "du", "von": "ich schlage die sahne steif", "zu": "du schlägst die sahne steif"}
+{"art": "du", "von": "ich schlag einen nagel in die wand", "zu": "du schlägst einen nagel in die wand"}
+{"art": "du", "von": "ich grabe ein loch im garten", "zu": "du gräbst ein loch im garten"}
+{"art": "du", "von": "ich grab meine alten fotos aus", "zu": "du gräbst deine alten fotos aus"}
+{"art": "du", "von": "ich befehle meinem hund zu sitzen", "zu": "du befiehlst deinem hund zu sitzen"}
+{"art": "du", "von": "ich befehl hier gar nichts", "zu": "du befiehlst hier gar nichts"}
+{"art": "du", "von": "ich werbe für unseren verein", "zu": "du wirbst für unseren verein"}
+{"art": "du", "von": "ich werb neue mitglieder an", "zu": "du wirbst neue mitglieder an"}
+{"art": "du", "von": "ich verderbe mir den magen", "zu": "du verdirbst dir den magen"}
+{"art": "du", "von": "ich verderb dir nicht den spaß", "zu": "du verdirbst mir nicht den spaß"}
+{"art": "du", "von": "ich gelte als sehr pünktlich", "zu": "du giltst als sehr pünktlich"}
+{"art": "du", "von": "ich sehe abends gern fern", "zu": "du siehst abends gern fern"}
+{"art": "du", "von": "ich seh heute blass aus", "zu": "du siehst heute blass aus"}
+{"art": "du", "von": "ich lese den kindern etwas vor", "zu": "du liest den kindern etwas vor"}
+{"art": "du", "von": "ich gebe das rauchen auf", "zu": "du gibst das rauchen auf"}
+{"art": "du", "von": "ich nehme meinen hund mit", "zu": "du nimmst deinen hund mit"}
+{"art": "du", "von": "ich nehm langsam ab", "zu": "du nimmst langsam ab"}
+{"art": "du", "von": "ich schlafe beim lesen ein", "zu": "du schläfst beim lesen ein"}
+{"art": "du", "von": "ich fahr um sechs los", "zu": "du fährst um sechs los"}
+{"art": "du", "von": "ich laufe nicht vor dir weg", "zu": "du läufst nicht vor mir weg"}
+{"art": "du", "von": "ich halte das nicht mehr aus", "zu": "du hältst das nicht mehr aus"}
+{"art": "du", "von": "ich trage mich in die liste ein", "zu": "du trägst dich in die liste ein"}
+{"art": "du", "von": "ich wasche nach dem essen ab", "zu": "du wäschst nach dem essen ab"}
+{"art": "du", "von": "ich schlage ein anderes lokal vor", "zu": "du schlägst ein anderes lokal vor"}
+{"art": "du", "von": "ich helfe beim umzug mit", "zu": "du hilfst beim umzug mit"}
+{"art": "du", "von": "ich werfe einen blick auf meine uhr", "zu": "du wirfst einen blick auf deine uhr"}
+{"art": "du", "von": "ich bin heute sehr müde", "zu": "du bist heute sehr müde"}
+{"art": "du", "von": "ich habe meinen ausweis dabei", "zu": "du hast deinen ausweis dabei"}
+{"art": "du", "von": "ich hab mich verlaufen", "zu": "du hast dich verlaufen"}
+{"art": "du", "von": "ich werde bald onkel", "zu": "du wirst bald onkel"}
+{"art": "du", "von": "ich werd langsam nervös", "zu": "du wirst langsam nervös"}
+{"art": "du", "von": "ich weiß die antwort", "zu": "du weißt die antwort"}
+{"art": "du", "von": "ich weiß nicht wo mein handy ist", "zu": "du weißt nicht wo dein handy ist"}
+{"art": "du", "von": "ich kann gut schwimmen", "zu": "du kannst gut schwimmen"}
+{"art": "du", "von": "ich muss noch meine hausaufgaben machen", "zu": "du musst noch deine hausaufgaben machen"}
+{"art": "du", "von": "ich will klavier spielen lernen", "zu": "du willst klavier spielen lernen"}
+{"art": "du", "von": "ich darf heute länger bleiben", "zu": "du darfst heute länger bleiben"}
+{"art": "du", "von": "ich mag meine neue wohnung", "zu": "du magst deine neue wohnung"}
+{"art": "du", "von": "ich soll mein zimmer aufräumen", "zu": "du sollst dein zimmer aufräumen"}
+{"art": "du", "von": "ich möchte mir ein eis kaufen", "zu": "du möchtest dir ein eis kaufen"}
+{"art": "du", "von": "ich rechne die kosten aus", "zu": "du rechnest die kosten aus"}
+{"art": "du", "von": "ich rechne fest mit dir", "zu": "du rechnest fest mit mir"}
+{"art": "du", "von": "ich zeichne ein haus mit garten", "zu": "du zeichnest ein haus mit garten"}
+{"art": "du", "von": "ich trockne mir die hände ab", "zu": "du trocknest dir die hände ab"}
+{"art": "du", "von": "ich ordne meine papiere", "zu": "du ordnest deine papiere"}
+{"art": "du", "von": "ich öffne das fenster", "zu": "du öffnest das fenster"}
+{"art": "du", "von": "ich öffne meine post erst abends", "zu": "du öffnest deine post erst abends"}
+{"art": "du", "von": "ich atme tief durch", "zu": "du atmest tief durch"}
+{"art": "du", "von": "ich widme dir dieses lied", "zu": "du widmest mir dieses lied"}
+{"art": "du", "von": "ich begegne ihm jeden tag", "zu": "du begegnest ihm jeden tag"}
+{"art": "du", "von": "ich segne das essen", "zu": "du segnest das essen"}
+{"art": "du", "von": "ich eigne mich nicht zum lehrer", "zu": "du eignest dich nicht zum lehrer"}
+{"art": "du", "von": "ich leugne gar nichts", "zu": "du leugnest gar nichts"}
+{"art": "du", "von": "ich arbeite in einer bäckerei", "zu": "du arbeitest in einer bäckerei"}
+{"art": "du", "von": "ich arbeit heute von zu hause", "zu": "du arbeitest heute von zu hause"}
+{"art": "du", "von": "ich warte auf den bus", "zu": "du wartest auf den bus"}
+{"art": "du", "von": "ich wart draußen auf dich", "zu": "du wartest draußen auf mich"}
+{"art": "du", "von": "ich rede nicht gern darüber", "zu": "du redest nicht gern darüber"}
+{"art": "du", "von": "ich red mit meiner schwester", "zu": "du redest mit deiner schwester"}
+{"art": "du", "von": "ich finde meine brille nicht", "zu": "du findest deine brille nicht"}
+{"art": "du", "von": "ich find den film langweilig", "zu": "du findest den film langweilig"}
+{"art": "du", "von": "ich bade am liebsten sehr heiß", "zu": "du badest am liebsten sehr heiß"}
+{"art": "du", "von": "ich biete dir meinen platz an", "zu": "du bietest mir deinen platz an"}
+{"art": "du", "von": "ich bitte um ruhe", "zu": "du bittest um ruhe"}
+{"art": "du", "von": "ich schneide das gemüse klein", "zu": "du schneidest das gemüse klein"}
+{"art": "du", "von": "ich schneid mir die nägel", "zu": "du schneidest dir die nägel"}
+{"art": "du", "von": "ich reite am wochenende aus", "zu": "du reitest am wochenende aus"}
+{"art": "du", "von": "ich leide unter der hitze", "zu": "du leidest unter der hitze"}
+{"art": "du", "von": "ich melde mich später", "zu": "du meldest dich später"}
+{"art": "du", "von": "ich antworte dir morgen", "zu": "du antwortest mir morgen"}
+{"art": "du", "von": "ich bilde mir das nicht ein", "zu": "du bildest dir das nicht ein"}
+{"art": "du", "von": "ich miete eine kleine wohnung", "zu": "du mietest eine kleine wohnung"}
+{"art": "du", "von": "ich reise gern ans meer", "zu": "du reist gern ans meer"}
+{"art": "du", "von": "ich reis mit leichtem gepäck", "zu": "du reist mit leichtem gepäck"}
+{"art": "du", "von": "ich niese schon den ganzen tag", "zu": "du niest schon den ganzen tag"}
+{"art": "du", "von": "ich löse gern rätsel", "zu": "du löst gern rätsel"}
+{"art": "du", "von": "ich puste und niese im frühling", "zu": "du pustest und niest im frühling"}
+{"art": "du", "von": "ich heiße wie mein opa", "zu": "du heißt wie dein opa"}
+{"art": "du", "von": "ich beiße in den apfel", "zu": "du beißt in den apfel"}
+{"art": "du", "von": "ich gieße meine blumen", "zu": "du gießt deine blumen"}
+{"art": "du", "von": "ich gieß mir noch tee ein", "zu": "du gießt dir noch tee ein"}
+{"art": "du", "von": "ich schließe die tür ab", "zu": "du schließt die tür ab"}
+{"art": "du", "von": "ich genieße meinen freien tag", "zu": "du genießt deinen freien tag"}
+{"art": "du", "von": "ich grüße die nachbarn freundlich", "zu": "du grüßt die nachbarn freundlich"}
+{"art": "du", "von": "ich tanze die ganze nacht", "zu": "du tanzt die ganze nacht"}
+{"art": "du", "von": "ich tanz gern mit dir", "zu": "du tanzt gern mit mir"}
+{"art": "du", "von": "ich sitze an meinem schreibtisch", "zu": "du sitzt an deinem schreibtisch"}
+{"art": "du", "von": "ich putze mir die zähne", "zu": "du putzt dir die zähne"}
+{"art": "du", "von": "ich putz am samstag die fenster", "zu": "du putzt am samstag die fenster"}
+{"art": "du", "von": "ich setze mich neben dich", "zu": "du setzt dich neben mich"}
+{"art": "du", "von": "ich benutze mein altes handy", "zu": "du benutzt dein altes handy"}
+{"art": "du", "von": "ich heize den ofen an", "zu": "du heizt den ofen an"}
+{"art": "du", "von": "ich schwitze in meinem pullover", "zu": "du schwitzt in deinem pullover"}
+{"art": "du", "von": "ich boxe zweimal in der woche", "zu": "du boxt zweimal in der woche"}
+{"art": "du", "von": "ich mixe uns einen saft", "zu": "du mixt uns einen saft"}
+{"art": "du", "von": "ich faxe dir den vertrag", "zu": "du faxt mir den vertrag"}
+{"art": "du", "von": "ich sammle alte münzen", "zu": "du sammelst alte münzen"}
+{"art": "du", "von": "ich sammel pilze im wald", "zu": "du sammelst pilze im wald"}
+{"art": "du", "von": "ich bügle meine hemden", "zu": "du bügelst deine hemden"}
+{"art": "du", "von": "ich klingel bei den nachbarn", "zu": "du klingelst bei den nachbarn"}
+{"art": "du", "von": "ich lächle dich an", "zu": "du lächelst mich an"}
+{"art": "du", "von": "ich bastle einen drachen", "zu": "du bastelst einen drachen"}
+{"art": "du", "von": "ich segle über den see", "zu": "du segelst über den see"}
+{"art": "du", "von": "ich wechsel morgen meine reifen", "zu": "du wechselst morgen deine reifen"}
+{"art": "du", "von": "ich schüttle den kopf", "zu": "du schüttelst den kopf"}
+{"art": "du", "von": "ich wandere gern in den bergen", "zu": "du wanderst gern in den bergen"}
+{"art": "du", "von": "ich wander mit meinem verein", "zu": "du wanderst mit deinem verein"}
+{"art": "du", "von": "ich füttere die katze", "zu": "du fütterst die katze"}
+{"art": "du", "von": "ich kletter auf den baum", "zu": "du kletterst auf den baum"}
+{"art": "du", "von": "ich ändere meine meinung", "zu": "du änderst deine meinung"}
+{"art": "du", "von": "ich erinnere mich an dich", "zu": "du erinnerst dich an mich"}
+{"art": "du", "von": "ich feiere meinen geburtstag", "zu": "du feierst deinen geburtstag"}
+{"art": "du", "von": "ich ärger mich über mich selbst", "zu": "du ärgerst dich über dich selbst"}
+{"art": "du", "von": "ich rudere ans andere ufer", "zu": "du ruderst ans andere ufer"}
+{"art": "du", "von": "ich frage den schaffner", "zu": "du fragst den schaffner"}
+{"art": "du", "von": "ich frag mal meine eltern", "zu": "du fragst mal deine eltern"}
+{"art": "du", "von": "ich sage dir die wahrheit", "zu": "du sagst mir die wahrheit"}
+{"art": "du", "von": "ich sag nichts mehr", "zu": "du sagst nichts mehr"}
+{"art": "du", "von": "ich mache mein bett", "zu": "du machst dein bett"}
+{"art": "du", "von": "ich mach mir sorgen um dich", "zu": "du machst dir sorgen um mich"}
+{"art": "du", "von": "ich kaufe frische brötchen", "zu": "du kaufst frische brötchen"}
+{"art": "du", "von": "ich kauf mir neue schuhe", "zu": "du kaufst dir neue schuhe"}
+{"art": "du", "von": "ich lebe auf dem land", "zu": "du lebst auf dem land"}
+{"art": "du", "von": "ich leb von meinem ersparten", "zu": "du lebst von deinem ersparten"}
+{"art": "du", "von": "ich hebe den stein auf", "zu": "du hebst den stein auf"}
+{"art": "du", "von": "ich heb mein glas auf dich", "zu": "du hebst dein glas auf mich"}
+{"art": "du", "von": "ich lege mich kurz hin", "zu": "du legst dich kurz hin"}
+{"art": "du", "von": "ich leg die decke aufs sofa", "zu": "du legst die decke aufs sofa"}
+{"art": "du", "von": "ich hasse kalten kaffee", "zu": "du hasst kalten kaffee"}
+{"art": "du", "von": "ich hass das frühe aufstehen", "zu": "du hasst das frühe aufstehen"}
+{"art": "du", "von": "ich passe auf meinen bruder auf", "zu": "du passt auf deinen bruder auf"}
+{"art": "du", "von": "ich pass gut auf mich auf", "zu": "du passt gut auf dich auf"}
+{"art": "du", "von": "ich küsse meine tochter", "zu": "du küsst deine tochter"}
+{"art": "du", "von": "ich küss dich zum abschied", "zu": "du küsst mich zum abschied"}
+{"art": "du", "von": "ich spiele mit meinem sohn", "zu": "du spielst mit deinem sohn"}
+{"art": "du", "von": "ich spiel gitarre in einer band", "zu": "du spielst gitarre in einer band"}
+{"art": "du", "von": "ich koche heute für dich", "zu": "du kochst heute für mich"}
+{"art": "du", "von": "ich koch uns nudeln", "zu": "du kochst uns nudeln"}
+{"art": "du", "von": "ich gehe früh ins bett", "zu": "du gehst früh ins bett"}
+{"art": "du", "von": "ich geh mit meinem hund raus", "zu": "du gehst mit deinem hund raus"}
+{"art": "du", "von": "ich stehe früh auf", "zu": "du stehst früh auf"}
+{"art": "du", "von": "ich steh im stau", "zu": "du stehst im stau"}
+{"art": "du", "von": "ich komme gleich zu dir", "zu": "du kommst gleich zu mir"}
+{"art": "du", "von": "ich komm nicht mit", "zu": "du kommst nicht mit"}
+{"art": "du", "von": "ich bleibe bei meiner meinung", "zu": "du bleibst bei deiner meinung"}
+{"art": "du", "von": "ich bleib noch ein bisschen", "zu": "du bleibst noch ein bisschen"}
+{"art": "du", "von": "ich schreibe meiner oma einen brief", "zu": "du schreibst deiner oma einen brief"}
+{"art": "du", "von": "ich schreib mir das auf", "zu": "du schreibst dir das auf"}
+{"art": "du", "von": "ich trinke meinen tee ohne zucker", "zu": "du trinkst deinen tee ohne zucker"}
+{"art": "du", "von": "ich trink ein glas wasser", "zu": "du trinkst ein glas wasser"}
+{"art": "du", "von": "ich singe unter der dusche", "zu": "du singst unter der dusche"}
+{"art": "du", "von": "ich sing im chor mit", "zu": "du singst im chor mit"}
+{"art": "du", "von": "ich suche meine socken", "zu": "du suchst deine socken"}
+{"art": "du", "von": "ich such mir einen neuen job", "zu": "du suchst dir einen neuen job"}
+{"art": "du", "von": "ich hole die kinder ab", "zu": "du holst die kinder ab"}
+{"art": "du", "von": "ich hol mir schnell eine jacke", "zu": "du holst dir schnell eine jacke"}
+{"art": "du", "von": "ich höre mein lieblingslied", "zu": "du hörst dein lieblingslied"}
+{"art": "du", "von": "ich hör dir genau zu", "zu": "du hörst mir genau zu"}
+{"art": "du", "von": "ich kenne deinen bruder", "zu": "du kennst meinen bruder"}
+{"art": "du", "von": "ich kenn mich hier gut aus", "zu": "du kennst dich hier gut aus"}
+{"art": "du", "von": "ich bringe dir dein buch zurück", "zu": "du bringst mir mein buch zurück"}
+{"art": "du", "von": "ich bring den müll raus", "zu": "du bringst den müll raus"}
+{"art": "du", "von": "ich denke oft an dich", "zu": "du denkst oft an mich"}
+{"art": "du", "von": "ich denk darüber nach", "zu": "du denkst darüber nach"}
+{"art": "du", "von": "ich rufe meine tante an", "zu": "du rufst deine tante an"}
+{"art": "du", "von": "ich ruf dich später an", "zu": "du rufst mich später an"}
+{"art": "du", "von": "ich ziehe bald um", "zu": "du ziehst bald um"}
+{"art": "du", "von": "ich zieh mir den mantel an", "zu": "du ziehst dir den mantel an"}
+{"art": "du", "von": "ich liebe meinen garten", "zu": "du liebst deinen garten"}
+{"art": "du", "von": "ich lern für meine prüfung", "zu": "du lernst für deine prüfung"}
+{"art": "du", "von": "ich lache über deinen witz", "zu": "du lachst über meinen witz"}
+{"art": "du", "von": "ich wohne neben der schule", "zu": "du wohnst neben der schule"}
+{"art": "du", "von": "ich zahl mit meiner karte", "zu": "du zahlst mit deiner karte"}
+{"art": "du", "von": "ich zähle mein geld", "zu": "du zählst dein geld"}
+{"art": "du", "von": "ich fühle mich nicht wohl", "zu": "du fühlst dich nicht wohl"}
+{"art": "du", "von": "ich freu mich auf den urlaub", "zu": "du freust dich auf den urlaub"}
+{"art": "du", "von": "ich schaue aus dem fenster", "zu": "du schaust aus dem fenster"}
+{"art": "du", "von": "ich glaub dir kein wort", "zu": "du glaubst mir kein wort"}
+{"art": "du", "von": "ich brauche meine ruhe", "zu": "du brauchst deine ruhe"}
+{"art": "du", "von": "ich schwimme jeden freitag", "zu": "du schwimmst jeden freitag"}
+{"art": "du", "von": "ich fliege nächste woche nach rom", "zu": "du fliegst nächste woche nach rom"}
+{"art": "du", "von": "ich verliere ständig meine handschuhe", "zu": "du verlierst ständig deine handschuhe"}
+{"art": "du", "von": "ich beginne mit der arbeit", "zu": "du beginnst mit der arbeit"}
+{"art": "du", "von": "ich verstehe mich gut mit ihr", "zu": "du verstehst dich gut mit ihr"}
+{"art": "du", "von": "ich saufe wasser wie ein pferd", "zu": "du säufst wasser wie ein pferd"}
+{"art": "du", "von": "ich flechte mir einen zopf", "zu": "du flichtst dir einen zopf"}
+{"art": "du", "von": "ich backe meiner tochter einen kuchen", "zu": "du backst meiner tochter einen kuchen"}
+{"art": "du", "von": "ich laufe meinem hund hinterher", "zu": "du läufst deinem hund hinterher"}
+{"art": "du", "von": "ich nehme mir heute frei", "zu": "du nimmst dir heute frei"}
+{"art": "du", "von": "ich gebe mir große mühe", "zu": "du gibst dir große mühe"}
+{"art": "du", "von": "ich sehe mir die bilder an", "zu": "du siehst dir die bilder an"}
+{"art": "du", "von": "ich treffe immer ins tor", "zu": "du triffst immer ins tor"}
+{"art": "du", "von": "ich vertrage keine milch", "zu": "du verträgst keine milch"}
+{"art": "du", "von": "ich verschlafe nie", "zu": "du verschläfst nie"}
+{"art": "du", "von": "ich unterhalte mich mit meinem onkel", "zu": "du unterhältst dich mit deinem onkel"}
+{"art": "du", "von": "ich betrete den raum", "zu": "du betrittst den raum"}
+{"art": "du", "von": "ich übernehme die nächste schicht", "zu": "du übernimmst die nächste schicht"}
+{"art": "du", "von": "ich unterbreche dich ungern", "zu": "du unterbrichst mich ungern"}
+{"art": "du", "von": "ich verrate dir meinen trick", "zu": "du verrätst mir deinen trick"}
+{"art": "du", "von": "ich gerate leicht in panik", "zu": "du gerätst leicht in panik"}
+{"art": "du", "von": "ich entlasse niemanden", "zu": "du entlässt niemanden"}
+{"art": "du", "von": "ich empfange gäste", "zu": "du empfängst gäste"}
+{"art": "du", "von": "ich erfahre alles zuletzt", "zu": "du erfährst alles zuletzt"}
+{"art": "du", "von": "ich begrabe meinen traum", "zu": "du begräbst deinen traum"}
+{"art": "du", "von": "ich zerbreche mir den kopf", "zu": "du zerbrichst dir den kopf"}
+{"art": "du", "von": "ich bewerbe mich als koch", "zu": "du bewirbst dich als koch"}
+{"art": "du", "von": "ich grinse über das ganze gesicht", "zu": "du grinst über das ganze gesicht"}
+{"art": "du", "von": "ich rase nicht durch die stadt", "zu": "du rast nicht durch die stadt"}
+{"art": "du", "von": "ich schmeiße die alte zeitung weg", "zu": "du schmeißt die alte zeitung weg"}
+{"art": "du", "von": "ich schätze deine hilfe", "zu": "du schätzt meine hilfe"}
+{"art": "du", "von": "ich kratze mich am ohr", "zu": "du kratzt dich am ohr"}
+{"art": "du", "von": "ich angle am stillen see", "zu": "du angelst am stillen see"}
+{"art": "du", "von": "ich stempel meine karte ab", "zu": "du stempelst deine karte ab"}
+{"art": "du", "von": "ich zittere vor kälte", "zu": "du zitterst vor kälte"}
+{"art": "du", "von": "ich flüstere dir etwas ins ohr", "zu": "du flüsterst mir etwas ins ohr"}
+{"art": "du", "von": "ich verabschiede mich von allen", "zu": "du verabschiedest dich von allen"}
+{"art": "du", "von": "ich rette den kleinen vogel", "zu": "du rettest den kleinen vogel"}
+{"art": "du", "von": "ich starte den motor", "zu": "du startest den motor"}
+{"art": "weil", "von": "ich bin krank", "zu": "weil ich krank bin"}
+{"art": "weil", "von": "ich habe hunger", "zu": "weil ich hunger habe"}
+{"art": "weil", "von": "ich muss los", "zu": "weil ich los muss"}
+{"art": "weil", "von": "du bist spät", "zu": "weil du spät bist"}
+{"art": "weil", "von": "du hast recht", "zu": "weil du recht hast"}
+{"art": "weil", "von": "er ist müde", "zu": "weil er müde ist"}
+{"art": "weil", "von": "sie hat fieber", "zu": "weil sie fieber hat"}
+{"art": "weil", "von": "wir sind fertig", "zu": "weil wir fertig sind"}
+{"art": "weil", "von": "der hund bellt laut", "zu": "weil der hund laut bellt"}
+{"art": "weil", "von": "die sonne scheint hell", "zu": "weil die sonne hell scheint"}
+{"art": "weil", "von": "das wetter ist schön", "zu": "weil das wetter schön ist"}
+{"art": "weil", "von": "ich stehe früh auf", "zu": "weil ich früh aufstehe"}
+{"art": "weil", "von": "er kommt an", "zu": "weil er ankommt"}
+{"art": "weil", "von": "sie ruft an", "zu": "weil sie anruft"}
+{"art": "weil", "von": "wir ziehen um", "zu": "weil wir umziehen"}
+{"art": "weil", "von": "du gehst weg", "zu": "weil du weggehst"}
+{"art": "weil", "von": "der zug fährt ab", "zu": "weil der zug abfährt"}
+{"art": "weil", "von": "das kind schläft ein", "zu": "weil das kind einschläft"}
+{"art": "weil", "von": "er sieht fern", "zu": "weil er fernsieht"}
+{"art": "weil", "von": "sie kauft ein", "zu": "weil sie einkauft"}
+{"art": "weil", "von": "ich höre zu", "zu": "weil ich zuhöre"}
+{"art": "weil", "von": "das licht geht aus", "zu": "weil das licht ausgeht"}
+{"art": "weil", "von": "die schule fällt aus", "zu": "weil die schule ausfällt"}
+{"art": "weil", "von": "der film fängt an", "zu": "weil der film anfängt"}
+{"art": "weil", "von": "wir fahren los", "zu": "weil wir losfahren"}
+{"art": "weil", "von": "du kommst mit", "zu": "weil du mitkommst"}
+{"art": "weil", "von": "er gibt auf", "zu": "weil er aufgibt"}
+{"art": "weil", "von": "sie kommt zurück", "zu": "weil sie zurückkommt"}
+{"art": "weil", "von": "ich lese vor", "zu": "weil ich vorlese"}
+{"art": "weil", "von": "das fenster steht offen", "zu": "weil das fenster offen steht"}
+{"art": "weil", "von": "meine eltern kommen heute zu besuch", "zu": "weil meine eltern heute zu besuch kommen"}
+{"art": "weil", "von": "unser neuer nachbar spielt schlagzeug", "zu": "weil unser neuer nachbar schlagzeug spielt"}
+{"art": "weil", "von": "die alte frau von nebenan braucht hilfe", "zu": "weil die alte frau von nebenan hilfe braucht"}
+{"art": "weil", "von": "ich habe den bus verpasst", "zu": "weil ich den bus verpasst habe"}
+{"art": "weil", "von": "du hast nicht angerufen", "zu": "weil du nicht angerufen hast"}
+{"art": "weil", "von": "er ist zu spät gekommen", "zu": "weil er zu spät gekommen ist"}
+{"art": "weil", "von": "sie hat gestern lange gearbeitet", "zu": "weil sie gestern lange gearbeitet hat"}
+{"art": "weil", "von": "wir haben nichts gegessen", "zu": "weil wir nichts gegessen haben"}
+{"art": "weil", "von": "der hund hat den schuh zerbissen", "zu": "weil der hund den schuh zerbissen hat"}
+{"art": "weil", "von": "die sonne ist schon untergegangen", "zu": "weil die sonne schon untergegangen ist"}
+{"art": "weil", "von": "ich kann nicht schlafen", "zu": "weil ich nicht schlafen kann"}
+{"art": "weil", "von": "du willst abnehmen", "zu": "weil du abnehmen willst"}
+{"art": "weil", "von": "er muss arbeiten", "zu": "weil er arbeiten muss"}
+{"art": "weil", "von": "sie darf nicht mitkommen", "zu": "weil sie nicht mitkommen darf"}
+{"art": "weil", "von": "wir möchten ans meer fahren", "zu": "weil wir ans meer fahren möchten"}
+{"art": "weil", "von": "ich habe die tür abgeschlossen", "zu": "weil ich die tür abgeschlossen habe"}
+{"art": "weil", "von": "meine eltern sind verreist", "zu": "weil meine eltern verreist sind"}
+{"art": "weil", "von": "unser neuer nachbar ist sehr nett", "zu": "weil unser neuer nachbar sehr nett ist"}
+{"art": "weil", "von": "die alte frau von nebenan hört schlecht", "zu": "weil die alte frau von nebenan schlecht hört"}
+{"art": "weil", "von": "das wetter schlägt bald um", "zu": "weil das wetter bald umschlägt"}
+{"art": "weil", "von": "ich friere sehr", "zu": "weil ich sehr friere"}
+{"art": "weil", "von": "du lachst immer", "zu": "weil du immer lachst"}
+{"art": "weil", "von": "er raucht nicht", "zu": "weil er nicht raucht"}
+{"art": "weil", "von": "sie singt gern", "zu": "weil sie gern singt"}
+{"art": "weil", "von": "es regnet stark", "zu": "weil es stark regnet"}
+{"art": "weil", "von": "der baum ist umgefallen", "zu": "weil der baum umgefallen ist"}
+{"art": "weil", "von": "die kinder sind wach", "zu": "weil die kinder wach sind"}
+{"art": "weil", "von": "mein bruder heiratet bald", "zu": "weil mein bruder bald heiratet"}
+{"art": "weil", "von": "meine schwester lernt für die prüfung", "zu": "weil meine schwester für die prüfung lernt"}
+{"art": "weil", "von": "das auto springt nicht an", "zu": "weil das auto nicht anspringt"}
+{"art": "weil", "von": "der laden macht schon zu", "zu": "weil der laden schon zumacht"}
+{"art": "weil", "von": "ich räume mein zimmer auf", "zu": "weil ich mein zimmer aufräume"}
+{"art": "weil", "von": "du machst das fenster zu", "zu": "weil du das fenster zumachst"}
+{"art": "weil", "von": "er zieht seine schuhe aus", "zu": "weil er seine schuhe auszieht"}
+{"art": "weil", "von": "sie lädt alle freunde ein", "zu": "weil sie alle freunde einlädt"}
+{"art": "weil", "von": "wir räumen den keller aus", "zu": "weil wir den keller ausräumen"}
+{"art": "weil", "von": "die katze läuft weg", "zu": "weil die katze wegläuft"}
+{"art": "weil", "von": "der chef sagt den termin ab", "zu": "weil der chef den termin absagt"}
+{"art": "weil", "von": "ich bringe das paket zurück", "zu": "weil ich das paket zurückbringe"}
+{"art": "weil", "von": "meine mutter holt mich ab", "zu": "weil meine mutter mich abholt"}
+{"art": "weil", "von": "er schaltet den fernseher ein", "zu": "weil er den fernseher einschaltet"}
+{"art": "weil", "von": "sie macht das radio an", "zu": "weil sie das radio anmacht"}
+{"art": "weil", "von": "das baby wacht auf", "zu": "weil das baby aufwacht"}
+{"art": "weil", "von": "der wecker geht nicht an", "zu": "weil der wecker nicht angeht"}
+{"art": "weil", "von": "ich nehme den regenschirm mit", "zu": "weil ich den regenschirm mitnehme"}
+{"art": "weil", "von": "du wirfst alte sachen weg", "zu": "weil du alte sachen wegwirfst"}
+{"art": "weil", "von": "wir sehen uns die wohnung an", "zu": "weil wir uns die wohnung ansehen"}
+{"art": "weil", "von": "er bereitet das essen vor", "zu": "weil er das essen vorbereitet"}
+{"art": "weil", "von": "sie stellt ihre neue kollegin vor", "zu": "weil sie ihre neue kollegin vorstellt"}
+{"art": "weil", "von": "die gäste reisen morgen ab", "zu": "weil die gäste morgen abreisen"}
+{"art": "weil", "von": "ich muss früh aufstehen", "zu": "weil ich früh aufstehen muss"}
+{"art": "weil", "von": "er will nicht aufgeben", "zu": "weil er nicht aufgeben will"}
+{"art": "weil", "von": "sie möchte bald ausziehen", "zu": "weil sie bald ausziehen möchte"}
+{"art": "weil", "von": "wir müssen noch einkaufen", "zu": "weil wir noch einkaufen müssen"}
+{"art": "weil", "von": "du darfst heute ausschlafen", "zu": "weil du heute ausschlafen darfst"}
+{"art": "weil", "von": "ich kann gut zuhören", "zu": "weil ich gut zuhören kann"}
+{"art": "weil", "von": "der zug soll pünktlich ankommen", "zu": "weil der zug pünktlich ankommen soll"}
+{"art": "weil", "von": "er ist gerade weggegangen", "zu": "weil er gerade weggegangen ist"}
+{"art": "weil", "von": "sie ist früh eingeschlafen", "zu": "weil sie früh eingeschlafen ist"}
+{"art": "weil", "von": "ich habe das licht ausgemacht", "zu": "weil ich das licht ausgemacht habe"}
+{"art": "weil", "von": "wir sind gestern angekommen", "zu": "weil wir gestern angekommen sind"}
+{"art": "weil", "von": "du hast den herd angelassen", "zu": "weil du den herd angelassen hast"}
+{"art": "weil", "von": "das eis ist geschmolzen", "zu": "weil das eis geschmolzen ist"}
+{"art": "weil", "von": "der kuchen ist angebrannt", "zu": "weil der kuchen angebrannt ist"}
+{"art": "weil", "von": "die blumen sind vertrocknet", "zu": "weil die blumen vertrocknet sind"}
+{"art": "weil", "von": "mein handy ist kaputt", "zu": "weil mein handy kaputt ist"}
+{"art": "weil", "von": "meine brille ist weg", "zu": "weil meine brille weg ist"}
+{"art": "weil", "von": "die milch ist sauer", "zu": "weil die milch sauer ist"}
+{"art": "weil", "von": "der kaffee ist alle", "zu": "weil der kaffee alle ist"}
+{"art": "weil", "von": "das essen schmeckt gut", "zu": "weil das essen gut schmeckt"}
+{"art": "weil", "von": "die straße ist gesperrt", "zu": "weil die straße gesperrt ist"}
+{"art": "weil", "von": "der aufzug funktioniert nicht", "zu": "weil der aufzug nicht funktioniert"}
+{"art": "weil", "von": "ich mag tiere", "zu": "weil ich tiere mag"}
+{"art": "weil", "von": "du magst mich", "zu": "weil du mich magst"}
+{"art": "weil", "von": "er liebt sie", "zu": "weil er sie liebt"}
+{"art": "weil", "von": "sie vermisst ihn", "zu": "weil sie ihn vermisst"}
+{"art": "weil", "von": "wir brauchen geld", "zu": "weil wir geld brauchen"}
+{"art": "weil", "von": "ich kenne ihn", "zu": "weil ich ihn kenne"}
+{"art": "weil", "von": "er weiß alles", "zu": "weil er alles weiß"}
+{"art": "weil", "von": "sie fährt rad", "zu": "weil sie rad fährt"}
+{"art": "weil", "von": "du störst mich", "zu": "weil du mich störst"}
+{"art": "weil", "von": "das macht spaß", "zu": "weil das spaß macht"}
+{"art": "weil", "von": "ich brauche ruhe", "zu": "weil ich ruhe brauche"}
+{"art": "weil", "von": "der kopf tut weh", "zu": "weil der kopf wehtut"}
+{"art": "weil", "von": "mir ist kalt", "zu": "weil mir kalt ist"}
+{"art": "weil", "von": "ihm ist schlecht", "zu": "weil ihm schlecht ist"}
+{"art": "weil", "von": "es ist dunkel", "zu": "weil es dunkel ist"}
+{"art": "weil", "von": "es schneit wieder", "zu": "weil es wieder schneit"}
+{"art": "weil", "von": "der wind weht kräftig", "zu": "weil der wind kräftig weht"}
+{"art": "weil", "von": "die sonne blendet mich", "zu": "weil die sonne mich blendet"}
+{"art": "weil", "von": "die sonne geht früh unter", "zu": "weil die sonne früh untergeht"}
+{"art": "weil", "von": "das wetter bleibt schlecht", "zu": "weil das wetter schlecht bleibt"}
+{"art": "weil", "von": "der hund will raus", "zu": "weil der hund raus will"}
+{"art": "weil", "von": "der hund freut sich", "zu": "weil der hund sich freut"}
+{"art": "weil", "von": "ich fühle mich einsam", "zu": "weil ich mich einsam fühle"}
+{"art": "weil", "von": "du beeilst dich nie", "zu": "weil du dich nie beeilst"}
+{"art": "weil", "von": "er ärgert sich sehr", "zu": "weil er sich sehr ärgert"}
+{"art": "weil", "von": "sie hat sich erkältet", "zu": "weil sie sich erkältet hat"}
+{"art": "weil", "von": "wir haben uns verlaufen", "zu": "weil wir uns verlaufen haben"}
+{"art": "weil", "von": "ich muss mich ausruhen", "zu": "weil ich mich ausruhen muss"}
+{"art": "weil", "von": "er zieht sich warm an", "zu": "weil er sich warm anzieht"}
+{"art": "weil", "von": "sie meldet sich ab", "zu": "weil sie sich abmeldet"}
+{"art": "weil", "von": "meine eltern streiten nie", "zu": "weil meine eltern nie streiten"}
+{"art": "weil", "von": "meine eltern wollen ein haus kaufen", "zu": "weil meine eltern ein haus kaufen wollen"}
+{"art": "weil", "von": "meine eltern haben mir geholfen", "zu": "weil meine eltern mir geholfen haben"}
+{"art": "weil", "von": "unser neuer nachbar zieht heute ein", "zu": "weil unser neuer nachbar heute einzieht"}
+{"art": "weil", "von": "unser neuer nachbar grüßt nie zurück", "zu": "weil unser neuer nachbar nie zurückgrüßt"}
+{"art": "weil", "von": "unser neuer nachbar kann gut kochen", "zu": "weil unser neuer nachbar gut kochen kann"}
+{"art": "weil", "von": "die alte frau von nebenan füttert die vögel", "zu": "weil die alte frau von nebenan die vögel füttert"}
+{"art": "weil", "von": "die alte frau von nebenan ist hingefallen", "zu": "weil die alte frau von nebenan hingefallen ist"}
+{"art": "weil", "von": "der mann an der kasse hilft mir", "zu": "weil der mann an der kasse mir hilft"}
+{"art": "weil", "von": "mein opa erzählt gern von früher", "zu": "weil mein opa gern von früher erzählt"}
+{"art": "weil", "von": "meine oma backt den besten kuchen", "zu": "weil meine oma den besten kuchen backt"}
+{"art": "weil", "von": "mein vater repariert alles selbst", "zu": "weil mein vater alles selbst repariert"}
+{"art": "weil", "von": "meine tochter möchte reiten lernen", "zu": "weil meine tochter reiten lernen möchte"}
+{"art": "weil", "von": "mein sohn hat die hausaufgaben vergessen", "zu": "weil mein sohn die hausaufgaben vergessen hat"}
+{"art": "weil", "von": "mein freund arbeitet nachts", "zu": "weil mein freund nachts arbeitet"}
+{"art": "weil", "von": "die lehrerin ist heute krank", "zu": "weil die lehrerin heute krank ist"}
+{"art": "weil", "von": "der arzt hat wenig zeit", "zu": "weil der arzt wenig zeit hat"}
+{"art": "weil", "von": "die nachbarn feiern ein fest", "zu": "weil die nachbarn ein fest feiern"}
+{"art": "weil", "von": "das kind hat angst", "zu": "weil das kind angst hat"}
+{"art": "weil", "von": "der bus kommt nicht", "zu": "weil der bus nicht kommt"}
+{"art": "weil", "von": "die ampel ist rot", "zu": "weil die ampel rot ist"}
+{"art": "weil", "von": "das brot ist hart", "zu": "weil das brot hart ist"}
+{"art": "weil", "von": "die suppe ist heiß", "zu": "weil die suppe heiß ist"}
+{"art": "weil", "von": "der akku ist leer", "zu": "weil der akku leer ist"}
+{"art": "weil", "von": "ich trinke keinen kaffee", "zu": "weil ich keinen kaffee trinke"}
+{"art": "weil", "von": "du isst zu schnell", "zu": "weil du zu schnell isst"}
+{"art": "weil", "von": "er liest viel", "zu": "weil er viel liest"}
+{"art": "weil", "von": "sie spricht sehr leise", "zu": "weil sie sehr leise spricht"}
+{"art": "weil", "von": "er fährt zu schnell", "zu": "weil er zu schnell fährt"}
+{"art": "weil", "von": "sie läuft jeden morgen", "zu": "weil sie jeden morgen läuft"}
+{"art": "weil", "von": "du schläfst zu wenig", "zu": "weil du zu wenig schläfst"}
+{"art": "weil", "von": "er vergisst immer alles", "zu": "weil er immer alles vergisst"}
+{"art": "weil", "von": "ich spare für eine reise", "zu": "weil ich für eine reise spare"}
+{"art": "weil", "von": "wir wohnen weit draußen", "zu": "weil wir weit draußen wohnen"}
+{"art": "weil", "von": "sie gehen zu fuß", "zu": "weil sie zu fuß gehen"}
+{"art": "weil", "von": "sie sind umgezogen", "zu": "weil sie umgezogen sind"}
+{"art": "weil", "von": "sie haben heute frei", "zu": "weil sie heute frei haben"}
+{"art": "weil", "von": "ich gehe heute nicht aus", "zu": "weil ich heute nicht ausgehe"}
+{"art": "weil", "von": "du kommst nie mit", "zu": "weil du nie mitkommst"}
+{"art": "weil", "von": "er macht nicht mit", "zu": "weil er nicht mitmacht"}
+{"art": "weil", "von": "sie hört mit dem rauchen auf", "zu": "weil sie mit dem rauchen aufhört"}
+{"art": "weil", "von": "wir laden das auto aus", "zu": "weil wir das auto ausladen"}
+{"art": "weil", "von": "er trocknet das geschirr ab", "zu": "weil er das geschirr abtrocknet"}
+{"art": "weil", "von": "ich schreibe die adresse auf", "zu": "weil ich die adresse aufschreibe"}
+{"art": "weil", "von": "du probierst das kleid an", "zu": "weil du das kleid anprobierst"}
+{"art": "weil", "von": "das flugzeug hebt gleich ab", "zu": "weil das flugzeug gleich abhebt"}
+{"art": "weil", "von": "der arzt schreibt ihn krank", "zu": "weil der arzt ihn krankschreibt"}
+{"art": "weil", "von": "die farbe geht nicht ab", "zu": "weil die farbe nicht abgeht"}
+{"art": "weil", "von": "der knopf ist abgefallen", "zu": "weil der knopf abgefallen ist"}
+{"art": "weil", "von": "die feier findet nicht statt", "zu": "weil die feier nicht stattfindet"}
+{"art": "weil", "von": "ich sehe schlecht", "zu": "weil ich schlecht sehe"}
+{"art": "weil", "von": "ich will schlafen", "zu": "weil ich schlafen will"}
+{"art": "weil", "von": "du musst üben", "zu": "weil du üben musst"}
+{"art": "weil", "von": "er kann kochen", "zu": "weil er kochen kann"}
+{"art": "weil", "von": "sie will tanzen", "zu": "weil sie tanzen will"}
+{"art": "weil", "von": "wir dürfen bleiben", "zu": "weil wir bleiben dürfen"}
+{"art": "weil", "von": "er hat gewonnen", "zu": "weil er gewonnen hat"}
+{"art": "weil", "von": "sie ist gefallen", "zu": "weil sie gefallen ist"}
+{"art": "weil", "von": "ich habe verschlafen", "zu": "weil ich verschlafen habe"}
+{"art": "weil", "von": "du hast gelogen", "zu": "weil du gelogen hast"}
+{"art": "weil", "von": "ich möchte mehr sport machen", "zu": "weil ich mehr sport machen möchte"}
+{"art": "weil", "von": "du sollst nicht allein gehen", "zu": "weil du nicht allein gehen sollst"}
+{"art": "weil", "von": "er möchte seine oma besuchen", "zu": "weil er seine oma besuchen möchte"}
+{"art": "weil", "von": "sie muss ihren pass verlängern", "zu": "weil sie ihren pass verlängern muss"}
+{"art": "weil", "von": "wir können das zelt nicht aufbauen", "zu": "weil wir das zelt nicht aufbauen können"}
+{"art": "weil", "von": "die kinder wollen draußen spielen", "zu": "weil die kinder draußen spielen wollen"}
+{"art": "weil", "von": "die kinder haben die vase zerbrochen", "zu": "weil die kinder die vase zerbrochen haben"}
+{"art": "weil", "von": "mein chef hat mich gelobt", "zu": "weil mein chef mich gelobt hat"}
+{"art": "weil", "von": "der regen hat aufgehört", "zu": "weil der regen aufgehört hat"}
+{"art": "weil", "von": "das paket ist nicht angekommen", "zu": "weil das paket nicht angekommen ist"}
+{"art": "weil", "von": "ich habe mein portemonnaie verloren", "zu": "weil ich mein portemonnaie verloren habe"}
+{"art": "weil", "von": "die bäckerei hat heute geschlossen", "zu": "weil die bäckerei heute geschlossen hat"}
+{"art": "weil", "von": "der garten sieht schön aus", "zu": "weil der garten schön aussieht"}
+{"art": "weil", "von": "meine freundin schaut kurz vorbei", "zu": "weil meine freundin kurz vorbeischaut"}
+{"art": "weil", "von": "ich passe auf die kleinen auf", "zu": "weil ich auf die kleinen aufpasse"}
+{"art": "weil", "von": "er schließt sein fahrrad an", "zu": "weil er sein fahrrad anschließt"}
+{"art": "weil", "von": "sie gießt den tee ein", "zu": "weil sie den tee eingießt"}
+{"art": "weil", "von": "wir stoßen auf ihn an", "zu": "weil wir auf ihn anstoßen"}
+{"art": "weil", "von": "du siehst müde aus", "zu": "weil du müde aussiehst"}
+{"art": "weil", "von": "er hilft mir", "zu": "weil er mir hilft"}
+{"art": "weil", "von": "ich bin verliebt", "zu": "weil ich verliebt bin"}
+{"art": "weil", "von": "sie weint leise", "zu": "weil sie leise weint"}
+{"art": "weil", "von": "wir gehen aus", "zu": "weil wir ausgehen"}
+{"art": "weil", "von": "du räumst nie auf", "zu": "weil du nie aufräumst"}
+{"art": "weil", "von": "der ofen geht aus", "zu": "weil der ofen ausgeht"}
+{"art": "weil", "von": "er legt schnell auf", "zu": "weil er schnell auflegt"}
+{"art": "weil", "von": "ich sehe das ein", "zu": "weil ich das einsehe"}
+{"art": "weil", "von": "sie geht heute früher weg", "zu": "weil sie heute früher weggeht"}

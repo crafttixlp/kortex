@@ -1,0 +1,23 @@
+settings:
+  messagesLanguage: de
+  registration:
+    enabled: true
+    force: true
+  unrestrictions:
+    UnrestrictedName:
+    - Kortex
+    - Kortex2
+    - Kortex3
+    - Kortex4
+    - Kortex5
+    - Kortex6
+    - Kortex7
+    - Kortex8
+    - Kortex9
+    - Kortex10
+  restrictions:
+    ProtectInventoryBeforeLogIn: false
+    maxJoinPerIp: 0
+    maxLoginPerIp: 0
+Protection:
+  enableAntiBot: false

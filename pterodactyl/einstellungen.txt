@@ -1,0 +1,14 @@
+# Nur nötig, wenn das Panel diese Felder nicht hat. Zeile ausfüllen, ohne # davor.
+# Adresse des Minecraft-Servers (ohne Port):
+MC_HOST=
+MC_PORT=25565
+# ja = die Adresse ist mein eigener Server
+EIGENER_SERVER=
+MC_NAME=Kortex
+FERNZIEL=besiegt:ender_dragon
+# Wie viele Kortexe gleichzeitig (1 bis 10). Erst mehr, wenn einer verlässlich abbaut, isst und herstellt.
+ANZAHL=1
+# nein = Spieler nie angreifen
+SPIELER_ANGREIFEN=ja
+# Scheu vor Monstern (Versuch): Nummern der Kortexe, z. B. 2,5,6,10. Leer = aus
+SCHEU=

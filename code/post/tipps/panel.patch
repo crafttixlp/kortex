@@ -1,0 +1,43 @@
+--- a/LIESMICH.md	2026-12-28 09:17:47.152511051 +0000
++++ b/LIESMICH.md	2026-12-28 09:34:06.833733857 +0000
+@@ -1,6 +1,6 @@
+ # Live-Panel
+ 
+-Webseite zum Zusehen, läuft auf dem Kortex-Server neben den Kortexen (Port 14684). Nur ansehen, keine Steuerung. Einzige Ausnahme beim Schreiben: Antworten auf Post von Kortex werden in `daten/post/` gespeichert (`post.py`), sie steuern nichts. Nur Python-Standardbibliothek, nichts aus fremden Quellen.
++Webseite zum Zusehen, läuft auf dem Kortex-Server neben den Kortexen (Port 14684). Nur ansehen, keine Steuerung. Einzige Ausnahme beim Schreiben: Antworten auf Post von Kortex werden in `daten/post/` gespeichert (`post.py`). Mit TIPPS=ja probiert Kortex einfache Tipps daraus aus, befohlen wird nichts. Nur Python-Standardbibliothek, nichts aus fremden Quellen.
+ 
+ - `panel/`: das Programm (`zugang.py` Passwort und Sitzungen, `sammler.py` liest Tagebücher und konsole.log, `__main__.py` Webserver, `web/` die Seite). Kommt als Ordner `panel/` neben `start.py` ins Paket.
+ - `start.patch`: startet das Panel aus `start.py` heraus (nachrangig, startet nach einem Absturz neu, `PANEL=nein` schaltet ab).
+--- a/panel/post.py	2026-12-28 09:17:47.154475736 +0000
++++ b/panel/post.py	2026-12-28 09:34:06.830974674 +0000
+@@ -1,6 +1,7 @@
+ """Post: Was die Kortexe von sich aus schreiben (daten/post/NAME.jsonl), und die Antworten darauf.
+ 
+-Antworten kommen nach daten/post/NAME.antworten.jsonl. Kortex lernt daraus nur, wovon er schreibt. Sie steuern nichts.
++Antworten kommen nach daten/post/NAME.antworten.jsonl. Kortex lernt daraus, wovon er schreibt,
++und probiert mit TIPPS=ja einfache Tipps aus. Das Panel selbst steuert nichts.
+ """
+ import json
+ import math
+--- a/panel/web/index.html	2026-12-28 09:17:47.154653485 +0000
++++ b/panel/web/index.html	2026-12-28 09:34:06.833372619 +0000
+@@ -44,7 +44,7 @@
+     <section id="einzeln" hidden></section>
+     <section id="post" hidden>
+       <h2 id="posttitel">Post</h2>
+-      <p class="leise">Kortex schreibt, wenn ihm etwas wichtig ist. Deine Antworten werden auf dem Server gespeichert. Er lernt daraus, wovon er dir schreibt. Im Spiel steuern sie nichts.</p>
++      <p class="leise">Kortex schreibt, wenn ihm etwas wichtig ist. Er lernt aus deinen Antworten, wovon er dir schreibt. Einfache Tipps probiert er aus, zum Beispiel „lass das“, „versuch es später“ oder „du brauchst zuerst eine Leiter“. Er behält sie nur, wenn sie helfen.</p>
+       <ol id="briefe"></ol>
+       <button id="mehrpost" hidden>Ältere zeigen</button>
+     </section>
+--- a/panel/web/worte.js	2026-12-28 09:17:47.154949641 +0000
++++ b/panel/web/worte.js	2026-12-28 09:54:11.746864357 +0000
+@@ -27,7 +27,7 @@
+   keine_werkbank: 'keine Werkbank', schon_in_der_hand: 'schon in der Hand', tod: 'gestorben', zeitlimit: 'hat zu lange gedauert', kein_freier_platz: 'kein Platz',
+   kein_bett: 'kein Bett', keine_truhe: 'keine Truhe', server_lehnt_ab: 'Server lehnt ab', satt: 'ist satt', keine_luft: 'musste Luft holen', nicht_essbar: 'nicht essbar', nicht_angekommen: 'nicht angekommen'
+ }
+-const ANTRIEBE = { neugier: 'Ist neugierig', vermutung: 'Hat eine Vermutung', hunger: 'Hat Hunger', leben: 'Will überleben', fernziel: 'Arbeitet am großen Ziel', zufall: 'Probiert einfach etwas' }
++const ANTRIEBE = { neugier: 'Ist neugierig', vermutung: 'Hat eine Vermutung', tipp: 'Probiert einen Tipp von dir aus', hunger: 'Hat Hunger', leben: 'Will überleben', fernziel: 'Arbeitet am großen Ziel', zufall: 'Probiert einfach etwas' }
+ const STUFENNAMEN = [['holz', 'Holz'], ['bretter', 'Bretter'], ['werkbank', 'Werkbank'], ['holzwerkzeug', 'Holzwerkzeug'], ['stein', 'Stein'], ['steinwerkzeug', 'Steinwerkzeug'],
+   ['ofen', 'Ofen'], ['eisen', 'Eisen'], ['eisenwerkzeug', 'Eisenwerkzeug'], ['diamant', 'Diamant'], ['nether', 'Nether'], ['drache', 'Enderdrache']]
+ 

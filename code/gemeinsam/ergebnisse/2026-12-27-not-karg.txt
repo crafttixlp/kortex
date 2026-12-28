@@ -1,0 +1,7 @@
+karg, Saaten 50200-50247, 10 Tage. tode je Tag, satt = Tag der ersten Mahlzeit in Not, hungerzeit (Zeit) und sinnlos (Handlungen) in %, abbau = Handlung mit dem ersten gelungenen Abbauen
+jetzt                 meilen 2.46  tode 1.15  sieg 0.00  satt 0.87  hungerzeit 3.83  sinnlos 26.99  abbau 11.46
+ruhen+not             meilen 2.92  tode 0.91  sieg 0.00  satt 0.44  hungerzeit 1.88  sinnlos 23.59  abbau 11.00
+koerper+ruhen+not     meilen 7.67  tode 0.48  sieg 0.00  satt 0.42  hungerzeit 0.84  sinnlos 14.00  abbau 3.31
+ruhen+not minus jetzt: meilen +0.46 [-0.08, +1.00] | tode -0.24 [-0.41, -0.07] | sieg +0.00 [+0.00, +0.00] | satt -0.43 [-0.97, -0.01] | hungerzeit -1.95 [-3.38, -0.59] | sinnlos -3.40 [-6.01, -0.91] | abbau -0.46 [-1.40, +0.04]
+koerper+ruhen+not minus jetzt: meilen +5.21 [+4.48, +5.83] | tode -0.67 [-0.81, -0.53] | sieg +0.00 [+0.00, +0.00] | satt -0.45 [-0.99, -0.03] | hungerzeit -2.99 [-4.24, -1.80] | sinnlos -12.99 [-15.49, -10.70] | abbau -8.15 [-10.71, -5.75]
+koerper+ruhen+not minus ruhen+not: meilen +4.75 [+4.12, +5.33] | tode -0.43 [-0.57, -0.29] | sieg +0.00 [+0.00, +0.00] | satt -0.02 [-0.16, +0.11] | hungerzeit -1.04 [-1.81, -0.32] | sinnlos -9.58 [-11.09, -7.99] | abbau -7.69 [-9.67, -5.67]

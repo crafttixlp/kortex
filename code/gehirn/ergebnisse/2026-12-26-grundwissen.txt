@@ -1,0 +1,57 @@
+Variante                             Welten  Drache  Meilen/12  Tode/1000  Tode/Leben  Handlungen | Lernzeit: Tode  Siege
+korrigiert                              100     42%      10.67       0.71        2.95        4263 | 
+korrigiert~                             100     34%      10.26       1.46        6.42        4422 | 
+vorher                                  100     39%      10.44       0.98        4.15        4258 | 
+vorher~                                 100     35%      10.15       1.88        8.42        4306 | 
+wissen                                  100     48%      11.26       0.57        1.73        3585 |     20.4     1.1
+wissen, ohne netze~                     100     69%      11.51       1.24        3.04        2953 |     52.2     0.5
+wissen~                                 100     65%      11.17       2.03        3.58        2658 |     45.8     0.7
+
+korrigiert~ minus vorher~
+  meilen       +0.11 [-0.36, +0.55]  (20 Universen)
+  sieg         -0.01 [-0.13, +0.10]  (20 Universen)
+  tode         -0.42 [-0.77, -0.14]  (20 Universen)
+  tode_n       -2.00 [-3.80, -0.54]  (20 Universen)
+  schritte   +115.32 [-98.23, +342.52]  (20 Universen)
+
+korrigiert minus vorher
+  meilen       +0.23 [-0.05, +0.50]  (20 Universen)
+  sieg         +0.03 [-0.08, +0.14]  (20 Universen)
+  tode         -0.27 [-0.39, -0.16]  (20 Universen)
+  tode_n       -1.20 [-1.73, -0.69]  (20 Universen)
+  schritte     +5.33 [-234.60, +256.52]  (20 Universen)
+
+wissen~ minus korrigiert~
+  meilen       +0.91 [+0.29, +1.44]  (20 Universen)
+  sieg         +0.31 [+0.16, +0.45]  (20 Universen)
+  tode         +0.57 [-0.09, +1.30]  (20 Universen)
+  tode_n       -2.84 [-4.27, -1.01]  (20 Universen)
+  schritte  -1763.22 [-2329.37, -1173.02]  (20 Universen)
+
+wissen minus korrigiert
+  meilen       +0.59 [+0.21, +0.96]  (20 Universen)
+  sieg         +0.06 [-0.10, +0.21]  (20 Universen)
+  tode         -0.14 [-0.31, +0.04]  (20 Universen)
+  tode_n       -1.22 [-2.01, -0.37]  (20 Universen)
+  schritte   -677.61 [-1167.85, -186.98]  (20 Universen)
+
+wissen~ minus wissen, ohne netze~
+  meilen       -0.34 [-0.96, +0.17]  (20 Universen)
+  sieg         -0.04 [-0.19, +0.10]  (20 Universen)
+  tode         +0.79 [-0.07, +1.71]  (20 Universen)
+  tode_n       +0.54 [-1.07, +2.36]  (20 Universen)
+  schritte   -294.55 [-966.48, +471.33]  (20 Universen)
+
+wissen~ minus vorher~
+  meilen       +1.02 [+0.51, +1.48]  (20 Universen)
+  sieg         +0.30 [+0.15, +0.44]  (20 Universen)
+  tode         +0.15 [-0.66, +1.01]  (20 Universen)
+  tode_n       -4.84 [-6.74, -2.72]  (20 Universen)
+  schritte  -1647.90 [-2241.16, -1052.55]  (20 Universen)
+
+wissen minus vorher
+  meilen       +0.82 [+0.32, +1.31]  (20 Universen)
+  sieg         +0.09 [-0.08, +0.26]  (20 Universen)
+  tode         -0.41 [-0.63, -0.19]  (20 Universen)
+  tode_n       -2.42 [-3.40, -1.43]  (20 Universen)
+  schritte   -672.28 [-1284.14, -87.02]  (20 Universen)

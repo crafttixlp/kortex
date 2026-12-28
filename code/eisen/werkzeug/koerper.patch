@@ -1,0 +1,64 @@
+--- a/src/braucht.js
++++ b/src/braucht.js
+@@ -1,5 +1,6 @@
+ 'use strict'
+-// "braucht" in der Wahrnehmung: was für ein Rezept nötig ist (volle Mengen), sofern der Spieler davon schon etwas kennt.
++// "braucht" in der Wahrnehmung: was für ein Rezept nötig ist (volle Mengen), sofern der Spieler davon schon etwas kennt,
++// und welches Werkzeug ein sichtbarer Block verlangt, sofern er es hatte oder schon eine Zutat davon kennt.
+ const { FAEHIGKEITEN, SCHMELZEN, schmelzplan } = require('./faehigkeiten')
+ 
+ const rezepte = new Map() // Version:Gegenstand -> alle Varianten (ändern sich nicht)
+@@ -21,7 +22,7 @@
+   return rezepte.get(key)
+ }
+ 
+-function braucht (bot, gehabt, inventar) {
++function braucht (bot, gehabt, inventar, bloecke = []) {
+   const herstellen = {}
+   for (const name of FAEHIGKEITEN.herstellen[1][0].werte) {
+     if (Object.hasOwn(SCHMELZEN, name)) {
+@@ -37,7 +38,15 @@
+     const r = varianten(bot, name).filter(kennt).sort((x, y) => fehlt(x) - fehlt(y) || kennt(y) - kennt(x))[0]
+     if (r) herstellen[name] = { hat: Object.fromEntries(r.zutaten), ...(r.tisch ? { nahe: ['crafting_table'] } : {}) }
+   }
+-  return { herstellen }
++  const abbauen = {}
++  for (const name of new Set(bloecke.map((b) => b.name))) {
++    const t = bot.registry.blocksByName[name]?.harvestTools
++    if (!t) continue
++    const passend = Object.keys(t).map(Number).sort((x, y) => x - y).map((id) => bot.registry.items[id]?.name).filter(Boolean) // einfachstes zuerst
++    const w = passend.find((n) => inventar[n]) ?? passend.find((n) => gehabt.has(n) || herstellen[n])
++    if (w) abbauen[name] = { hat: { [w]: 1 } }
++  }
++  return Object.keys(abbauen).length ? { herstellen, abbauen } : { herstellen }
+ }
+ 
+ module.exports = { braucht, merke }
+--- a/src/koerper.js
++++ b/src/koerper.js
+@@ -64,7 +64,7 @@
+   const frisch = () => {
+     if (!(k.bereit && k.bot.entity && k.bot.health > 0)) return
+     const w = wahrnehmung()
+-    sende({ ...w, braucht: braucht(k.bot, k.gehabt, w.inventar) })
++    sende({ ...w, braucht: braucht(k.bot, k.gehabt, w.inventar, w.bloecke) })
+   }
+   const ergebnis = (id, ok, grund, fehlt) => {
+     sende({ typ: 'ergebnis', id, ok, grund, t: zeit(), fehlt })
+--- a/test/logik.js
++++ b/test/logik.js
+@@ -389,6 +389,14 @@
+   assert.deepStrictEqual(h.iron_ingot, { hat: { raw_iron: 1, birch_planks: 1 }, nahe: ['furnace'] })
+   assert.deepStrictEqual(braucht(rb, new Set(['raw_iron']), {}).herstellen.iron_ingot.hat, { raw_iron: 1, coal: 1 })
+ 
++  // Werkzeug für sichtbare Blöcke: das einfachste, von dem er schon etwas kennt; vorhandenes zuerst
++  const sicht = ['stone', 'iron_ore', 'dirt'].map((name) => ({ name }))
++  const fuer = (gehabt, inv = {}) => braucht(rb, new Set(gehabt), inv, sicht).abbauen
++  assert.strictEqual(fuer([]), undefined)
++  assert.deepStrictEqual(fuer(['oak_planks']), { stone: { hat: { wooden_pickaxe: 1 } } })
++  assert.deepStrictEqual(fuer(['oak_planks', 'stick']), { stone: { hat: { wooden_pickaxe: 1 } }, iron_ore: { hat: { stone_pickaxe: 1 } } })
++  assert.deepStrictEqual(fuer([], { iron_pickaxe: 1 }), { stone: { hat: { iron_pickaxe: 1 } }, iron_ore: { hat: { iron_pickaxe: 1 } } })
++
+   // 6) fehlt: die Variante, der am wenigsten fehlt
+   const vb = { registry, inventory: { count: (id) => id === ids.birch_planks.id ? 1 : 0, items: () => [] }, recipesFor: () => [], recipesAll: (id) => Recipe.find(id, null), findBlock: () => null }
+   await assert.rejects(FAEHIGKEITEN.herstellen[0]({ bot: vb }, { gegenstand: 'stick' }, signal), (e) => e.fehlt.birch_planks === 1 && Object.keys(e.fehlt).length === 1)

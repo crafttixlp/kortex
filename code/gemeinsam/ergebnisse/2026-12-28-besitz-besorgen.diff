@@ -1,0 +1,15 @@
+3d2
+< from bisect import insort
+967,970c966
+<         kandidaten.sort(reverse=True)
+<         geprueft = set()
+<         while kandidaten:
+<             v, x, mit_plan = kandidaten.pop(0)
+---
+>         for v, x, mit_plan in sorted(kandidaten, reverse=True):
+982,986d977
+<             if kette and self.besitz and x.startswith("hat:") and x not in geprueft:       # was unterwegs Ärger bringt, verleidet das Ganze
+<                 geprueft.add(x)
+<                 if (s := min((self._schonung(h) for h in kette if self.besitz.woraus(h)), default=1.0)) < 1:
+<                     insort(kandidaten, (v * s, x, mit_plan), key=lambda k: (-k[0]))
+<                     continue

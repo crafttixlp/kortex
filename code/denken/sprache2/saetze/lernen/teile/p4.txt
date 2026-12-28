@@ -1,0 +1,100 @@
+wer|bist leicht du a mensch oder a maschin
+wer|wos bist du eigentlich für ana
+wer|wia haaßt du
+wer|sog amoi, wer bist du
+wer|lebst du wirklich oder tust nur so
+geht|servus, wia gehts da
+geht|hast an hunger|hunger
+geht|bist eh net verletzt
+geht|oida du schaust fertig aus, alles ok
+geht|is da koid|kälte
+jetzt|wos tuast grod
+jetzt|wo bist denn jetzt umadum
+jetzt|siagst du irgendwo a kuah|kuh
+jetzt|bist no am hackln
+jetzt|wos is um di herum
+jetzt|stehst du schon wieder vorm berg|berg
+jetzt|wos treibst, erzähl
+jetzt|bist daham oder draußen
+vorhaben|wos host heit no vor
+vorhaben|wüst du dir a hüttn baun|hütte
+vorhaben|gehst jetzt eh schlofn|schlafen
+vorhaben|wos kummt ois nächstes
+vorhaben|host leicht an plan
+vorhaben|gehst später erdäpfel anbauen|kartoffel
+vorhaben|wo wüst denn hin
+vorhaben|möchtest amoi an turm baun|turm
+erlebt|wos is da heit passiert
+erlebt|bist scho wieder gstorben
+erlebt|host wos gfundn in da höhle|höhle
+erlebt|erzähl amoi von gestern
+erlebt|host den baam umghaut|baum
+erlebt|wer hat di dawischt
+erlebt|wos host ois zsammbracht
+erlebt|is dir scho amoi a spinne begegnet|spinne
+kann|kannst du a semmel backen|semmel
+kann|kannst ma a brettljausn richten|jause
+kann|wos kannst leicht alles
+kann|kannst du schiaßn mit pfeil und bogen|bogen
+kann|kriagst du des hin mit dem ofen|ofen
+kann|kannst schafe scheren|schaf
+kann|kannst du jodeln|jodeln
+kann|bist guat beim sammeln
+kann_nicht|wos geht bei dir ned
+kann_nicht|bei wos tuast da schwa
+kann_nicht|klappt des ned gscheit
+kann_nicht|host di verrennt
+kann_nicht|gibts wos wo du di ned auskennst
+kann_nicht|bist du z'deppat zum schwimmen oder wos|schwimmen
+kann_nicht|wos hat heit ned funktioniert
+warum|warum tuast du des
+warum|wieso host ka hoiz mehr|holz
+warum|zwegn wos bist davongrennt
+warum|warum isst du nix, spinnst|essen
+warum|wieso hupfst die ganze zeit
+warum|wos soll des, warum gräbst du do|graben
+warum|warum is dei haus abbrennt|haus
+besitz|wos host alles eingsteckt
+besitz|host a hackn dabei|axt
+besitz|wie vü eisen host scho|eisen
+besitz|host no a brot|brot
+besitz|hast du a fackel einstecken|fackel
+besitz|is dei inventar voi|inventar
+besitz|hättst an apfel übrig|apfel
+wie|wia macht ma a spitzhackn|spitzhacke
+wie|wia kummt ma zu kohle|kohle
+wie|wos braucht ma für a bett|bett
+wie|sog ma wia ma fleisch brat|fleisch
+wie|wia baut ma an zaun um die viecha|zaun
+wie|wo kriagt ma an sand her|sand
+wie|wia melkt ma a kuah|kuh
+wie|wia mocht ma papier|papier
+gelernt|host wos glernt heit
+gelernt|bist jetzt gscheiter wia vorher
+gelernt|wos waaßt jetzt neues
+gelernt|erzähl wos da beigebracht worden is
+gefahr|vor wos fürchtst di
+gefahr|is des ned gfährlich do obn
+gefahr|gibts do wölfe die beißen|wolf
+gefahr|host schiss vorm creeper|creeper
+gefahr|wo sollt ma besser ned hingehn
+personen|wen kennst denn so
+personen|kennst du den franzi|franzi
+personen|wer is dei haberer
+personen|hat da wer wos gstohln
+personen|wos waaßt über die resi|resi
+ueber_mich|kennst mi no
+ueber_mich|wos waaßt über mi
+ueber_mich|host dir gmerkt wo i herkumm
+ueber_mich|waaßt no wos i da gsogt hob
+was_ist|wos is a lohe|lohe
+was_ist|waaßt du wos a paradeiser is|paradeiser
+was_ist|wos bedeutet craften|craften
+was_ist|wos is des, a komposter|komposter
+meinung|magst a schnitzel|schnitzel
+meinung|wos taugt da am meisten
+meinung|findst die gegend do schen|gegend
+meinung|wos is dei liebstes viech|tier
+anderes|wia is des wetter in wien|wetter
+anderes|pfiat di, bis morgen
+anderes|hau an schmäh raus

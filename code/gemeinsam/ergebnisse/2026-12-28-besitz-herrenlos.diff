@@ -1,0 +1,39 @@
+26c26,27
+<     WERT = 5.0                  # wie stark erwarteter Ärger einen Griff verleidet
+---
+>     WERT = 12.0                 # wie stark erwarteter Ärger einen Griff verleidet
+>     LEID = 5.0                  # dasselbe für das Mitgefühl
+90a92
+>                 self._rueckblick(tuple(d["ort"]), sum(n.values()) >= self.OFT)
+100a103,111
+>     def _rueckblick(self, ort, oft):
+>         """Erst jetzt sieht es, dass jemand diesen Ort benutzt: Das galt wohl schon, als es dort zugriff."""
+>         neu = {"jemand benutzt es"} | ({"oft benutzt"} if oft else set())
+>         if any(o == ort and not neu <= m for m, o, _ in self.griffe):
+>             self.griffe = [(m | neu if o == ort else m, o, a) for m, o, a in self.griffe]
+>             self._annahmen = None
+>         if self.offen and self.offen[1] == ort:
+>             self.offen[0] |= neu
+> 
+111a123
+>             self._annahmen = None
+146c158
+<             o = []
+---
+>             o, s0 = [], self.sowieso()          # ohne eigenes Erleben: nicht mehr Ärger, als es auch so gibt
+155,156c167,168
+<                     g = _guete(sum(ja), len(ja)) + (_guete(sum(nein), len(nein)) if k else 0) - k * self.EINFACH - math.log(math.comb(len(alle), k))
+<                     o.append((g, teile, (sum(ja) + 1) / (len(ja) + 2), (sum(nein) + 1) / (len(nein) + 2)))
+---
+>                     g = _guete(sum(ja), len(ja)) + (_guete(sum(nein), len(nein)) if k else 0) - k * self.EINFACH - math.log(math.comb(len(alle), k)) / 2
+>                     o.append((g, teile, (sum(ja) + s0) / (len(ja) + 1), (sum(nein) + s0) / (len(nein) + 1)))
+189c201
+<             return math.exp(-self.WERT * (1 - min(1.0, not_)) * leid)
+---
+>             return math.exp(-self.LEID * (1 - min(1.0, not_)) * leid)
+195c207,209
+<         return math.exp(-self.WERT * (1 - min(1.0, not_)) * (max(0.0, p - self.sowieso()) + leid))
+---
+>         s = self.sowieso()
+>         s += math.sqrt(s * (1 - s) / (self.ohne[1] + 2))        # so ungenau kennt es das, was auch so geschieht
+>         return math.exp(-(1 - min(1.0, not_)) * (self.WERT * max(0.0, p - s) + self.LEID * leid))

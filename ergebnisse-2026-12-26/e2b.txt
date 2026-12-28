@@ -1,0 +1,8 @@
+neue Welten Aenderungen 1923 davon Wasserfluss 789
+fremde Bauten Aenderungen 23627 davon Wasserfluss 18241
+{"netz": "lokal", "seed": 0, "params": 27274, "sek": 3, "f1": 0.321, "prec": 0.192, "rec": 0.982, "f1_ohne_wasser": 0.838, "f1_fremd": 0.302, "roll1_5_15": [0.173, 0.13, 0.172]}
+{"netz": "gesamt", "seed": 0, "params": 4627144, "sek": 27, "f1": 0.135, "prec": 0.083, "rec": 0.373, "f1_ohne_wasser": 0.163, "f1_fremd": 0.008, "roll1_5_15": [0.049, 0.077, 0.129]}
+{"netz": "lokal", "seed": 1, "params": 27274, "sek": 1, "f1": 0.321, "prec": 0.192, "rec": 0.985, "f1_ohne_wasser": 0.847, "f1_fremd": 0.299, "roll1_5_15": [0.172, 0.134, 0.181]}
+{"netz": "gesamt", "seed": 1, "params": 4627144, "sek": 27, "f1": 0.128, "prec": 0.077, "rec": 0.372, "f1_ohne_wasser": 0.149, "f1_fremd": 0.007, "roll1_5_15": [0.062, 0.087, 0.141]}
+{"netz": "lokal", "seed": 2, "params": 27274, "sek": 2, "f1": 0.318, "prec": 0.19, "rec": 0.985, "f1_ohne_wasser": 0.817, "f1_fremd": 0.261, "roll1_5_15": [0.171, 0.13, 0.173]}
+{"netz": "gesamt", "seed": 2, "params": 4627144, "sek": 28, "f1": 0.111, "prec": 0.065, "rec": 0.372, "f1_ohne_wasser": 0.133, "f1_fremd": 0.005, "roll1_5_15": [0.056, 0.075, 0.115]}

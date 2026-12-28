@@ -1,0 +1,4 @@
+Zähwelt, Saaten 50700-50763, 3 Tage
+jetzt             stufen 7.14  tode 0.73  unmoeglich 0.01  vergeblich 21.44  schwach 5.74  reihe 42.17
+streng            stufen 7.16  tode 0.82  unmoeglich 0.01  vergeblich 21.76  schwach 7.42  reihe 53.50
+streng minus jetzt: stufen +0.02 [-0.42, +0.45] | tode +0.09 [-0.06, +0.24] | unmoeglich +0.00 [-0.02, +0.03] | vergeblich +0.33 [-0.36, +0.95] | schwach +1.69 [-1.61, +5.01] | reihe +11.33 [-16.27, +38.89]

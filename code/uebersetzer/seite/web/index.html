@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Kortex' Gedanken</title>
+<meta name="claude:search" content="Mitlese-Seite für Kortex, ein lernendes Programm. Man sieht in einfachen deutschen Sätzen, was er in einer Übungswelt vorhat, erlebt und lernt, und bringt seinem Übersetzer fehlende Wörter bei. Zwei Ansichten, Gedanken und Wörter, für das Handy gestaltet, eine Art Vokabeltrainer für eine Maschine.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1016);--ink:light-dark(#24121b,#f8ebee);--leise:light-dark(#6d5560,#c3a7b1);--feld:light-dark(#ffe3dc,#3a1d27);--rot:light-dark(#f0533f,#c93a2b);--auf:light-dark(#24121b,#fff);--gut:light-dark(#0b7a75,#4cc9c0);--linie:light-dark(#ecd5d1,#4d2d38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,Roboto,sans-serif;overflow-x:clip}
+h1,h2,nav,.gross{font-family:"Familjen Grotesk",system-ui,sans-serif}
+header{background:var(--rot);color:var(--auf);padding:10px 16px 0;position:sticky;top:0;z-index:1}
+header>div,main{max-width:760px;margin:0 auto}
+h1{font-size:24px;line-height:1.1;margin:0 0 6px}h2{font-size:18px;margin:0 0 6px}p{margin:0}
+nav{display:flex;gap:4px}
+nav a{padding:10px 14px;min-height:44px;color:inherit;text-decoration:none;font-weight:700;border-radius:10px 10px 0 0}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+button,input,select{font:inherit;color:inherit}
+button,select{min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:10px;background:none;cursor:pointer}
+button.voll{background:var(--ink);color:var(--bg);font-weight:600}
+button.link{border:0;padding:0 6px;text-decoration:underline;font-size:15px}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--gut);outline-offset:2px}
+.klein{font-size:14px;color:var(--leise)}
+#laden{padding:60px 24px;max-width:24rem;margin:auto}
+#laden i,.balken{display:block;height:12px;border-radius:6px;background:var(--linie);margin:12px 0;overflow:hidden}
+#laden b,.balken b{display:block;height:100%;width:0;background:var(--rot)}
+.jetzt,.frage{background:var(--feld);padding:18px 16px 16px}
+.gross{font-size:25px;line-height:1.2;font-weight:700;min-height:3.6em;overflow-wrap:break-word}
+.reihe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.innen{padding:16px 16px 40px}
+#strom{list-style:none;margin:0;padding:0}
+#strom li{padding:10px 0;border-bottom:1px solid var(--linie);display:grid;grid-template-columns:5.6rem 1fr;gap:10px}
+#strom li>span{font-size:14px;color:var(--leise);padding-top:1px}
+#strom .regel>span{color:var(--gut);font-weight:700}
+#strom code{display:none;font-size:13px;color:var(--leise);overflow-wrap:anywhere;margin-top:3px}
+#strom.roh code{display:block}
+.luecke{min-height:0;padding:0 4px;border:0;border-bottom:2px dashed var(--rot);border-radius:0;font-weight:700}
+label{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}label input{width:20px;height:20px;accent-color:var(--gut)}
+form{display:flex;gap:8px;margin-top:12px}
+form input{flex:1;min-height:48px;border:1.5px solid var(--ink);border-radius:10px;padding:0 12px;background:var(--bg)}
+#nun{margin-bottom:20px;font-weight:600}#nun:empty{display:none}
+#liste{list-style:none;margin:8px 0 0;padding:0}
+#liste li{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--linie);padding:4px 0}
+#liste p{flex:1;overflow-wrap:anywhere}
+.teil{margin-bottom:28px}
+</style></head><body>
+<header><div><h1>Kortex' Gedanken</h1><nav><a href="#gedanken">Gedanken</a><a href="#woerter">Wörter</a></nav></div></header>
+<main>
+<section id="laden"><h2 id="ladetext">Kortex wird geladen</h2><i><b id="balken"></b></i><p class="klein">Der echte Kortex läuft auf deinem Gerät. Beim ersten Mal lädt er rund 12 MB.</p></section>
+
+<section id="gedanken" hidden>
+ <div class="jetzt">
+  <p class="gross" id="jetzt" aria-live="off">Drück auf Start, dann denkt er los.</p>
+  <div class="reihe"><button class="voll" id="start">Start</button><select id="tempo" aria-label="Tempo"><option value="2600">Zum Mitlesen</option><option value="900">Schneller</option><option value="120">Sehr schnell</option></select><button id="neu">Neues Leben</button></div>
+  <p class="klein" id="zahlen" style="margin-top:10px">Er weiß am Anfang nichts und probiert alles aus. Sein Ziel ist der Enderdrache.</p>
+ </div>
+ <div class="innen">
+  <h2>Was er davor dachte</h2>
+  <label><input type="checkbox" id="roh">Auch seine eigenen Fakten zeigen</label>
+  <ul id="strom"></ul>
+  <p class="klein" id="leer">Noch nichts.</p>
+  <p class="klein" style="margin-top:20px">Das ist eine vereinfachte Übungswelt, kein echtes Minecraft. Den inneren Gedankenstrom gibt es noch nicht. Du siehst, was er plant, erlebt und daraus lernt. Beim Neuladen beginnt ein neues Leben, deine Wörter bleiben.</p>
+ </div>
+</section>
+
+<section id="woerter" hidden>
+ <div class="frage">
+  <p class="gross" id="fragetext" style="min-height:0"></p>
+  <p class="klein" id="wozu" style="margin-top:6px"></p>
+  <form id="form"><input id="antwort" autocomplete="off" autocapitalize="off" maxlength="60" aria-labelledby="fragetext"><button class="voll" id="ok">Sagen</button></form>
+  <div class="reihe" id="wahl"></div>
+  <div class="reihe" style="margin-top:4px"><button class="link" id="weiter">Weiß ich nicht, nächstes</button></div>
+ </div>
+ <div class="innen">
+  <p id="nun" role="status"></p>
+  <div class="teil"><h2 id="stand"></h2><i class="balken"><b id="anteil"></b></i><p class="klein" id="ort"></p></div>
+  <div class="teil"><h2>Von dir gelernt</h2><p class="klein" id="keine">Noch nichts. Aus jedem Wort lernt er oft weitere: Mit „Tür“ und „Birkenholz“ kommt er selbst auf „Birkentür“.</p><ul id="liste"></ul></div>
+ </div>
+</section>
+</main>
+<script src="python.js"></script><script src="pyodide.js"></script><script src="seite.js"></script>
+</body></html>

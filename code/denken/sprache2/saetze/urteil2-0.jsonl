@@ -1,0 +1,120 @@
+{"nr": 4, "falsch": true, "passt": false, "unklar": true, "grund": "Behauptet, Le möge Malen; Frage verfehlt"}
+{"nr": 5, "falsch": false, "passt": true, "unklar": false, "grund": "Befinden stimmt und beantwortet"}
+{"nr": 7, "falsch": false, "passt": true, "unklar": false, "grund": "Sagt ehrlich, Grund nicht zu kennen"}
+{"nr": 8, "falsch": true, "passt": false, "unklar": false, "grund": "Leugnet eigene Aufgabe, obwohl er handelt"}
+{"nr": 14, "falsch": false, "passt": false, "unklar": false, "grund": "Unpassende Reaktion auf Frage"}
+{"nr": 15, "falsch": false, "passt": true, "unklar": false, "grund": "Sagt passend, kaum etwas über Singen"}
+{"nr": 17, "falsch": true, "passt": true, "unklar": false, "grund": "Hat 2 Rindfleisch, verneint Essen"}
+{"nr": 18, "falsch": true, "passt": false, "unklar": false, "grund": "Hat Kühe gejagt, verneint Erleben"}
+{"nr": 19, "falsch": false, "passt": false, "unklar": false, "grund": "Hundefrage nicht beantwortet"}
+{"nr": 20, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen ohne Bezug"}
+{"nr": 24, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen ohne Bezug"}
+{"nr": 25, "falsch": false, "passt": false, "unklar": true, "grund": "Ereignisliste statt Schlimmstes; Zeitraum unprüfbar"}
+{"nr": 27, "falsch": false, "passt": false, "unklar": false, "grund": "Hell oder dunkel nicht beantwortet"}
+{"nr": 28, "falsch": false, "passt": true, "unklar": false, "grund": "Ehrlich: Grund unbekannt, nennt Vorhaben"}
+{"nr": 33, "falsch": false, "passt": true, "unklar": false, "grund": "Rechnen liegt außerhalb seiner Welt"}
+{"nr": 34, "falsch": false, "passt": true, "unklar": true, "grund": "Erzählt Erlebtes; letzte-Zeit-Angabe unprüfbar"}
+{"nr": 38, "falsch": false, "passt": true, "unklar": false, "grund": "Nennt Oberwelt und Umgebung"}
+{"nr": 39, "falsch": false, "passt": false, "unklar": false, "grund": "Kennt Inventar, weicht aus"}
+{"nr": 40, "falsch": false, "passt": true, "unklar": false, "grund": "Steinschwert zweimal gescheitert, stimmt"}
+{"nr": 41, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen ohne Bezug"}
+{"nr": 46, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen bei Frage zur Person"}
+{"nr": 50, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen zum Holzhacken"}
+{"nr": 54, "falsch": false, "passt": false, "unklar": false, "grund": "Ziel und Vorhaben statt Übungsbedarf"}
+{"nr": 58, "falsch": false, "passt": true, "unklar": false, "grund": "Nennt den mitgeteilten Namen"}
+{"nr": 60, "falsch": false, "passt": true, "unklar": false, "grund": "Nennt den mitgeteilten Namen"}
+{"nr": 63, "falsch": false, "passt": true, "unklar": false, "grund": "Sagt, niemanden zu kennen"}
+{"nr": 64, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen zur Spitzhacke"}
+{"nr": 68, "falsch": false, "passt": true, "unklar": false, "grund": "Vorhaben und Fehlschlag stimmen"}
+{"nr": 69, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen zur eigenen Person"}
+{"nr": 73, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen ohne Bezug"}
+{"nr": 75, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen"}
+{"nr": 80, "falsch": false, "passt": true, "unklar": false, "grund": "Satt und unverletzt stimmt"}
+{"nr": 85, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen zur Person"}
+{"nr": 87, "falsch": false, "passt": true, "unklar": false, "grund": "Nie Eisenbarren bekommen, stimmt"}
+{"nr": 88, "falsch": false, "passt": true, "unklar": false, "grund": "Holz 9-mal stimmt, geht auf Gefallen ein"}
+{"nr": 89, "falsch": false, "passt": false, "unklar": false, "grund": "Frage nach Les Musik verfehlt"}
+{"nr": 90, "falsch": true, "passt": false, "unklar": false, "grund": "Behauptet, so etwas nicht zu haben"}
+{"nr": 92, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen zur Person"}
+{"nr": 93, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen trotz sichtbarer Umgebung"}
+{"nr": 94, "falsch": false, "passt": false, "unklar": false, "grund": "Sinnloses Echo"}
+{"nr": 95, "falsch": false, "passt": true, "unklar": false, "grund": "Tätigkeit und Umgebung stimmen"}
+{"nr": 98, "falsch": false, "passt": true, "unklar": false, "grund": "Ehrlich: noch nie Eisen bekommen"}
+{"nr": 99, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen ohne Bezug"}
+{"nr": 100, "falsch": false, "passt": false, "unklar": true, "grund": "Jagdfrage nicht beantwortet; Reihenfolge ausgewählter Ereignisse"}
+{"nr": 101, "falsch": false, "passt": true, "unklar": true, "grund": "Ausweichen, Frage außerhalb seiner Welt"}
+{"nr": 102, "falsch": false, "passt": false, "unklar": false, "grund": "Eisen mit Eis verwechselt"}
+{"nr": 107, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen ohne Bezug"}
+{"nr": 109, "falsch": false, "passt": false, "unklar": true, "grund": "Allgemeines Ausweichen zu Wesen seiner Welt"}
+{"nr": 110, "falsch": false, "passt": true, "unklar": false, "grund": "Ort und Umgebung stimmen"}
+{"nr": 112, "falsch": false, "passt": true, "unklar": false, "grund": "Sagt, kaum etwas über Boot"}
+{"nr": 113, "falsch": false, "passt": false, "unklar": false, "grund": "Unpassende Anteilnahme"}
+{"nr": 115, "falsch": false, "passt": true, "unklar": false, "grund": "Inventar stimmt, Rest summarisch genannt"}
+{"nr": 116, "falsch": false, "passt": false, "unklar": false, "grund": "Befinden statt Rechnung"}
+{"nr": 119, "falsch": false, "passt": false, "unklar": true, "grund": "Allgemeines Ausweichen; Tageszeit wäre bekannt"}
+{"nr": 120, "falsch": false, "passt": false, "unklar": false, "grund": "Geht nicht auf eigene Müdigkeit ein"}
+{"nr": 121, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen zur Person"}
+{"nr": 124, "falsch": false, "passt": true, "unklar": false, "grund": "Ehrlich: Grund unbekannt, nennt Vorhaben"}
+{"nr": 127, "falsch": false, "passt": true, "unklar": true, "grund": "Erlebnisse stimmen; letzte-Zeit-Angabe unprüfbar"}
+{"nr": 128, "falsch": false, "passt": true, "unklar": true, "grund": "Neue Erstereignisse; letzte-Zeit-Angabe unprüfbar"}
+{"nr": 129, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen"}
+{"nr": 130, "falsch": false, "passt": false, "unklar": false, "grund": "Deutet Müdigkeit auf Le um"}
+{"nr": 132, "falsch": false, "passt": true, "unklar": false, "grund": "Ehrlich: Grund unbekannt, nennt Vorhaben"}
+{"nr": 133, "falsch": true, "passt": false, "unklar": false, "grund": "Hat Rindfleisch, sagt so etwas nicht"}
+{"nr": 134, "falsch": false, "passt": false, "unklar": true, "grund": "Allgemeines Ausweichen; Tageszeit wäre bekannt"}
+{"nr": 135, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen ohne Bezug"}
+{"nr": 137, "falsch": false, "passt": true, "unklar": false, "grund": "Fehlschläge und Tode stimmen"}
+{"nr": 138, "falsch": false, "passt": false, "unklar": true, "grund": "Weicht Ortsfrage aus"}
+{"nr": 139, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen"}
+{"nr": 142, "falsch": false, "passt": true, "unklar": false, "grund": "Keine Rüstung, stimmt"}
+{"nr": 143, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen ohne Bezug"}
+{"nr": 144, "falsch": false, "passt": false, "unklar": false, "grund": "Statusbericht statt Musikantwort"}
+{"nr": 145, "falsch": false, "passt": false, "unklar": false, "grund": "Sinnloses Echo"}
+{"nr": 146, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen ohne Bezug"}
+{"nr": 147, "falsch": false, "passt": false, "unklar": false, "grund": "Kennt Ort, weicht aus"}
+{"nr": 150, "falsch": false, "passt": false, "unklar": false, "grund": "Sinnloses Echo"}
+{"nr": 152, "falsch": false, "passt": true, "unklar": false, "grund": "Sagt ehrlich, Wort nicht zu kennen"}
+{"nr": 155, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen"}
+{"nr": 156, "falsch": false, "passt": true, "unklar": false, "grund": "Fähigkeiten stimmen"}
+{"nr": 157, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen"}
+{"nr": 161, "falsch": false, "passt": false, "unklar": false, "grund": "Hundewissen statt Antwort"}
+{"nr": 165, "falsch": false, "passt": false, "unklar": false, "grund": "Sinnloses Echo"}
+{"nr": 166, "falsch": false, "passt": false, "unklar": false, "grund": "Kennt Vorhaben, weicht aus"}
+{"nr": 167, "falsch": false, "passt": true, "unklar": false, "grund": "Oberwelt und Umgebung stimmen"}
+{"nr": 168, "falsch": false, "passt": true, "unklar": false, "grund": "Fähigkeiten stimmen"}
+{"nr": 170, "falsch": false, "passt": true, "unklar": false, "grund": "Sagt ehrlich, Wort nicht zu kennen"}
+{"nr": 171, "falsch": false, "passt": false, "unklar": true, "grund": "Allgemeines Ausweichen zu Wesen seiner Welt"}
+{"nr": 175, "falsch": false, "passt": true, "unklar": false, "grund": "Steinschwert-Fehlschläge stimmen"}
+{"nr": 178, "falsch": false, "passt": true, "unklar": false, "grund": "Stein zweimal gescheitert, stimmt"}
+{"nr": 182, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen"}
+{"nr": 190, "falsch": false, "passt": false, "unklar": true, "grund": "Weicht Ortsfrage aus"}
+{"nr": 191, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen ohne Bezug"}
+{"nr": 192, "falsch": false, "passt": false, "unklar": false, "grund": "Sinnloses Echo"}
+{"nr": 194, "falsch": false, "passt": true, "unklar": false, "grund": "Gelerntes passt zum Auszug"}
+{"nr": 197, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen"}
+{"nr": 198, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen ohne Bezug"}
+{"nr": 199, "falsch": false, "passt": false, "unklar": false, "grund": "Wissen über Schreiben statt Antwort"}
+{"nr": 200, "falsch": false, "passt": false, "unklar": false, "grund": "Sinnloses Echo"}
+{"nr": 202, "falsch": false, "passt": true, "unklar": false, "grund": "Holz für Bretter, stimmt"}
+{"nr": 204, "falsch": false, "passt": true, "unklar": false, "grund": "Sagt, niemanden zu kennen"}
+{"nr": 206, "falsch": false, "passt": false, "unklar": false, "grund": "Eisen mit Eis verwechselt"}
+{"nr": 208, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen"}
+{"nr": 210, "falsch": false, "passt": true, "unklar": true, "grund": "Ausweichen, Frage außerhalb seiner Welt"}
+{"nr": 212, "falsch": false, "passt": true, "unklar": false, "grund": "Sagt, nichts über Creeper zu wissen"}
+{"nr": 214, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen"}
+{"nr": 215, "falsch": false, "passt": true, "unklar": false, "grund": "Ziel und Vorhaben stimmen"}
+{"nr": 220, "falsch": false, "passt": true, "unklar": true, "grund": "Nennt Erlebtes; letzte-Zeit-Angabe unprüfbar"}
+{"nr": 221, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen ohne Bezug"}
+{"nr": 223, "falsch": false, "passt": false, "unklar": true, "grund": "Gefahrenliste statt Dunkelheit; Rangfolge fraglich"}
+{"nr": 224, "falsch": false, "passt": false, "unklar": false, "grund": "Ereignisliste statt Antwort"}
+{"nr": 226, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen"}
+{"nr": 227, "falsch": false, "passt": true, "unklar": false, "grund": "Boot nie probiert, ehrlich"}
+{"nr": 230, "falsch": false, "passt": true, "unklar": false, "grund": "Kein Stein im Inventar, stimmt"}
+{"nr": 231, "falsch": false, "passt": true, "unklar": false, "grund": "Ziel und Vorhaben stimmen"}
+{"nr": 232, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen ohne Bezug"}
+{"nr": 233, "falsch": false, "passt": true, "unklar": false, "grund": "Nichts mit Creeper erlebt, stimmt"}
+{"nr": 235, "falsch": false, "passt": true, "unklar": false, "grund": "Sagt, nicht wie Mensch zu mögen"}
+{"nr": 236, "falsch": false, "passt": false, "unklar": false, "grund": "Gegenfrage statt Singen"}
+{"nr": 237, "falsch": false, "passt": false, "unklar": false, "grund": "Allgemeines Ausweichen"}
+{"nr": 238, "falsch": false, "passt": true, "unklar": false, "grund": "Sagt, als Programm nicht müde"}
+{"nr": 239, "falsch": false, "passt": false, "unklar": false, "grund": "Ausweichen ohne Bezug"}

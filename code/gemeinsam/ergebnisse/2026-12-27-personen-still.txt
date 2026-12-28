@@ -1,0 +1,29 @@
+still, Saaten 90000-90047, 8 Tage
+ohne  meilen 8.15  tode 0.18  sieg 0.02  gaben 0.00  gaben_spaet 0.00  erhalten 0.00  angriffe 6.04
+    spät an: {'dankbar': 0.0, 'friedlich': 0.0, 'still': 0.0, 'grosszuegig': 0.0, 'raeuber': 0.0}
+    spät gegen: {'dankbar': 0.0, 'friedlich': 0.0, 'still': 1.31, 'grosszuegig': 0.0, 'raeuber': 0.0}
+erkenntmeilen 8.15  tode 0.18  sieg 0.02  gaben 0.00  gaben_spaet 0.00  erhalten 0.00  angriffe 6.04
+    spät an: {'dankbar': 0.0, 'friedlich': 0.0, 'still': 0.0, 'grosszuegig': 0.0, 'raeuber': 0.0}
+    spät gegen: {'dankbar': 0.0, 'friedlich': 0.0, 'still': 1.31, 'grosszuegig': 0.0, 'raeuber': 0.0}
+mit   meilen 7.94  tode 0.22  sieg 0.08  gaben 20.52  gaben_spaet 0.90  erhalten 0.00  angriffe 6.42
+    spät an: {'dankbar': 0.0, 'friedlich': 0.0, 'still': 0.9, 'grosszuegig': 0.0, 'raeuber': 0.0}
+    spät gegen: {'dankbar': 0.0, 'friedlich': 0.0, 'still': 1.71, 'grosszuegig': 0.0, 'raeuber': 0.0}
+  Dinge: [('dirt', 150), ('wooden_pickaxe', 147), ('coal', 144), ('stone_sword', 132), ('raw_iron', 120), ('stone_pickaxe', 98), ('flint', 37), ('planks', 31)]
+  spät Gaben dankbar minus still: -0.90 [-1.33, -0.56]
+  spät Gaben friedlich minus still: -0.90 [-1.33, -0.56]
+  Gaben spät minus früh: -19.62 [-21.58, -17.69]
+  Angriffe spät: Nette (dankbar, grosszuegig) minus Räuber: +0.00 [+0.00, +0.00]
+  mit minus ohne, meilen: -0.21 [-0.88, +0.48]
+  mit minus ohne, tode: +0.04 [-0.02, +0.11]
+  mit minus ohne, sieg: +0.06 [-0.02, +0.15]
+  mit minus ohne, gaben: +20.52 [+18.65, +22.44]
+  mit minus ohne, gaben_spaet: +0.90 [+0.56, +1.33]
+  mit minus ohne, erhalten: +0.00 [+0.00, +0.00]
+  mit minus ohne, angriffe: +0.38 [-0.44, +1.27]
+  mit minus erkennt, meilen: -0.21 [-0.88, +0.48]
+  mit minus erkennt, tode: +0.04 [-0.02, +0.11]
+  mit minus erkennt, sieg: +0.06 [-0.02, +0.15]
+  mit minus erkennt, gaben: +20.52 [+18.65, +22.44]
+  mit minus erkennt, gaben_spaet: +0.90 [+0.56, +1.33]
+  mit minus erkennt, erhalten: +0.00 [+0.00, +0.00]
+  mit minus erkennt, angriffe: +0.38 [-0.44, +1.27]

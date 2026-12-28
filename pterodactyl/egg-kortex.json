@@ -1,0 +1,92 @@
+{
+  "_comment": "Kortex + Minecraft-Spieler",
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
+  "exported_at": "2026-12-26T14:00:00+00:00",
+  "name": "Kortex",
+  "author": "kortex@example.com",
+  "description": "Kortex und sein Minecraft-Spieler in einem Container.",
+  "features": null,
+  "docker_images": {
+    "Python 3.12": "ghcr.io/parkervcp/yolks:python_3.12"
+  },
+  "file_denylist": [],
+  "startup": "python3 -u start.py",
+  "config": {
+    "files": "{}",
+    "startup": "{\"done\": \"Kortex l\\u00e4uft\"}",
+    "logs": "{}",
+    "stop": "stop"
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/bash\n# Die Dateien kommen als ZIP über den Dateimanager; hier ist nichts zu installieren.\nmkdir -p /mnt/server\n",
+      "container": "ghcr.io/parkervcp/installers:debian",
+      "entrypoint": "bash"
+    }
+  },
+  "variables": [
+    {
+      "name": "Minecraft-Adresse",
+      "description": "IP des Minecraft-Servers, ohne Port",
+      "env_variable": "MC_HOST",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string|max:100",
+      "field_type": "text"
+    },
+    {
+      "name": "Minecraft-Port",
+      "description": "Port des Minecraft-Servers",
+      "env_variable": "MC_PORT",
+      "default_value": "25565",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|integer|between:1,65535",
+      "field_type": "text"
+    },
+    {
+      "name": "Eigener Server",
+      "description": "'ja', wenn die Adresse dein eigener Server ist",
+      "env_variable": "EIGENER_SERVER",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string|in:ja",
+      "field_type": "text"
+    },
+    {
+      "name": "Spielername",
+      "description": "Name des Spielers",
+      "env_variable": "MC_NAME",
+      "default_value": "Kortex",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string|max:16",
+      "field_type": "text"
+    },
+    {
+      "name": "Fernziel",
+      "description": "Ziel von Kortex",
+      "env_variable": "FERNZIEL",
+      "default_value": "besiegt:ender_dragon",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string|max:80",
+      "field_type": "text"
+    },
+    {
+      "name": "Anzahl Kortexe",
+      "description": "1 bis 10; pro Kortex etwa 200 MB RAM mehr",
+      "env_variable": "ANZAHL",
+      "default_value": "1",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|integer|between:1,10",
+      "field_type": "text"
+    }
+  ]
+}

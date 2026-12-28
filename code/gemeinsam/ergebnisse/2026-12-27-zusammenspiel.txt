@@ -1,0 +1,9 @@
+nichts         meilen 10.37  tode 1.16  sieg 0.35
+aufmerksamkeit meilen 10.88  tode 0.77  sieg 0.58
+selbst         meilen 10.40  tode 0.74  sieg 0.42
+beides         meilen 10.33  tode 0.62  sieg 0.40
+beides minus aufmerksamkeit: meilen -0.55 [-1.03, -0.05] | tode -0.15 [-0.34, +0.02] | sieg -0.18 [-0.33, -0.03]
+beides minus selbst: meilen -0.07 [-0.57, +0.42] | tode -0.12 [-0.28, +0.03] | sieg -0.02 [-0.17, +0.13]
+beides minus nichts: meilen -0.03 [-0.53, +0.48] | tode -0.54 [-0.78, -0.31] | sieg +0.05 [-0.08, +0.18]
+aufmerksamkeit minus nichts: meilen +0.52 [+0.07, +0.98] | tode -0.39 [-0.68, -0.13] | sieg +0.23 [+0.08, +0.38]
+selbst minus nichts: meilen +0.03 [-0.38, +0.48] | tode -0.42 [-0.69, -0.18] | sieg +0.07 [-0.05, +0.20]

@@ -1,0 +1,4 @@
+Welt trug, Saaten 50800-50863, 3 Tage
+jetzt         stufen 6.80  steinhacke 0.94  tode 0.86  stur 2.65  vergeblich 22.16  irrglaube 2.00
+folge+geduld  stufen 7.22  steinhacke 0.95  tode 0.74  stur 0.83  vergeblich 22.85  irrglaube 0.03
+folge+geduld minus jetzt: stufen +0.42 [+0.12, +0.73] | steinhacke +0.02 [-0.03, +0.08] | tode -0.12 [-0.26, +0.03] | stur -1.82 [-2.80, -0.96] | vergeblich +0.69 [-0.43, +1.78] | irrglaube -1.97 [-2.31, -1.66]

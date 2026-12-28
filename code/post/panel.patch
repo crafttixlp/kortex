@@ -1,0 +1,488 @@
+diff -ruN a/LIESMICH.md b/LIESMICH.md
+--- a/LIESMICH.md	2026-12-27 20:49:26.492445183 +0000
++++ b/LIESMICH.md	2026-12-27 20:52:37.194042039 +0000
+@@ -1,6 +1,6 @@
+ # Live-Panel
+ 
+-Webseite zum Zusehen, läuft auf dem Kortex-Server neben den Kortexen (Port 14684). Nur ansehen, keine Steuerung. Nur Python-Standardbibliothek, nichts aus fremden Quellen.
++Webseite zum Zusehen, läuft auf dem Kortex-Server neben den Kortexen (Port 14684). Nur ansehen, keine Steuerung. Einzige Ausnahme beim Schreiben: Antworten auf Post von Kortex werden in `daten/post/` gespeichert (`post.py`), sie steuern nichts. Nur Python-Standardbibliothek, nichts aus fremden Quellen.
+ 
+ - `panel/`: das Programm (`zugang.py` Passwort und Sitzungen, `sammler.py` liest Tagebücher und konsole.log, `__main__.py` Webserver, `web/` die Seite). Kommt als Ordner `panel/` neben `start.py` ins Paket.
+ - `start.patch`: startet das Panel aus `start.py` heraus (nachrangig, startet nach einem Absturz neu, `PANEL=nein` schaltet ab).
+diff -ruN a/panel/__main__.py b/panel/__main__.py
+--- a/panel/__main__.py	2026-12-27 20:49:26.492958411 +0000
++++ b/panel/__main__.py	2026-12-27 20:49:26.543481490 +0000
+@@ -15,6 +15,7 @@
+ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+ from urllib.parse import parse_qs, urlsplit
+ 
++from .post import Post, Unbekannt, Voll
+ from .sammler import Sammler
+ from .zugang import SITZUNG_TAGE, Gesperrt, Zugang
+ 
+@@ -50,6 +51,7 @@
+ 
+     def __init__(self, adresse, sammler, zugang, vertraut, ohne_https=False):
+         self.sammler, self.zugang, self.vertraut, self.ohne_https = sammler, zugang, vertraut, ohne_https
++        self.post = Post(sammler.daten, sammler)
+         self.plaetze = threading.BoundedSemaphore(GLEICHZEITIG)
+         self.schloss = threading.Lock()
+         self.fertig, self.fremde = {}, set()
+@@ -181,13 +183,15 @@
+             return self.schicke(s.antwort("karte", s.sammler.karte, 10), gepackt=True)
+         if u.path == "/api/kortex" and nr in s.sammler.alle:
+             return self.schicke(s.antwort(f"kortex{nr}", lambda: s.sammler.einzeln(nr), 5), gepackt=True)
++        if u.path == "/api/post":
++            return self.schicke(s.antwort("post", s.post.liste), gepackt=True)
+         if u.path == "/api/protokoll":
+             return self.schicke(json.dumps(s.sammler.zeilen(ab, nr), ensure_ascii=False).encode())
+         self.melde(404, fehler="gibt es nicht")
+ 
+     do_HEAD = do_GET
+ 
+-    # --- Anmelden ---
++    # --- Anmelden und Antworten ---
+     def do_POST(self):
+         z, weg = self.server.zugang, urlsplit(self.path).path
+         if not self.sicher():
+@@ -198,8 +202,13 @@
+         laenge = self.headers.get("Content-Length") or ""
+         if not laenge.isdigit() or int(laenge) > 4000 or self.headers.get("Content-Type") != "application/json":
+             return self.melde(400, fehler="ungültig")
++        rumpf = self.rfile.read(int(laenge))
++        if weg == "/api/antwort":
++            if not z.gueltig(self.sitzung()):
++                return self.melde(401, status="anmelden" if z.eingerichtet() else "einrichten")
++            return self.antworte(rumpf)
+         try:
+-            m = json.loads(self.rfile.read(int(laenge)))
++            m = json.loads(rumpf)
+             passwort, code = m.get("passwort", ""), m.get("code", "")
+             if not isinstance(passwort, str) or not isinstance(code, str):
+                 raise ValueError
+@@ -223,6 +232,24 @@
+             return self.melde(403, fehler=falsch)
+         self.schicke(b"{}", koepfe=[self.setze_keks(sitzung, SITZUNG_TAGE * 86400)])
+ 
++    def antworte(self, rumpf):
++        """Antwort auf eine Nachricht von Kortex. Wird nur gespeichert, steuert nichts."""
++        s = self.server
++        try:
++            s.post.antworte(json.loads(rumpf))
++        except (ValueError, RecursionError):
++            return self.melde(400, fehler="ungültig")
++        except Unbekannt:
++            return self.melde(404, fehler="Diese Nachricht gibt es nicht mehr.")
++        except Voll:
++            return self.melde(507, fehler="Es sind zu viele Antworten gespeichert.")
++        except OSError as e:
++            sag(f"Antwort nicht gespeichert: {e.strerror or e}")
++            return self.melde(500, fehler="Das ließ sich nicht speichern.")
++        with s.schloss:
++            s.fertig.pop("post", None)
++        self.melde(200)
++
+ 
+ def sammle(server):
+     """Liest alle 2 Sekunden; wenn niemand zusieht, nur alle 15."""
+@@ -231,6 +258,7 @@
+         rueckstand = False
+         try:
+             rueckstand = server.sammler.runde()
++            server.post.runde()
+         except Exception as e:                  # Lesen darf die Seite nie beenden
+             if repr(e) != letzter_fehler:
+                 letzter_fehler = repr(e)
+diff -ruN a/panel/post.py b/panel/post.py
+--- a/panel/post.py	1970-01-01 00:00:00.000000000 +0000
++++ b/panel/post.py	2026-12-27 20:49:26.496869676 +0000
+@@ -0,0 +1,111 @@
++"""Post: Was die Kortexe von sich aus schreiben (daten/post/NAME.jsonl), und die Antworten darauf.
++
++Antworten kommen nach daten/post/NAME.antworten.jsonl. Kortex lernt daraus nur, wovon er schreibt. Sie steuern nichts.
++"""
++import json
++import os
++import re
++import threading
++import time
++
++from .sammler import Leser
++
++JE_KORTEX = 50              # so viele Nachrichten bleiben je Kortex zu sehen
++TEXT_MAX = 500
++DATEI_MAX = 1_000_000       # mehr Antworten nimmt ein Fach nicht an
++STEUERZEICHEN = re.compile(r"[\x00-\x1f\x7f-\x9f\u2028\u2029\u202a-\u202e\u2066-\u2069]+")
++
++
++class Unbekannt(Exception):
++    pass
++
++
++class Voll(Exception):
++    pass
++
++
++def _saetze(leser):
++    for zeile in leser.zeilen():
++        try:
++            m = json.loads(zeile)
++        except (ValueError, RecursionError):
++            continue
++        if isinstance(m, dict) and type(m.get("id")) is int and type(m.get("t")) in (int, float):
++            yield m
++
++
++class Post:
++    def __init__(self, daten, sammler):
++        self.ordner, self.sammler = os.path.join(daten, "post"), sammler
++        self.faecher = {}                       # Name -> (Leser der Nachrichten, Leser der Antworten, {id: Nachricht})
++        self.schloss = threading.Lock()
++
++    def runde(self):
++        """Im Takt des Sammlers: nur das Neue lesen."""
++        if not os.path.isdir(self.ordner):
++            return
++        with self.schloss:
++            for k in list(self.sammler.alle.values()):
++                name = k["name"]
++                if name not in self.faecher:
++                    self.faecher[name] = (Leser(self._pfad(name), laenge=3000), Leser(self._pfad(name, True), laenge=3000), {})
++                nachrichten, antworten, da = self.faecher[name]
++                for m in _saetze(nachrichten):
++                    if isinstance(m.get("text"), str):
++                        da[m["id"]] = {"id": m["id"], "t": m["t"], "text": m["text"][:TEXT_MAX], "wert": 0, "antwort": None}
++                for a in _saetze(antworten):
++                    self._merke(da, a)
++                for i in sorted(da)[:-JE_KORTEX]:
++                    del da[i]
++
++    def _pfad(self, name, antworten=False):
++        return os.path.join(self.ordner, name + (".antworten.jsonl" if antworten else ".jsonl"))
++
++    @staticmethod
++    def _merke(da, a):
++        m = da.get(a["id"])
++        if m:
++            if a.get("wert") in (1, -1):
++                m["wert"] = a["wert"]
++            if isinstance(a.get("text"), str):
++                m["antwort"] = a["text"][:TEXT_MAX]
++
++    def liste(self):
++        with self.schloss:
++            alle = [{"nr": k["nr"], "name": k["name"], **m} for k in list(self.sammler.alle.values())
++                    for m in self.faecher.get(k["name"], (0, 0, {}))[2].values()]
++        return {"an": os.path.isdir(self.ordner), "alle": sorted(alle, key=lambda m: m["t"], reverse=True)}
++
++    def antworte(self, m):
++        """m = {nr, id, wert: 1 oder -1} oder {nr, id, text}. ValueError: ungültig, Unbekannt: gibt es nicht, Voll, OSError"""
++        if not isinstance(m, dict) or type(m.get("nr")) is not int or type(m.get("id")) is not int:
++            raise ValueError
++        zeile = {"id": m["id"], "t": round(time.time(), 1)}
++        if "text" in m:
++            if not isinstance(m["text"], str):
++                raise ValueError
++            zeile["text"] = STEUERZEICHEN.sub(" ", m["text"]).strip()[:TEXT_MAX]
++            if not zeile["text"]:
++                raise ValueError
++        elif type(m.get("wert")) is int and m["wert"] in (1, -1):
++            zeile["wert"] = m["wert"]
++        else:
++            raise ValueError
++        # Erst als Bytes fertig machen: Halbe Zeichen (einzelne Surrogate) fallen hier auf, nicht mitten im Schreiben.
++        fertig = json.dumps(zeile, ensure_ascii=False).encode("utf-8") + b"\n"
++        with self.schloss:
++            k = self.sammler.alle.get(m["nr"])
++            da = self.faecher.get(k["name"], (0, 0, {}))[2] if k else {}
++            if m["id"] not in da:
++                raise Unbekannt
++            if zeile.get("wert") == da[m["id"]]["wert"]:
++                return                          # zweimal dasselbe getippt
++            pfad = self._pfad(k["name"], True)
++            if os.path.exists(pfad) and os.path.getsize(pfad) > DATEI_MAX:
++                raise Voll
++            with open(pfad, "ab", buffering=0) as f:
++                ab = f.tell()
++                if f.write(fertig) != len(fertig):
++                    f.truncate(ab)              # keine halbe Zeile stehen lassen
++                    raise OSError("Platte voll")
++            self._merke(da, zeile)
+diff -ruN a/panel/sammler.py b/panel/sammler.py
+--- a/panel/sammler.py	2026-12-27 20:49:26.492976215 +0000
++++ b/panel/sammler.py	2026-12-27 20:49:26.543254740 +0000
+@@ -52,8 +52,8 @@
+ class Leser:
+     """Folgt einer Protokolldatei, auch wenn sie bei einem Neustart von vorn beginnt."""
+ 
+-    def __init__(self, pfad, rueckblick=300_000):
+-        self.pfad, self.stelle, self.rest, self.rueckblick = pfad, None, b"", rueckblick
++    def __init__(self, pfad, rueckblick=300_000, laenge=600):
++        self.pfad, self.stelle, self.rest, self.rueckblick, self.laenge = pfad, None, b"", rueckblick, laenge
+ 
+     def zeilen(self):
+         try:
+@@ -73,7 +73,7 @@
+             return []
+         teile = (self.rest + neu_).split(b"\n")
+         self.rest = teile.pop()[-10_000:]
+-        return [t.decode("utf-8", "replace")[:600] for t in teile]
++        return [t.decode("utf-8", "replace")[:self.laenge] for t in teile]
+ 
+ 
+ class Sammler:
+diff -ruN a/panel/web/index.html b/panel/web/index.html
+--- a/panel/web/index.html	2026-12-27 20:49:26.493037612 +0000
++++ b/panel/web/index.html	2026-12-27 20:49:26.543735763 +0000
+@@ -41,6 +41,12 @@
+     </section>
+     <section id="liste" aria-label="Alle Kortexe"></section>
+     <section id="einzeln" hidden></section>
++    <section id="post" hidden>
++      <h2 id="posttitel">Post</h2>
++      <p class="leise">Kortex schreibt, wenn ihm etwas wichtig ist. Deine Antworten werden auf dem Server gespeichert. Er lernt daraus, wovon er dir schreibt. Im Spiel steuern sie nichts.</p>
++      <ol id="briefe"></ol>
++      <button id="mehrpost" hidden>Ältere zeigen</button>
++    </section>
+     <section id="protokollteil">
+       <div class="kopf"><h2 id="protokolltitel">Protokoll</h2><label><input type="checkbox" id="mitlaufen" checked> mitlaufen</label></div>
+       <ol id="protokoll" tabindex="0"></ol>
+diff -ruN a/panel/web/panel.css b/panel/web/panel.css
+--- a/panel/web/panel.css	2026-12-27 20:49:26.493056845 +0000
++++ b/panel/web/panel.css	2026-12-27 20:52:37.193771631 +0000
+@@ -35,9 +35,10 @@
+ 
+ #flaeche { display: grid; gap: 0 1.2rem; padding: 0 1.2rem 1.5rem; grid-template-columns: minmax(0, 1.15fr) minmax(24rem, 1fr); align-items: start; }
+ #kartenteil { grid-column: 1; grid-row: 1; position: relative; }
+-#liste, #einzeln { grid-column: 2; grid-row: 1 / span 3; }
+-#protokollteil { grid-column: 1; grid-row: 2; }
+-#rechner { grid-column: 1; grid-row: 3; color: var(--leise); padding-top: .8rem; }
++#liste, #einzeln { grid-column: 2; grid-row: 1 / span 4; }
++#post { grid-column: 1; grid-row: 2; margin-bottom: 1.4rem; }
++#protokollteil { grid-column: 1; grid-row: 3; }
++#rechner { grid-column: 1; grid-row: 4; color: var(--leise); padding-top: .8rem; }
+ #karte { display: block; width: 100%; height: min(62vh, 44rem); border-radius: 10px; touch-action: none; cursor: grab; background: var(--flaeche); }
+ #kartenknoepfe { position: absolute; top: .6rem; right: .6rem; display: flex; gap: .35rem; }
+ #kartenknoepfe button { min-width: 2.5rem; }
+@@ -82,6 +83,16 @@
+ .schluessel svg { width: 22px; height: 8px; vertical-align: middle; margin-right: .35rem; }
+ #ablesen { font-size: .88rem; min-height: 1.3em; }
+ 
++#briefe { margin: .6rem 0 0; padding: 0; list-style: none; }
++#briefe > li { border-top: 1px solid var(--linie); padding: .7rem 0 .8rem; }
++#briefe .brief { overflow-wrap: anywhere; margin: .1rem 0 .5rem; font-size: 1.06rem; }
++.antworten { display: flex; flex-wrap: wrap; gap: .4rem; }
++.antworten button { background: none; font-weight: 550; font-size: .92rem; }
++.antworten button[aria-pressed=true] { background: var(--wahl); border-color: var(--blau); font-weight: 700; }
++.antworten form { display: flex; gap: .4rem; flex: 1 1 100%; }
++.antworten input { flex: 1; min-width: 0; font: inherit; padding: .5rem .6rem; border: 1px solid var(--leise); border-radius: 6px; background: var(--flaeche); color: var(--tinte); }
++.deine { overflow-wrap: anywhere; color: var(--leise); margin-bottom: .5rem; }
++
+ #protokoll { margin: .4rem 0 0; padding: .6rem .8rem; list-style: none; height: 18rem; overflow: auto; background: var(--flaeche); border-radius: 10px; font-size: .88rem; }
+ #protokoll li { overflow-wrap: anywhere; padding: .1rem 0; }
+ #protokoll time { color: var(--leise); font-variant-numeric: tabular-nums; margin-right: .5rem; }
+@@ -94,5 +105,7 @@
+   #karte { height: 46vh; }
+   #einzeln { order: -1; margin-bottom: 1rem; }
+   .zeile { padding: .6rem 0; }
++  #post { margin-top: 1.2rem; }
++  .antworten button { padding: .4rem .5rem; font-size: .86rem; }
+   #protokollteil { margin-top: 1.2rem; }
+ }
+diff -ruN a/panel/web/panel.js b/panel/web/panel.js
+--- a/panel/web/panel.js	2026-12-27 20:49:26.493074500 +0000
++++ b/panel/web/panel.js	2026-12-27 20:49:26.544131763 +0000
+@@ -14,7 +14,7 @@
+   e.append(...kinder)
+   return e
+ }
+-let stand = null; let gewaehlt = null; let einzeln = null; let letzteZeile = 0; let uhr = null; let versatz = 0; let karte = []
++let stand = null; let gewaehlt = null; let einzeln = null; let letzteZeile = 0; let uhr = null; let versatz = 0; let karte = []; let post = { an: false, alle: [] }
+ const jetzt = () => Date.now() / 1000 + versatz
+ 
+ // --- Anmelden ---
+@@ -66,6 +66,7 @@
+     stand = await hole('/api/stand')
+     versatz = stand.zeit - Date.now() / 1000
+     if (gewaehlt && (einzeln?.nr !== gewaehlt || runde % 3 === 1)) einzeln = await hole('/api/kortex?nr=' + gewaehlt)
++    if (runde % 3 === 1) post = await hole('/api/post')
+     const nr = gewaehlt
+     const zeilen = await hole(`/api/protokoll?ab=${letzteZeile}${nr ? '&nr=' + nr : ''}`)
+     if (nr === gewaehlt) protokoll(zeilen)
+@@ -136,6 +137,7 @@
+   $('einzeln').hidden = !gewaehlt
+   const fokus = [...$('liste').children].indexOf(document.activeElement)
+   if (!gewaehlt) { $('liste').replaceChildren(...stand.alle.map(zeile)); if (fokus >= 0) $('liste').children[fokus]?.focus() } else zeigeEinzeln()
++  zeigePost()
+   const r = stand.rechner
+   const summe = stand.alle.reduce((s, k) => s + (k.cpu || 0), 0)
+   $('rechner').textContent = r.speicher
+@@ -221,6 +223,67 @@
+   return el('div', 'bild', el('div', 'schluessel', el('span', '', probe('lebenlinie'), 'Leben'), el('span', '', probe('hungerlinie'), 'Sättigung'), el('span', '', probe('todstrich'), 'Tod')), s, ablesen)
+ }
+ 
++// --- Post: jeder Brief wird nur neu gebaut, wenn sich etwas daran ändert, sonst verschwindet, was man gerade tippt ---
++const briefe = new Map()
++let mehrPost = false
++async function antworte (m, was, fehler) {
++  fehler.textContent = ''
++  try {
++    const a = await schicke('/api/antwort', { nr: m.nr, id: m.id, ...was })
++    if (a.status === 401) { zeigeTor((await a.json()).status); return false }
++    if (!a.ok) throw new Error((await a.json()).fehler)
++    post = await hole('/api/post')
++    zeigePost()
++    return true
++  } catch (f) {
++    if (f.message !== 'abgemeldet') fehler.textContent = f instanceof TypeError ? 'Keine Verbindung. Versuch es noch einmal.' : f.message
++    return false
++  }
++}
++function brief (m) {
++  const fehler = el('span', 'warnung'); fehler.setAttribute('role', 'alert')
++  const knopf = (wort, wert) => {
++    const b = el('button', '', wort)
++    b.setAttribute('aria-pressed', String(m.wert === wert))
++    b.addEventListener('click', () => antworte(m, { wert }, fehler))
++    return b
++  }
++  const feld = el('input'); feld.maxLength = 500; feld.setAttribute('aria-label', `Antwort an ${m.name}`); feld.placeholder = `Antwort an ${m.name}`
++  const formular = el('form', '', feld, el('button', '', 'Senden')); formular.hidden = true
++  formular.addEventListener('submit', async (e) => {
++    e.preventDefault()
++    if (feld.value.trim() && await antworte(m, { text: feld.value }, fehler)) { feld.value = ''; formular.hidden = true }
++  })
++  const auf = el('button', '', 'Antworten')
++  auf.addEventListener('click', () => { formular.hidden = !formular.hidden; if (!formular.hidden) feld.focus() })
++  const wann = el('small', 'leise')
++  const li = el('li', '', el('p', 'wer', m.name, wann), el('p', 'brief', m.text), m.antwort ? el('p', 'deine', `Du: ${m.antwort}`) : '',
++    el('div', 'antworten', knopf('Gern mehr davon', 1), knopf('Nicht so wichtig', -1), auf, formular, fehler))
++  return { li, wann, stand: `${m.t} ${m.wert} ${m.antwort}`, tippt: () => !formular.hidden && feld.value !== '' }
++}
++function zeigePost () {
++  const alle = post.alle.filter((m) => !gewaehlt || m.nr === gewaehlt)
++  $('post').hidden = !post.an
++  $('posttitel').textContent = gewaehlt ? `Post von ${stand.alle.find((k) => k.nr === gewaehlt)?.name}` : 'Post'
++  const da = alle.slice(0, mehrPost ? 100 : 4)
++  const neu = da.map((m) => {
++    const wer = `${m.nr} ${m.id}`
++    let b = briefe.get(wer)
++    if (!b || (b.stand !== `${m.t} ${m.wert} ${m.antwort}` && !b.tippt())) briefe.set(wer, b = brief(m))
++    b.wann.textContent = `vor ${dauer(Math.max(0, jetzt() - m.t))}`
++    return b.li
++  })
++  if (!neu.length) neu.push(el('li', 'leise', 'Noch keine Nachricht.'))
++  const liste = $('briefe')
++  if (neu.length !== liste.children.length || neu.some((li, i) => li !== liste.children[i])) {
++    const fokus = document.activeElement
++    liste.replaceChildren(...neu)
++    if (fokus && liste.contains(fokus)) fokus.focus()
++  }
++  $('mehrpost').hidden = mehrPost || alle.length <= da.length
++}
++$('mehrpost').addEventListener('click', () => { mehrPost = true; zeigePost() })
++
+ // --- Protokoll ---
+ function protokoll (zeilen) {
+   const ol = $('protokoll')
+diff -ruN a/pruefen/test_panel.py b/pruefen/test_panel.py
+--- a/pruefen/test_panel.py	2026-12-27 20:49:26.493171995 +0000
++++ b/pruefen/test_panel.py	2026-12-27 20:49:41.481469054 +0000
+@@ -1,4 +1,5 @@
+ """python -m unittest pruefen.test_panel   (im Ordner code/panel; Python 3.12)"""
++import gzip
+ import http.client
+ import json
+ import os
+@@ -157,7 +158,7 @@
+         self.assertTrue(z.anmelden("ein langes Passwort", "boese"))
+ 
+ 
+-class TestServer(Fall):
++class MitServer(Fall):
+     def starte(self, vertraut):
+         self.buch([erlebnis(0)])
+         s = self.sammler()
+@@ -180,6 +181,8 @@
+         v.close()
+         return a
+ 
++
++class TestServer(MitServer):
+     def test_ohne_anmeldung_nichts(self):
+         self.starte({"127.0.0.1"})
+         for weg in ("/api/stand", "/api/karte", "/api/kortex?nr=1", "/api/protokoll", "/api/sonstwas"):
+@@ -218,6 +221,73 @@
+         self.assertEqual(self.frage("GET", "/api/stand", Cookie=keks).status, 401)
+ 
+ 
++class TestPost(MitServer):
++    def bereite(self):
++        self.ordner = os.path.join(self.daten, "post")
++        os.makedirs(self.ordner)
++        with open(os.path.join(self.ordner, "Kortex.jsonl"), "w", encoding="utf-8") as f:
++            f.write('{"id": 1, "t": 5, "text": "Ich bin <b>gestorben</b>."}\nkaputt\n[1]\n{"id": "x", "t": 1, "text": "a"}\n{"id": 2, "t": 9, "text": "Hallo"}\n')
++        self.starte({"127.0.0.1"})
++        self.server.post.runde()
++        with open(self.codedatei) as f:
++            self.keks = "__Host-sitzung=" + self.server.zugang.einrichten(f.read(), "ein langes Passwort", "a")
++
++    def gespeichert(self):
++        try:
++            with open(os.path.join(self.ordner, "Kortex.antworten.jsonl"), encoding="utf-8") as f:
++                return [json.loads(z) for z in f]
++        except FileNotFoundError:
++            return []
++
++    def test_antworten_nur_angemeldet(self):
++        self.bereite()
++        gut = {"nr": 1, "id": 2, "wert": 1}
++        self.assertEqual(self.frage("POST", "/api/antwort", gut).status, 401)
++        self.assertEqual(self.frage("POST", "/api/antwort", gut, Cookie="__Host-sitzung=falsch").status, 401)
++        self.assertEqual(self.frage("POST", "/api/antwort", "kein Objekt").status, 401)     # Sitzung zählt vor dem Inhalt
++        self.assertEqual(self.frage("GET", "/api/post").status, 401)
++        self.assertEqual(self.frage("POST", "/api/antwort", gut, Cookie=self.keks, Origin="https://boese.example").status, 403)
++        self.assertEqual(self.frage("POST", "/api/antwort", gut, Cookie=self.keks, X_Forwarded_Proto="http").status, 403)
++        self.assertEqual(self.gespeichert(), [])
++
++    def test_antworten(self):
++        self.bereite()
++        post = lambda: json.loads(gzip.decompress(self.frage("GET", "/api/post", Cookie=self.keks).inhalt))
++        self.assertEqual([(m["name"], m["id"]) for m in post()["alle"]], [("Kortex", 2), ("Kortex", 1)])
++        sende = lambda m: self.frage("POST", "/api/antwort", m, Cookie=self.keks).status
++        for m in ({"nr": 1, "id": 2, "wert": 5}, {"nr": 1, "id": 2, "wert": True}, {"nr": 1, "id": 2, "wert": 1.0}, {"nr": "1", "id": 2, "wert": 1},
++                  {"nr": 1, "id": 2}, {"nr": 1, "id": 2, "text": " \n "}, {"nr": 1, "id": 2, "text": ["x"]}, {"nr": 1, "id": 2, "text": "\ud800"}, [1], None):
++            self.assertEqual(sende(m), 400, m)
++        for m in ({"nr": 9, "id": 2, "wert": 1}, {"nr": 1, "id": 77, "wert": 1}, {"nr": 1, "id": 2, "wert": 1, "name": "../../x", "nr ": 3} | {"id": 78}):
++            self.assertEqual(sende(m), 404, m)
++        self.assertEqual(self.gespeichert(), [])
++        self.assertEqual([sende({"nr": 1, "id": 2, "wert": 1}), sende({"nr": 1, "id": 2, "wert": 1})], [200, 200])
++        self.assertEqual(sende({"nr": 1, "id": 1, "text": "Oh nein!\n{\"id\": 2, \"wert\": -1}\x1b[2J" + "x" * 900}), 200)
++        a = self.gespeichert()
++        self.assertEqual([(x["id"], x.get("wert")) for x in a], [(2, 1), (1, None)])
++        self.assertEqual(len(a[1]["text"]), 500)
++        self.assertEqual([(m["wert"], bool(m["antwort"])) for m in post()["alle"]], [(1, False), (0, True)])
++        self.assertEqual(sorted(os.listdir(self.ordner)), ["Kortex.antworten.jsonl", "Kortex.jsonl"])
++        neu = type(self.server.post)(self.daten, self.server.sammler)       # nach einem Neustart steht alles wieder da
++        neu.runde()
++        self.assertEqual(neu.liste()["alle"], post()["alle"])
++
++    def test_gleichzeitig(self):
++        self.bereite()
++        faeden = [threading.Thread(target=self.server.post.antworte, args=({"nr": 1, "id": 1, "text": f"{i} " * 100},)) for i in range(40)]
++        for f in faeden:
++            f.start()
++        for f in faeden:
++            f.join()
++        self.assertEqual(len(self.gespeichert()), 40)
++
++    def test_schreibfehler_trifft_nur_diese_anfrage(self):
++        self.bereite()
++        os.mkdir(os.path.join(self.ordner, "Kortex.antworten.jsonl"))
++        self.assertEqual(self.frage("POST", "/api/antwort", {"nr": 1, "id": 2, "wert": 1}, Cookie=self.keks).status, 500)
++        self.assertEqual(self.frage("GET", "/api/stand", Cookie=self.keks).status, 200)
++
++
+ class TestSeite(unittest.TestCase):
+     def test_kein_html_aus_daten_und_nichts_fremdes(self):
+         ordner = os.path.join(os.path.dirname(__file__), "..", "panel", "web")

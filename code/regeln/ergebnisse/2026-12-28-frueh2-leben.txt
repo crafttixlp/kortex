@@ -1,0 +1,18 @@
+vergleich geht, Saaten 168300-168329
+  an            erst 88.60  gelungen 18.70  frueh 12.00  hart 7.53  hfrueh 4.14  vergeblich 3.56  tode 0.00  zeit 2.18
+  bewährt       erst 89.00  gelungen 19.30  frueh 12.49  hart 8.13  hfrueh 4.79  vergeblich 3.40  tode 0.00  zeit 4.62  Regeln 3.4, sagt etwas zu 71 %, davon falsch 5 %, Welten mit Aberglaube 4
+  früh          erst 91.91  gelungen 19.67  frueh 13.17  hart 8.30  hfrueh 5.02  vergeblich 2.78  tode 0.00  zeit 8.57  Regeln 3.2, sagt etwas zu 79 %, davon falsch 4 %, Welten mit Aberglaube 3
+  bewährt minus an: erst +0.40 [-0.72, +1.51] | gelungen +0.60 [+0.13, +1.17] | frueh +0.48 [+0.16, +0.85] | hart +0.60 [+0.17, +1.13] | hfrueh +0.65 [+0.27, +1.07] | vergeblich -0.16 [-0.49, +0.13] | tode +0.00 [+0.00, +0.00]
+  bewährt minus früh: erst -2.91 [-5.23, -0.62] | gelungen -0.37 [-0.77, +0.07] | frueh -0.68 [-1.18, -0.20] | hart -0.17 [-0.50, +0.13] | hfrueh -0.23 [-0.61, +0.12] | vergeblich +0.62 [-0.07, +1.38] | tode +0.00 [+0.00, +0.00]
+schloss geht, Saaten 168300-168329
+  an            erst 90.99  gelungen 18.57  frueh 11.72  hart 6.77  hfrueh 3.49  vergeblich 2.71  tode 0.00  zeit 2.09
+  bewährt       erst 91.28  gelungen 19.00  frueh 12.22  hart 7.30  hfrueh 4.12  vergeblich 2.49  tode 0.00  zeit 4.21  Regeln 4.0, sagt etwas zu 62 %, davon falsch 7 %, Welten mit Aberglaube 4
+  früh          erst 93.44  gelungen 18.90  frueh 12.15  hart 7.20  hfrueh 3.87  vergeblich 2.78  tode 0.00  zeit 7.69  Regeln 3.7, sagt etwas zu 73 %, davon falsch 10 %, Welten mit Aberglaube 5
+  bewährt minus an: erst +0.29 [-0.76, +1.38] | gelungen +0.43 [-0.13, +0.97] | frueh +0.50 [+0.09, +0.95] | hart +0.53 [-0.03, +1.07] | hfrueh +0.63 [+0.24, +1.04] | vergeblich -0.22 [-0.53, +0.07] | tode +0.00 [+0.00, +0.00]
+  bewährt minus früh: erst -2.16 [-4.36, -0.01] | gelungen +0.10 [-0.37, +0.60] | frueh +0.07 [-0.34, +0.50] | hart +0.10 [-0.33, +0.57] | hfrueh +0.25 [-0.10, +0.64] | vergeblich -0.29 [-0.87, +0.29] | tode +0.00 [+0.00, +0.00]
+keins geht, Saaten 168300-168329
+  an            erst 78.76  gelungen 13.43  frueh 9.72  hart 0.00  hfrueh 0.00  vergeblich 3.60  tode 0.00  zeit 1.98
+  bewährt       erst 78.76  gelungen 13.43  frueh 9.72  hart 0.00  hfrueh 0.00  vergeblich 3.60  tode 0.00  zeit 3.83  Regeln 0.2, sagt etwas zu 5 %, davon falsch 49 %, Welten mit Aberglaube 5
+  früh          erst 78.74  gelungen 13.27  frueh 9.54  hart 0.00  hfrueh 0.00  vergeblich 3.51  tode 0.00  zeit 6.91  Regeln 0.2, sagt etwas zu 5 %, davon falsch 52 %, Welten mit Aberglaube 6
+  bewährt minus an: erst +0.00 [+0.00, +0.00] | gelungen +0.00 [+0.00, +0.00] | frueh +0.00 [+0.00, +0.00] | hart +0.00 [+0.00, +0.00] | hfrueh +0.00 [+0.00, +0.00] | vergeblich +0.00 [+0.00, +0.00] | tode +0.00 [+0.00, +0.00]
+  bewährt minus früh: erst +0.02 [-0.65, +0.76] | gelungen +0.17 [-0.07, +0.43] | frueh +0.18 [-0.11, +0.52] | hart +0.00 [+0.00, +0.00] | hfrueh +0.00 [+0.00, +0.00] | vergeblich +0.09 [-0.13, +0.40] | tode +0.00 [+0.00, +0.00]

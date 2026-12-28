@@ -1,0 +1,827 @@
+diff -ruN basis/src/braucht.js /tmp/tmp.nRYEOHVqCQ/src/braucht.js
+--- basis/src/braucht.js	1970-01-01 00:00:00.000000000 +0000
++++ /tmp/tmp.nRYEOHVqCQ/src/braucht.js	2026-12-27 20:38:41.729550975 +0000
+@@ -0,0 +1,43 @@
++'use strict'
++// "braucht" in der Wahrnehmung: was für ein Rezept nötig ist (volle Mengen), sofern der Spieler davon schon etwas kennt.
++const { FAEHIGKEITEN, SCHMELZEN, schmelzplan } = require('./faehigkeiten')
++
++const rezepte = new Map() // Version:Gegenstand -> alle Varianten (ändern sich nicht)
++
++// Alles, was der Spieler je besessen hat. Hängt an k und überlebt Tod und Neuverbindung.
++function merke (k, inventar) {
++  k.gehabt ??= new Set()
++  for (const n of Object.keys(inventar)) k.gehabt.add(n)
++}
++
++function varianten (bot, name) {
++  const key = bot.version + ':' + name
++  if (!rezepte.has(key)) {
++    rezepte.set(key, bot.recipesAll(bot.registry.itemsByName[name].id, null, true).map((r) => ({
++      tisch: r.requiresTable,
++      zutaten: r.delta.filter((d) => d.count < 0).map((d) => [bot.registry.items[d.id].name, -d.count])
++    })))
++  }
++  return rezepte.get(key)
++}
++
++function braucht (bot, gehabt, inventar) {
++  const herstellen = {}
++  for (const name of FAEHIGKEITEN.herstellen[1][0].werte) {
++    if (Object.hasOwn(SCHMELZEN, name)) {
++      const bekannt = [...gehabt].find((n) => SCHMELZEN[name].test(n))
++      if (!bekannt) continue
++      const plan = schmelzplan(inventar, name)
++      herstellen[name] = { hat: { [plan.roh ?? bekannt]: 1, [plan.brennstoff ?? 'coal']: 1 }, nahe: ['furnace'] }
++      continue
++    }
++    const fehlt = (r) => r.zutaten.reduce((s, [n, menge]) => s + Math.max(0, menge - (inventar[n] || 0)), 0)
++    const kennt = (r) => r.zutaten.filter(([n]) => gehabt.has(n)).length
++    // Wenigste fehlende Stücke, dann die bekannteste; sonst die erste.
++    const r = varianten(bot, name).filter(kennt).sort((x, y) => fehlt(x) - fehlt(y) || kennt(y) - kennt(x))[0]
++    if (r) herstellen[name] = { hat: Object.fromEntries(r.zutaten), ...(r.tisch ? { nahe: ['crafting_table'] } : {}) }
++  }
++  return { herstellen }
++}
++
++module.exports = { braucht, merke }
+diff -ruN basis/src/faehigkeiten.js /tmp/tmp.nRYEOHVqCQ/src/faehigkeiten.js
+--- basis/src/faehigkeiten.js	2026-12-27 20:38:41.557104364 +0000
++++ /tmp/tmp.nRYEOHVqCQ/src/faehigkeiten.js	2026-12-27 20:38:41.722516464 +0000
+@@ -71,20 +71,66 @@
+ }
+ 
+ const SPERRE = 16 // so weit um eine Ablehnung des Servers (z. B. Spawnschutz) nicht mehr versuchen
++const gesperrtBei = (k, p) => !!k.gesperrt?.some((g) => g.distanceTo(p) < SPERRE)
++
++const STEIN = ['stone', 'deepslate', 'cobblestone', 'granite', 'diorite', 'andesite']
++
++// Frei liegender Stein, nächste zuerst. findBlocks taugt hier nicht: die nächsten tausend Steine sind vergraben.
++// Darum direkt die Chunk-Abschnitte lesen.
++function freierStein (bot, namen = STEIN, weite = 32) {
++  const gesucht = new Set(); const offen = new Set()
++  for (const b of Object.values(bot.registry.blocksByName)) {
++    const menge = namen.includes(b.name) ? gesucht : b.boundingBox === 'empty' || b.name.endsWith('_leaves') ? offen : null
++    if (menge) for (let s = b.minStateId; s <= b.maxStateId; s++) menge.add(s)
++  }
++  const { minY, height } = bot.game
++  const spalten = new Map()
++  const spalte = (cx, cz) => {
++    const key = cx + ',' + cz
++    if (!spalten.has(key)) spalten.set(key, bot.world.getColumn(cx, cz))
++    return spalten.get(key)
++  }
++  const istOffen = (x, y, z) => {
++    if (y < minY || y >= minY + height) return false
++    const c = spalte(x >> 4, z >> 4) // nicht geladen zählt nicht als frei
++    const s = c?.sections[(y - minY) >> 4]
++    return !!s && offen.has(s.data.get((y & 15) << 8 | (z & 15) << 4 | (x & 15)))
++  }
++  const ich = bot.entity.position.floored()
++  const treffer = []
++  for (let cx = (ich.x - weite) >> 4; cx <= (ich.x + weite) >> 4; cx++) {
++    for (let cz = (ich.z - weite) >> 4; cz <= (ich.z + weite) >> 4; cz++) {
++      for (let y0 = (ich.y - weite) >> 4 << 4; y0 <= ich.y + weite; y0 += 16) {
++        const s = spalte(cx, cz)?.sections[(y0 - minY) >> 4]
++        if (!s || (s.palette && !s.palette.some((id) => gesucht.has(id)))) continue
++        if (s.data.value !== undefined && !gesucht.has(s.data.value)) continue // ganzer Abschnitt ein Block
++        for (let i = 0; i < 4096; i++) {
++          if (!gesucht.has(s.data.get(i))) continue
++          const x = cx * 16 + (i & 15); const y = y0 + (i >> 8); const z = cz * 16 + ((i >> 4) & 15)
++          const d = (x - ich.x) ** 2 + (y - ich.y) ** 2 + (z - ich.z) ** 2
++          if (d > weite * weite) continue
++          if (istOffen(x, y + 1, z) || istOffen(x + 1, y, z) || istOffen(x - 1, y, z) || istOffen(x, y, z + 1) || istOffen(x, y, z - 1) || istOffen(x, y - 1, z)) treffer.push({ d, p: new Vec3(x, y, z) })
++        }
++      }
++    }
++  }
++  return treffer.sort((a, b) => a.d - b.d).map((t) => t.p)
++}
+ 
+ async function abbauen (k, a, signal) {
+   const { bot } = k
+   const id = bot.registry.blocksByName[a.block]?.id ?? nein('unbekannter_name: ' + a.block)
+   const ich = bot.entity.position
+   k.gesperrt ??= []
+-  const gefunden = bot.findBlocks({ matching: id, maxDistance: 32, count: 64 })
++  let gefunden = STEIN.includes(a.block) && bot.world.getColumn ? freierStein(bot, [a.block]) : []
++  if (!gefunden.length) gefunden = bot.findBlocks({ matching: id, maxDistance: 32, count: 64 })
+   if (!gefunden.length) nein('kein_block')
+   const frei = gefunden.filter((p) => liegtFrei(bot, p))
+   if (!frei.length) nein('kein_freiliegender_block')
+   // Höhenunterschied zählt dreifach: tief unten oder hoch oben ist schwer zu erreichen.
+   const muehe = (p) => Math.hypot(p.x - ich.x, p.z - ich.z) + 3 * Math.abs(p.y - ich.y)
+   k.unerreichbar ??= new Map() // Stelle -> bis wann nicht mehr versuchen
+-  const erlaubt = frei.filter((p) => !k.gesperrt.some((g) => g.distanceTo(p) < SPERRE))
++  const erlaubt = frei.filter((p) => !gesperrtBei(k, p))
+   if (!erlaubt.length) nein('nur_geschuetzte_bloecke')
+   const offen = erlaubt.filter((p) => !(k.unerreichbar.get(String(p)) > Date.now()))
+   if (!offen.length) nein('nicht_erreichbar')
+@@ -123,6 +169,92 @@
+   nein(grund)
+ }
+ 
++const WAAGRECHT = [[1, 0, 0], [0, 0, 1], [-1, 0, 0], [0, 0, -1]].map((v) => new Vec3(...v))
++const FLUESSIG = /^(water|lava|bubble_column|seagrass|tall_seagrass|kelp|kelp_plant)$/
++const NICHT_GRABEN = /chest$|^barrel$|^crafting_table$|furnace$|^smoker$|_bed$|^spawner$|shulker_box$/
++const FAELLT = /^(sand|red_sand|gravel)$|_concrete_powder$/
++const STUFEN = 6
++const nass = (b) => !!b && (FLUESSIG.test(b.name) || !!b.getProperties?.().waterlogged)
++
++// Eine Treppenstufe: was muss weg, um von fuss aus eins vor und eins tiefer zu stehen?
++function stufe (k, fuss, d) {
++  const { bot } = k
++  const neu = fuss.plus(d).offset(0, -1, 0)
++  if (neu.y < -50) return { grund: 'zu_tief' }
++  const weg = []; let zeit = 0
++  for (const p of [neu.offset(0, 2, 0), neu.offset(0, 1, 0), neu]) { // von oben nach unten
++    const b = bot.blockAt(p)
++    if (!b) return { grund: 'nicht_geladen' }
++    if (nass(b)) return { grund: 'wasser_oder_lava' }
++    if (b.boundingBox === 'empty') continue
++    if (NACHBARN.some((n) => nass(bot.blockAt(p.plus(n))))) return { grund: 'wasser_oder_lava' }
++    if (NICHT_GRABEN.test(b.name)) return { grund: 'nicht_abbauen: ' + b.name }
++    if (b.diggable === false || b.name === 'bedrock') return { grund: 'unabbaubar' }
++    if (gesperrtBei(k, p)) return { grund: 'geschuetzt' }
++    const t = b.digTime?.(bot.pathfinder.bestHarvestTool(b)?.type ?? null, false, false, false) ?? 0
++    if (t > 8000) return { grund: 'falsches_werkzeug' }
++    zeit += t
++    weg.push(p)
++  }
++  if (bot.blockAt(neu.offset(0, -1, 0))?.boundingBox !== 'block') return { grund: 'kein_boden' }
++  return { neu, weg, zeit }
++}
++
++async function grabeWeg (k, p, signal) {
++  const { bot } = k
++  for (let versuch = 0; ; versuch++) {
++    pruefen(signal)
++    const b = bot.blockAt(p)
++    if (b.boundingBox === 'empty' && !nass(b)) return null
++    if (nass(b)) return 'wasser_oder_lava'
++    const werkzeug = bot.pathfinder.bestHarvestTool(b)
++    if (werkzeug) await bot.equip(werkzeug, 'hand')
++    pruefen(signal)
++    if (!bot.canDigBlock(b)) return 'nicht_erreichbar'
++    await bot.dig(b, true)
++    pruefen(signal)
++    await warten(k.opt?.pruefpause ?? 600, signal)
++    pruefen(signal)
++    // Sand und Kies rutschen nach; sonst hat der Server den Block zurückgesetzt.
++    if (bot.blockAt(p).name === b.name && !(FAELLT.test(b.name) && versuch < 6)) { (k.gesperrt ??= []).push(p); return 'server_lehnt_ab' }
++  }
++}
++
++async function graben (k, a, signal) {
++  const { bot } = k
++  const standort = () => bot.entity.position.offset(0, 0.2, 0).floored()
++  const start = standort()
++  if (gesperrtBei(k, start)) nein('geschuetzt')
++  // Die Richtung mit den meisten möglichen Stufen, bei Gleichstand die schnellste.
++  const plaene = WAAGRECHT.map((d) => {
++    let fuss = start; let stufen = 0; let zeit = 0; let grund
++    for (; stufen < STUFEN; stufen++) {
++      const s = stufe(k, fuss, d)
++      if (s.grund) { grund = s.grund; break }
++      fuss = s.neu; zeit += s.zeit
++    }
++    return { d, stufen, zeit, grund }
++  })
++  const { d, stufen: moeglich, grund: hindernis } = plaene.sort((x, y) => y.stufen - x.stufen || x.zeit - y.zeit)[0]
++  if (!moeglich) nein(hindernis)
++  const ende = Date.now() + (k.opt?.haeppchen ?? 45000)
++  let n = 0; let grund = null
++  while (n < STUFEN && !grund && Date.now() < ende) {
++    pruefen(signal)
++    const s = stufe(k, standort(), d)
++    if (s.grund) { grund = s.grund; break }
++    for (const p of s.weg) if ((grund = await grabeWeg(k, p, signal))) break
++    if (grund) break
++    try { await laufe(k, new goals.GoalBlock(s.neu.x, s.neu.y, s.neu.z), signal) } catch (e) { pruefen(signal); grund = e.message; break }
++    // goto meldet schon Erfolg, während man noch fällt: kurz aufs Ankommen warten.
++    for (let i = 0; i < 20 && !standort().equals(s.neu); i++) { await warten(100, signal); pruefen(signal) }
++    if (!standort().equals(s.neu)) { grund = 'nicht_angekommen'; break }
++    n++
++  }
++  if (!n) nein(grund)
++  return `stufen: ${n}${grund ? ` (${grund})` : ''}`
++}
++
+ const SEITEN = [[0, -1, 0], [1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1], [0, 1, 0]].map((v) => new Vec3(...v))
+ 
+ // Freier Platz neben dem Spieler mit festem Nachbarblock.
+@@ -162,10 +294,84 @@
+   return item.name
+ }
+ 
++// Schmelzen läuft unter "herstellen". Ergebnis -> Rohstoff.
++const SCHMELZEN = { iron_ingot: /^raw_iron$/, copper_ingot: /^raw_copper$/, gold_ingot: /^raw_gold$/, charcoal: /_log$/, cooked_beef: /^beef$/, cooked_porkchop: /^porkchop$/, cooked_chicken: /^chicken$/, cooked_mutton: /^mutton$/ }
++const PLANKEN = /^(?!crimson|warped).*_planks$/
++// [Name, Teile je Stück], in dieser Reihenfolge verheizen. Für Holzkohle zuerst Bretter.
++const BRENNSTOFF = [[/^coal$/, 8], [/^charcoal$/, 8], [PLANKEN, 1.5], [/_log$/, 1.5]]
++
++// Was in den Ofen kommt: {roh, brennstoff, menge}; was fehlt, steht in fehlt.
++function schmelzplan (inventar, name, anzahl = 1) {
++  const namen = Object.keys(inventar).sort((x, y) => inventar[y] - inventar[x])
++  const roh = namen.find((n) => SCHMELZEN[name].test(n))
++  const reihe = name === 'charcoal' ? [BRENNSTOFF[2], BRENNSTOFF[0], BRENNSTOFF[1], BRENNSTOFF[3]] : BRENNSTOFF
++  let brennstoff; let menge
++  for (const [muster, teile] of reihe) {
++    menge = Math.ceil(anzahl / teile)
++    brennstoff = namen.find((n) => n !== roh && muster.test(n) && inventar[n] >= menge)
++    if (brennstoff) break
++  }
++  const fehlt = {}
++  const da = roh ? inventar[roh] : 0
++  if (da < anzahl) fehlt[roh ?? (name === 'charcoal' ? 'oak_log' : SCHMELZEN[name].source.slice(1, -1))] = anzahl - da
++  if (!brennstoff) fehlt.coal = Math.ceil(anzahl / 8)
++  return { roh, brennstoff, menge, fehlt: Object.keys(fehlt).length ? fehlt : undefined }
++}
++
++function zaehle (bot) {
++  const inventar = {}
++  for (const i of bot.inventory.items()) inventar[i.name] = (inventar[i.name] || 0) + i.count
++  return inventar
++}
++
++async function schmelzen (k, name, anzahl, signal) {
++  const { bot } = k
++  const id = (n) => bot.registry.itemsByName[n].id
++  const block = blockNahe(k, ['furnace']) || nein('kein_ofen')
++  const plan = schmelzplan(zaehle(bot), name, anzahl)
++  if (plan.fehlt) nein('material_fehlt', plan.fehlt)
++  await laufe(k, new goals.GoalLookAtBlock(block.position, bot.world, { reach: 4 }), signal)
++  const vorher = bot.inventory.count(id(name), null)
++  const ofen = await bot.openFurnace(bot.blockAt(block.position))
++  let fertig = 0
++  const nimm = async () => {
++    const i = ofen.outputItem()
++    if (!i) return
++    const n = i.name === name ? i.count : 0
++    await ofen.takeOutput()
++    fertig += n
++  }
++  try {
++    pruefen(signal)
++    await nimm() // Liegengebliebenes zuerst
++    const rest = anzahl - fertig
++    if (rest > 0) {
++      if (ofen.inputItem() && ofen.inputItem().name !== plan.roh) await ofen.takeInput()
++      if (ofen.fuelItem() && ofen.fuelItem().name !== plan.brennstoff) await ofen.takeFuel()
++      const brennt = plan.menge - (ofen.fuelItem()?.count ?? 0)
++      if (brennt > 0) await ofen.putFuel(id(plan.brennstoff), null, brennt)
++      const roh = rest - (ofen.inputItem()?.count ?? 0)
++      if (roh > 0) await ofen.putInput(id(plan.roh), null, roh)
++      const ende = Date.now() + (k.opt?.schmelzzeit ?? 10000) * rest + 3000
++      while (fertig + (ofen.outputItem()?.name === name ? ofen.outputItem().count : 0) < anzahl) {
++        pruefen(signal)
++        if (Date.now() >= ende) nein('ofen_liefert_nichts')
++        await warten(250, signal)
++      }
++      pruefen(signal)
++      await nimm()
++    }
++  } finally {
++    ofen.close()
++  }
++  if (bot.inventory.count(id(name), null) <= vorher) nein('server_lehnt_ab')
++}
++
+ async function herstellen (k, a, signal) {
+   const { bot } = k
+   const item = itemName(k, a.gegenstand)
+   const anzahl = a.anzahl ?? 1
++  if (Object.hasOwn(SCHMELZEN, item.name)) return schmelzen(k, item.name, anzahl, signal)
+   let tisch = null
+   let rezept = bot.recipesFor(item.id, null, 1, null)[0]
+   if (!rezept) {
+@@ -174,7 +380,7 @@
+     if (!rezept) {
+       const alle = bot.recipesAll(item.id, null, true)
+       const brauchtTisch = alle.length && alle.every((r) => r.requiresTable)
+-      nein(brauchtTisch && !tisch ? 'keine_werkbank' : 'material_fehlt', fehlend(k, alle[0]))
++      nein(brauchtTisch && !tisch ? 'keine_werkbank' : 'material_fehlt', fehlend(k, alle))
+     }
+     await laufe(k, new goals.GoalNear(tisch.position.x, tisch.position.y, tisch.position.z, 3), signal)
+   }
+@@ -446,9 +652,13 @@
+   return `besiegt: ${besiegt}`
+ }
+ 
+-// Was fehlt für dieses Rezept? {name: anzahl}
+-function fehlend (k, rezept) {
+-  if (!rezept) return undefined
++// Was fehlt für die Rezeptvariante, der am wenigsten fehlt? {name: anzahl}
++function fehlend (k, rezepte) {
++  const summe = (f) => Object.values(f).reduce((s, n) => s + n, 0)
++  return rezepte.map((r) => mangel(k, r)).sort((x, y) => summe(x) - summe(y))[0]
++}
++
++function mangel (k, rezept) {
+   const fehlt = {}
+   for (const d of rezept.delta) {
+     if (d.count >= 0) continue
+@@ -461,7 +671,8 @@
+ // Was das Gehirn herstellen darf (höchstens 80 Namen).
+ const HERSTELLBAR = ['oak_planks', 'spruce_planks', 'birch_planks', 'jungle_planks', 'acacia_planks', 'dark_oak_planks', 'stick', 'crafting_table', 'furnace', 'chest', 'torch', 'ladder', 'oak_door', 'white_bed', 'bread', 'bucket', 'shield', 'bow', 'arrow', 'flint_and_steel',
+   ...['wooden', 'stone', 'iron', 'diamond'].flatMap((m) => ['pickaxe', 'axe', 'shovel', 'sword'].map((w) => `${m}_${w}`)),
+-  ...['iron', 'diamond'].flatMap((m) => ['helmet', 'chestplate', 'leggings', 'boots'].map((w) => `${m}_${w}`))]
++  ...['iron', 'diamond'].flatMap((m) => ['helmet', 'chestplate', 'leggings', 'boots'].map((w) => `${m}_${w}`)),
++  ...Object.keys(SCHMELZEN)]
+ 
+ const block = { name: 'block', art: 'block' }
+ const gegenstand = { name: 'gegenstand', art: 'gegenstand' }
+@@ -470,6 +681,7 @@
+ const FAEHIGKEITEN = {
+   gehe_zu: [gehenZu, [{ name: 'ort', art: 'ort' }], 60],
+   abbauen: [abbauen, [block], 60],
++  graben: [graben, [], 60],
+   platzieren: [platzieren, [gegenstand], 30],
+   essen: [essen, [gegenstand], 10],
+   herstellen: [herstellen, [{ ...gegenstand, werte: HERSTELLBAR }], 60],
+@@ -485,4 +697,4 @@
+   dorf_angreifen: [dorfAngreifen, [], 60]
+ }
+ 
+-module.exports = { FAEHIGKEITEN, Fehlschlag, FEINDE, KEIN_ZIEL, laufe, nein, liegtFrei }
++module.exports = { FAEHIGKEITEN, Fehlschlag, FEINDE, KEIN_ZIEL, laufe, nein, liegtFrei, freierStein, gesperrtBei, STEIN, SCHMELZEN, BRENNSTOFF, schmelzplan }
+diff -ruN basis/src/geht.js /tmp/tmp.nRYEOHVqCQ/src/geht.js
+--- basis/src/geht.js	2026-12-27 20:38:41.558513464 +0000
++++ /tmp/tmp.nRYEOHVqCQ/src/geht.js	2026-12-27 20:38:41.729457211 +0000
+@@ -1,6 +1,7 @@
+ 'use strict'
+ // "geht" in der Wahrnehmung: nur, was der Körper sicher weiß. Leere Liste = gerade unmöglich.
+-const { FAEHIGKEITEN } = require('./faehigkeiten')
++const { FAEHIGKEITEN, SCHMELZEN, schmelzplan, gesperrtBei } = require('./faehigkeiten')
++const { imWasser } = require('./befreien')
+ 
+ // Alles, was sich mit dem Besitz gerade herstellen lässt, aus den Rezepten der Server-Version.
+ // Nur neu gerechnet, wenn sich Besitz oder Werkbank ändern (sonst zu teuer bei 10 Kortexen).
+@@ -24,13 +25,15 @@
+     return !!bot.findBlock({ matching: ids, maxDistance: weite })
+   }
+   const tisch = bot.findBlock({ matching: reg.blocksByName.crafting_table.id, maxDistance: 32 })
++  const ofen = !!bot.findBlock({ matching: reg.blocksByName.furnace.id, maxDistance: 32 })
++  const schmelzbar = ofen ? Object.keys(SCHMELZEN).filter((n) => !schmelzplan(inventar, n).fehlt) : []
+   const werkzeuge = [null, ...namen.map((n) => reg.itemsByName[n]?.id)]
+   const abbaubar = (name) => {
+     const t = reg.blocksByName[name]?.harvestTools
+     return !t || werkzeuge.some((id) => id !== null && t[id])
+   }
+   const g = {
+-    herstellen: herstellbar(k, inventar, tisch),
++    herstellen: [...new Set([...herstellbar(k, inventar, tisch), ...schmelzbar])],
+     essen: bot.food < 20 ? namen.filter((n) => reg.foodsByName[n]) : [],
+     platzieren: namen.filter((n) => reg.blocksByName[n]),
+     ausruesten: namen.filter((n) => /_(sword|pickaxe|axe|shovel|hoe|helmet|chestplate|leggings|boots)$|^(bow|shield|torch)$/.test(n) && bot.heldItem?.name !== n),
+@@ -40,6 +43,7 @@
+   }
+   if (!nahe((n) => /chest$|^barrel$/.test(n))) g.truhe_leeren = []
+   if (!nahe((n) => n.endsWith('_bed')) || (bot.time.timeOfDay < 12500 && !bot.isRaining)) g.schlafen = []
++  if (imWasser(bot) || gesperrtBei(k, bot.entity.position)) g.graben = []
+   if (!k.dorf) { g.dorf_pluendern = []; g.dorf_angreifen = [] }
+   return g
+ }
+diff -ruN basis/src/koerper.js /tmp/tmp.nRYEOHVqCQ/src/koerper.js
+--- basis/src/koerper.js	2026-12-27 20:38:41.558516455 +0000
++++ /tmp/tmp.nRYEOHVqCQ/src/koerper.js	2026-12-27 20:38:41.718516464 +0000
+@@ -3,7 +3,8 @@
+ const net = require('net')
+ const mineflayer = require('mineflayer')
+ const { pathfinder, Movements } = require('mineflayer-pathfinder')
+-const { FAEHIGKEITEN, Fehlschlag, liegtFrei, KEIN_ZIEL, FEINDE } = require('./faehigkeiten')
++const { FAEHIGKEITEN, Fehlschlag, liegtFrei, freierStein, KEIN_ZIEL, FEINDE } = require('./faehigkeiten')
++const { braucht, merke } = require('./braucht')
+ const { geht } = require('./geht')
+ const live = require('./live')
+ const { eigenschaften } = require('./eigenschaften')
+@@ -16,6 +17,38 @@
+ // Dinge, keine Gegner (Spieler nur, wenn erlaubt): gar nicht erst als Ziel anbieten.
+ const rund = (v) => [v.x, v.y, v.z].map((n) => Math.round(n * 10) / 10)
+ 
++// Was man sieht und gebrauchen kann: höchstens 3 je Name, 60 insgesamt.
++function bloecke (bot) {
++  const idsVon = (passt) => Object.values(bot.registry.blocksByName).filter((b) => passt(b.name)).map((b) => b.id)
++  const jeName = {}
++  const liste = []
++  const nimm = (name, p) => {
++    jeName[name] = (jeName[name] || 0) + 1
++    liste.push({ name, pos: [p.x, p.y, p.z] })
++  }
++  const genug = (name) => jeName[name] >= 3 || liste.length >= 60 // dann teure Sichtprüfung sparen
++  // Stämme zuerst und getrennt: sonst verdrängen Wasser oder Stein sie. Man sieht Bäume auch durchs Laub.
++  for (const stamm of [true, false]) {
++    const ids = idsVon((n) => WICHTIG.test(n) && /_log$/.test(n) === stamm)
++    for (const p of bot.findBlocks({ matching: ids, maxDistance: 32, count: stamm ? 128 : 384 })) {
++      const block = bot.blockAt(p)
++      if (genug(block.name)) continue
++      if (!liegtFrei(bot, p) || (!stamm && !bot.canSeeBlock(block))) continue // nur was man sieht
++      nimm(block.name, p)
++    }
++  }
++  // Stein zuletzt und getrennt, damit er nichts verdrängt. Höchstens 300 Sichtprüfungen (Rechenzeit).
++  let blicke = 300
++  for (const p of freierStein(bot)) {
++    if (blicke <= 0 || liste.length >= 60) break
++    const block = bot.blockAt(p)
++    if (genug(block.name) || !liegtFrei(bot, p)) continue
++    blicke--
++    if (bot.canSeeBlock(block)) nimm(block.name, p)
++  }
++  return liste
++}
++
+ function starte (opt = {}) {
+   const o = {
+     host: 'localhost', port: 25565, name: 'Kortex', version: '1.21.1', auth: 'offline',
+@@ -26,7 +59,12 @@
+   const zeit = () => Math.floor((Date.now() - t0) / 50) // Spielticks
+   const sende = (m) => { if (k.gehirn && !k.gehirn.destroyed) k.gehirn.write(JSON.stringify(m) + '\n') }
+   k.ereignis = (art, daten = {}) => sende({ typ: 'ereignis', art, t: zeit(), daten })
+-  const frisch = () => { if (k.bereit && k.bot.entity && k.bot.health > 0) sende(wahrnehmung()) }
++  // Nur hier (nach hallo und ergebnis) kommt "braucht" mit, nicht im Sekundentakt.
++  const frisch = () => {
++    if (!(k.bereit && k.bot.entity && k.bot.health > 0)) return
++    const w = wahrnehmung()
++    sende({ ...w, braucht: braucht(k.bot, k.gehabt, w.inventar) })
++  }
+   const ergebnis = (id, ok, grund, fehlt) => {
+     sende({ typ: 'ergebnis', id, ok, grund, t: zeit(), fehlt })
+     frisch()
+@@ -45,30 +83,12 @@
+     frisch()
+   }
+ 
+-  function bloecke () {
+-    const { bot } = k
+-    const idsVon = (passt) => Object.values(bot.registry.blocksByName).filter((b) => passt(b.name)).map((b) => b.id)
+-    const jeName = {}
+-    const liste = []
+-    // Stämme zuerst und getrennt: sonst verdrängen Wasser oder Stein sie. Man sieht Bäume auch durchs Laub.
+-    for (const stamm of [true, false]) {
+-      const ids = idsVon((n) => WICHTIG.test(n) && /_log$/.test(n) === stamm)
+-      for (const p of bot.findBlocks({ matching: ids, maxDistance: 32, count: stamm ? 128 : 384 })) {
+-        const block = bot.blockAt(p)
+-        if (jeName[block.name] >= 3 || liste.length >= 60) continue // genug davon: teure Sichtprüfung sparen
+-        if (!liegtFrei(bot, p) || (!stamm && !bot.canSeeBlock(block))) continue // nur was man sieht
+-        jeName[block.name] = (jeName[block.name] || 0) + 1
+-        if (jeName[block.name] <= 3 && liste.length < 60) liste.push({ name: block.name, pos: [p.x, p.y, p.z] })
+-      }
+-    }
+-    return liste
+-  }
+-
+   function wahrnehmung () {
+     const { bot } = k
+     const ich = bot.entity.position
+     const inventar = {}
+     for (const i of bot.inventory.items()) inventar[i.name] = (inventar[i.name] || 0) + i.count
++    merke(k, inventar)
+     const wesen = Object.values(bot.entities)
+       .filter((e) => e !== bot.entity && e.position.distanceTo(ich) <= 24 && Math.abs(e.position.y - ich.y) <= 6 && e.name && !KEIN_ZIEL.test(e.name) && (o.spielerAngreifen || o.personen || e.name !== 'player'))
+       .sort((a, b) => a.position.distanceTo(ich) - b.position.distanceTo(ich))
+@@ -80,7 +100,7 @@
+         const wer = o.personen && art === 'player' ? nameVon(e) : null
+         return { id: e.id, art, ...(wer ? { wer } : {}), pos: rund(e.position), ...(FEINDE.has(art) ? { feind: true } : {}), leben: typeof leben === 'number' ? Math.min(1, leben / (e.name === 'player' ? 20 : bot.registry.entitiesByName[art]?.maxHealth || 20)) : null }
+       })
+-    const gesehen = bloecke()
++    const gesehen = bloecke(bot)
+     return {
+       typ: 'wahrnehmung',
+       t: zeit(),
+@@ -291,4 +311,4 @@
+   return k
+ }
+ 
+-module.exports = { starte }
++module.exports = { starte, bloecke }
+diff -ruN basis/test/logik.js /tmp/tmp.nRYEOHVqCQ/test/logik.js
+--- basis/test/logik.js	2026-12-27 20:38:41.692767032 +0000
++++ /tmp/tmp.nRYEOHVqCQ/test/logik.js	2026-12-27 20:38:41.740068463 +0000
+@@ -125,6 +125,7 @@
+   }
+   await befreien(nass, 1, async () => {})
+   assert(blick.x > 3 && gedrueckt.includes('jump') && gedrueckt.includes('forward') && gedrueckt.at(-1) === 'los')
++  await neues()
+   // Luft holen: offen nach oben = nur schwimmen, unter einer Decke = zur offenen Säule daneben.
+   const { luftZiel } = require('../src/befreien')
+   const see = (decke) => ({
+@@ -138,7 +139,7 @@
+   const { geht } = require('../src/geht')
+   const reg = require('prismarine-registry')('1.21.1')
+   const Rezept = require('prismarine-recipe')(reg).Recipe
+-  const bei = { registry: reg, food: 20, time: { timeOfDay: 0 }, findBlock: () => null,
++  const bei = { registry: reg, food: 20, time: { timeOfDay: 0 }, entity: { position: new Vec3(0, 0, 0) }, blockAt: () => null, findBlock: () => null,
+     recipesFor: (id) => Rezept.find(id, null).filter((r) => !r.requiresTable && r.delta.every((d) => d.count > 0 || d.id === reg.itemsByName.oak_planks.id)) }
+   const g = geht({ bot: bei }, { oak_planks: 4 }, [], [])
+   assert(g.herstellen.includes('oak_button'), g.herstellen.join())
+@@ -150,4 +151,178 @@
+ 
+   console.log('logik: alles bestanden')
+ }
++
++async function neues () {
++  const { Vec3 } = require('vec3')
++  const { welt } = require('./welt-attrappe')
++  const { bloecke } = require('../src/koerper')
++  const { geht } = require('../src/geht')
++  const { braucht, merke } = require('../src/braucht')
++  const Recipe = require('prismarine-recipe')(registry).Recipe
++  const name = (n) => registry.blocksByName[n].id
++  const stapel = (inv) => Object.entries(inv).filter(([, c]) => c > 0).map(([n, count]) => ({ name: n, type: ids[n].id, count }))
++
++  // 1) Stein: nur frei liegend und sichtbar, höchstens 3 je Name, verdrängt nichts
++  const boden = (x, y, z) => y > 63 ? 'air' : y === 63 ? 'grass_block' : y > 59 ? 'dirt' : (x + z * 3 + y * 7) % 11 === 0 ? 'andesite' : 'stone'
++  const flach = welt(boden, { von: 30 })
++  assert.deepStrictEqual(bloecke(flach), [], 'vergrabener Stein')
++  const grube = welt((x, y, z) => {
++    if (x >= 1 && x < 9 && z >= -3 && z < 4 && y > 57) return 'air' // offene Grube
++    if (x === -10 && y === 50 && z === 0) return 'air' // Höhle: frei, aber unsichtbar
++    if (y === 64 && z === 6 && x < 6) return 'oak_log'
++    return boden(x, y, z)
++  }, { von: 30 })
++  let gesehen = bloecke(grube)
++  const anzahl = (n) => gesehen.filter((b) => b.name === n).length
++  assert.strictEqual(anzahl('stone'), 3)
++  assert.strictEqual(anzahl('andesite'), 3)
++  assert.strictEqual(anzahl('oak_log'), 3)
++  for (const b of gesehen.filter((b) => b.name !== 'oak_log')) assert(b.pos[0] >= 0 && b.pos[0] <= 9 && b.pos[1] < 60, 'nur an der Grube: ' + b.pos)
++  // abbauen findet den frei liegenden Stein, auch wenn die nächsten 64 vergraben sind
++  grube.pathfinder = { goto: async () => {}, bestHarvestTool: () => null }
++  Object.assign(grube, { canDigBlock: () => true, dig: async (b) => grube.world.setBlockStateId(b.position, 0), equip: async () => {}, heldItem: { type: ids.wooden_pickaxe.id } })
++  assert.strictEqual(await FAEHIGKEITEN.abbauen[0]({ bot: grube }, { block: 'stone' }, signal), 'stone')
++  // Zeit: viele Höhlen (schlimmster Fall), einmal warmlaufen
++  const hoehlig = welt((x, y, z) => y < 60 && (x * 31 + y * 17 + z * 13) % 97 === 0 ? 'air' : boden(x, y, z), { von: 0 })
++  for (const [art, w] of [['flach', flach], ['Grube', grube], ['Höhlen', hoehlig]]) {
++    bloecke(w)
++    const t = process.hrtime.bigint()
++    for (let i = 0; i < 10; i++) bloecke(w)
++    console.log(`bloecke() ${art}: ${(Number(process.hrtime.bigint() - t) / 1e7).toFixed(1)} ms`)
++  }
++
++  // 2) Schmelzen über herstellen
++  const ofenBot = (inv, { ofen = true, liefert = true, fach = [null, null, null] } = {}) => {
++    const log = []
++    const b = {
++      registry,
++      inventory: { items: () => stapel(inv), count: (id) => inv[registry.items[id].name] || 0 },
++      world: {},
++      pathfinder: { goto: async () => {} },
++      findBlock: () => ofen ? { name: 'furnace', position: new Vec3(1, 0, 0) } : null,
++      blockAt: (p) => ({ name: 'furnace', position: p }),
++      openFurnace: async () => {
++        const leg = (i) => async (id, meta, count) => {
++          const n = registry.items[id].name
++          assert(inv[n] >= count, n)
++          inv[n] -= count
++          fach[i] = { name: n, count: (fach[i]?.count ?? 0) + count }
++          log.push(`${i ? 'fuel' : 'input'} ${n} ${count}`)
++          if (liefert && fach[0] && fach[1]) {
++            const aus = { raw_iron: 'iron_ingot', oak_log: 'charcoal', beef: 'cooked_beef' }[fach[0].name]
++            fach[2] = { name: aus, count: fach[0].count }; fach[0] = null
++          }
++        }
++        const nimm = (i) => async () => { inv[fach[i].name] = (inv[fach[i].name] || 0) + fach[i].count; log.push(`take ${i} ${fach[i].name}`); fach[i] = null }
++        return { inputItem: () => fach[0], fuelItem: () => fach[1], outputItem: () => fach[2], putInput: leg(0), putFuel: leg(1), takeInput: nimm(0), takeFuel: nimm(1), takeOutput: nimm(2), close: () => log.push('zu') }
++      }
++    }
++    return { bot: b, log, inv }
++  }
++  const schmelze = (o, g, opt = {}, s = signal) => FAEHIGKEITEN.herstellen[0]({ bot: o.bot, opt }, { gegenstand: g }, s)
++  let o = ofenBot({ raw_iron: 2, oak_planks: 3 })
++  await schmelze(o, 'iron_ingot')
++  assert.deepStrictEqual(o.log, ['fuel oak_planks 1', 'input raw_iron 1', 'take 2 iron_ingot', 'zu'])
++  assert.strictEqual(o.inv.iron_ingot, 1)
++  await assert.rejects(schmelze(ofenBot({ raw_iron: 1, coal: 1 }, { ofen: false }), 'iron_ingot'), /kein_ofen/)
++  await assert.rejects(schmelze(ofenBot({ raw_iron: 1 }), 'iron_ingot'), (e) => e.message === 'material_fehlt' && e.fehlt.coal === 1)
++  await assert.rejects(schmelze(ofenBot({ coal: 1 }), 'iron_ingot'), (e) => e.fehlt.raw_iron === 1)
++  await assert.rejects(schmelze(ofenBot({ oak_log: 1 }), 'charcoal'), (e) => e.fehlt.coal === 1) // Rohstoff nicht selbst verheizen
++  o = ofenBot({ oak_log: 1, coal: 1, birch_planks: 1 })
++  await schmelze(o, 'charcoal')
++  assert.strictEqual(o.log[0], 'fuel birch_planks 1')
++  o = ofenBot({ beef: 1, coal: 1 }, { fach: [null, null, { name: 'iron_ingot', count: 1 }] }) // Liegengebliebenes zuerst
++  await schmelze(o, 'cooked_beef')
++  assert.strictEqual(o.log[0], 'take 2 iron_ingot')
++  o = ofenBot({ raw_iron: 1, coal: 1 }, { liefert: false })
++  await assert.rejects(schmelze(o, 'iron_ingot', { schmelzzeit: -3000 }), /ofen_liefert_nichts/)
++  assert.strictEqual(o.log.at(-1), 'zu')
++  o = ofenBot({ raw_iron: 1, coal: 1 }, { liefert: false })
++  const ab = new AbortController()
++  setTimeout(() => ab.abort(), 20)
++  await assert.rejects(schmelze(o, 'iron_ingot', {}, ab.signal), /abgebrochen/)
++  assert.strictEqual(o.log.at(-1), 'zu')
++  const werte = FAEHIGKEITEN.herstellen[1][0].werte
++  assert(werte.length <= 80 && ['iron_ingot', 'copper_ingot', 'gold_ingot', 'charcoal', 'cooked_beef', 'cooked_porkchop', 'cooked_chicken', 'cooked_mutton'].every((n) => werte.includes(n)))
++
++  // 3) geht
++  const gehtBot = ({ ofen = true, wasser = false } = {}) => ({
++    registry, food: 20, time: { timeOfDay: 0 }, entity: { position: new Vec3(0, 0, 0) },
++    blockAt: () => ({ name: wasser ? 'water' : 'air' }),
++    findBlock: ({ matching }) => ofen && matching === name('furnace') ? {} : null,
++    recipesFor: () => []
++  })
++  const g = (inv, opt, k = {}) => geht({ ...k, bot: gehtBot(opt) }, inv, [], [])
++  assert.deepStrictEqual(g({ raw_iron: 1, coal: 1 }).herstellen, ['iron_ingot'])
++  assert.deepStrictEqual(g({ raw_iron: 1, coal: 1 }, { ofen: false }).herstellen, [])
++  assert.deepStrictEqual(g({ raw_iron: 1 }).herstellen, [])
++  assert.deepStrictEqual(g({ coal: 1 }).herstellen, [])
++  assert.strictEqual(g({}).graben, undefined)
++  assert.deepStrictEqual(g({}, { wasser: true }).graben, [])
++  assert.deepStrictEqual(g({}, {}, { gesperrt: [new Vec3(3, 0, 0)] }).graben, [])
++
++  // 4) graben
++  const grab = (fuelle, { hacke = true, lehntAb = false } = {}) => {
++    const b = welt(fuelle, { radius: 1, von: 40, bis: 70 })
++    const gegraben = []
++    const item = hacke ? { name: 'wooden_pickaxe', type: ids.wooden_pickaxe.id } : null
++    Object.assign(b, {
++      heldItem: null,
++      canDigBlock: () => true,
++      equip: async (i) => { b.heldItem = i },
++      dig: async (bl) => { gegraben.push(bl.position); if (!lehntAb) b.world.setBlockStateId(bl.position, 0) },
++      pathfinder: { bestHarvestTool: () => item, goto: async (z) => { b.entity.position = new Vec3(z.x + 0.5, z.y, z.z + 0.5) } }
++    })
++    return { bot: b, gegraben, opt: { pruefpause: 0 } }
++  }
++  const dig = (k) => FAEHIGKEITEN.graben[0](k, {}, signal)
++  const fels = (x, y, z) => y < 64 ? 'stone' : 'air'
++  let k = grab(fels)
++  assert.strictEqual(await dig(k), 'stufen: 6')
++  assert.strictEqual(Math.floor(k.bot.entity.position.y), 58)
++  for (let i = 1; i <= 6; i++) { // 3 Blöcke frei über jeder Stufe, Boden darunter: man kommt wieder hinauf
++    for (let h = 0; h < 3; h++) assert.strictEqual(k.bot.blockAt(new Vec3(i, 64 - i + h, 0)).boundingBox, 'empty', `${i} ${h}`)
++    assert.strictEqual(k.bot.blockAt(new Vec3(i, 63 - i, 0)).name, 'stone')
++  }
++  // Wasser neben dem Weg nach Osten: andere Richtung; überall: Abbruch
++  k = grab((x, y, z) => x === 3 && y === 61 && z === 1 ? 'water' : fels(x, y, z))
++  assert.strictEqual(await dig(k), 'stufen: 6')
++  assert(k.bot.entity.position.x < 1)
++  k = grab((x, y, z) => y === 61 ? 'water' : fels(x, y, z))
++  assert.strictEqual(await dig(k), 'stufen: 1 (wasser_oder_lava)')
++  k = grab((x, y, z) => y === 63 && (x || z) ? 'water' : fels(x, y, z))
++  await assert.rejects(dig(k), /wasser_oder_lava/)
++  assert.strictEqual(k.gegraben.length, 0)
++  k = grab((x, y, z) => y < 61 && y > 50 ? 'air' : fels(x, y, z))
++  assert.strictEqual(await dig(k), 'stufen: 2 (kein_boden)')
++  await assert.rejects(dig(grab((x, y, z) => y === 63 ? 'bedrock' : fels(x, y, z), {})), /unabbaubar|nicht_abbauen/)
++  await assert.rejects(dig(grab((x, y, z) => y === 63 && (x || z) ? 'chest' : fels(x, y, z))), /nicht_abbauen: chest/)
++  await assert.rejects(dig(grab((x, y, z) => y < 64 ? 'deepslate' : 'air', { hacke: false })), /falsches_werkzeug/)
++  k = grab(fels, { lehntAb: true })
++  await assert.rejects(dig(k), /server_lehnt_ab/)
++  assert.strictEqual(k.gesperrt.length, 1)
++  await assert.rejects(dig(k), /geschuetzt/)
++  k = grab(fels)
++  k.bot.entity.position = new Vec3(0.5, -50, 0.5)
++  await assert.rejects(dig(k), /zu_tief/)
++
++  // 5) braucht: volle Mengen, nur Bekanntes, gemerkt auch ohne Inventar
++  const rb = { version: 'attrappe', registry, recipesAll: (id) => Recipe.find(id, null) }
++  const kb = {}
++  assert.deepStrictEqual(braucht(rb, new Set(), {}), { herstellen: {} })
++  merke(kb, { spruce_planks: 1 }); merke(kb, {})
++  let h = braucht(rb, kb.gehabt, {}).herstellen
++  assert.deepStrictEqual(h.wooden_pickaxe, { hat: { spruce_planks: 3, stick: 2 }, nahe: ['crafting_table'] })
++  assert.deepStrictEqual(h.stick, { hat: { spruce_planks: 2 } })
++  assert(!h.iron_ingot && !h.stone_pickaxe && !h.bread)
++  h = braucht(rb, new Set(['spruce_planks', 'birch_planks']), { birch_planks: 1 }).herstellen
++  assert.deepStrictEqual(h.stick, { hat: { birch_planks: 2 } })
++  h = braucht(rb, new Set(['raw_iron']), { birch_planks: 2 }).herstellen
++  assert.deepStrictEqual(h.iron_ingot, { hat: { raw_iron: 1, birch_planks: 1 }, nahe: ['furnace'] })
++  assert.deepStrictEqual(braucht(rb, new Set(['raw_iron']), {}).herstellen.iron_ingot.hat, { raw_iron: 1, coal: 1 })
++
++  // 6) fehlt: die Variante, der am wenigsten fehlt
++  const vb = { registry, inventory: { count: (id) => id === ids.birch_planks.id ? 1 : 0, items: () => [] }, recipesFor: () => [], recipesAll: (id) => Recipe.find(id, null), findBlock: () => null }
++  await assert.rejects(FAEHIGKEITEN.herstellen[0]({ bot: vb }, { gegenstand: 'stick' }, signal), (e) => e.fehlt.birch_planks === 1 && Object.keys(e.fehlt).length === 1)
++}
+ main()
+diff -ruN basis/test/stein.js /tmp/tmp.nRYEOHVqCQ/test/stein.js
+--- basis/test/stein.js	1970-01-01 00:00:00.000000000 +0000
++++ /tmp/tmp.nRYEOHVqCQ/test/stein.js	2026-12-27 20:38:41.732020241 +0000
+@@ -0,0 +1,57 @@
++'use strict'
++// Ende zu Ende gegen flying-squid: mit Holzspitzhacke graben, Stein sehen, abbauen, cobblestone bekommen.
++const { createMCServer } = require('flying-squid')
++const { starte } = require('../src/koerper')
++const { gehirn } = require('./gehirn-attrappe')
++
++const warte = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
++const PORT = 25598
++let fehler = 0
++const melde = (name, gut, info) => { if (!gut) fehler++; console.log(`${gut ? 'OK    ' : 'FEHLER'} ${name}`, info ? JSON.stringify(info) : '') }
++
++async function main () {
++  const mc = require('prismarine-registry')('1.21.1')
++  const serv = createMCServer({
++    motd: 'test', port: PORT, 'max-players': 5, 'online-mode': false, logging: false, gameMode: 0, difficulty: 0,
++    worldFolder: undefined, generation: { name: 'superflat', options: { middleId: mc.blocksByName.stone.id, middleThickness: 12 } }, kickTimeout: 60000, plugins: {}, modpe: false,
++    'view-distance': 4, 'player-list-text': { header: { text: '' }, footer: { text: '' } }, 'everybody-op': true,
++    'max-entities': 100, version: '1.21.1'
++  })
++  await new Promise((resolve) => serv.once('listening', resolve))
++  const k = starte({ port: PORT, gehirnPort: 25698 })
++  const g = gehirn(25698)
++  for (let i = 0; i < 100 && !g.w; i++) await warte(200)
++  if (!g.w) throw new Error('keine Wahrnehmung')
++  await warte(3000)
++  const { bot } = k
++  const spieler = serv.players[0]
++  const Item = require('prismarine-item')('1.21.1')
++  spieler.inventory.updateSlot(36, new Item(mc.itemsByName.wooden_pickaxe.id, 1))
++  await warte(1500)
++  const steine = () => g.w.bloecke.filter((b) => b.name === 'stone')
++  melde('vergrabener Stein wird nicht gemeldet', steine().length === 0, steine())
++  melde('graben ist nicht gesperrt', g.w.geht.graben === undefined)
++  melde('braucht nur nach ergebnis', g.w.braucht === undefined)
++
++  const y = bot.entity.position.y
++  const r = await g.tu('graben')
++  await warte(1500)
++  // Bis zu 6 Stufen, nach 45 s ist Schluss: Er muss so tief sein, wie er meldet, und wenigstens 3 schaffen.
++  const stufen = Number(/stufen: (\d+)/.exec(r.grund)?.[1])
++  melde('graben', r.ok && stufen >= 3 && Math.round(y - bot.entity.position.y) === stufen, { ok: r.ok, grund: r.grund, von: y, bis: bot.entity.position.y })
++  const nach = g.nachrichten.filter((m) => m.typ === 'wahrnehmung' && m.braucht).at(-1)
++  melde('braucht nach ergebnis', !!nach?.braucht.herstellen.stone_pickaxe?.hat.cobblestone, nach?.braucht.herstellen.stone_pickaxe)
++  melde('Stein wird gemeldet', steine().length > 0 && steine().length <= 3, steine())
++  melde('abbauen stone ist moeglich', g.w.geht.abbauen.includes('stone'), g.w.geht.abbauen)
++
++  const zahl = () => bot.inventory.items().filter((i) => i.name === 'cobblestone').reduce((n, i) => n + i.count, 0)
++  const vorher = zahl()
++  const a = await g.tu('abbauen', { block: 'stone' })
++  await warte(1500)
++  melde('abbauen stone gibt cobblestone', a.ok && zahl() > vorher, { ok: a.ok, grund: a.grund, vorher, nachher: zahl() })
++
++  console.log(fehler ? `${fehler} fehlgeschlagen` : 'alles bestanden')
++  g.ende(); k.stopp()
++  process.exit(fehler ? 1 : 0)
++}
++main().catch((e) => { console.error(e); process.exit(1) })
+diff -ruN basis/test/test.js /tmp/tmp.nRYEOHVqCQ/test/test.js
+--- basis/test/test.js	2026-12-27 20:38:41.695131914 +0000
++++ /tmp/tmp.nRYEOHVqCQ/test/test.js	2026-12-27 20:38:41.747962460 +0000
+@@ -34,7 +34,7 @@
+   ;({ bot } = k)
+   const spieler = serv.players[0]
+   const mc = bot.registry
+-  melde('hallo', g.nachrichten.some((m) => m.typ === 'hallo' && m.faehigkeiten.length === 15 && m.reaktionen.join() === 'ausweichen,zuwenden'))
++  melde('hallo', g.nachrichten.some((m) => m.typ === 'hallo' && m.faehigkeiten.length === 16 && m.reaktionen.join() === 'ausweichen,zuwenden'))
+   melde('wahrnehmung', true, { ich: g.w.ich, bloecke: g.w.bloecke.length, tageszeit: g.w.tageszeit })
+ 
+   const fuss = bot.entity.position.floored()
+diff -ruN basis/test/welt-attrappe.js /tmp/tmp.nRYEOHVqCQ/test/welt-attrappe.js
+--- basis/test/welt-attrappe.js	1970-01-01 00:00:00.000000000 +0000
++++ /tmp/tmp.nRYEOHVqCQ/test/welt-attrappe.js	2026-12-27 20:38:41.732049806 +0000
+@@ -0,0 +1,32 @@
++'use strict'
++// Attrappen-Welt mit echten Chunks und mineflayers findBlocks: für Sichtprüfung und Zeitmessung.
++const { EventEmitter } = require('events')
++const { Vec3 } = require('vec3')
++const registry = require('prismarine-registry')('1.21.1')
++const Chunk = require('prismarine-chunk')(registry)
++const World = require('prismarine-world')(registry)
++
++// fuelle(x, y, z) -> Blockname
++function welt (fuelle, { radius = 3, von = 0, bis = 96, fuss = new Vec3(0, 64, 0) } = {}) {
++  const bot = new EventEmitter()
++  Object.assign(bot, { registry, _client: new EventEmitter(), game: { minY: -64, height: 384 }, entity: { position: fuss.offset(0.5, 0, 0.5), eyeHeight: 1.62, height: 1.8 }, supportFeature: registry.supportFeature })
++  require('mineflayer/lib/plugins/blocks')(bot, { version: '1.21.1', hideErrors: true })
++  bot.world = new World(null).sync
++  for (let cx = -radius; cx < radius; cx++) {
++    for (let cz = -radius; cz < radius; cz++) {
++      const c = new Chunk({ minY: -64, worldHeight: 384 })
++      for (let x = 0; x < 16; x++) {
++        for (let z = 0; z < 16; z++) {
++          for (let y = von; y < bis; y++) {
++            const name = fuelle(cx * 16 + x, y, cz * 16 + z)
++            if (name !== 'air') c.setBlockStateId(new Vec3(x, y, z), registry.blocksByName[name].defaultState)
++          }
++        }
++      }
++      bot.world.setColumn(cx, cz, c)
++    }
++  }
++  return bot
++}
++
++module.exports = { welt }
+--- basis/LIESMICH.md	2026-12-27 20:38:41.390987541 +0000
++++ /tmp/tmp.nRYEOHVqCQ/LIESMICH.md	2026-12-27 20:38:41.755421258 +0000
+@@ -11,7 +11,7 @@
+ Der Minecraft-Server braucht `online-mode=false` (nur im eigenen Netz!). Einen Mojang-Server richtest du selbst ein und stimmst dabei dessen EULA zu.
+ 
+ ## Fähigkeiten
+-gehe_zu(ort), abbauen(block), platzieren(gegenstand), essen(gegenstand), herstellen(gegenstand), ausruesten(gegenstand),
++gehe_zu(ort), abbauen(block), graben, platzieren(gegenstand), essen(gegenstand), herstellen(gegenstand), ausruesten(gegenstand),
+ angreifen(wesen), fliehen, erkunden, truhe_leeren, schlafen, benutzen(block), dorf_suchen, dorf_pluendern, dorf_angreifen.
+ Spieler angreifen ist erlaubt; `SPIELER_ANGREIFEN=nein` sperrt es (in `starte()` ohne Angabe gesperrt).
+ Lange Aufgaben enden nach etwa 40 s (`noch_nichts_gefunden`, `noch_nicht_fertig`) und machen beim nächsten Aufruf weiter.
+--- basis/package.json	2026-12-27 20:38:41.393016133 +0000
++++ /tmp/tmp.nRYEOHVqCQ/package.json	2026-12-27 20:38:41.755509171 +0000
+@@ -5,7 +5,7 @@
+   "main": "start.js",
+   "scripts": {
+     "start": "node start.js",
+-    "test": "node test/logik.js && node test/personen.js && node test/test.js"
++    "test": "node test/logik.js && node test/personen.js && node test/stein.js && node test/test.js"
+   },
+   "keywords": [],
+   "author": "",

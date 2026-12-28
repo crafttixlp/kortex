@@ -1,0 +1,11 @@
+Wirkung  Verfahren  übernommen  Antworten bis zum Urteil
+   -0.1  alt             20.4%        17
+   -0.1  neu              0.1%        72
+   +0.0  alt             40.5%        17
+   +0.0  neu              3.4%       145
+   +0.1  alt             63.1%        17
+   +0.1  neu             46.4%       153
+   +0.2  alt             81.8%        17
+   +0.2  neu             96.0%        85
+   +0.3  alt             92.8%        17
+   +0.3  neu            100.0%        54

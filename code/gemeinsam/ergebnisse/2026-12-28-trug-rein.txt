@@ -1,0 +1,4 @@
+Welt rein, Saaten 50800-50863, 3 Tage
+jetzt         stufen 7.23  steinhacke 0.97  tode 0.75  stur 0.85  vergeblich 21.30  irrglaube 0.00
+folge+geduld  stufen 7.11  steinhacke 0.91  tode 0.83  stur 0.60  vergeblich 21.20  irrglaube 0.00
+folge+geduld minus jetzt: stufen -0.12 [-0.42, +0.16] | steinhacke -0.06 [-0.14, +0.00] | tode +0.08 [-0.06, +0.22] | stur -0.25 [-0.43, -0.09] | vergeblich -0.10 [-0.54, +0.30] | irrglaube +0.00 [+0.00, +0.00]

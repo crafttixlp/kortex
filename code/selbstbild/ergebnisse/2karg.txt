@@ -1,0 +1,3 @@
+karg verblassen  meilen 7.21 tode 3.41
+karg heikel      meilen 7.35 tode 3.15
+heikel minus verblassen: meilen +0.14 [-0.16, +0.43] | tode -0.27 [-0.57, +0.01]

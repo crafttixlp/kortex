@@ -1,0 +1,73 @@
+-~I bin da Girgl aus Traunstein und am liabsten sitz i aufm Bankerl vorm Haus.~aussage~heisst=girgl;wohnt=traunstein~wohnort
+arbeit~Ergotherapeutin in einer Reha, viel Schreibkram nebenbei.~aussage~ist=ergotherapeutin~arbeit
+-~Wir haben gestern die ganze Nacht beim Kind Fieber gemessen, ich seh alles doppelt.~klage~hat=kind;fühlt=müde~null
+tier~A Katz, die Muschi, liegt den ganzen Tag am Kachelofen.~aussage~hat=katze~tier
+-~Die Gehaltserhöhung ist durch, nach einem Jahr Bitten und Betteln!~freude~fühlt=glücklich~arbeit
+-~Ich tu mir schwer mit Smalltalk, mit Kälbern red ich leichter.~aussage~hat=kalb~null
+essen~Sushi! Ja, auch am Land, ich fahr dafür 30 Kilometer.~aussage~mag=sushi~essen
+-~Das behalte ich für mich.~ausweichen~~null
+hobby~Am Abend löse ich Kreuzworträtsel, das hält die grauen Zellen frisch.~aussage~macht=kreuzworträtsel~hobby
+-~Ich hab mir selbst eine Sauna in den Garten gezimmert und bin jetzt jeden Samstag drin.~aussage~hat=sauna;macht=saunieren~hobby
+musik~Techno. Ja, ich bin Altenpflegerin und geh auf Raves, na und?~aussage~mag=techno;ist=altenpflegerin~musik
+-~Tschüssi, die Waschmaschine piept.~abschied~hat=waschmaschine~null
+-~Ich würd so gern wieder einmal ausschlafen, nur einmal bis neun.~aussage~will=ausschlafen;fühlt=müde~morgen
+-~Meine Mutter ist gestern gestürzt, Oberschenkelhals, sie liegt jetzt im Spital.~klage~hat=mutter;fühlt=sorge~null
+wohnort~Am Berg oben, im Winter kommt ohne Ketten keiner rauf, nicht einmal die Post.~aussage~wohnt=berg~wohnort
+-~Ich bin Fernfahrer und kenn jede Raststätte zwischen Hamburg und Verona.~aussage~ist=fernfahrer~arbeit
+sport~Am Stammtisch Gewichte stemmen, Maßkrug für Maßkrug.~aussage~mag=bier~sport
+-~heast danke, des hätt i ned gwusst~dank~~null
+ziel~I will mit meine Buam im Sommer a Baumhaus baun.~aussage~will=baumhaus;hat=sohn~ziel
+-~Ich führe unseren kleinen Hofladen, Eier, Speck und Schnaps.~aussage~hat=hofladen~arbeit
+serie~Keine Zeit für Serien, zwischen Stall und Kindern.~aussage~hat=stall;hat=kind~serie
+essen~Grünkohl mit Pinkel, da geht mir als Ostfriese das Herz auf.~aussage~mag=grünkohl;ist=ostfriese~essen
+-~Ich bin Köchin im Wirtshaus und daheim mag ich nimmer kochen, da gibts Butterbrot.~aussage~ist=köchin;mag=butterbrot~arbeit
+tier~Nein, noch nicht, aber nächstes Frühjahr soll ein Welpe einziehen.~aussage~will=welpe~tier
+-~Ich hab endlich wieder einen Platz beim Zahnarzt, nach acht Monaten!~freude~~null
+-~Schleich di, du Kastl.~beleidigung~~null
+morgen~Weder noch, ich bin im Dauerschichtbetrieb, mein Körper kennt keine Uhr mehr.~aussage~macht=schichtarbeit~morgen
+-~Unser Jüngster ist Autist, und ich hab gelernt, die Welt langsamer anzuschaun.~aussage~hat=sohn~null
+urlaub~Heuer nix, das Dach muss neu gedeckt werden.~aussage~~urlaub
+-~Ich hab einen Gemüsegarten so groß wie zwei Tennisplätze.~aussage~hat=gemüsegarten~hobby
+hobby~Drechseln. Schüsseln, Kerzenständer, einmal sogar ein Kreisel für die Enkelin.~aussage~macht=drechseln;hat=enkelin~hobby
+arbeit~Ich bin bei der ÖBB als Fahrdienstleiter.~aussage~ist=fahrdienstleiter~arbeit
+-~Meine Kinder sind erwachsen und plötzlich hab ich Zeit, ganz komisch.~aussage~hat=kind~null
+essen~Topfenstrudel mit Vanillesauce, dafür lass ich jedes Schnitzel stehen.~aussage~mag=topfenstrudel~essen
+-~Ich geh donnerstags in die Sprechstunde für pflegende Angehörige, das tut mir gut.~aussage~macht=sprechstunde~null
+musik~Ich kann mit Schlager wenig anfangen, außer beim Zeltfest nach der dritten Halben.~aussage~mag_nicht=schlager~musik
+-~nee, lass mal~nein~~null
+-~Glasbläserei ist ein altes Handwerk, mein Onkel macht das, ich helf nur beim Verkaufen.~aussage~hat=onkel;ist_ein=glasbläserei>handwerk;macht=verkaufen~arbeit
+sport~Langlaufen, die Loipe geht direkt hinterm Stadel vorbei.~aussage~macht=langlaufen;hat=stadel~sport
+-~Ich heiße Aylin, arbeite als OTA im Krankenhaus und wohne in Regensburg.~aussage~heisst=aylin;ist=ota;wohnt=regensburg~arbeit
+-~Unser Antrag auf Pflegegeld wurde bewilligt, endlich ein Lichtblick.~freude~fühlt=erleichtert~null
+tier~Ein Esel! Fanny. Die schreit, wenn sie ihr Heu nicht pünktlich kriegt.~aussage~hat=esel~tier
+ziel~Darüber red i erst, wenns klappt.~ausweichen~~null
+-~Ich schnitz Krampusmasken, im Herbst ist bei mir Hochsaison.~aussage~macht=schnitzen~hobby
+-~mir is so schlecht, des war sicher der kartoffelsalat vom sommerfest~klage~fühlt=übel~null
+wohnort~Vorarlberg, Bregenzerwald, wir sagen nicht viel aber wir meinen es.~aussage~wohnt=bregenzerwald~wohnort
+-~Ich bin der Papa von drei Mädchen und kann inzwischen perfekt Zöpfe flechten.~aussage~ist=vater;hat=tochter;macht=zöpfe flechten~null
+spiel~Playstation mit meinem Sohn, ich verlier jedes Mal bei dem Rennspiel.~aussage~macht=playstation;hat=sohn~spiel
+-~Am liebsten sind mir Sonntage ohne Termine und ohne Handy.~aussage~mag=sonntag~null
+arbeit~Sekretärin in der Gemeindestube, da erfährt man alles zuerst.~aussage~ist=sekretärin~arbeit
+-~Kennst du dich mit Elterngeld aus?~frage~~null
+hobby~Ich geh Geocachen mit den Kindern, die finden alles vor mir.~aussage~macht=geocaching;hat=kind~hobby
+-~Seit ich die Spätschicht los bin, hab ich endlich Zeit fürs Fitnessstudio.~freude~macht=fitnessstudio~sport
+-~Ich mag keine Hektik, deshalb bin ich Uhrmacher geworden und nicht Notarzt.~aussage~mag_nicht=hektik;ist=uhrmacher~arbeit
+essen~Brettljause, Speck, Kren, a gscheits Brot, fertig.~aussage~mag=brettljause~essen
+-~Unser Keller steht seit dem Unwetter unter Wasser, alles hin, auch die alten Fotos.~klage~hat=keller;fühlt=traurig~null
+-~Ich spinne Wolle von unseren Schafen und färb sie mit Zwiebelschalen.~aussage~macht=spinnen;hat=schaf~hobby
+urlaub~Wellness ohne Familie, ein Wochenende, mehr verlang ich gar nicht.~aussage~will=wellness;hat=familie~urlaub
+-~Habe die Ehre, der Herr Computer.~gruss~~null
+morgen~Eher Eule, als Wirt kommst du sowieso erst um zwei heim.~aussage~ist=nachteule;ist=wirt~morgen
+-~Ich bin Schulbusfahrerin und kenn jedes Kind beim Vornamen.~aussage~ist=schulbusfahrerin~arbeit
+-~Ich hab das Seepferdchen nie gemacht und kann bis heute nicht schwimmen.~aussage~hat_nicht=seepferdchen~sport
+tier~Geht so, mag grad nicht über Tiere reden, unser Hund ist erst eingeschläfert worden.~klage~fühlt=traurig~tier
+-~Ich schau leidenschaftlich gern den Sternenhimmel an, am Dorf sieht man die Milchstraße noch.~aussage~mag=sternenhimmel~hobby
+sport~Faustball, kennt keiner, ist aber bei uns im Innviertel eine Religion.~aussage~macht=faustball;wohnt=innviertel~sport
+-~passt, bis die tage~abschied~~null
+-~Ich mach nebenbei den Lkw-Führerschein, weil beim Bauhof jemand gebraucht wird.~aussage~will=lkw-führerschein~ziel
+-~Mein Enkerl hat mir ein Bild gemalt, das hängt jetzt überm Küchentisch.~freude~hat=enkel;fühlt=glücklich~null
+arbeit~Stationsleitung Geriatrie, zwanzig Leute im Team und ein Telefon, das nie schweigt.~aussage~ist=stationsleitung~arbeit
+-~ja eh, warum nicht~ja~~null
+hobby~Ich brenn Schnaps, ganz legal mit Abfindungsrecht, Birne und Zwetschge.~aussage~macht=schnaps brennen~hobby
+-~Ich bin Bautechniker und Vater, in der Reihenfolge wie es der Terminkalender will.~aussage~ist=bautechniker;ist=vater~arbeit
+-~Vor Spinnen graust mir, obwohl ich täglich im Stall bin.~aussage~mag_nicht=spinne;hat=stall~tier

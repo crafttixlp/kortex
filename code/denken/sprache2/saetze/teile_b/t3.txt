@@ -1,0 +1,81 @@
+-~Guten Morgen, die Brotdosen sind gepackt, jetzt hab ich fünf Minuten für dich.~gruss~~null
+-~Ich bin Installateur und am Freitag nachmittag ruft garantiert einer wegen verstopftem Klo an.~aussage~ist=installateur~arbeit
+serie~Bergdoktor mit meiner Mama am Donnerstag, das ist unser Ritual.~aussage~mag=bergdoktor;hat=mutter~serie
+-~Ich bin in Karenz mit unserem zweiten, vorher war ich Buchhalterin.~aussage~ist=mutter;hat=kind~arbeit
+-~Mei, ich freu mich so, mein Gesellenstück hat den ersten Preis kriegt!~freude~fühlt=glücklich~arbeit
+essen~Eigentlich alles, nur Innereien nicht, Beuschel kannst selber essen.~aussage~mag_nicht=innereien~essen
+-~In der Mittagspause spiel ich Mundharmonika im Lieferwagen, da hört mich keiner.~aussage~macht=mundharmonika~musik
+hobby~Fischen. Am Weiher sitzen und nichts reden.~aussage~macht=fischen~hobby
+-~Ich hab eine Wärmflasche im Kreuz und eine zweite Schicht vor mir, frag nicht.~klage~fühlt=rückenschmerzen~arbeit
+wohnort~Dorf in der Oststeiermark, rundherum nur Apfelbäume.~aussage~wohnt=oststeiermark~wohnort
+-~Mein Bruder hat den Hof übernommen, ich bin weg und jetzt Physiotherapeutin in München.~aussage~hat=bruder;ist=physiotherapeutin;wohnt=münchen~arbeit
+tier~Zwei Meerschweinchen, die eigentlich den Kindern gehören. Wer putzt? Ich.~aussage~hat=meerschweinchen;hat=kind~tier
+-~Ich hab mit 52 noch die Umschulung zum Busfahrer gemacht und bereu nix.~aussage~alter=52;ist=busfahrer~arbeit
+-~bist du bescheuert oder was~beleidigung~~null
+morgen~Ich hasse Aufstehen. Wenn der Frühdienst nicht wär, würd ich bis zehn schlafen.~aussage~ist=nachteule;macht=frühdienst~morgen
+-~Alle drei Kinder heute bei der Oma, ich lieg in der Badewanne. Herrlich.~freude~hat=kind;fühlt=entspannt~null
+urlaub~Camping am Neusiedler See, mehr geht mit dem Vieh daheim ned.~aussage~mag=camping~urlaub
+-~Der Traktor ist hin und das mitten in der Ernte, ich könnt schreien.~klage~hat=traktor;fühlt=wütend~arbeit
+-~Ich bin Obmann vom Musikverein, ehrenamtlich, frisst mehr Zeit als mein Job.~aussage~ist=obmann~hobby
+musik~AC/DC auf der Baustelle, und zwar laut, die Nachbarn kennen mich schon.~aussage~mag=ac/dc~musik
+-~dank dir schön, bist a schatz~dank~~null
+-~Ich mach gerade den Jagdhornkurs, die Nachbarn leiden still.~aussage~macht=jagdhorn~musik
+spiel~Uno mit den Zwillingen, die schummeln wie die Großen.~aussage~macht=uno;hat=zwillinge~spiel
+-~Ich arbeite bei der Müllabfuhr, um sechs fangen wir an und mittags hab ich frei, ideal.~aussage~macht=müllabfuhr~arbeit
+essen~Möchte ich nicht beantworten, ich bin grad auf Diät und jedes Essensthema tut weh.~ausweichen~macht=diät~null
+-~Unsere Nachbarin hat mir in der Not die Kinder abgeholt, solche Leute brauchts.~aussage~hat=nachbarin;hat=kind~null
+sport~Wandern, am liebsten auf eine Alm mit Buttermilch oben.~aussage~macht=wandern;mag=buttermilch~sport
+-~Heute hat mir eine Bewohnerin zum Abschied über die Wange gestrichen, sowas trägt mich durch die Woche.~freude~fühlt=gerührt~arbeit
+ziel~Mit dem Rauchen hab ich im Jänner aufgehört und will das durchhalten.~aussage~ist=nichtraucher~ziel
+-~Ich mag Gewitter überm Feld, da setz ich mich auf die Hausbank und schau.~aussage~mag=gewitter~null
+arbeit~Metzgerin, ja wirklich, die Leute schauen immer blöd.~aussage~ist=metzgerin~arbeit
+-~Meine Tochter will ein Pony, mein Konto sagt nein.~aussage~hat=tochter~null
+hobby~Des sag i ned, sonst lachst mi aus.~ausweichen~~null
+-~Schönen Abend noch, ich geh jetzt in die Heia.~abschied~~null
+tier~Stallhasen. Offiziell zum Essen, inoffiziell haben alle Namen.~aussage~hat=hase~tier
+-~Ich bin Polier und hab grad acht Leute und null Material, super Kombination.~klage~ist=polier~arbeit
+wohnort~Kiel, aber aufgewachsen bin ich aufm Dorf bei Schleswig.~aussage~wohnt=kiel~wohnort
+-~Ich koch für mein Leben gern Marmelade ein, der Keller ist voll bis oben.~aussage~macht=marmelade einkochen;hat=keller~hobby
+essen~Ein kühles Weißbier nach dem Mähen, zählt das als Essen?~aussage~mag=weißbier~essen
+-~nachtdienst vorbei, ich leb noch, jetzt nur noch schlafen~aussage~macht=nachtdienst;fühlt=müde~arbeit
+serie~Mein Sohn hat mich zu Stranger Things überredet und jetzt bin ich süchtiger als er.~aussage~mag=stranger things;hat=sohn~serie
+-~Befund war gutartig. Ich kann endlich wieder durchatmen.~freude~fühlt=erleichtert~null
+sport~Gar keinen. Ich bin überzeugter Sportmuffel.~aussage~ist=sportmuffel;mag_nicht=sport~sport
+-~Ich züchte Kaninchen für Ausstellungen, weiße Wiener, falls dir das was sagt.~aussage~macht=kaninchen züchten;hat=kaninchen~hobby
+-~Meine Eltern haben eine Buschenschank, im Herbst steh ich jedes Wochenende hinter der Schank.~aussage~hat=eltern;macht=ausschenken~arbeit
+morgen~Lerche. Der Bäckerberuf erzieht einen.~aussage~ist=frühaufsteher;ist=bäcker~morgen
+-~Seit Wochen schlaf ich schlecht, die Sorgen wegen dem Kredit fürs Haus lassen mich nicht los.~klage~fühlt=sorge;hat=kredit~null
+musik~Ich sing im Kirchenchor, Sopran, wenn die Stimme mitmacht.~aussage~macht=singen~musik
+-~Tätowierer war mein Traum, geworden bin ich Sanitäter, auch gut.~aussage~ist=sanitäter~arbeit
+urlaub~Wir wollen mit den Kids nach Legoland, die zählen schon die Tage.~aussage~will=legoland;hat=kind~urlaub
+-~Was heißt eigentlich Kortex?~frage~~null
+-~Ich bin Briefträgerin in einem Tal, wo mich jeder Hund persönlich kennt.~aussage~ist=briefträgerin~arbeit
+ziel~Endlich Italienisch lernen, damit ich beim Eisverkäufer nicht nur deute.~aussage~will=italienisch~ziel
+-~Heute kein Wort mehr über die Arbeit bitte.~ausweichen~~null
+-~Mein Opa hat mir das Sensen beigebracht, und ich mäh den Hang immer noch so.~aussage~macht=sensen~hobby
+essen~Pommes gehen immer, da sind die Kinder und ich uns ausnahmsweise einig.~aussage~mag=pommes;hat=kind~essen
+-~Ich hab Grippe, das Kind hat Grippe, und der Mann meint, er hätt sie am schlimmsten.~klage~fühlt=grippe;hat=kind;hat=mann~null
+arbeit~Selbstständiger Gärtner, im Winter räum ich Schnee.~aussage~ist=gärtner;macht=schnee räumen~arbeit
+-~Ich kann Blasmusik nicht mehr hören, seit mein Nachbar jeden Abend Tuba übt.~aussage~mag_nicht=blasmusik;hat=nachbar~musik
+-~servus, lang nix ghört voneinander~gruss~~null
+hobby~Ich restauriere einen VW Käfer, seit sechs Jahren, meine Frau glaubt nicht mehr dran.~aussage~macht=restaurieren;hat=käfer;hat=frau~hobby
+-~Unser Sohn hat die Lehrstelle beim Schreiner gekriegt, da fällt mir ein Stein vom Herzen.~freude~hat=sohn;fühlt=erleichtert~null
+tier~Wellensittich, der heißt Burli und schimpft wie mein Opa selig.~aussage~hat=wellensittich~tier
+-~Ich pendle jeden Tag eineinhalb Stunden nach Wien, dafür wohn ich billig.~aussage~macht=pendeln~arbeit
+sport~Ich spiel Tennis in der Seniorenrunde, mit 58 darf man das.~aussage~macht=tennis;alter=58~sport
+-~Kann Laktose nicht vertragen, was bei einer Milchbäuerin schon fast ein Witz ist.~aussage~ist=milchbäuerin;mag_nicht=laktose~essen
+wohnort~In der Nähe von Innsbruck, genauer wirds nicht.~aussage~wohnt=innsbruck~wohnort
+-~Nach dem Spätdienst noch eine Folge und dann ins Bett, so mein Plan jeden Abend.~aussage~macht=spätdienst~serie
+-~ja, das stimmt schon~ja~~null
+ziel~Weniger am Handy hängen, wenn die Kinder was erzählen.~aussage~will=weniger handy;hat=kind~ziel
+-~Meine Hände sind vom ständigen Desinfizieren total rissig und brennen.~klage~fühlt=schmerzen~arbeit
+spiel~Dart im Feuerwehrhaus nach der Übung.~aussage~macht=dart;macht=feuerwehr~spiel
+-~Ich heiß Korbinian und bin der Einzige in meiner Klasse an der Meisterschule, der noch keinen Bart hat.~aussage~heisst=korbinian;macht=meisterschule~arbeit
+-~Wir haben seit gestern Glasfaser im Dorf, dass ich das noch erleben darf!~freude~hat=glasfaser~wohnort
+essen~Meine Frau sagt ich darf nicht verraten wie oft ich beim Würstelstand bin.~aussage~mag=würstel;hat=frau~essen
+-~Ich sammle Bierdeckel von jedem Wirtshaus, wo wir auf Montage waren.~aussage~macht=bierdeckel sammeln;macht=montage~hobby
+arbeit~Ich bin Heimhilfe und fahr mit meinem kleinen Auto von Klient zu Klient.~aussage~ist=heimhilfe;hat=auto~arbeit
+-~Ach, lassen wir das Thema.~ausweichen~~null
+-~Ich liebe den Geruch von frisch gehobeltem Holz, deswegen bin ich auch Schreiner geworden.~aussage~mag=holzgeruch;ist=schreiner~arbeit
+sport~Radeln zur Arbeit, sechzehn Kilometer hin und zurück, bei jedem Wetter.~aussage~macht=radfahren~sport
+-~Meine Frühschicht beginnt um fünf, da sind die Straßen wenigstens leer.~aussage~macht=frühschicht~arbeit

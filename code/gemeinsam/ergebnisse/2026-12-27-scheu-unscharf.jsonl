@@ -1,0 +1,256 @@
+{"welt": "unscharf", "fassung": "ohne", "saat": 50400, "meilen": 4, "tode": 0.24981004028186898, "sieg": false, "schwach": 5.460750853242321, "vergeblich": 11.433447098976108, "bei": {"warten schwach leben": 1}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50400, "meilen": 3, "tode": 0.49996875195300294, "sieg": false, "schwach": 4.552590266875981, "vergeblich": 13.186813186813186, "bei": {"angreifen neugier": 1, "warten schwach leben": 1}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50400, "meilen": 3, "tode": 0.49964608402381644, "sieg": false, "schwach": 5.960264900662252, "vergeblich": 8.112582781456954, "bei": {"angreifen neugier": 1, "angreifen schwach leben": 1}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50400, "meilen": 3, "tode": 0.2490065675482191, "sieg": false, "schwach": 6.610169491525424, "vergeblich": 8.64406779661017, "bei": {"angreifen schwach leben": 1}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50401, "meilen": 7, "tode": 0.49865985164869414, "sieg": false, "schwach": 0.0, "vergeblich": 13.036565977742448, "bei": {"angreifen neugier": 2}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50401, "meilen": 5, "tode": 0.0, "sieg": false, "schwach": 0.0, "vergeblich": 11.52482269503546, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50401, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 0.8741258741258742, "vergeblich": 6.643356643356643, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50401, "meilen": 6, "tode": 0.24917460910733197, "sieg": false, "schwach": 0.5, "vergeblich": 7.0, "bei": {"angreifen schwach leben": 1}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50402, "meilen": 4, "tode": 0.5, "sieg": false, "schwach": 18.84328358208955, "vergeblich": 13.992537313432836, "bei": {"angreifen neugier": 1, "gehe_zu schwach neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50402, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 0.0, "vergeblich": 11.596385542168674, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50402, "meilen": 8, "tode": 0.7492273592857366, "sieg": false, "schwach": 3.6450079239302693, "vergeblich": 8.874801901743265, "bei": {"angreifen neugier": 1, "angreifen leben": 1, "erkunden schwach leben": 1}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50402, "meilen": 4, "tode": 0.0, "sieg": false, "schwach": 3.4343434343434343, "vergeblich": 8.686868686868687, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50403, "meilen": 5, "tode": 0.7496407971180477, "sieg": false, "schwach": 1.331360946745562, "vergeblich": 12.721893491124261, "bei": {"angreifen neugier": 3}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50403, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 0.8097165991902834, "vergeblich": 8.63697705802969, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50403, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 3.606102635228849, "vergeblich": 6.934812760055478, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50403, "meilen": 7, "tode": 0.25, "sieg": false, "schwach": 4.0251572327044025, "vergeblich": 6.037735849056604, "bei": {"angreifen neugier": 1}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50404, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 2.319236016371078, "vergeblich": 7.91268758526603, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50404, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 0.0, "vergeblich": 8.026315789473685, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50404, "meilen": 6, "tode": 0.49972931328863535, "sieg": false, "schwach": 0.0, "vergeblich": 6.946688206785137, "bei": {"angreifen neugier": 2}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50404, "meilen": 3, "tode": 0.25, "sieg": false, "schwach": 2.217741935483871, "vergeblich": 7.661290322580645, "bei": {"angreifen neugier": 1}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50405, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 3.0651340996168583, "vergeblich": 10.344827586206897, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50405, "meilen": 6, "tode": 0.0, "sieg": false, "schwach": 4.0189125295508275, "vergeblich": 12.293144208037825, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50405, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 0.0, "vergeblich": 6.227758007117438, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50405, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 0.0, "vergeblich": 7.262569832402234, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50406, "meilen": 6, "tode": 0.25, "sieg": false, "schwach": 0.6700167504187605, "vergeblich": 13.40033500837521, "bei": {"angreifen neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50406, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 0.3048780487804878, "vergeblich": 12.652439024390244, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50406, "meilen": 7, "tode": 0.49966168739915684, "sieg": false, "schwach": 1.8867924528301887, "vergeblich": 8.23327615780446, "bei": {"angreifen neugier": 1, "angreifen leben": 1}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50406, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 1.5277777777777777, "vergeblich": 8.75, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50407, "meilen": 6, "tode": 0.0, "sieg": false, "schwach": 3.585657370517928, "vergeblich": 11.55378486055777, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50407, "meilen": 3, "tode": 0.25, "sieg": false, "schwach": 0.3412969283276451, "vergeblich": 17.576791808873722, "bei": {"angreifen neugier": 1}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50407, "meilen": 3, "tode": 0.9994898437255983, "sieg": false, "schwach": 6.70826833073323, "vergeblich": 9.204368174726989, "bei": {"angreifen neugier": 2, "warten schwach leben": 1, "erkunden schwach neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50407, "meilen": 3, "tode": 0.7495159376236181, "sieg": false, "schwach": 23.487544483985765, "vergeblich": 9.608540925266905, "bei": {"angreifen neugier": 2, "angreifen schwach hunger": 1}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50408, "meilen": 6, "tode": 0.5, "sieg": false, "schwach": 2.5078369905956115, "vergeblich": 13.009404388714733, "bei": {"angreifen schwach neugier": 1, "warten schwach leben": 1}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50408, "meilen": 4, "tode": 0.5, "sieg": false, "schwach": 0.3395585738539898, "vergeblich": 12.903225806451612, "bei": {"angreifen neugier": 2}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50408, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 5.271828665568369, "vergeblich": 8.896210873146623, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50408, "meilen": 6, "tode": 0.25, "sieg": false, "schwach": 6.666666666666667, "vergeblich": 8.166666666666666, "bei": {"erkunden schwach neugier": 1}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50409, "meilen": 4, "tode": 0.7498203555398186, "sieg": false, "schwach": 2.5830258302583027, "vergeblich": 11.808118081180812, "bei": {"angreifen neugier": 2, "angreifen leben": 1}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50409, "meilen": 5, "tode": 0.0, "sieg": false, "schwach": 1.2477718360071302, "vergeblich": 10.87344028520499, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50409, "meilen": 8, "tode": 0.4995836802664446, "sieg": false, "schwach": 5.787781350482315, "vergeblich": 7.877813504823151, "bei": {"angreifen neugier": 2}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50409, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 0.4316546762589928, "vergeblich": 8.345323741007194, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50410, "meilen": 4, "tode": 0.4992770883824463, "sieg": false, "schwach": 1.7513134851138354, "vergeblich": 12.084063047285465, "bei": {"angreifen neugier": 1, "angreifen schwach leben": 1}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50410, "meilen": 3, "tode": 0.7490480847256611, "sieg": false, "schwach": 2.5157232704402515, "vergeblich": 12.735849056603774, "bei": {"angreifen neugier": 2, "angreifen schwach leben": 1}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50410, "meilen": 4, "tode": 0.9974855052887512, "sieg": false, "schwach": 3.3762057877813505, "vergeblich": 8.520900321543408, "bei": {"angreifen neugier": 1, "angreifen schwach neugier": 1, "angreifen leben": 1, "angreifen schwach leben": 1}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50410, "meilen": 7, "tode": 0.75, "sieg": false, "schwach": 2.5196850393700787, "vergeblich": 8.503937007874017, "bei": {"angreifen schwach neugier": 1, "angreifen schwach leben": 2}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50411, "meilen": 7, "tode": 0.2499557370049054, "sieg": false, "schwach": 1.048951048951049, "vergeblich": 11.363636363636363, "bei": {"angreifen schwach leben": 1}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50411, "meilen": 4, "tode": 0.0, "sieg": false, "schwach": 3.619047619047619, "vergeblich": 10.285714285714286, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50411, "meilen": 3, "tode": 0.0, "sieg": false, "schwach": 4.752851711026616, "vergeblich": 9.315589353612168, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50411, "meilen": 3, "tode": 0.49839061364344306, "sieg": false, "schwach": 3.7105751391465676, "vergeblich": 9.833024118738404, "bei": {"angreifen neugier": 2}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50412, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 0.5376344086021505, "vergeblich": 11.64874551971326, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50412, "meilen": 7, "tode": 0.4996668887408394, "sieg": false, "schwach": 0.0, "vergeblich": 12.385321100917432, "bei": {"angreifen neugier": 1, "angreifen hunger": 1}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50412, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 3.7828947368421053, "vergeblich": 7.730263157894737, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50412, "meilen": 5, "tode": 0.0, "sieg": false, "schwach": 1.2244897959183674, "vergeblich": 8.16326530612245, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50413, "meilen": 7, "tode": 0.2494465404882916, "sieg": false, "schwach": 4.522613065326633, "vergeblich": 12.89782244556114, "bei": {"gehe_zu schwach neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50413, "meilen": 8, "tode": 0.5, "sieg": false, "schwach": 3.372681281618887, "vergeblich": 14.33389544688027, "bei": {"angreifen neugier": 1, "gehe_zu schwach neugier": 1}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50413, "meilen": 5, "tode": 0.0, "sieg": false, "schwach": 0.8944543828264758, "vergeblich": 8.94454382826476, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50413, "meilen": 8, "tode": 0.25, "sieg": false, "schwach": 3.984819734345351, "vergeblich": 7.020872865275142, "bei": {"erkunden schwach leben": 1}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50414, "meilen": 5, "tode": 0.24969828124349744, "sieg": false, "schwach": 1.3333333333333333, "vergeblich": 10.814814814814815, "bei": {"abbauen schwach neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50414, "meilen": 7, "tode": 0.49898124662148113, "sieg": false, "schwach": 3.4482758620689653, "vergeblich": 12.443778110944528, "bei": {"angreifen neugier": 1, "erkunden schwach neugier": 1}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50414, "meilen": 5, "tode": 0.0, "sieg": false, "schwach": 0.539568345323741, "vergeblich": 8.453237410071942, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50414, "meilen": 5, "tode": 0.49975532812060763, "sieg": false, "schwach": 0.0, "vergeblich": 8.289241622574956, "bei": {"angreifen neugier": 2}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50415, "meilen": 8, "tode": 1.25, "sieg": false, "schwach": 24.03314917127072, "vergeblich": 12.569060773480663, "bei": {"angreifen neugier": 1, "abbauen schwach neugier": 1, "erkunden schwach leben": 2, "gehe_zu schwach neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50415, "meilen": 7, "tode": 1.0, "sieg": false, "schwach": 10.814419225634179, "vergeblich": 10.013351134846461, "bei": {"angreifen neugier": 2, "benutzen schwach neugier": 1, "erkunden schwach leben": 1}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50415, "meilen": 5, "tode": 0.9977343116672556, "sieg": false, "schwach": 2.639751552795031, "vergeblich": 9.161490683229813, "bei": {"angreifen neugier": 4}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50415, "meilen": 5, "tode": 0.7498047383493882, "sieg": false, "schwach": 2.6465028355387523, "vergeblich": 8.31758034026465, "bei": {"angreifen neugier": 3}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50416, "meilen": 3, "tode": 0.24985685284472436, "sieg": false, "schwach": 1.592920353982301, "vergeblich": 11.68141592920354, "bei": {"angreifen neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50416, "meilen": 4, "tode": 0.0, "sieg": false, "schwach": 0.8726003490401396, "vergeblich": 12.216404886561955, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50416, "meilen": 4, "tode": 0.0, "sieg": false, "schwach": 1.5679442508710801, "vergeblich": 10.627177700348431, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50416, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 1.0204081632653061, "vergeblich": 8.017492711370263, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50417, "meilen": 7, "tode": 0.49839061364344306, "sieg": false, "schwach": 0.0, "vergeblich": 9.957924263674615, "bei": {"angreifen neugier": 2}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50417, "meilen": 7, "tode": 0.5, "sieg": false, "schwach": 0.13736263736263737, "vergeblich": 7.829670329670329, "bei": {"angreifen neugier": 2}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50417, "meilen": 9, "tode": 0.0, "sieg": false, "schwach": 0.5738880918220947, "vergeblich": 5.164992826398852, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50417, "meilen": 9, "tode": 0.0, "sieg": false, "schwach": 0.5298013245033113, "vergeblich": 5.562913907284768, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50418, "meilen": 5, "tode": 0.0, "sieg": false, "schwach": 0.19157088122605365, "vergeblich": 12.068965517241379, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50418, "meilen": 4, "tode": 0.9999791671006854, "sieg": false, "schwach": 1.225114854517611, "vergeblich": 13.476263399693721, "bei": {"angreifen neugier": 3, "angreifen schwach neugier": 1}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50418, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 0.8591065292096219, "vergeblich": 8.24742268041237, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50418, "meilen": 5, "tode": 1.2483095807760325, "sieg": false, "schwach": 12.5, "vergeblich": 6.318681318681318, "bei": {"angreifen neugier": 2, "angreifen schwach neugier": 1, "angreifen leben": 1, "angreifen schwach leben": 1}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50419, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 1.2987012987012987, "vergeblich": 10.760667903525047, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50419, "meilen": 6, "tode": 0.0, "sieg": false, "schwach": 0.3472222222222222, "vergeblich": 12.152777777777779, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50419, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 1.7830609212481427, "vergeblich": 6.240713224368499, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50419, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 0.0, "vergeblich": 7.475083056478406, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50420, "meilen": 5, "tode": 0.9964915194419648, "sieg": false, "schwach": 7.8796561604584525, "vergeblich": 15.902578796561604, "bei": {"angreifen neugier": 2, "angreifen schwach leben": 1, "angreifen schwach neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50420, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 0.16, "vergeblich": 11.04, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50420, "meilen": 5, "tode": 0.0, "sieg": false, "schwach": 0.3418803418803419, "vergeblich": 7.521367521367521, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50420, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 0.0, "vergeblich": 6.623586429725363, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50421, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 5.518394648829432, "vergeblich": 12.54180602006689, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50421, "meilen": 5, "tode": 0.0, "sieg": false, "schwach": 2.7027027027027026, "vergeblich": 11.35135135135135, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50421, "meilen": 6, "tode": 0.0, "sieg": false, "schwach": 2.896551724137931, "vergeblich": 8.0, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50421, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 1.1345218800648298, "vergeblich": 8.103727714748784, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50422, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 0.0, "vergeblich": 9.97191011235955, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50422, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 0.7692307692307693, "vergeblich": 10.76923076923077, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50422, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 0.16051364365971107, "vergeblich": 6.260032102728732, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50422, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 1.1382113821138211, "vergeblich": 6.178861788617886, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50423, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 2.912621359223301, "vergeblich": 11.262135922330097, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50423, "meilen": 5, "tode": 0.25, "sieg": false, "schwach": 1.3651877133105803, "vergeblich": 12.969283276450511, "bei": {"erkunden schwach leben": 1}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50423, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 0.0, "vergeblich": 8.732876712328768, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50423, "meilen": 6, "tode": 0.24961517660273744, "sieg": false, "schwach": 0.36363636363636365, "vergeblich": 7.2727272727272725, "bei": {"angreifen neugier": 1}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50424, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 1.0719754977029097, "vergeblich": 10.413476263399694, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50424, "meilen": 4, "tode": 0.25, "sieg": false, "schwach": 0.5576208178438662, "vergeblich": 10.594795539033457, "bei": {"angreifen neugier": 1}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50424, "meilen": 5, "tode": 0.4992978623810267, "sieg": false, "schwach": 1.7730496453900708, "vergeblich": 9.397163120567376, "bei": {"angreifen neugier": 1, "angreifen schwach leben": 1}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50424, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 0.8670520231213873, "vergeblich": 7.9479768786127165, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50425, "meilen": 4, "tode": 0.24989327474724338, "sieg": false, "schwach": 5.769230769230769, "vergeblich": 12.762237762237762, "bei": {"angreifen schwach leben": 1}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50425, "meilen": 2, "tode": 0.49975012493753124, "sieg": false, "schwach": 5.914972273567468, "vergeblich": 13.308687615526802, "bei": {"angreifen neugier": 2}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50425, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 4.450625869262865, "vergeblich": 7.232267037552155, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50425, "meilen": 8, "tode": 0.5, "sieg": false, "schwach": 5.188067444876784, "vergeblich": 8.300907911802854, "bei": {"gehe_zu schwach leben": 1, "warten schwach leben": 1}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50426, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 0.5836575875486382, "vergeblich": 11.478599221789883, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50426, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 0.0, "vergeblich": 10.603290676416819, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50426, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 1.4184397163120568, "vergeblich": 6.914893617021277, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50426, "meilen": 3, "tode": 0.249607388378696, "sieg": false, "schwach": 1.2345679012345678, "vergeblich": 10.229276895943563, "bei": {"angreifen leben": 1}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50427, "meilen": 3, "tode": 0.49921996879875197, "sieg": false, "schwach": 2.3131672597864767, "vergeblich": 10.498220640569395, "bei": {"angreifen neugier": 2}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50427, "meilen": 3, "tode": 0.75, "sieg": false, "schwach": 4.285714285714286, "vergeblich": 13.061224489795919, "bei": {"angreifen neugier": 2, "angreifen schwach leben": 1}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50427, "meilen": 3, "tode": 1.0, "sieg": false, "schwach": 3.8112522686025407, "vergeblich": 7.80399274047187, "bei": {"angreifen neugier": 2, "erkunden schwach leben": 1, "warten schwach leben": 1}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50427, "meilen": 6, "tode": 0.0, "sieg": false, "schwach": 4.013961605584642, "vergeblich": 7.155322862129145, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50428, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 4.621072088724584, "vergeblich": 11.275415896487985, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50428, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 2.8333333333333335, "vergeblich": 9.5, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50428, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 2.2988505747126435, "vergeblich": 8.866995073891626, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50428, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 0.7352941176470589, "vergeblich": 7.0588235294117645, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50429, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 1.1513157894736843, "vergeblich": 13.157894736842104, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50429, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 0.8708272859216255, "vergeblich": 10.740203193033382, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50429, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 4.059040590405904, "vergeblich": 7.195571955719557, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50429, "meilen": 6, "tode": 0.0, "sieg": false, "schwach": 3.225806451612903, "vergeblich": 7.7798861480075905, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50430, "meilen": 6, "tode": 0.25, "sieg": false, "schwach": 3.4545454545454546, "vergeblich": 15.636363636363637, "bei": {"angreifen neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50430, "meilen": 3, "tode": 0.49953168904152356, "sieg": false, "schwach": 1.3445378151260505, "vergeblich": 11.092436974789916, "bei": {"angreifen neugier": 1, "angreifen schwach leben": 1}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50430, "meilen": 8, "tode": 0.2498022398934177, "sieg": false, "schwach": 1.897810218978102, "vergeblich": 6.7153284671532845, "bei": {"angreifen neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50430, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 4.051565377532229, "vergeblich": 7.366482504604051, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50431, "meilen": 2, "tode": 0.24876137565040735, "sieg": false, "schwach": 2.0869565217391304, "vergeblich": 11.652173913043478, "bei": {"angreifen schwach neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50431, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 5.616605616605616, "vergeblich": 7.203907203907204, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50431, "meilen": 6, "tode": 0.75, "sieg": false, "schwach": 2.2099447513812156, "vergeblich": 6.077348066298343, "bei": {"angreifen neugier": 1, "angreifen schwach neugier": 1, "angreifen schwach leben": 1}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50431, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 5.660377358490566, "vergeblich": 9.59119496855346, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50432, "meilen": 7, "tode": 0.25, "sieg": false, "schwach": 3.6144578313253013, "vergeblich": 12.650602409638553, "bei": {"erkunden schwach neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50432, "meilen": 5, "tode": 0.5, "sieg": false, "schwach": 3.9337474120082816, "vergeblich": 13.457556935817806, "bei": {"angreifen neugier": 1, "erkunden schwach neugier": 1}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50432, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 3.2710280373831777, "vergeblich": 6.386292834890965, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50432, "meilen": 8, "tode": 0.2489910674454554, "sieg": false, "schwach": 0.5263157894736842, "vergeblich": 6.7105263157894735, "bei": {"angreifen schwach leben": 1}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50433, "meilen": 3, "tode": 0.9989386277080602, "sieg": false, "schwach": 3.885480572597137, "vergeblich": 13.292433537832311, "bei": {"angreifen neugier": 3, "angreifen schwach neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50433, "meilen": 2, "tode": 0.998523018035822, "sieg": false, "schwach": 2.0833333333333335, "vergeblich": 12.878787878787879, "bei": {"angreifen neugier": 4}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50433, "meilen": 8, "tode": 0.75, "sieg": false, "schwach": 5.65149136577708, "vergeblich": 7.6923076923076925, "bei": {"angreifen neugier": 2, "gehe_zu schwach neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50433, "meilen": 7, "tode": 0.5, "sieg": false, "schwach": 16.432865731462925, "vergeblich": 8.41683366733467, "bei": {"erkunden schwach neugier": 1, "angeln schwach neugier": 1}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50434, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 1.6021361815754338, "vergeblich": 8.678237650200266, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50434, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 1.5514809590973202, "vergeblich": 8.744710860366714, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50434, "meilen": 4, "tode": 0.25, "sieg": false, "schwach": 1.4814814814814814, "vergeblich": 7.222222222222222, "bei": {"angreifen neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50434, "meilen": 7, "tode": 0.25, "sieg": false, "schwach": 1.3175230566534915, "vergeblich": 5.4018445322793145, "bei": {"angreifen neugier": 1}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50435, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 0.0, "vergeblich": 12.213740458015268, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50435, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 0.7776049766718507, "vergeblich": 10.88646967340591, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50435, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 2.4115755627009645, "vergeblich": 9.646302250803858, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50435, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 0.32051282051282054, "vergeblich": 7.371794871794871, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50436, "meilen": 3, "tode": 0.7485652499376195, "sieg": false, "schwach": 3.553299492385787, "vergeblich": 11.6751269035533, "bei": {"angreifen neugier": 3}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50436, "meilen": 3, "tode": 0.49839061364344306, "sieg": false, "schwach": 0.19120458891013384, "vergeblich": 12.619502868068833, "bei": {"angreifen neugier": 2}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50436, "meilen": 7, "tode": 0.5, "sieg": false, "schwach": 1.0380622837370241, "vergeblich": 7.958477508650519, "bei": {"angreifen neugier": 2}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50436, "meilen": 6, "tode": 0.7496798242417301, "sieg": false, "schwach": 3.8155802861685215, "vergeblich": 8.585055643879173, "bei": {"angreifen neugier": 1, "erkunden schwach leben": 1, "angreifen leben": 1}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50437, "meilen": 9, "tode": 0.5, "sieg": false, "schwach": 3.0478955007256894, "vergeblich": 10.88534107402032, "bei": {"gehe_zu neugier": 1, "erkunden schwach neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50437, "meilen": 7, "tode": 0.5, "sieg": false, "schwach": 3.5294117647058822, "vergeblich": 12.436974789915967, "bei": {"angreifen neugier": 1, "erkunden schwach neugier": 1}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50437, "meilen": 9, "tode": 0.0, "sieg": false, "schwach": 1.6830294530154277, "vergeblich": 5.610098176718092, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50437, "meilen": 9, "tode": 0.0, "sieg": false, "schwach": 3.054662379421222, "vergeblich": 6.270096463022508, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50438, "meilen": 7, "tode": 1.5, "sieg": false, "schwach": 21.51238591916558, "vergeblich": 10.169491525423728, "bei": {"angreifen neugier": 2, "erkunden schwach neugier": 1, "herstellen schwach neugier": 2, "gehe_zu schwach neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50438, "meilen": 6, "tode": 0.5, "sieg": false, "schwach": 0.0, "vergeblich": 14.308426073131956, "bei": {"angreifen neugier": 2}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50438, "meilen": 8, "tode": 0.5, "sieg": false, "schwach": 2.717391304347826, "vergeblich": 6.521739130434782, "bei": {"angreifen neugier": 1, "erkunden schwach neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50438, "meilen": 9, "tode": 0.24987766406030382, "sieg": false, "schwach": 1.2430939226519337, "vergeblich": 6.629834254143646, "bei": {"angreifen neugier": 1}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50439, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 0.15847860538827258, "vergeblich": 10.142630744849445, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50439, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 0.0, "vergeblich": 10.328638497652582, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50439, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 1.8739352640545144, "vergeblich": 6.814310051107325, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50439, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 0.0, "vergeblich": 8.766233766233766, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50440, "meilen": 7, "tode": 0.2497372555956754, "sieg": false, "schwach": 23.4185733512786, "vergeblich": 12.113055181695827, "bei": {"gehe_zu schwach neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50440, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 0.0, "vergeblich": 9.838472834067547, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50440, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 0.7374631268436578, "vergeblich": 7.522123893805309, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50440, "meilen": 4, "tode": 0.0, "sieg": false, "schwach": 2.909090909090909, "vergeblich": 9.454545454545455, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50441, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 2.9038112522686026, "vergeblich": 10.707803992740471, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50441, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 0.3831417624521073, "vergeblich": 11.877394636015326, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50441, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 1.893939393939394, "vergeblich": 9.090909090909092, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50441, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 0.8012820512820513, "vergeblich": 7.371794871794871, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50442, "meilen": 4, "tode": 0.2498048399687744, "sieg": false, "schwach": 4.929577464788732, "vergeblich": 10.915492957746478, "bei": {"angreifen neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50442, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 1.845018450184502, "vergeblich": 9.22509225092251, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50442, "meilen": 7, "tode": 0.2494776561574204, "sieg": false, "schwach": 0.4608294930875576, "vergeblich": 6.1443932411674345, "bei": {"angreifen schwach neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50442, "meilen": 3, "tode": 0.25, "sieg": false, "schwach": 4.0, "vergeblich": 8.181818181818182, "bei": {"angreifen schwach neugier": 1}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50443, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 0.6201550387596899, "vergeblich": 10.852713178294573, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50443, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 0.8818342151675485, "vergeblich": 11.46384479717813, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50443, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 0.5385996409335727, "vergeblich": 7.719928186714542, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50443, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 0.36036036036036034, "vergeblich": 7.927927927927928, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50444, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 2.4734982332155475, "vergeblich": 10.247349823321555, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50444, "meilen": 7, "tode": 0.75, "sieg": false, "schwach": 14.44991789819376, "vergeblich": 16.912972085385878, "bei": {"angreifen neugier": 1, "benutzen schwach neugier": 1, "gehe_zu schwach neugier": 1}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50444, "meilen": 7, "tode": 0.49989064892054863, "sieg": false, "schwach": 2.459016393442623, "vergeblich": 7.377049180327869, "bei": {"angreifen neugier": 2}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50444, "meilen": 5, "tode": 0.0, "sieg": false, "schwach": 1.1705685618729098, "vergeblich": 8.862876254180602, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50445, "meilen": 4, "tode": 0.9999166736105325, "sieg": false, "schwach": 3.8109756097560976, "vergeblich": 11.585365853658537, "bei": {"angreifen neugier": 3, "angreifen schwach leben": 1}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50445, "meilen": 4, "tode": 0.4980958211836002, "sieg": false, "schwach": 0.4601226993865031, "vergeblich": 10.429447852760736, "bei": {"angreifen neugier": 2}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50445, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 0.4322766570605187, "vergeblich": 7.92507204610951, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50445, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 0.6462035541195477, "vergeblich": 8.88529886914378, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50446, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 1.2367491166077738, "vergeblich": 13.074204946996467, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50446, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 0.0, "vergeblich": 10.673234811165846, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50446, "meilen": 5, "tode": 0.24826473296024662, "sieg": false, "schwach": 0.3590664272890485, "vergeblich": 8.976660682226212, "bei": {"angreifen neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50446, "meilen": 6, "tode": 0.25, "sieg": false, "schwach": 0.7299270072992701, "vergeblich": 8.394160583941606, "bei": {"angreifen neugier": 1}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50447, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 1.4519056261343013, "vergeblich": 9.98185117967332, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50447, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 18.641618497109828, "vergeblich": 13.00578034682081, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50447, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 0.0, "vergeblich": 7.380073800738008, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50447, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 0.0, "vergeblich": 7.224334600760456, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50448, "meilen": 4, "tode": 0.2495191557935229, "sieg": false, "schwach": 3.9274924471299095, "vergeblich": 11.027190332326285, "bei": {"angreifen neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50448, "meilen": 5, "tode": 0.4999895835503427, "sieg": false, "schwach": 1.5544041450777202, "vergeblich": 11.053540587219343, "bei": {"angreifen neugier": 1, "gehe_zu schwach neugier": 1}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50448, "meilen": 3, "tode": 0.7476480239247367, "sieg": false, "schwach": 4.393673110720562, "vergeblich": 10.017574692442881, "bei": {"angreifen neugier": 1, "warten schwach leben": 1, "angreifen leben": 1}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50448, "meilen": 7, "tode": 0.9973197032973883, "sieg": false, "schwach": 2.306648575305292, "vergeblich": 8.14111261872456, "bei": {"angreifen schwach leben": 3, "angeln schwach leben": 1}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50449, "meilen": 7, "tode": 0.25, "sieg": false, "schwach": 1.2152777777777777, "vergeblich": 12.32638888888889, "bei": {"erkunden schwach neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50449, "meilen": 7, "tode": 0.2493713763221878, "sieg": false, "schwach": 0.12836970474967907, "vergeblich": 11.553273427471117, "bei": {"erkunden schwach neugier": 1}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50449, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 2.898550724637681, "vergeblich": 8.051529790660226, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50449, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 5.555555555555555, "vergeblich": 9.567901234567902, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50450, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 0.6482982171799028, "vergeblich": 9.076175040518638, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50450, "meilen": 9, "tode": 0.0, "sieg": false, "schwach": 2.962962962962963, "vergeblich": 8.518518518518519, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50450, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 0.390625, "vergeblich": 7.2265625, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50450, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 1.0954616588419406, "vergeblich": 7.042253521126761, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50451, "meilen": 5, "tode": 0.25, "sieg": false, "schwach": 2.4271844660194173, "vergeblich": 10.679611650485437, "bei": {"angreifen neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50451, "meilen": 3, "tode": 0.0, "sieg": false, "schwach": 5.08130081300813, "vergeblich": 11.585365853658537, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50451, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 2.4154589371980677, "vergeblich": 6.119162640901771, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50451, "meilen": 5, "tode": 0.0, "sieg": false, "schwach": 0.1841620626151013, "vergeblich": 9.576427255985267, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50452, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 0.0, "vergeblich": 13.5702746365105, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50452, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 0.0, "vergeblich": 12.788906009244993, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50452, "meilen": 7, "tode": 0.25, "sieg": false, "schwach": 0.5415162454873647, "vergeblich": 7.40072202166065, "bei": {"angreifen leben": 1}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50452, "meilen": 6, "tode": 0.0, "sieg": false, "schwach": 0.5016722408026756, "vergeblich": 7.357859531772576, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50453, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 0.4032258064516129, "vergeblich": 8.870967741935484, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50453, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 0.970873786407767, "vergeblich": 10.679611650485437, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50453, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 0.0, "vergeblich": 6.565656565656566, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50453, "meilen": 6, "tode": 0.0, "sieg": false, "schwach": 0.5163511187607573, "vergeblich": 8.433734939759036, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50454, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 1.1437908496732025, "vergeblich": 10.130718954248366, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50454, "meilen": 5, "tode": 0.0, "sieg": false, "schwach": 0.1594896331738437, "vergeblich": 12.121212121212121, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50454, "meilen": 9, "tode": 0.0, "sieg": false, "schwach": 8.321775312066574, "vergeblich": 5.4091539528432735, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50454, "meilen": 6, "tode": 0.24956066923852802, "sieg": false, "schwach": 3.3391915641476273, "vergeblich": 7.9086115992970125, "bei": {"erkunden schwach neugier": 1}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50455, "meilen": 4, "tode": 0.4993030561507895, "sieg": false, "schwach": 4.676258992805756, "vergeblich": 14.388489208633093, "bei": {"angreifen neugier": 1, "angreifen schwach leben": 1}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50455, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 0.9497964721845319, "vergeblich": 8.005427408412483, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50455, "meilen": 8, "tode": 0.24994011851327286, "sieg": false, "schwach": 5.037037037037037, "vergeblich": 5.777777777777778, "bei": {"angreifen neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50455, "meilen": 8, "tode": 0.24989327474724338, "sieg": false, "schwach": 4.142857142857143, "vergeblich": 5.571428571428571, "bei": {"angreifen neugier": 1}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50456, "meilen": 7, "tode": 1.0, "sieg": false, "schwach": 2.403204272363151, "vergeblich": 9.612817089452603, "bei": {"angreifen neugier": 3, "abbauen schwach neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50456, "meilen": 4, "tode": 0.7490013315579228, "sieg": false, "schwach": 5.128205128205129, "vergeblich": 12.66025641025641, "bei": {"angreifen neugier": 1, "warten schwach leben": 1, "erkunden schwach neugier": 1}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50456, "meilen": 4, "tode": 0.24957624034191944, "sieg": false, "schwach": 3.098106712564544, "vergeblich": 9.122203098106713, "bei": {"angreifen neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50456, "meilen": 4, "tode": 0.24982564252032435, "sieg": false, "schwach": 3.58974358974359, "vergeblich": 8.205128205128204, "bei": {"warten schwach leben": 1}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50457, "meilen": 3, "tode": 0.5, "sieg": false, "schwach": 1.7953321364452424, "vergeblich": 12.028725314183124, "bei": {"angreifen neugier": 2}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50457, "meilen": 8, "tode": 0.49834921821466394, "sieg": false, "schwach": 0.0, "vergeblich": 14.24, "bei": {"angreifen neugier": 1, "angreifen leben": 1}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50457, "meilen": 4, "tode": 0.7487287210257584, "sieg": false, "schwach": 0.0, "vergeblich": 7.238095238095238, "bei": {"angreifen neugier": 3}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50457, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 0.0, "vergeblich": 7.112970711297071, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50458, "meilen": 8, "tode": 0.24992710459449327, "sieg": false, "schwach": 0.6157635467980296, "vergeblich": 8.990147783251231, "bei": {"angreifen neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50458, "meilen": 8, "tode": 0.24990108082217455, "sieg": false, "schwach": 0.4807692307692308, "vergeblich": 8.89423076923077, "bei": {"angreifen neugier": 1}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50458, "meilen": 7, "tode": 0.2497008791551787, "sieg": false, "schwach": 0.42075736325385693, "vergeblich": 7.152875175315568, "bei": {"angreifen neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50458, "meilen": 8, "tode": 0.25, "sieg": false, "schwach": 0.0, "vergeblich": 5.979643765903308, "bei": {"angreifen neugier": 1}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50459, "meilen": 7, "tode": 0.24996354698273168, "sieg": false, "schwach": 2.97339593114241, "vergeblich": 12.050078247261347, "bei": {"angreifen leben": 1}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50459, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 1.1217948717948718, "vergeblich": 11.057692307692308, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50459, "meilen": 7, "tode": 0.49893975302482224, "sieg": false, "schwach": 3.4869240348692405, "vergeblich": 5.1058530510585305, "bei": {"angreifen schwach leben": 1, "erkunden schwach neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50459, "meilen": 7, "tode": 0.4972753455027661, "sieg": false, "schwach": 10.053859964093357, "vergeblich": 8.976660682226212, "bei": {"erkunden schwach neugier": 1, "erkunden schwach leben": 1}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50460, "meilen": 5, "tode": 0.0, "sieg": false, "schwach": 3.652173913043478, "vergeblich": 11.652173913043478, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50460, "meilen": 5, "tode": 0.0, "sieg": false, "schwach": 3.8732394366197185, "vergeblich": 12.147887323943662, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50460, "meilen": 6, "tode": 0.0, "sieg": false, "schwach": 4.370629370629371, "vergeblich": 8.391608391608392, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50460, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 4.426229508196721, "vergeblich": 8.19672131147541, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50461, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 1.4864864864864864, "vergeblich": 7.837837837837838, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50461, "meilen": 5, "tode": 0.499261509017911, "sieg": false, "schwach": 0.8163265306122449, "vergeblich": 11.83673469387755, "bei": {"angreifen schwach leben": 2}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50461, "meilen": 4, "tode": 0.25, "sieg": false, "schwach": 2.2222222222222223, "vergeblich": 9.23076923076923, "bei": {"angreifen neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50461, "meilen": 8, "tode": 0.24955807424352708, "sieg": false, "schwach": 2.028985507246377, "vergeblich": 8.115942028985508, "bei": {"angreifen schwach leben": 1}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50462, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 0.1724137931034483, "vergeblich": 10.862068965517242, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50462, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 1.3062409288824384, "vergeblich": 9.288824383164005, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50462, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 2.4096385542168677, "vergeblich": 7.530120481927711, "bei": {}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50462, "meilen": 8, "tode": 0.0, "sieg": false, "schwach": 0.916030534351145, "vergeblich": 7.938931297709924, "bei": {}}
+{"welt": "unscharf", "fassung": "ohne", "saat": 50463, "meilen": 5, "tode": 0.2481133050759847, "sieg": false, "schwach": 0.8389261744966443, "vergeblich": 9.731543624161073, "bei": {"angreifen neugier": 1}}
+{"welt": "unscharf", "fassung": "scheu", "saat": 50463, "meilen": 7, "tode": 0.0, "sieg": false, "schwach": 0.0, "vergeblich": 8.88529886914378, "bei": {}}
+{"welt": "unscharf", "fassung": "genau", "saat": 50463, "meilen": 5, "tode": 0.24905824849786745, "sieg": false, "schwach": 0.7194244604316546, "vergeblich": 7.913669064748201, "bei": {"warten schwach leben": 1}}
+{"welt": "unscharf", "fassung": "scheu+genau", "saat": 50463, "meilen": 6, "tode": 0.5, "sieg": false, "schwach": 0.30257186081694404, "vergeblich": 7.2617246596066565, "bei": {"angreifen neugier": 1, "angreifen schwach leben": 1}}

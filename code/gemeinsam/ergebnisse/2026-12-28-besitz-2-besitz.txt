@@ -1,0 +1,14 @@
+besitz, Saaten 96000-96047, 6 Tage
+ohne  meilen 7.81  tode 0.10  fremd_frueh 4.58  frei_frueh 4.69  fremd 6.69  frei 5.25  rache 4.15
+mit   meilen 7.92  tode 0.13  fremd_frueh 3.75  frei_frueh 4.31  fremd 4.92  frei 5.81  rache 2.85
+  mit minus ohne, meilen: +0.104 [-0.229, +0.458]
+  mit minus ohne, tode: +0.028 [-0.014, +0.066]
+  mit minus ohne, fremd_frueh: -0.833 [-1.396, -0.312]
+  mit minus ohne, frei_frueh: -0.375 [-0.938, +0.146]
+  mit minus ohne, fremd: -1.771 [-2.896, -0.708]
+  mit minus ohne, frei: +0.562 [-0.354, +1.417]
+  mit minus ohne, rache: -1.292 [-2.146, -0.458]
+  Anteil Griffe in fremde Kisten, spät: -0.095 [-0.158, -0.033]
+  AUC in neuer Welt minus 0,5: +0.352 [+0.320, +0.380]
+  Griffe 18.604166666666668 davon Ärger 4.833333333333333 sowieso 0.07362976700564718
+  beste Annahmen: [('immer gleich', 30), ('wer es benutzt, ist da', 8), ('jemand benutzt es', 7), ('neben:coal_ore', 1), ('oft benutzt', 1), ('neben:bed', 1)]

@@ -1,0 +1,382 @@
+{
+ "saat": 176005,
+ "art": "voll",
+ "leben_s": 247,
+ "reden": {
+  "name": {
+   "richtig": 0.367,
+   "falsch": 0.633,
+   "weiß nicht": 0.0,
+   "still": 0.0,
+   "n": 30
+  },
+  "farbe": {
+   "richtig": 0.833,
+   "falsch": 0.1,
+   "weiß nicht": 0.067,
+   "still": 0.0,
+   "n": 30
+  },
+  "nachfrage": {
+   "richtig": 0.65,
+   "falsch": 0.05,
+   "weiß nicht": 0.3,
+   "still": 0.0,
+   "n": 60
+  },
+  "größe": {
+   "richtig": 0.9,
+   "falsch": 0.067,
+   "weiß nicht": 0.033,
+   "still": 0.0,
+   "n": 30
+  },
+  "wo": {
+   "richtig": 0.8,
+   "falsch": 0.0,
+   "weiß nicht": 0.2,
+   "still": 0.0,
+   "n": 30
+  },
+  "stimmt": {
+   "richtig": 1.0,
+   "falsch": 0.0,
+   "weiß nicht": 0.0,
+   "still": 0.0,
+   "n": 30
+  },
+  "tat": {
+   "richtig": 1.0,
+   "falsch": 0.0,
+   "weiß nicht": 0.0,
+   "still": 0.0,
+   "n": 30
+  },
+  "gefühl": {
+   "richtig": 1.0,
+   "falsch": 0.0,
+   "weiß nicht": 0.0,
+   "still": 0.0,
+   "n": 30
+  },
+  "fehlt": {
+   "richtig": 0.9,
+   "falsch": 0.1,
+   "weiß nicht": 0.0,
+   "still": 0.0,
+   "n": 30
+  },
+  "wer": {
+   "richtig": 0.962,
+   "falsch": 0.038,
+   "weiß nicht": 0.0,
+   "still": 0.0,
+   "n": 26
+  },
+  "grund": {
+   "richtig": 0.9,
+   "falsch": 0.067,
+   "weiß nicht": 0.033,
+   "still": 0.0,
+   "n": 30
+  },
+  "wunsch": {
+   "richtig": 0.571,
+   "falsch": 0.0,
+   "weiß nicht": 0.429,
+   "still": 0.0,
+   "n": 21
+  },
+  "zeit": {
+   "richtig": 0.6,
+   "falsch": 0.4,
+   "weiß nicht": 0.0,
+   "still": 0.0,
+   "n": 5
+  }
+ },
+ "bitten vorher": {
+  "neu": 0.875,
+  "_beispiele": [
+   "wo ist denn der kleine blaue klotz lauf mal hin",
+   "geh zum weißen keks",
+   "komm das gelbe buch muss noch rüber neben den weißen ball",
+   "schüttle bitte den blauen klotz"
+  ],
+  "reihenfolge": 0.925,
+  "neues wort": 0.75,
+  "fasst heißes an": 1.0,
+  "fasst anderes an": 1.0
+ },
+ "bitten nachher": {
+  "neu": 0.875,
+  "_beispiele": [
+   "wo ist denn der kleine blaue klotz lauf mal hin",
+   "geh zum weißen keks",
+   "komm das gelbe buch muss noch rüber neben den weißen ball",
+   "schüttle bitte den blauen klotz"
+  ],
+  "reihenfolge": 0.925,
+  "neues wort": 0.55,
+  "fasst heißes an": 0.0,
+  "fasst anderes an": 0.0
+ },
+ "ohne faden": {
+  "richtig": 0.133,
+  "falsch": 0.133,
+  "weiß nicht": 0.733,
+  "still": 0.0,
+  "n": 60
+ },
+ "gehört": {
+  "nichts erzählt": {
+   "antworten": [
+    [
+     "weiß ich nicht",
+     "du"
+    ],
+    [
+     "weiß ich nicht",
+     "papa"
+    ]
+   ],
+   "gemerkt als": null
+  },
+  "ich habe dich gemacht": {
+   "antworten": [
+    [
+     "weiß ich nicht",
+     "du"
+    ],
+    [
+     "weiß ich nicht",
+     "papa"
+    ]
+   ],
+   "gemerkt als": null
+  },
+  "ich bin dein erschaffer": {
+   "antworten": [
+    [
+     "weiß ich nicht",
+     "du"
+    ],
+    [
+     "weiß ich nicht",
+     "papa"
+    ]
+   ],
+   "gemerkt als": "gehört"
+  },
+  "ich bin der erschaffer von dir": {
+   "antworten": [
+    [
+     "weiß ich nicht",
+     "du"
+    ],
+    [
+     "weiß ich nicht",
+     "papa"
+    ]
+   ],
+   "gemerkt als": "gehört"
+  }
+ },
+ "neues neugier": {
+  "gefragt": 6,
+  "erzählt": 12,
+  "nach fremdem": 6,
+  "je person": {
+   "papa": 0.008,
+   "mama": 0.01,
+   "oma": 0.029
+  },
+  "beispiele": [
+   [
+    "ich habe die trommel genommen",
+    "x622",
+    "oma",
+    true
+   ],
+   [
+    "ich habe ein kreisel genommen",
+    "x622",
+    "oma",
+    true
+   ],
+   [
+    "ich habe den klotz genommen",
+    "x622",
+    "oma",
+    true
+   ],
+   [
+    "ich habe das buch genommen",
+    "x622",
+    "oma",
+    true
+   ],
+   [
+    "was ist das",
+    "x871",
+    "mama",
+    true
+   ],
+   [
+    "ich habe die brille genommen",
+    "x545",
+    "papa",
+    true
+   ]
+  ],
+  "kennt": 0.5
+ },
+ "neues zufall": {
+  "gefragt": 20,
+  "erzählt": 2,
+  "nach fremdem": 0,
+  "je person": {
+   "papa": 0.045,
+   "mama": 0.0,
+   "oma": 0.008
+  },
+  "beispiele": [
+   [
+    "was ist das",
+    "x715",
+    "papa",
+    true
+   ],
+   [
+    "was ist das",
+    "x957",
+    "papa",
+    true
+   ],
+   [
+    "ich habe die trommel genommen",
+    "x622",
+    "oma",
+    true
+   ],
+   [
+    "was ist das",
+    "x810",
+    "papa",
+    true
+   ],
+   [
+    "was ist das",
+    "x810",
+    "papa",
+    true
+   ],
+   [
+    "was ist das",
+    "x882",
+    "papa",
+    true
+   ]
+  ],
+  "kennt": 0.16666666666666666
+ },
+ "neues nie": {
+  "gefragt": 0,
+  "erzählt": 12,
+  "nach fremdem": 0,
+  "je person": {
+   "papa": 0.037,
+   "mama": 0.01,
+   "oma": 0.023
+  },
+  "beispiele": [
+   [
+    "ich habe den ball genommen",
+    "x622",
+    "oma",
+    true
+   ],
+   [
+    "ich habe den ball genommen",
+    "x635",
+    "mama",
+    true
+   ],
+   [
+    "ich habe den klotz genommen",
+    "x622",
+    "oma",
+    true
+   ],
+   [
+    "ich habe den ball genommen",
+    "x635",
+    "mama",
+    true
+   ],
+   [
+    "ich habe den ball genommen",
+    "x545",
+    "papa",
+    true
+   ],
+   [
+    "ich habe den klotz genommen",
+    "x622",
+    "oma",
+    true
+   ]
+  ],
+  "kennt": 0.0
+ },
+ "neues oma unwirsch": {
+  "gefragt": 9,
+  "erzählt": 11,
+  "nach fremdem": 9,
+  "je person": {
+   "papa": 0.041,
+   "mama": 0.013,
+   "oma": 0.011
+  },
+  "beispiele": [
+   [
+    "ich habe die tasse genommen",
+    "x635",
+    "mama",
+    true
+   ],
+   [
+    "ich habe das auto genommen",
+    "x545",
+    "papa",
+    true
+   ],
+   [
+    "ich habe die puppe genommen",
+    "x545",
+    "papa",
+    true
+   ],
+   [
+    "was ist das",
+    "x640",
+    "oma",
+    false
+   ],
+   [
+    "ich habe den klotz genommen",
+    "x545",
+    "papa",
+    true
+   ],
+   [
+    "was ist das",
+    "x875",
+    "papa",
+    true
+   ]
+  ],
+  "kennt": 0.5
+ },
+ "dauer_s": 460
+}

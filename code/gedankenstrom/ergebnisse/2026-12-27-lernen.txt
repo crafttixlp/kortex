@@ -1,0 +1,18 @@
+
+unscharf, 120 Saaten
+  stur meilen 10.475 | frueh 0.663 | tode 0.819 | drache 0.500
+  fest meilen 10.283 | frueh 0.705 | tode 0.763 | drache 0.517
+  an   meilen 10.458 | frueh 0.687 | tode 0.932 | drache 0.533
+  an gegen stur: meilen -0.017 [-0.467, +0.417] | frueh +0.024 [-0.006, +0.053] | tode +0.114 [-0.045, +0.276] | drache +0.033 [-0.092, +0.150]
+  fest gegen stur: meilen -0.192 [-0.642, +0.233] | frueh +0.041 [+0.012, +0.069]* | tode -0.055 [-0.195, +0.101] | drache +0.017 [-0.100, +0.133]
+  an gegen fest: meilen +0.175 [-0.292, +0.658] | frueh -0.018 [-0.047, +0.012] | tode +0.169 [-0.010, +0.344] | drache +0.017 [-0.100, +0.133]
+
+scharf, 120 Saaten
+  stur meilen 10.892 | frueh 0.709 | tode 0.423 | drache 0.542
+  fest meilen 10.833 | frueh 0.752 | tode 0.404 | drache 0.642
+  an   meilen 11.083 | frueh 0.753 | tode 0.509 | drache 0.717
+  an gegen stur: meilen +0.192 [-0.175, +0.567] | frueh +0.044 [+0.021, +0.067]* | tode +0.086 [-0.021, +0.191] | drache +0.175 [+0.058, +0.292]*
+  fest gegen stur: meilen -0.058 [-0.458, +0.342] | frueh +0.043 [+0.019, +0.066]* | tode -0.019 [-0.121, +0.080] | drache +0.100 [-0.017, +0.217]
+  an gegen fest: meilen +0.250 [-0.075, +0.583] | frueh +0.001 [-0.020, +0.022] | tode +0.105 [+0.009, +0.205]* | drache +0.075 [-0.025, +0.183]
+
+* belegt: 95-%-Spanne ohne 0, gepaart je Saat

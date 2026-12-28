@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Kortex Kopf in 3D</title>
+<meta name="claude:search" content="Drehbare 3D-Simulation des Kopfes von Kortex: ein gläserner Würfelkopf mit einem Gehirn aus kleinen Würfeln. Man spielt ein aufgezeichnetes Leben aus der Übungswelt ab, sieht, welcher Bereich gerade arbeitet, zieht das Gehirn auseinander und tippt Bereiche an, um zu lesen, was sie tun und wie weit sie sind.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#a9d6f7,#152036);--ink:light-dark(#10202e,#eef4fb);--soft:light-dark(#2c4558,#b4c5d8);--card:light-dark(#fff,#22314d);--line:light-dark(#7fb4da,#3b4f73);--red:light-dark(#c4201a,#ff6a5e);--on:light-dark(#fff,#240300)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:auto;padding:16px 16px 48px}
+h1{font-size:32px;line-height:1.05;margin:4px 0 0}h2{font-size:24px;line-height:1.15;margin:40px 0 4px}h3{font-size:17px;margin:20px 0 2px}p{margin:6px 0;max-width:68ch}
+#buehne{position:relative;height:min(54vh,520px);min-height:320px;margin:0 -16px;overflow:hidden}
+canvas{display:block}#buehne canvas{width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.schild{position:absolute;left:0;top:0;background:var(--card);color:var(--ink);font-size:13px;line-height:1;padding:5px 8px;border-radius:4px;white-space:nowrap;pointer-events:none;visibility:hidden}
+.schild.an{background:var(--red);color:var(--on)}
+#gedanke{background:var(--card);border-radius:8px;padding:12px 14px;min-height:148px}
+#gedanke b{font-size:18px;line-height:1.25;display:block}#phase{color:var(--red);font-weight:500}
+#plan{color:var(--soft);font-size:15px}
+.reihe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+button{font:inherit;font-weight:500;min-height:44px;padding:0 14px;border:0;border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true],#spiel{background:var(--red);color:var(--on)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+label{display:flex;align-items:center;gap:10px;flex:1 1 260px;font-size:15px}input[type=range]{flex:1;height:44px;margin:0;accent-color:var(--red)}
+#band{display:block;width:100%;height:14px;border-radius:3px}#zeit{width:100%;display:block}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}.scroll button{flex:none;font-size:14px}
+#werte{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px;font-size:14px}
+#werte strong{display:block;font-size:20px;line-height:1.2}
+#info{background:var(--card);border-radius:8px;padding:12px 14px;margin-top:12px}#info h3{margin:0;font-size:19px}
+.klein{font-size:14px;color:var(--soft)}
+#liste{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 32px}
+#liste ul{list-style:none;margin:4px 0 0;padding:0}#liste li button{width:100%;text-align:left;background:none;border-bottom:1px solid var(--line);border-radius:0;padding:9px 0;font-weight:400}
+#liste i{font-style:normal;font-weight:700}
+@media(min-width:900px){#oben{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:start}#buehne{height:620px;margin:0}h1{font-size:40px}}
+</style></head><body><main>
+<h1>Kortex von innen</h1>
+<p>Ein echtes, aufgezeichnetes Leben aus der Übungswelt. Was rot aufleuchtet, arbeitet gerade. Ziehen dreht den Kopf, Antippen erklärt einen Bereich.</p>
+<div id="oben"><div>
+<div id="buehne"><p id="lade" style="padding:24px 16px">Kopf wird geladen …</p></div>
+<label for="auf">Zusammen<input id="auf" type="range" min="0" max="100" value="0">Auseinander</label>
+</div><div>
+<div id="gedanke" aria-live="off"><span id="phase"></span><b id="tat"></b><p id="plan"></p></div>
+<div class="reihe"><button id="spiel">Pause</button><button id="schritt">Ein Schritt</button><button data-v="1" aria-pressed="true">Langsam</button><button data-v="2" aria-pressed="false">Schnell</button><button data-v="3" aria-pressed="false">Raffer</button></div>
+<div id="werte"></div>
+<div style="margin-top:12px"><canvas id="band" role="img" aria-label="Wer im Leben wann bestimmt hat"></canvas><input id="zeit" type="range" min="0" max="1" value="0" aria-label="Stelle im Leben"></div>
+<p class="klein">Streifen: Neugier ist blau, Hunger oder Heilen rot, Tod schwarz.</p>
+<div class="scroll" id="meilen"></div>
+</div></div>
+<div id="info"></div>
+<h2>Wie weit ist der Kopf?</h2>
+<p>Zum Entscheiden und Lernen ist der Kopf gebaut und in der Übungswelt geprüft. In echtem Minecraft lief er noch nie. Der Teil für Menschen ist fertig gebaut, wartet aber auf ein Sprachmodell. Drei Bereiche fehlen, im Kopf sind das die leeren Gitterwürfel.</p>
+<div id="liste"></div>
+<h2>Was hier echt ist und was nicht</h2>
+<p>Jeder Gedanke und jede Handlung stammt aus dem laufenden Kortex-Code, Übungswelt Nummer 1003. Gezeigt wird das beste von acht aufgezeichneten Leben: Nur in diesem besiegte Kortex den Enderdrachen innerhalb von 5000 Schritten.</p>
+<p>Kopfform, Lage der Bereiche und das Tempo der fünf Denkphasen sind gezeichnet, damit man den Ablauf sieht. Welche Bereiche leuchten, folgt aus dem Grund, den Kortex zu jeder Handlung notiert. Die Übungswelt ist ein vereinfachtes Minecraft ohne Blöcke und Physik.</p>
+</main>
+<script src="three.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// k: Kürzel, n: Name, d: Datei, p: Platz im Kopf (x rechts/links, y oben, z vorn), f: Farbe, s: Stand
+const G={sehen:0x3f9fd0,merken:0x8a63c9,lernen:0xe08a2e,wollen:0xd76a9a,mitte:0xf2f2ee,leute:0x4fa88f,fehlt:0x7c8894};
+const M=[
+['lage','Wahrnehmung','lage.py',[-2.6,-1,5],'sehen','an','Macht aus dem, was der Körper meldet, einfache Fakten: was in der Nähe ist, was er hat, wie es ihm geht.'],
+['merkmale','Merkmale','merkmale.py',[-4.6,-1.2,3],'sehen','an','Übersetzt die Lage in Zahlen, mit denen kleine Netze rechnen können.'],
+['gedaechtnis','Gedächtnis','gedaechtnis.py',[-4.4,-2,-.6],'merken','an','Merkt sich, wo was war. Kann außerdem jedes Erlebnis in ein Tagebuch schreiben; das war in dieser Aufzeichnung aus.'],
+['grundwissen','Grundwissen','grundwissen.py',[-3.6,-1.2,-4.4],'merken','aus','Startwissen aus früheren Leben. In der schwierigeren Übungswelt schaffte Kortex damit den Drachen in 65 statt 34 von 100 Fällen. In diesem Leben fängt er ohne an.'],
+['weltmodell','Weltmodell','weltmodell.py',[-3.2,2.6,-3.4],'lernen','an','Weiß aus eigenen Versuchen, was eine Handlung braucht, was sie bewirkt und wie gefährlich sie ist.'],
+['lernen','Lernen','lernen.py',[-1.6,3.6,-.6],'lernen','an','Verteilt jede neue Erfahrung an alle Teile, die daraus lernen.'],
+['netze','Wachsende Netze','netze.py',[-4.6,1,-1.6],'lernen','an','Legt kleine Netze an, wo die einfachen Regeln oft falsch liegen. Hilft zusammen mit der Vorsicht etwas, belegt nur in der schwierigeren Übungswelt. In diesem Leben half ein Netz spät dabei, die Gefahr beim Angreifen einzuschätzen; die Anzeige lässt den Bereich dafür nicht eigens aufleuchten.'],
+['beduerfnisse','Bedürfnisse','beduerfnisse.py',[-1.2,-2.2,1.4],'wollen','an','Leben und Hunger. Je dringender, desto eher bestimmen sie.'],
+['ziele','Zielwahl','ziele.py',[-1.8,1,4.6],'wollen','an','Entscheidet, wer gerade bestimmt: ein Bedürfnis, das Fernziel oder die Neugier.'],
+['neugier','Neugier','neugier.py',[-2.4,3.2,2.4],'wollen','an','Geht dorthin, wo es Neues gibt und wo er bisher etwas lernen konnte.'],
+['planung','Planung','planung.py',[-4.2,1.8,1.6],'wollen','an','Rechnet vom Ziel rückwärts, was jetzt der nächste sinnvolle Schritt ist.'],
+['gehirn','Verbinder','gehirn.py',[0,0,0],'mitte','an','Verbindet alle Bereiche: Wahrnehmung hinein, Handlung mit Begründung heraus.'],
+['steuerung','Steuerung','steuerung.py',[0,-3.6,-3],'mitte','aus','Die Leitung zum Körper in Minecraft. In dieser Aufzeichnung nicht nötig, weil die Übungswelt direkt angeschlossen ist.'],
+['umgang','Umgang','umgang.py',[2,1.4,1],'leute','wartet','Das Gegenstück für Menschen: wählt, wie er auf jemanden eingeht, und lernt aus der Reaktion.'],
+['wahl','Wahl','wahl.py',[3,3,-1],'leute','wartet','Lernt, was bei wem in welcher Lage gut ankommt.'],
+['melden','Melden','melden.py',[4.4,1.2,2.6],'leute','wartet','Entscheidet in einer Gruppe, ob er etwas sagt oder still bleibt.'],
+['nachfragen','Nachfragen','nachfragen.py',[4.6,-.6,-.4],'leute','wartet','Fragt gezielt nach dem, was er über jemanden noch nicht weiß.'],
+['erinnerung','Erinnerung','erinnerung.py',[3.6,-1.4,-3.8],'leute','wartet','Findet alte Gespräche wieder, die zum jetzigen passen.'],
+['probe','Probe','probe.py',[3.2,1.6,-4],'leute','wartet','Testet eine neue Regel mit und ohne, bevor sie dauerhaft gilt.'],
+['sprache','Sprache','',[2.4,-1.6,4.6],'fehlt','fehlt','Freies Sprechen und Verstehen. Dafür braucht es ein Sprachmodell, das hast du vorerst zurückgestellt.'],
+['bloecke','Blöcke verstehen','',[2.4,3.2,2.8],'fehlt','fehlt','Räumlich begreifen, was wo gebaut ist. Geplant, noch nicht begonnen.'],
+['bewegung','Menschliche Bewegung','',[1.8,-3,-1.2],'fehlt','fehlt','Zögern, umschauen, weich zielen, kleine Fehler. Ein Vorschlag von Claude, noch nicht beschlossen.']
+].map(([k,n,d,p,g,s,t])=>({k,n,d,p,g,s,t,a:0}));
+const I=Object.fromEntries(M.map((m,i)=>[m.k,i]));
+const STAND={an:'Arbeitet in diesem Leben',aus:'Gebaut, in diesem Leben nicht benutzt',wartet:'Gebaut, wartet auf ein Sprachmodell',fehlt:'Fehlt noch'};
+const WORT={beef:'Rindfleisch',blaze:'Lohe',blaze_rod:'Lohenrute',bone:'Knochen',bow:'Bogen',bowl:'Schüssel',bread:'Brot',coal:'Kohle',coal_ore:'Kohleerz',cobblestone:'Bruchstein',cooked_beef:'Steak',cow:'Kuh',diamond:'Diamant',diamond_ore:'Diamanterz',diamond_pickaxe:'Diamantspitzhacke',diamond_sword:'Diamantschwert',dirt:'Erde',end_portal_frame:'Endportalrahmen',ender_dragon:'Enderdrache',ender_eye:'Enderauge',ender_pearl:'Enderperle',enderman:'Enderman',flint:'Feuerstein',flint_and_steel:'Feuerzeug',furnace:'Ofen',gravel:'Kies',ink_sac:'Tintenbeutel',iron_armor:'Eisenrüstung',iron_golem:'Eisengolem',iron_ingot:'Eisenbarren',iron_ore:'Eisenerz',iron_pickaxe:'Eisenspitzhacke',iron_sword:'Eisenschwert',leather:'Leder',lily_pad:'Seerosenblatt',log:'Holz',nether_portal:'Netherportal',netherrack:'Netherrack',obsidian:'Obsidian',planks:'Bretter',raw_iron:'Roheisen',rotten_flesh:'Verrottetes Fleisch',spider:'Spinne',stained_junk:'Fundstück',stick:'Stock',stone:'Stein',stone_pickaxe:'Steinspitzhacke',stone_sword:'Steinschwert',string:'Faden',tripwire_hook:'Haken',villager:'Dorfbewohner',wheat:'Weizen',wooden_pickaxe:'Holzspitzhacke',zombie:'Zombie',overworld:'Oberwelt',nether:'Nether',the_end:'Ende'};
+const TUN={erkunden:'Umgebung erkunden',warten:'Warten',schlafen:'Schlafen',angeln:'Angeln',gehe_zu:'hingehen',abbauen:'abbauen',benutzen:'benutzen',angreifen:'angreifen',essen:'essen',herstellen:'herstellen',hat:'besorgen',besiegt:'besiegen'};
+const wort=x=>x.split('@').map((y,j)=>j?'('+(WORT[y]||y)+')':WORT[y]||y).join(' ');
+const satz=h=>{const [v,a]=h.split(':');return a?v=='gehe_zu'?'Hingehen: '+wort(a):wort(a)+' '+(TUN[v]||v):h=='leben'?'Leben auffüllen':h=='hunger'?'Satt werden':TUN[v]||v};
+const PH=[['Er nimmt wahr',['lage','gedaechtnis']],['Er prüft, was er will',['beduerfnisse','ziele']],['Er überlegt',null],['Er handelt',['gehirn']],['Er lernt daraus',['lernen','weltmodell']]];
+
+let L=null,i=0,ph=0,tempo=1,laeuft=!ruhig,uhr=0,wahl=I.neugier,neuBild=true;
+const lies=n=>{const s=L.schritte[n],w=L.texte[s[1]],[wer,rest]=[w.slice(0,w.indexOf(':')),w.slice(w.indexOf(':')+2)],[ziel,kette]=rest.split(' über ');
+ return{h:L.texte[s[0]],wer,ziel:ziel.replace(/ \([\d.]+\)$/,''),kette:kette?kette.split(' < '):[],leben:s[2],hunger:s[3],ok:s[4]&1,tot:s[4]&2,wissen:s[5],orte:s[6]}};
+const denkt=x=>[...(x.wer=='neugier'?['neugier']:[]),...(x.kette.length?['planung','weltmodell']:[])];
+function zeige(){
+ const x=lies(i),alle=tempo>1,da=ph>=3||alle;
+ $('phase').textContent='Schritt '+(i+1)+' von '+L.schritte.length+(alle?'':' · '+PH[ph][0]);
+ $('tat').textContent=(ph>=2||alle)?satz(x.h)+(da?(x.tot?' (dabei gestorben)':x.ok?' (geklappt)':' (ging nicht)'):''):ph?'Was ist jetzt am wichtigsten?':'Was ist um mich herum?';
+ const wer={neugier:'Neugier: ',hunger:'Hunger: ',leben:'Verletzt: ',fernziel:'Fernziel: '}[x.wer]||'';
+ const plan=x.kette.length>1?' Plan: '+x.kette.slice().reverse().map(satz).join(', dann ')+'.':'';
+ $('plan').textContent=ph>=2||alle?wer+satz(x.ziel)+'.'+plan:'';
+ $('werte').innerHTML=[['Leben',x.leben+' %'],['Satt',x.hunger+' %'],['Handlungen, die er kennt',x.wissen],['Orte im Kopf',x.orte]].map(([a,b])=>`<div><strong>${b}</strong>${a}</div>`).join('');
+ $('zeit').value=i;
+ if(!alle)M.forEach(m=>m.a=0);
+ for(const k of (alle?['lage','gedaechtnis','ziele',...denkt(x),'gehirn','lernen','weltmodell']:PH[ph][1]||denkt(x)))M[I[k]].a=1;
+}
+function weiter(){if(tempo>1||ph==4){if(i>=L.schritte.length-1){laeuft=false;knopf();return}i++;ph=0}else ph++;zeige()}
+function knopf(){$('spiel').textContent=laeuft?'Pause':'Abspielen'}
+function info(){const m=M[wahl];$('info').innerHTML=`<h3>${m.n}</h3><span class="klein">${STAND[m.s]}${m.d?' · '+m.d:''}</span><p>${m.t}</p>`;neuBild=true}
+$('liste').innerHTML=Object.entries(STAND).map(([s,t])=>{const l=M.filter(m=>m.s==s);return `<section><h3>${t} (${l.length})</h3><ul>${l.map(m=>`<li><button data-m="${I[m.k]}"><i>${m.n}</i>: ${m.t.split(/(?<=[.:]) /)[0].replace(/:$/,'.')}</button></li>`).join('')}</ul></section>`}).join('');
+$('liste').onclick=e=>{const b=e.target.closest('button');if(b){wahl=+b.dataset.m;info();$('buehne').scrollIntoView({behavior:ruhig?'auto':'smooth',block:'start'})}};
+info();
+
+// --- 3D ---
+let bild=()=>{};
+try{
+ const B=$('buehne'),R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));B.append(R.domElement);
+ const S=new THREE.Scene(),K=new THREE.PerspectiveCamera(32,1,1,200),W=new THREE.Group();S.add(W);
+ S.add(new THREE.HemisphereLight(0xffffff,0x8899aa,.75));const son=new THREE.DirectionalLight(0xffffff,.55);son.position.set(-8,14,12);S.add(son);
+ // Würfel verteilen: jeder gehört zum nächsten Bereich
+ const Z=.8,voll=[],leer=[];
+ for(let x=-6;x<=6;x+=Z)for(let y=-4.8;y<=4.8;y+=Z)for(let z=-7.2;z<=7.2;z+=Z){
+  const kern=x*x+y*y+z*z<2.6,r=(x/5.7)**2+((y-(y<0?.3:0))/(y<0?3.7:4.7))**2+(z/6.9)**2;
+  if(r>1||(!kern&&Math.abs(x)<.5&&y>-2))continue;
+  let b=0,bd=1e9;M.forEach((m,j)=>{const q=m.p,d=m.k=='gehirn'?(kern?-1:1e8):(x-q[0])**2+(y-q[1])**2+(z-q[2])**2+(q[0]*x<0?30:0);if(d<bd){bd=d;b=j}});
+  (M[b].s=='fehlt'?leer:voll).push({x,y,z,m:b});
+ }
+ const box=new THREE.BoxGeometry(1,1,1),V=new THREE.InstancedMesh(box,new THREE.MeshLambertMaterial({color:0xffffff}),voll.length);W.add(V);
+ const VL=new THREE.InstancedMesh(box,new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}),leer.length);W.add(VL);
+ const kante=new THREE.EdgesGeometry(box).attributes.position.array,LP=new Float32Array(leer.length*kante.length),LG=new THREE.BufferGeometry();
+ LG.setAttribute('position',new THREE.BufferAttribute(LP,3));const LM=new THREE.LineSegments(LG,new THREE.LineBasicMaterial({transparent:true,opacity:.75}));LM.frustumCulled=false;W.add(LM);
+ // Glaskopf mit Gesicht
+ const kopf=new THREE.Group();W.add(kopf);const KG=new THREE.BoxGeometry(14.4,13.6,16.6);
+ const glas=new THREE.Mesh(KG,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.1,depthWrite:false,side:THREE.DoubleSide}));
+ const rand=new THREE.LineSegments(new THREE.EdgesGeometry(KG),new THREE.LineBasicMaterial());kopf.add(glas,rand);kopf.position.y=-1;
+ const teil=(x,y,b,h,f)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(b,h,.35),new THREE.MeshLambertMaterial({color:f,transparent:true,opacity:.92}));q.position.set(x,y,8.4);kopf.add(q);return q};
+ for(const s of[-1,1]){teil(s*3.4,-1.6,2.9,1.5,0xffffff);const p=teil(s*2.7,-1.6,1.45,1.5,0xc4201a);p.position.z=8.5}
+ teil(0,-4.8,4.2,.8,0x7a4a3a);
+ const linie=()=>{const c=new THREE.Color(getComputedStyle($('lade')).color);rand.material.color.copy(c);LM.material.color.copy(c);neuBild=true};linie();
+ const mo=new MutationObserver(linie);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',linie);
+ $('lade').style.display='none';
+ M.forEach(m=>{m.c=new THREE.Color(G[m.g]);if(m.s=='wartet'||m.s=='aus')m.c.lerp(new THREE.Color(0x98a2aa),.6);m.e=document.createElement('div');m.e.className='schild';m.e.textContent=m.n;B.append(m.e)});
+ let auf=0,dreh=.62,neig=.2,zieh=null,weit=0,b=1,h=1;
+ const mitte=(m,v)=>v.set(m.p[0],m.p[1],m.p[2]).multiplyScalar(auf*1.05);
+ const T=new THREE.Object3D(),C=new THREE.Color(),ROT=new THREE.Color(0xff2a1c),v=new THREE.Vector3();
+ const ro=new ResizeObserver(()=>{b=B.clientWidth;h=B.clientHeight;R.setSize(b,h,false);K.aspect=b/h;K.updateProjectionMatrix();neuBild=true});ro.observe(B);
+ $('auf').oninput=e=>{auf=e.target.value/100;neuBild=true};
+ const cv=R.domElement;
+ cv.onpointerdown=e=>{zieh=[e.clientX,e.clientY,dreh,neig];weit=0;cv.setPointerCapture(e.pointerId)};
+ cv.onpointermove=e=>{if(!zieh)return;const x=e.clientX-zieh[0],y=e.clientY-zieh[1];weit=Math.max(weit,Math.hypot(x,y));dreh=zieh[2]+x*.009;if(e.pointerType=='mouse')neig=Math.max(-.6,Math.min(1.2,zieh[3]+y*.007));neuBild=true};
+ cv.onpointercancel=()=>zieh=null;
+ cv.onpointerup=e=>{if(zieh&&weit<7){const q=cv.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera({x:(e.clientX-q.left)/q.width*2-1,y:1-(e.clientY-q.top)/q.height*2},K);const t=ray.intersectObjects([V,VL])[0];if(t){wahl=(t.object==V?voll:leer)[t.instanceId].m;info()}}zieh=null};
+ bild=dt=>{
+  let lebt=false;for(const m of M)if(m.a>.01){m.a*=Math.exp(-dt*(tempo>1?5:laeuft?.5:0));if(laeuft)lebt=true}
+  if(laeuft&&!zieh&&!ruhig){dreh+=dt*.09;lebt=true}
+  if(!lebt&&!neuBild)return;neuBild=false;
+  voll.forEach((q,j)=>{const m=M[q.m];mitte(m,v);T.position.set(q.x+v.x,q.y+v.y,q.z+v.z);T.scale.setScalar(Z*(.86+.12*m.a));T.updateMatrix();V.setMatrixAt(j,T.matrix);
+   C.copy(m.c);const n=.9+.1*Math.sin(q.x*9+q.y*5+q.z*7);C.multiplyScalar(q.m==wahl?n*1.18:n).lerp(ROT,m.a*.95);V.setColorAt(j,C)});
+  leer.forEach((q,j)=>{mitte(M[q.m],v);const g=Z*(q.m==wahl?.95:.78);T.position.set(q.x+v.x,q.y+v.y,q.z+v.z);T.scale.setScalar(g);T.updateMatrix();VL.setMatrixAt(j,T.matrix);
+   for(let e=0;e<kante.length;e+=3){LP[j*kante.length+e]=kante[e]*g+T.position.x;LP[j*kante.length+e+1]=kante[e+1]*g+T.position.y;LP[j*kante.length+e+2]=kante[e+2]*g+T.position.z}});
+  V.instanceMatrix.needsUpdate=V.instanceColor.needsUpdate=VL.instanceMatrix.needsUpdate=LG.attributes.position.needsUpdate=true;
+  kopf.visible=auf<.12;
+  const d=(36+auf*9)*Math.max(1,(1.3+auf*.1)/K.aspect);W.rotation.y=-dreh+1.24;K.position.set(0,Math.sin(neig)*d,Math.cos(neig)*d);K.lookAt(0,-.8,0);W.updateMatrixWorld();R.render(S,K);
+  const belegt=[];
+  M.map((m,j)=>[m,j]).sort((p,q)=>(q[0].a>.35)-(p[0].a>.35)||(q[1]==wahl)-(p[1]==wahl)).forEach(([m,j])=>{
+   const an=m.a>.35,her=j==wahl||auf>.45||(an&&tempo==1);let sicht=false;
+   if(her){v.set(...m.p).multiplyScalar(1+auf*1.05);v.y+=1.2;v.applyMatrix4(W.matrixWorld).project(K);const w=m.e.offsetWidth,x=Math.max(4,Math.min(b-w-4,(v.x+1)/2*b-w/2)),y=Math.max(4,(1-v.y)/2*h-24);
+    if(!belegt.some(q=>x<q[0]+q[2]+3&&q[0]<x+w+3&&Math.abs(y-q[1])<26)){belegt.push([x,y,w]);m.e.style.transform=`translate(${x}px,${y}px)`;sicht=true}}
+   m.e.style.visibility=sicht?'visible':'hidden';m.e.classList.toggle('an',an)});
+ };
+}catch(e){$('lade').style.display='';$('lade').textContent='Dein Browser zeigt hier kein 3D. Die Gedanken und die Liste funktionieren trotzdem.'}
+
+function band(){const c=$('band'),n=c.width=c.clientWidth*2;c.height=28;const x=c.getContext('2d'),l=L.schritte.length;L.schritte.forEach((s,j)=>{const w=L.texte[s[1]];x.fillStyle=s[4]&2?'#000':w.startsWith('neugier')?'#3f7fc0':'#e23b30';const tot=s[4]&2;x.fillRect(j/l*n,0,tot?5:Math.max(1.5,n/l),28)})}
+$('spiel').onclick=()=>{if(!L)return;laeuft=!laeuft;if(laeuft&&i>=L.schritte.length-1){i=0;ph=0;zeige()}knopf()};
+$('schritt').onclick=()=>{if(!L)return;laeuft=false;knopf();M.forEach(m=>m.a=0);weiter();neuBild=true};
+document.querySelectorAll('[data-v]').forEach(k=>k.onclick=()=>{tempo=+k.dataset.v;document.querySelectorAll('[data-v]').forEach(q=>q.setAttribute('aria-pressed',q==k));if(L)zeige();neuBild=true});
+const springe=n=>{i=n;ph=tempo>1?0:2;M.forEach(m=>m.a=0);zeige();uhr=0;neuBild=true};
+$('zeit').oninput=e=>L&&springe(+e.target.value);
+fetch('leben.json').then(r=>r.json()).then(d=>{L=d;$('zeit').max=d.schritte.length-1;
+ $('meilen').innerHTML=d.meilen.map(([n,m])=>`<button data-n="${n}">${m.startsWith('besiegt')?satz(m):wort(m)} · ${n+1}</button>`).join('');
+ $('meilen').onclick=e=>{const k=e.target.closest('button');if(k)springe(+k.dataset.n)};
+ const rb=new ResizeObserver(band);rb.observe($('band'));springe(861);knopf()}).catch(()=>{$('tat').textContent='Die Aufzeichnung konnte nicht geladen werden. Lade die Seite neu.'});
+let vor=performance.now();
+const lauf=t=>{const dt=Math.min(.1,(t-vor)/1000);vor=t;if(L&&laeuft){uhr+=dt;const takt=[0,1.3,.35,.03][tempo];if(uhr>takt){uhr=0;weiter()}}bild(dt);requestAnimationFrame(lauf)};requestAnimationFrame(lauf);
+}
+</script></body></html>

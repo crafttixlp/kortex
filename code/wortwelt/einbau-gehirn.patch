@@ -1,0 +1,59 @@
+--- /mnt/project-files/kortex/code/gemeinsam/kortex/gehirn.py	2026-12-27 21:05:28.562961000 +0000
++++ kortex/gehirn.py	2026-12-27 21:21:11.514526069 +0000
+@@ -53,6 +53,7 @@
+     muster: bool = True         # schätzt Unbekanntes nach Ähnlichem ein (nur zusammen mit begriffe belegt)
+     personen: bool = True       # erkennt andere am Namen, lernt aus dem, was sie tun, und kann etwas geben (nur wo der Körper Namen meldet)
+     uebertragen: str = ""       # überträgt Gelerntes nach Eigenschaften, die der Körper meldet: "" aus, "an", Vergleich: "gleich" (alle zählen gleich)
++    worte: bool = False         # lernt Wörter durch Erleben, wenn der Körper meldet, was gesagt wird
+     begriffe: str = "und"       # eigene Begriffe: "" aus, "oder", "und", "beide"
+ 
+ 
+@@ -93,6 +94,7 @@
+         for f in hallo["faehigkeiten"]:
+             a = (f.get("argumente") or [None])[0]
+             self.faehig[f["name"]] = a
++        self.arten = {n: a.get("arten") for n, a in self.faehig.items() if a}
+         # Angeborenes, wenn der Körper es meldet: "hilft": ["hunger"] heißt, diese Fähigkeit ist dafür da
+         self.instinkt = {f["name"]: set(f.get("hilft") or ()) for f in hallo["faehigkeiten"]}
+         self.orte, self.modell, self.neugier = Ortsgedaechtnis(), Weltmodell(satt=self.s.satt, satt_genau=self.s.satt_genau, tod_zaehlt=not self.s.ruhen, zufall_pruefen=self.s.zufall_pruefen), Neugier()
+@@ -130,6 +132,10 @@
+         self.umsonst = {}                       # handlung -> wie oft sie nichts änderte, seit sich zuletzt etwas änderte
+         self.entdeckt = {}                      # fähigkeit -> Argumente, die der Körper schon einmal als möglich gemeldet hat
+         self.bekannte = Bekannte(saat) if self.s.personen else None
++        self.worte = None
++        if self.s.worte:
++            from .worte import Worte
++            self.worte = Worte(self.faehig, saat)
+         self.feinde = set()                     # Arten, die der Körper als feindlich meldet
+         self.besiegt, self.bekannt = {}, {"block": set(), "wesen": set(), "gegenstand": set()}
+         self.tempo = 5.0                        # Ticks je Block, wird gelernt
+@@ -250,6 +256,9 @@
+         if self.selbst:                         # auch Abgebrochenes: Es geht um den Zustand, nicht um die Handlung
+             weg = sum((x.get("daten") or {}).get("menge") or 0 for x in e["ereignisse"] if x["art"] == "schaden")
+             self.selbst.erlebt(vor.get("leben", 1), h.partition(":")[0], tot, weg)
++        if self.worte:
++            self.worte.erlebe(w0, h, bool(erg["ok"]) and not tot, e["ereignisse"], e["nach"], sum(
++                (x.get("daten") or {}).get("menge") or 0 for x in e["ereignisse"] if x["art"] == "schaden"), self.nr, self.arten)
+         vorfall, erklaert = e.get("vorfall"), 0.0
+         fremd = [x["daten"] for x in e["ereignisse"] if x["art"] == "von_person"] if self.bekannte else []
+         if self.bekannte:
+@@ -436,6 +445,10 @@
+         zufall = random.Random(f"{self.saat}/{self.nr}")
+         if self.uebertragen:
+             self.uebertragen.takt += 1
++        if self.worte and max(dringlichkeit(self.lage).values()) < ziele.FERNZIEL_WERT and (h := self.worte.schritt(self.lage)):
++            verb, _, arg = h.partition(":")
++            self.bisher, self.warum = "bitte", f"bitte: {' '.join(self.worte.bitte['worte'])} -> {self.worte.bitte['meint']}"
++            return h, verb, {self.faehig[verb]["name"]: arg} if arg else {}
+         moeglich = list(self._moeglich())
+         h = None
+         plan = Plan(self.lage, self._optionen(), self.s.billig_zuerst) if self.s.weltmodell else None
+@@ -661,6 +674,8 @@
+             elif mitreden and self.strom.ruht(h, self.nr):
+                 v *= self.AUSSICHTSLOS
+             v *= self._schonung(h)
++            if self.worte and arg:
++                v *= self.worte.lust(arg)
+             if self.uebertragen and not ernst and plan and self.s.planung and (b := self.uebertragen.braucht(h, self.modell.wissen)):
+                 noch = {**fehlt, **b[0]}        # bei Ähnlichem ging es damit: erst das besorgen
+                 w2 = plan.kosten(noch)

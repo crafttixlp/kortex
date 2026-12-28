@@ -1,0 +1,6 @@
+zufall 0.197 {'gebiet': 0.05}
+fehler 0.52 {'weg': 4.0, 'gebiet': 0.6, 'rate': 0.1}
+uneinig 0.633 {'weg': 12.0, 'gebiet': 0.6, 'rate': 0.1}
+fortschritt 0.686 {'weg': 4.0, 'gebiet': 0.6, 'rate': 0.3}
+neu_lernbar 0.67 {'weg': 4.0, 'gebiet': 0.6, 'rate': 0.1}
+neu_lernbar_probe 0.822 {'weg': 4.0, 'gebiet': 0.6, 'rate': 0.1, 'vertrauen': 1.0}

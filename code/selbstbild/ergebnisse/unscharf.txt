@@ -1,0 +1,6 @@
+unscharf bisher      meilen 7.45 tode 1.31
+unscharf verblassen  meilen 7.62 tode 1.01
+unscharf heikel      meilen 7.82 tode 1.10
+verblassen minus bisher: meilen +0.17 [-0.25, +0.57] | tode -0.29 [-0.61, -0.01]
+heikel minus bisher: meilen +0.37 [+0.03, +0.72] | tode -0.21 [-0.54, +0.08]
+heikel minus verblassen: meilen +0.20 [-0.08, +0.48] | tode +0.08 [-0.06, +0.24]

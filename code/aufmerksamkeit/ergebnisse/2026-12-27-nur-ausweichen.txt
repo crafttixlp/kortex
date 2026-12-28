@@ -1,0 +1,9 @@
+weg   Meilensteine 10.48  Tode/1000 0.74  Abbrüche je Vorfall 0.55
+hin   Meilensteine 10.40  Tode/1000 0.77  Abbrüche je Vorfall 0.72
+ohne  Meilensteine 9.92  Tode/1000 0.96  Abbrüche je Vorfall 0.01
+weg minus hin, Meilensteine: +0.08 [-0.48, +0.65]
+weg minus hin, Tode/1000: -0.03 [-0.21, +0.18]
+weg minus hin, Abbrüche je Vorfall: -0.18 [-0.21, -0.14]
+weg minus ohne, Meilensteine: +0.56 [-0.02, +1.15]
+weg minus ohne, Tode/1000: -0.22 [-0.45, -0.00]
+weg minus ohne, Abbrüche je Vorfall: +0.54 [+0.51, +0.57]

@@ -1,0 +1,233 @@
+"""Plaudern: verbindet Verstehen, Kern und Antworten zu einem Gespräch. Kein Sprachmodell.
+
+Der Kern (kortex.Umgang) wählt den Stil, entscheidet, ob und wonach er fragt, erinnert sich und lernt aus Reaktionen.
+Alles Gelernte steht als `wissen` im Tagebuch und entsteht nach einem Neustart wieder daraus.
+"""
+import re
+import time
+
+from chat import deuten, stile
+
+from . import antworten as an
+from .netz import Netz
+from .verstehen import Versteher
+from .woerter import THEMA, Woerter
+
+LAGE = {"dank": "lieb", "beleidigung": "spott", "klage": "klage", "freude": "jubel", "frage": "frage"}
+JA, NEIN = re.compile(r"^\W*(ja+|jap|jo|jup|genau|richtig|stimmt|klar|korrekt|jep|sicher|ja\w*)\b", re.I), re.compile(r"^\W*(ne+|nein|nö+|nee|falsch|nope|quatsch|nicht)\b", re.I)
+PAUSE = 6 * 3600        # so lange still = neues Gespräch
+SAGT = "fakt:"          # so heißen einzelne Fakten im Wissen des Kerns: "fakt:mag:gitarre"
+
+
+class Plauderer:
+    def __init__(self, kortex, uhr=time.time, versteher=None):
+        self.k, self.uhr = kortex, uhr
+        self.v = versteher or Versteher(netz=Netz.lade())
+        self.w = self.v.w
+        self.offen, self.n, self.letzte, self.gedanken = None, 0, None, []
+        self.pending = None                         # ("was_ist", wort) | ("bestaetige", wort, kategorie) | ("thema", thema) | ("weiter",)
+        self.zuletzt = {}                           # wer -> Zeit der letzten Nachricht
+        self.fremd = {}                             # Wörter, nach denen er schon gefragt hat
+        self.gelernt = {}                           # wort -> [kategorie, wer]
+        if kortex.tagebuch:
+            for e in kortex.tagebuch.alle():
+                if e["typ"] == "wissen" and e["thema"].startswith("wort:"):
+                    self._wort(e["thema"][5:], e["wert"], e["wer"])
+                elif e["typ"] == "anlass":
+                    self.zuletzt[e["anlass"]["wer"]] = e["anlass"].get("t", 0)
+                    self.n += 1
+
+    # --- Wissen ------------------------------------------------------------------
+
+    def _wort(self, wort, kategorie, wer):
+        self.gelernt[wort] = [self.w.lerne(wort, kategorie), wer]
+
+    def fakten(self, wer):
+        """-> [(beziehung, was, text dazu)], Neues zuletzt"""
+        return [(*t[len(SAGT):].split(":", 1), v) for (x, t), v in self.k.nachfragen.wissen.items() if x == wer and t.startswith(SAGT) and v]
+
+    def _merke(self, wer, f, text, gefragt):
+        if f[0] == "ist_ein":
+            self.k.empfange({"typ": "wissen", "wer": wer, "thema": "wort:" + f[1], "wert": f[2]})
+            self._wort(f[1], f[2], wer)
+            self.gedanken.append(f"{f[1]} · ist_ein · {f[2]}")
+            return
+        if f[0] == "fühlt":                          # vergeht wieder, also nicht als Eigenschaft merken
+            self.gedanken.append(f"{wer} · fühlt · {f[1]} · nur jetzt")
+            return
+        gegen = {"mag": "mag_nicht", "mag_nicht": "mag", "hat": "hat_nicht", "hat_nicht": "hat"}.get(f[0])
+        for b, was, _ in self.fakten(wer):           # Neues ersetzt, was ihm widerspricht
+            if was != f[1] and b == f[0] and b in ("wohnt", "alter", "heisst") or was == f[1] and b == gegen:
+                self.k.empfange({"typ": "wissen", "wer": wer, "thema": f"{SAGT}{b}:{was}", "wert": ""})
+        self.k.empfange({"typ": "wissen", "wer": wer, "thema": f"{SAGT}{f[0]}:{f[1]}", "wert": text})
+        self.gedanken.append(f"{wer} · {f[0]} · {f[1]}")
+
+    # --- Gespräch ------------------------------------------------------------------
+
+    def nachricht(self, wer, text):
+        jetzt, self.gedanken = self.uhr(), []
+        pause = jetzt - self.zuletzt[wer] if wer in self.zuletzt else None
+        self.zuletzt[wer] = jetzt
+        gefragt = self.pending[1] if self.pending and self.pending[0] == "thema" else None
+        v = self.v.verstehe(text, gefragt)
+        self._reaktion(text, jetzt, v)
+        nebenbei = self._klaere(wer, text, v)       # beantwortet die Nachricht eine Frage nach einem Wort?
+        lage = LAGE.get(v.art, "")
+        self.gedanken.insert(0, f"Nachricht · ist · {v.art}" + (f" · Thema {v.thema}" if v.thema else ""))
+        v.fakten = [f for f in v.fakten if f[0] == "fühlt" or not (self.w.kategorien(f[1]) or [""])[0].startswith("gefühl")]
+        if not nebenbei:
+            for f in v.fakten:
+                self._merke(wer, f, text, gefragt)
+            if v.thema and v.fakten:
+                self.k.empfange({"typ": "wissen", "wer": wer, "thema": v.thema, "wert": text[:200], "auf_frage": v.thema == gefragt})
+            elif gefragt and v.art in ("ja", "nein"):
+                self.k.empfange({"typ": "wissen", "wer": wer, "thema": gefragt, "wert": v.art, "auf_frage": True})
+        self.n += 1
+        nr = f"{jetzt:.3f}-{self.n}"
+        fremd = next((x for x in v.unbekannt if x not in self.fremd and x not in self.gelernt and len(x.split()) <= 2), None) if not nebenbei and v.art == "aussage" else None
+        darf = not fremd and lage not in stile.OHNE_NACHFRAGE and v.art not in ("abschied", "frage") and (nebenbei or v.art) != "frage"
+        a = self.k.empfange({"typ": "anlass", "id": nr, "t": jetzt, "wer": wer, "kreis": [wer], "lage": lage, "text": text,
+                             "erlaubt": stile.erlaubt(lage), "fragen": darf, "gemeint": "ich"})
+        self.offen, self.letzte = {"id": nr, "wer": wer, "t": jetzt, "a": a}, a
+        war, self.pending = self.pending, None
+        self.nachgefragt = bool(war) and war[0] == "weiter"
+        antwort = self._sage(wer, text, v, a, nebenbei, fremd, pause)
+        self.gedanken.append(f"Kortex · wählt · {a['wahl']} · erwartet {a['erwartet']:+.2f}")
+        return " ".join(antwort.split())
+
+    def _reaktion(self, text, jetzt, v):
+        if not self.offen:
+            return
+        o, self.offen = self.offen, None
+        wert, sicher = deuten.rueckmeldung(text, (jetzt - o["t"]) / 60, o["a"]["wahl"])
+        self.k.empfange({"typ": "rueckmeldung", "id": o["id"], "wer": o["wer"], "wert": wert, "sicher": sicher})
+
+    def _klaere(self, wer, text, v):
+        """-> Antwortsatz, wenn die Nachricht ein offenes Wort klärt"""
+        if not self.pending or self.pending[0] not in ("was_ist", "bestaetige") or v.art in ("beleidigung", "abschied", "klage") or "?" in text:
+            return None
+        wort = self.pending[1]
+        if self.pending[0] == "bestaetige":
+            if JA.match(text):
+                self._merke(wer, ("ist_ein", wort, self.pending[2]), text, None)
+                return f"Gut, dann weiß ich das jetzt: {an.gross(wort)} ist {an.EINE[self.pending[2]]}."
+            if NEIN.match(text) and len(text.split()) <= 2:
+                return f"FRAG {wort}"
+        t = re.sub(r"^\W*(ne+|nein|nö|nee|ja|also|das|es|dies|ist|sind|heißt|halt|so|wie|na|" + re.escape(wort) + r")\b[\s,]*", "", text.lower())
+        while (neu := re.sub(r"^\W*(ist|sind|halt|so|quasi|das|einfach|eine art|ein art)\b[\s,]*", "", t)) != t:
+            t = neu
+        m = re.match(r"(?:(eine?|ne|n|nen|der|die|das|was zum|was zu|etwas zum|etwas zu)\s+)?((?:\w+e[rsn]?\s+)??)([\w-]{3,})(?:\s*$|[\s,.!])", t)
+        if m and (m[1] or len(t.split()) <= 2) and m[3] not in self.w.haeufig:
+            k = {"essen": "essen", "trinken": "getränk", "spielen": "spiel"}.get(m[3], self.w.grund(m[3]))
+            self._merke(wer, ("ist_ein", wort, k), text, None)
+            kat = self.gelernt[wort][0]
+            return f"Verstanden, {an.gross(wort)} ist {an.EINE.get(kat) if kat == k and kat in an.EINE else 'also: ' + an.gross(m[3])}."
+        return None
+
+    def _sage(self, wer, text, v, a, nebenbei, fremd, pause):
+        n, frage = self.n, ""
+        if a["nachfrage"]:
+            frage = an.FRAGE[a["nachfrage"]][n % len(an.FRAGE[a["nachfrage"]])]
+        def mit(satz):
+            if frage:
+                self.pending = ("thema", a["nachfrage"])
+            return f"{satz} {frage}"
+        if nebenbei:
+            if nebenbei.startswith("FRAG "):
+                self.pending = ("was_ist", nebenbei[5:])
+                return f"Ach so. Was ist {an.gross(nebenbei[5:])} dann?"
+            return mit(nebenbei)
+        name = next((an.gross(x) for b, x, _ in self.fakten(wer) if b == "heisst"), "")
+        if v.art == "frage":
+            return self._auskunft(wer, text, name)
+        if v.art == "beleidigung":
+            return ["Das war nicht nett. Was hat dich geärgert?", "Autsch. Habe ich etwas falsch verstanden?"][n % 2]
+        if v.art == "abschied":
+            return f"Bis bald{', ' + name if name else ''}!"
+        if v.art == "klage":
+            f = next((x[1] for x in v.fakten if x[0] == "fühlt"), None)
+            return an.schlecht(f, n)
+        if v.art == "gruss":
+            satz = f"{an.gruss(text)}{', ' + name if name else ''}!"
+            if pause and pause > PAUSE and (alt := [f for f in self.fakten(wer) if f[0] in ("mag", "macht", "hat", "will")]):
+                f = alt[n % len(alt)]
+                self.pending = ("weiter",)
+                return f"{satz} Letztes Mal hast du mir von {an.gross(f[1])} erzählt. Gibt es da etwas Neues?"
+            return mit(satz)
+        if v.art == "dank":
+            return mit(["Gern!", "Bitte, gern."][n % 2])
+        if v.art == "freude":
+            return mit(["Glückwunsch, das freut mich für dich!", "Stark! Das ist eine gute Nachricht."][n % 2])
+        if v.art in ("ausweichen", "nein"):
+            return mit(["Kein Problem.", "In Ordnung."][n % 2])
+        if v.art == "ja":
+            return mit(["Gut.", "Alles klar."][n % 2])
+        erklaert = next((f for f in v.fakten if f[0] == "ist_ein"), None)
+        if erklaert:
+            return mit(f"Danke, wieder etwas gelernt: {an.gross(erklaert[1])} ist {an.EINE.get(self.gelernt[erklaert[1]][0], an.gross(erklaert[2]))}.")
+        f = next((x for x in v.fakten if x[0] != "fühlt" and not (x[0] == "hat" and "familie" in self.w.kategorien(x[1]) and len(v.fakten) > 1)), None)
+        if not f:
+            if any(x[0] == "fühlt" for x in v.fakten):
+                return mit("Schön, das zu hören.")
+            if self.nachgefragt:                     # Antwort auf eine Nachfrage zum selben Thema: gehört, nicht zerlegt
+                return mit(["Gut zu wissen, das merke ich mir.", "Aha, das merke ich mir."][n % 2])
+            if alt := self._passt(text, a["erinnerungen"]):
+                return mit(f"Das erinnert mich an etwas, das du mal gesagt hast: „{alt[:90]}“.")
+            return mit(["Das habe ich noch nicht ganz verstanden, aber ich merke mir den Satz.", "Da komme ich noch nicht ganz mit. Kannst du es einfacher sagen?"][n % 2 if not frage else 0])
+        if fremd and fremd == f[1]:
+            self.fremd[fremd] = 1
+            k, p, wie = v.vermutet[fremd]
+            if k in an.EINE and p >= 0.4:
+                self.pending = ("bestaetige", fremd, k)
+                self.gedanken.append(f"{fremd} · ist_ein · {k} · vermutet {p:.2f}, klingt wie {wie}")
+                return f"{an.gross(fremd)} kenne ich noch nicht. Ist das {an.EINE[k]}?"
+            self.pending = ("was_ist", fremd)
+            self.gedanken.append(f"{fremd} · ist · unbekannt")
+            return f"{an.gross(fremd)} kenne ich noch nicht. Was ist das?"
+        satz = an.aufnehmen(f, a["wahl"], text, self.w, n)
+        if not frage and (w := an.weiter(f, self.w)):       # erst beim Thema bleiben
+            self.pending = ("weiter",)
+            return f"{satz} {w}"
+        return mit(satz)
+
+    def _passt(self, text, alte):
+        """Erinnern nur, wenn ein Sachwort in beiden vorkommt, sonst wirkt es zufällig."""
+        def sache(t):
+            return {self.w.grund(x) for x in re.findall(r"[\w-]{4,}", t.lower()) if self.w.kategorien(x) and x not in self.w.haeufig}
+        return next((e["text"] for e in alte if sache(text) & sache(e["text"])), None)
+
+    def _auskunft(self, wer, text, name):
+        t = text.lower()
+        fs = self.fakten(wer)
+        if re.search(r"(wie|was) (heiß|heiss)\w* (du|dein)|dein name|wer bist du", t):
+            return "Ich heiße Kortex. Ich bin ein lernendes Programm und spreche ohne Sprachmodell, deshalb noch etwas holprig."
+        if re.search(r"(echt\w*|richtig\w*) (mensch|person)|\bmensch\b|roboter|\bbot\b|\bki\b|programm|echt\?", t):
+            return "Nein, ein Mensch bin ich nicht. Ich bin ein lernendes Programm."
+        if re.search(r"wie heiß\w* ich|mein name|wer bin ich", t):
+            return f"Du heißt {name}." if name else "Das hast du mir noch nicht gesagt. Wie heißt du?"
+        if re.search(r"über mich|von mir|weißt du (noch|alles)|gemerkt|was mag ich|was (hab|habe) ich|erinner|merk", t):
+            if not fs:
+                return "Noch gar nichts. Erzähl mir etwas von dir."
+            def passt(b):
+                return not re.search(r"was mag ich", t) or b == "mag"
+            s = [an.ueber((b, x), q, self.w) for b, x, q in fs if passt(b)][-5:]
+            return " ".join(s) or "Darüber weiß ich noch nichts."
+        if re.search(r"wo wohn\w* ich|wie alt bin ich|was (arbeite|bin) ich", t):
+            b = "wohnt" if "wohn" in t else "alter" if "alt" in t else "ist"
+            return next((an.ueber((x, y), q, self.w) for x, y, q in reversed(fs) if x == b), "Das hast du mir noch nicht erzählt.")
+        if m := re.search(r"(?:was (?:ist|sind|heißt|is)|kennst du|weißt du,? was) (?:eigentlich )?(?:ein\w* |ne |der |die |das |den )?([\w-]{3,}(?: [\w-]{3,})?)", t):
+            w = re.sub(r"\s+(ist|sind|sein|für|eigentlich|heißt)\b.*", "", m[1])
+            if w not in self.w.haeufig:
+                s = an.erklaere(w, self.w, self.gelernt)
+                if s.endswith("Was ist das?"):
+                    self.pending = ("was_ist", self.w.grund(w))
+                return s
+        if re.search(r"wie geht|wie läuft|alles (klar|gut|fit)|was geht", t):
+            return f"Ein Gefühl wie du habe ich nicht, aber ich lerne gerade dazu: {len(self.fakten(wer))} Dinge weiß ich schon über dich. Und wie geht es dir?"
+        if re.search(r"was (machst|tust|kannst) du|was so\b", t):
+            return "Ich höre zu, merke mir, was du erzählst, und frage nach Wörtern, die ich nicht kenne."
+        if re.search(r"\b(magst|hörst|spielst|isst|hast|schaust|schläfst|träumst|liebst|trinkst|bist|warst) du\b", t):
+            return "Selbst erlebt oder gern habe ich so etwas nicht, ich bin ein Programm. Wie ist das bei dir?"
+        gemeint = next((x for x in re.findall(r"[\w-]{4,}", t) if self.w.kategorien(x)), None)
+        return f"Über {an.gross(self.w.grund(gemeint))} weiß ich nur: Es ist {an.EINE.get(self.w.kategorien(gemeint)[0], 'mir bekannt')}. Mehr noch nicht." if gemeint else \
+            "Das weiß ich leider nicht. Weißt du es?"

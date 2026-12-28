@@ -1,0 +1,87 @@
+-~Bin seit halb fünf auf, die Kühe melken sich ja nicht von allein.~aussage~macht=melken;ist=frühaufsteher~morgen
+-~i bin der sepp, dachdecker aus rosenheim, und a brotzeit geht immer~aussage~heisst=sepp;ist=dachdecker;wohnt=rosenheim;mag=brotzeit~arbeit
+-~Ich arbeite als Krankenschwester auf der Intensivstation, meistens Nachtdienst.~aussage~ist=krankenschwester;macht=nachtdienst~arbeit
+-~meine zwei jungs streiten seit dem aufstehen, ich brauch urlaub von den ferien~klage~hat=sohn;ist=mutter~null
+-~Juhu, der Meisterbrief ist da!! Endlich darf ich mich Tischlermeisterin nennen.~freude~ist=tischlermeisterin~arbeit
+-~Wir wohnen in einem kleinen Kaff bei Zwettl, mitten im Waldviertel.~aussage~wohnt=zwettl~wohnort
+essen~a gscheits gröstl mit spiegelei, da kannst mir nix bessers hinstellen~aussage~mag=gröstl~essen
+-~Heute hab ich auf der Baustelle den ganzen Tag Estrich verlegt, mein Rücken sagt danke.~klage~macht=estrich verlegen;fühlt=rückenschmerzen~arbeit
+morgen~eindeutig früh, um fünf steht der bäcker in mir auf, bin ja auch einer~aussage~ist=frühaufsteher;ist=bäcker~morgen
+-~Meine Tochter kommt im Herbst in die Schule und ich bin nervöser als sie.~aussage~hat=tochter;fühlt=nervös~null
+-~servus beinand, alles fit?~gruss~~null
+hobby~Wenn die Kinder schlafen, häkel ich. Zurzeit eine Decke für die Kleine, die wird aber nie fertig.~aussage~macht=häkeln;hat=kind~hobby
+-~Ich pflege meine Mutter zuhause und arbeite nebenbei halbtags im Büro, manchmal weiß ich nicht wo mir der Kopf steht.~klage~hat=mutter;macht=pflege;fühlt=überfordert~arbeit
+-~bei uns in der blaskapelle spiel ich tenorhorn, seit über zwanzg jahr~aussage~macht=tenorhorn;mag=blasmusik~musik
+-~Mag jetzt ned drüber reden.~ausweichen~~null
+tier~Wir haben drei Hendln, einen Gockel und einen uralten Hofhund namens Bello.~aussage~hat=huhn;hat=hahn;hat=hund~tier
+-~Ich bin 43, Elektriker, und abends so platt dass ich vorm Fernseher einpenn.~aussage~alter=43;ist=elektriker;fühlt=müde~arbeit
+-~Endlich Feierabend, die Frühschicht war die Hölle.~klage~macht=frühschicht~arbeit
+urlaub~Heuer fahrma wieder nach Kroatien, die Kinder wollen nur ans Meer.~aussage~will=kroatien;hat=kind~urlaub
+-~danke dir, das hat mir gerade echt geholfen~dank~~null
+serie~Schaun Sie, Serien... ich komm höchstens zum Tatort am Sonntag, den mag ich aber sehr.~aussage~mag=tatort~serie
+-~Kannst du eigentlich auch Rezepte, oder redest du nur?~frage~~null
+sport~montags geh ich zum eisstockschießen, des is bei uns am dorf a große sache~aussage~macht=eisstockschießen~sport
+-~Unser Stall ist letzte Nacht fast abgebrannt, zum Glück ist keinem Tier was passiert, aber ich zitter immer noch.~klage~hat=stall;fühlt=schock~null
+spiel~Schafkopfen natürlich, jeden Freitag beim Wirt.~aussage~macht=schafkopfen;mag=schafkopf~spiel
+-~die oma vom nachbarhof hat mir a ganze kiste zwetschgen gschenkt, jetzt gibts zwetschgendatschi~freude~mag=zwetschgendatschi~essen
+-~Ich will heuer endlich weniger rauchen, am besten ganz aufhören.~aussage~will=aufhören;macht=rauchen~ziel
+-~Als Altenpfleger hört man die schönsten Geschichten, das mag ich an dem Job.~aussage~ist=altenpfleger~arbeit
+-~du bist ja komplett deppat~beleidigung~~null
+-~Pfiat di, i muas in Stall.~abschied~hat=stall~null
+essen~Fleisch kommt mir nicht auf den Teller, ich bin seit zwei Jahren Vegetarierin, sehr zum Leidwesen meines Mannes.~aussage~ist=vegetarierin;hat=mann;mag_nicht=fleisch~essen
+-~schicht getauscht, jetzt hab ich tatsächlich weihnachten UND silvester frei~freude~~arbeit
+-~Ich heiße Franziska, komme aus Linz und unterrichte an einer Volksschule.~aussage~heisst=franziska;wohnt=linz;ist=lehrerin~arbeit
+wohnort~Aufm Land, nächster Supermarkt 14 km. Ohne Auto bist verloren, zum Glück hab ich eins.~aussage~hat=auto~wohnort
+-~na, eher ned~nein~~null
+arbeit~Des geht di nix an.~ausweichen~~null
+-~Mein Lehrling hat heute das erste Mal alleine eine Therme angeschlossen und es war dicht, ich bin fast stolz wie ein Papa.~freude~hat=lehrling;fühlt=stolz~arbeit
+tier~katzen. vier stück am hof, keine davon hört auf mich~aussage~hat=katze~tier
+-~Kaffee. Ohne Kaffee bin ich vor acht nicht ansprechbar.~aussage~mag=kaffee~essen
+-~Am Wochenende geh ich mit meinem Vater ins Holz, das gehört bei uns im Winter einfach dazu.~aussage~macht=holzarbeit;hat=vater~hobby
+hobby~Imkern! Acht Völker hinterm Haus, der Honig geht weg wie warme Semmeln.~aussage~macht=imkern;hat=bienen~hobby
+-~bin grad so fertig, drei kinder, zwei davon mit magen-darm~klage~hat=kind;fühlt=erschöpft~null
+musik~Ehrlich gesagt hör ich im Auto nur Austropop, am liebsten den Ambros.~aussage~mag=austropop;mag=ambros~musik
+-~Ich sammle alte Traktoren, mein Steyr Baujahr 1961 läuft noch wie am Schnürchen.~aussage~macht=traktoren sammeln;hat=traktor~hobby
+morgen~Nachteule wider Willen, durch die Spätdienste komm ich nie vor eins ins Bett.~aussage~ist=nachteule;macht=spätdienst~morgen
+-~ja freilich, sowieso~ja~~null
+-~Mein Mann schnarcht so laut, dass ich seit Tagen auf der Couch schlaf, ich bin gerädert.~klage~hat=mann;fühlt=müde~null
+sport~Sport? Ich trag den ganzen Tag Ziegel, das muss reichen.~aussage~macht=ziegel tragen~sport
+-~Sag ich lieber nicht, ich kenn dich ja kaum.~ausweichen~~null
+essen~kaiserschmarrn, aber den von meiner mama, keinen anderen~aussage~mag=kaiserschmarrn~essen
+-~Grüß Gott, ich probier das jetzt einmal aus.~gruss~~null
+-~Unsere Feuerwehrjugend hat den Bewerb gewonnen und ich bin die Betreuerin, mir kommen fast die Tränen!~freude~ist=betreuerin;macht=feuerwehr~hobby
+ziel~I mecht endlich die alte Scheune herrichten, bevor sie mir zamfallt.~aussage~will=scheune herrichten;hat=scheune~ziel
+-~Ich bin allergisch auf Katzenhaare, deshalb kommt mir keine ins Haus, obwohl die Kinder betteln.~aussage~hat_nicht=katze;ist=allergiker;hat=kind~tier
+-~Zwölf Stunden Dienst, zwei Stürze auf der Station und keine Pause. Ich mag nicht mehr.~klage~macht=dienst;fühlt=erschöpft~arbeit
+urlaub~Als Bauer gibts keinen Urlaub, maximal zwei Tage in der Therme, wenn der Bruder einspringt.~aussage~ist=bauer;hat=bruder;mag=therme~urlaub
+-~gfreit mi, dass du fragst, aber i bin eh bloß der hausmeister vo der schui~aussage~ist=hausmeister~arbeit
+serie~Mit den Mädels guck ich abends Bibi Blocksberg, ob ich will oder nicht. Heimlich mag ich die Hexe.~aussage~mag=bibi blocksberg;hat=tochter~serie
+-~Ich back jeden Samstag Brot im Holzofen, mit Sauerteig den ich seit 2019 füttere.~aussage~macht=brot backen;hat=sauerteig~hobby
+-~bis morgen, die kinder schreien nach mir~abschied~hat=kind~null
+spiel~Mit den Enkeln Mensch ärgere dich nicht, wobei ich mich am meisten ärger.~aussage~hat=enkel;macht=brettspiele~spiel
+-~Ich hab keinen Führerschein, was am Land echt mühsam ist.~aussage~hat_nicht=führerschein~wohnort
+-~Weiß nicht, frag mich was anderes.~ausweichen~~null
+-~Ich bin mit Pferden aufgewachsen und hab heute noch zwei Haflinger.~aussage~hat=haflinger;mag=pferd~tier
+-~meine frau und ich erwarten im mai unser erstes kind!!~freude~hat=frau;ist=vater~null
+-~Ein Gspritzter nach der Arbeit, mehr brauch ich nicht zum Glücklichsein.~aussage~mag=gspritzter~essen
+arbeit~Maler und Anstreicher, seit der Lehre in derselben Firma in Wels.~aussage~ist=maler;wohnt=wels~arbeit
+-~Du verstehst aber auch gar nix, du Blechtrottel.~beleidigung~~null
+-~Ich wohn in Passau, direkt an der Donau, schön is, außer wenn das Hochwasser kommt.~aussage~wohnt=passau~wohnort
+-~Mein Sohn will unbedingt zur Polizei, mir wär eine Tischlerlehre lieber gewesen.~aussage~hat=sohn~null
+-~Stricken beruhigt mich, sogar im Pausenraum vom Pflegeheim hab ich die Nadeln dabei.~aussage~macht=stricken~hobby
+musik~Helene Fischer kann ich überhaupt nicht ab, da schalt ich sofort um.~aussage~mag_nicht=helene fischer~musik
+-~na vergelts gott dafür~dank~~null
+essen~Leberkässemmel vom Metzger ums Eck, jeden Vormittag auf der Baustelle.~aussage~mag=leberkässemmel~essen
+-~Seit ich Oma bin, hab ich wieder angefangen Märchen vorzulesen.~aussage~ist=oma;macht=vorlesen~null
+morgen~Mit zwei Kleinkindern stellt sich die Frage nicht, ich bin einfach wach.~aussage~hat=kind;ist=frühaufsteher~morgen
+-~Weißt du, was ein Gamsbart ist? Mein Opa hat immer einen am Hut gehabt.~frage~~null
+-~Ein Vierkanthof ist ein Bauernhof, wo alle vier Seiten geschlossen sind, in so einem leb ich.~aussage~ist_ein=vierkanthof>bauernhof;wohnt=vierkanthof~wohnort
+sport~Skitouren, sobald ein bisserl Schnee liegt bin ich weg.~aussage~macht=skitouren~sport
+arbeit~Darüber möcht ich eigentlich nicht sprechen, war kein guter Tag.~ausweichen~~null
+-~Unser Mädl hat die Matura geschafft, mit Auszeichnung!~freude~hat=tochter;fühlt=stolz~null
+tier~A Geiß namens Resi, die frisst mir alles weg, sogar die Zeitung.~aussage~hat=geiß~tier
+-~Kurz vor knapp noch schnell Jause richten, dann Kinder in den Bus, dann selber ins Büro, so schaut jeder Morgen aus.~aussage~hat=kind;macht=büroarbeit~morgen
+-~Früher hab ich Fußball gespielt, seit dem Kreuzbandriss schau ich nur noch zu.~aussage~mag=fußball~sport
+ziel~Nix Großes. Mehr schlafen, das wär schon was.~aussage~will=schlafen~ziel
+-~Ich geh zur Jagd, hab seit letztem Jahr den Jagdschein, und im Revier ist es so schön ruhig.~aussage~macht=jagen;hat=jagdschein~hobby
+-~Bin Hebamme, gestern Nacht zwei Geburten, alles gut gegangen.~freude~ist=hebamme~arbeit

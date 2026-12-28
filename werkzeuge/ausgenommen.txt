@@ -1,0 +1,29 @@
+# Geheime Prüfungsaufgaben (pruefer-ablage/ wird gar nicht erst abgeglichen)
+*geheim*
+pruefer-ablage
+# Zugänge
+.panel
+.env
+*.jks
+*.keystore
+# Beginnt ein Muster mit "/", gilt es ab der obersten Ebene des Projektordners.
+# Alte Fassungen und Serverprotokolle (Spielchat, IP-Adressen)
+/code/sicherung
+/pterodactyl/server-stand
+/pterodactyl/naechstes-*
+/pterodactyl/naechstes/start.py
+/pterodactyl/naechstes/einstellungen.txt
+/code/denken/formen/arbeitskopie
+# Gebautes, Pakete, Datenbanken, gelernte Zustände
+__pycache__
+node_modules
+*.pyc
+*.log
+*.zip
+*.jar
+*.db
+*.sqlite*
+*.pkl
+*.b64
+*.bin
+*.wissen

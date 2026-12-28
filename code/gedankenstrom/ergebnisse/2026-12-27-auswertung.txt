@@ -1,0 +1,22 @@
+
+unscharf, 60 Saaten
+  aus    meilen 9.80 | frueh 0.62 | tode 1.11 | drache 0.30
+  an     meilen 10.10 | frueh 0.67 | tode 1.07 | drache 0.40
+  zufall meilen 9.82 | frueh 0.58 | tode 1.29 | drache 0.28
+  stur   meilen 10.02 | frueh 0.66 | tode 0.84 | drache 0.37
+  an gegen aus: meilen +0.30 [-0.27, +0.90] | frueh +0.05 [+0.02, +0.08]* | tode -0.04 [-0.36, +0.30] | drache +0.10 [-0.05, +0.25]
+  an gegen zufall: meilen +0.28 [-0.42, +1.00] | frueh +0.09 [+0.05, +0.13]* | tode -0.22 [-0.59, +0.17] | drache +0.12 [-0.05, +0.28]
+  an gegen stur: meilen +0.08 [-0.60, +0.77] | frueh +0.01 [-0.03, +0.06] | tode +0.23 [-0.07, +0.54] | drache +0.03 [-0.13, +0.22]
+  stur gegen aus: meilen +0.22 [-0.43, +0.87] | frueh +0.04 [+0.00, +0.08]* | tode -0.27 [-0.54, -0.01]* | drache +0.07 [-0.10, +0.23]
+
+scharf, 60 Saaten
+  aus    meilen 10.23 | frueh 0.66 | tode 0.42 | drache 0.42
+  an     meilen 10.73 | frueh 0.74 | tode 0.47 | drache 0.58
+  zufall meilen 10.87 | frueh 0.66 | tode 0.49 | drache 0.60
+  stur   meilen 11.03 | frueh 0.73 | tode 0.37 | drache 0.65
+  an gegen aus: meilen +0.50 [-0.07, +1.05] | frueh +0.08 [+0.04, +0.11]* | tode +0.05 [-0.09, +0.19] | drache +0.17 [+0.00, +0.33]
+  an gegen zufall: meilen -0.13 [-0.60, +0.33] | frueh +0.08 [+0.05, +0.10]* | tode -0.03 [-0.16, +0.12] | drache -0.02 [-0.17, +0.13]
+  an gegen stur: meilen -0.30 [-0.82, +0.22] | frueh +0.00 [-0.03, +0.03] | tode +0.09 [-0.04, +0.24] | drache -0.07 [-0.23, +0.10]
+  stur gegen aus: meilen +0.80 [+0.32, +1.32]* | frueh +0.07 [+0.04, +0.10]* | tode -0.05 [-0.16, +0.06] | drache +0.23 [+0.10, +0.37]*
+
+* belegt: 95-%-Spanne ohne 0, gepaart je Saat

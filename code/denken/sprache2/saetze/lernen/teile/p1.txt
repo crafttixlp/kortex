@@ -1,0 +1,100 @@
+wer|bist du ein echter mensch?|
+wer|wie heißt du denn|
+wer|bist du ein roboter oder so
+wer|sag mal was bist du eigentlich
+wer|hast du auch ein gehirn
+geht|gehts dir gut|
+geht|hast du aua|
+geht|bist du müde kleiner|
+geht|hast du großen hunger??|hunger
+geht|tut dir was weh
+jetzt|was machst du grad
+jetzt|wo bist du denn hingegangen
+jetzt|siehst du ein schaf|schaf
+jetzt|was ist da vor dir
+jetzt|bist du grad im wald|wald
+jetzt|zeig mir was du tust
+jetzt|ist es bei dir schon dunkel|nacht
+jetzt|und was machst du da gerade so
+vorhaben|was willst du als nächstes bauen
+vorhaben|baust du ein haus??|haus
+vorhaben|gehst du heute noch in die höhle|höhle
+vorhaben|was ist dein plan
+vorhaben|willst du einen hund haben|hund
+vorhaben|und danach?
+vorhaben|fängst du dir ein pferd|pferd
+vorhaben|was wünschst du dir
+erlebt|erzähl mir eine geschichte von dir
+erlebt|bist du schon mal gestorben
+erlebt|hat dich ein zombie gebissen|zombie
+erlebt|was war heute das coolste
+erlebt|hast du schon diamanten gefunden|diamant
+erlebt|bist du runtergefallen
+erlebt|hast du ein schwein getötet|schwein
+erlebt|erzähl mal was passiert ist
+kann|kannst du schwimmen
+kann|kannst du mir ein schloss bauen|schloss
+kann|kannst du fliegen wie ein vogel
+kann|was kannst du alles
+kann|kannst du kuchen backen|kuchen
+kann|kannst du auf bäume klettern|baum
+kann|kannst du angeln|angel
+kann|bist du gut im kämpfen
+kann_nicht|was kannst du noch nicht
+kann_nicht|ist das schwer für dich
+kann_nicht|fällt dir was schwer
+kann_nicht|klappt das nicht mit dem haus|haus
+kann_nicht|hast du was falsch gemacht
+kann_nicht|schaffst du irgendwas gar nicht
+kann_nicht|verläufst du dich manchmal
+warum|warum haust du den baum|baum
+warum|wieso bist du gestorben
+warum|warum läufst du weg
+warum|wieso isst du das fleisch nicht|fleisch
+warum|warum gräbst du ein loch|loch
+warum|weshalb stehst du da so rum
+warum|warum hast du kein bett|bett
+besitz|was hast du in deinen taschen
+besitz|hast du äpfel|apfel
+besitz|wie viel holz hast du|holz
+besitz|hast du ein schwert|schwert
+besitz|zeig mal deine sachen
+besitz|hast du was zu essen für mich|essen
+besitz|wieviele steine sind das bei dir|stein
+wie|wie macht man eine tür|tür
+wie|wie baut man ein bett|bett
+wie|wie kriegt man wolle|wolle
+wie|was braucht man für eine fackel|fackel
+wie|zeig mir wie man holz hackt|holz
+wie|wie geht das mit der werkbank|werkbank
+wie|wie fängt man ein huhn|huhn
+wie|woher bekommt man milch|milch
+gelernt|was hast du heute gelernt
+gelernt|weißt du jetzt was neues
+gelernt|lernst du auch wie in der schule
+gelernt|hast du was dazugelernt
+gefahr|hast du angst im dunkeln|dunkelheit
+gefahr|sind spinnen böse|spinne
+gefahr|wovor hast du angst
+gefahr|ist lava heiß|lava
+gefahr|pass auf sind da monster|monster
+personen|hast du freunde
+personen|wer ist dein bester freund
+personen|kennst du meine schwester
+personen|wer hat dir das brot gegeben|brot
+personen|hat dich jemand geärgert
+ueber_mich|weißt du wer ich bin
+ueber_mich|kennst du mich noch
+ueber_mich|weißt du wie alt ich bin
+ueber_mich|hab ich dir schon meinen namen gesagt|name
+was_ist|was ist ein creeper|creeper
+was_ist|was ist denn ein amboss|amboss
+was_ist|weißt du was ein einhorn ist|einhorn
+was_ist|was heißt ofen|ofen
+meinung|magst du katzen|katze
+meinung|was ist deine lieblingsfarbe|farbe
+meinung|findest du kühe süß|kuh
+meinung|was isst du am liebsten|essen
+anderes|erzähl mal einen witz|witz
+anderes|sing mir was vor|lied
+anderes|kommt morgen der osterhase|osterhase

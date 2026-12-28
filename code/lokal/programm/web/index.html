@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Kortex zu Hause</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1016);--ink:light-dark(#24121b,#f8ebee);--leise:light-dark(#6d5560,#c3a7b1);--feld:light-dark(#ffe3dc,#3a1d27);--rot:light-dark(#f0533f,#c93a2b);--auf:light-dark(#24121b,#fff);--gut:light-dark(#0b7a75,#4cc9c0);--linie:light-dark(#ecd5d1,#4d2d38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,Roboto,sans-serif}
+h1,h2{font-family:system-ui,sans-serif;margin:0}
+header{background:var(--rot);color:var(--auf);padding:12px 16px}
+header>div,main{max-width:1040px;margin:0 auto;width:100%}
+#jetzt{font-size:14px;line-height:1.35;min-height:2.7em;margin-top:4px}h1{font-size:26px;line-height:1.1}h2{font-size:17px}p{margin:0}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:10px;background:none;cursor:pointer}
+button.voll{background:var(--ink);color:var(--bg);font-weight:600}
+:focus-visible{outline:3px solid var(--gut);outline-offset:2px}
+.klein{font-size:14px;color:var(--leise)}
+#laden{margin:auto;padding:24px;max-width:24rem;width:100%}
+#laden i{display:block;height:12px;border-radius:6px;background:var(--feld);margin:12px 0;overflow:hidden}
+#laden b{display:block;height:100%;width:0;background:var(--rot)}
+#reden{flex:1;min-height:0;display:flex;flex-direction:column}
+.kopf{background:var(--feld);padding:10px 16px;max-height:40%;overflow-y:auto;flex:none}
+.kopf summary{cursor:pointer;min-height:28px}
+.kopf summary h2{display:inline}
+ul{margin:4px 0 8px;padding-left:1.1rem}
+#verlauf{flex:1;min-height:0;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.ich,.er{max-width:86%;border-radius:14px;padding:9px 13px;overflow-wrap:anywhere}
+.ich{align-self:flex-end;background:var(--ink);color:var(--bg)}
+.er{align-self:flex-start;background:var(--feld)}
+.er details{margin-top:6px;font-size:14px;color:var(--leise)}.er summary{cursor:pointer;padding:4px 0}
+.er code{display:block;font:13px/1.5 ui-monospace,Menlo,monospace}
+#ideen{display:flex;gap:8px;flex-wrap:wrap}
+form{display:flex;gap:8px;padding:10px 16px;border-top:1px solid var(--linie)}
+form input{flex:1;min-height:44px;border:1.5px solid var(--ink);border-radius:10px;padding:0 12px;background:var(--bg);font-size:16px}
+#fuss{padding:0 16px 10px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+#fuss button{border:0;text-decoration:underline;padding:0 4px;flex:none;font-size:14px}
+@media(min-width:900px){#reden{display:grid;grid-template:minmax(0,1fr) auto auto/320px 1fr}#reden .kopf{grid-row:1/4;max-height:none;padding:20px 16px}#fuss,#reden form,#verlauf{grid-column:2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}nav button{border-color:currentColor;min-height:40px}nav button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.oben{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.oben button{min-height:36px;font-size:14px}
+#ueben,#texte{overflow-y:auto;padding:18px 16px 40px;display:flex;flex-direction:column;gap:14px;max-width:720px;width:100%;margin:0 auto}
+#ueben form{padding:0;border:0}fieldset{border:1.5px solid var(--linie);border-radius:12px;padding:12px 14px;margin:0;display:flex;flex-direction:column;gap:10px}
+legend{font-weight:600;padding:0 6px}select,.wert{font:inherit;color:inherit;min-height:44px;border:1.5px solid var(--ink);border-radius:10px;padding:0 10px;background:var(--bg);max-width:100%}
+.zeile{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.zeile .wert{flex:1;min-width:10rem}
+.satz>div{overflow-wrap:anywhere}#textliste,#saetze{display:flex;flex-direction:column;gap:8px}.satz{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--feld);border-radius:12px;padding:10px 13px}.satz button{border:0;text-decoration:underline;flex:none;font-size:14px}
+#stand{min-height:1.5em}</style></head><body>
+<header><div><div class="oben"><div><h1>Kortex zu Hause</h1><p id="jetzt"></p></div><button id="beende" type="button">Beenden</button></div>
+<nav><button type="button" data-zu="reden" aria-pressed="true">Reden</button><button type="button" data-zu="ueben" aria-pressed="false">Sätze üben</button><button type="button" data-zu="texte" aria-pressed="false">Texte lesen</button></nav></div></header>
+<main>
+<section id="reden">
+ <details class="kopf" id="kopf"><summary><h2 id="kopftitel">Was er über dich weiß</h2></summary><div id="wissen"></div></details>
+ <div id="verlauf" aria-live="polite"></div>
+ <form id="form"><input id="text" autocomplete="off" maxlength="500" placeholder="Schreib Kortex etwas" aria-label="Nachricht an Kortex"><button class="voll">Senden</button></form>
+ <div id="fuss"><p class="klein">Alles bleibt auf diesem Computer.</p><button id="weg" type="button">Gespräche löschen</button></div>
+</section>
+<section id="ueben" hidden>
+ <p>Schreib einen Satz so, wie du ihn wirklich sagen würdest. Kortex zeigt dir, was er versteht, und du berichtigst ihn.</p>
+ <form id="pruefe"><input id="satz" autocomplete="off" maxlength="300" placeholder="z. B. Bin grad vom Klettern heim" aria-label="Dein Beispielsatz"><button class="voll">Zeigen</button></form>
+ <fieldset id="deutung" hidden><legend>So versteht er den Satz</legend><p id="sinn"></p>
+  <div class="zeile"><button type="button" class="voll" id="stimmt">Stimmt so</button><button type="button" id="falsch">Berichtigen</button></div></fieldset>
+ <fieldset id="richtig" hidden><legend>So ist es gemeint</legend>
+  <label>Der Satz ist <select id="art"></select></label>
+  <div id="fakten"></div><button type="button" id="mehr">Noch etwas über mich</button>
+  <label>Es geht um <select id="thema"></select></label>
+  <button type="button" class="voll" id="merke">Merken</button></fieldset>
+ <p id="meldung" role="status"></p>
+ <h2 id="zahl">Deine Sätze</h2>
+ <div><button type="button" class="voll" id="los">Mit meinen Sätzen üben</button></div>
+ <p id="stand" class="klein" role="status"></p>
+ <div id="saetze"></div>
+</section>
+<section id="texte" hidden>
+ <p>Gib ihm Textdateien (.txt), zum Beispiel Geschichten oder Rezepte. Daraus lernt er Wörter: ob es der, die oder das heißt, und was ein unbekanntes Wort vermutlich ist.</p>
+ <p class="klein">Ganze Sätze versteht er dadurch nicht besser, dafür sind deine eigenen Sätze da. Was in einem Text steht, hält er nicht für wahr und nicht für erlebt.</p>
+ <div><button type="button" class="voll" id="waehle">Text lesen lassen</button><input type="file" id="datei" accept=".txt,text/plain" multiple hidden></div>
+ <p id="textmeldung" role="status"></p>
+ <p id="lesestand" class="klein" role="status"></p>
+ <div id="textliste"></div>
+</section>
+</main>
+<script src="seite.js"></script>
+</body></html>

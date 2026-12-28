@@ -1,0 +1,100 @@
+wer|Hallo, mit wem spreche ich denn hier?
+wer|Sag mal, bist du ein Computerprogramm?
+wer|Mein Sohn redet ständig mit dir, was bist du genau
+wer|Wer steckt hinter diesem Programm
+wer|Kannst du dich kurz vorstellen
+geht|Wie geht es dir heute?
+geht|Hast du auch ordentlich gegessen|essen
+geht|Bist du verletzt?
+geht|Alles in Ordnung bei dir, du wirkst so still
+geht|Brauchst du was, gehts dir schlecht
+jetzt|Womit bist du gerade beschäftigt?
+jetzt|Beschreib mir bitte deine Umgebung
+jetzt|Wo befindest du dich im Moment
+jetzt|Was läuft denn da gerade bei dir
+jetzt|Ist jemand bei dir in der Nähe
+jetzt|regnet es bei dir in der Spielwelt|regen
+jetzt|Sitzt du immer noch in der Hütte|hütte
+jetzt|was kannst du von deinem platz aus sehen
+vorhaben|Was hast du dir für später vorgenommen?
+vorhaben|Willst du nicht langsam mal schlafen gehen|schlafen
+vorhaben|Hast du ein großes Ziel
+vorhaben|Was kommt bei dir als Nächstes dran
+vorhaben|Planst du, einen Garten anzulegen?|garten
+vorhaben|Gehst du morgen wieder auf die Jagd|jagd
+vorhaben|erzähl mir was du noch so vorhast
+vorhaben|möchtest du irgendwann ans meer|meer
+erlebt|Wie war dein Tag so?
+erlebt|Was hast du alles geschafft, während ich kochen war
+erlebt|Ist dir heute was Schlimmes passiert
+erlebt|Woran bist du denn gestorben?
+erlebt|Berichte doch mal von deinem Ausflug|ausflug
+erlebt|Hast du dein Haus fertig bekommen|haus
+erlebt|Musstest du neu anfangen
+erlebt|was hast du seit gestern gemacht
+kann|Kannst du eigentlich Brot backen?|brot
+kann|Bist du in der Lage, Weizen anzubauen|weizen
+kann|Was beherrschst du denn schon
+kann|Kannst du meinem Kind das Bauen beibringen|bauen
+kann|Kannst du auch lesen und schreiben
+kann|Schaffst du es, ein Boot zu bauen?|boot
+kann|Verstehst du mich, wenn ich Dialekt schreibe|dialekt
+kann|kannst du kochen
+kann_nicht|Gibt es etwas, das dir Mühe macht?
+kann_nicht|Was geht bei dir immer wieder schief
+kann_nicht|Wo bist du noch unsicher
+kann_nicht|Bekommst du das mit dem Ofen nicht hin?|ofen
+kann_nicht|Womit hast du Probleme
+kann_nicht|Machst du oft Fehler
+kann_nicht|ist dir das zu kompliziert
+warum|Warum hast du denn nichts gegessen?|essen
+warum|Wieso läufst du immer im Kreis herum
+warum|Weshalb hat das mit der Werkbank nicht funktioniert|werkbank
+warum|Aus welchem Grund fällst du so viele Bäume|baum
+warum|Warum bist du schon wieder ins Wasser gefallen|wasser
+warum|wieso machst du das eigentlich so umständlich
+warum|Und warum ausgerechnet Sandsteine|sandstein
+besitz|Was trägst du gerade bei dir?
+besitz|Hast du genug Vorräte für die Nacht|vorrat
+besitz|Wie viel Brot ist noch übrig|brot
+besitz|Hast du eine Lampe oder so dabei|lampe
+besitz|Besitzt du inzwischen eine Axt?|axt
+besitz|Zähl mal auf, was du alles hast
+besitz|sind dir die bretter ausgegangen|brett
+wie|Wie stellt man denn Glas her?|glas
+wie|Was braucht es für einen Zaun|zaun
+wie|Erklär mir bitte, wie man Zucker bekommt|zucker
+wie|Wie macht man aus Weizen Brot|brot
+wie|Wie zündet man ein Lagerfeuer an|lagerfeuer
+wie|Womit baut man Eisen ab|eisen
+wie|Mein Sohn will wissen wie man eine Truhe macht|truhe
+wie|wie überlebt man die erste nacht|nacht
+gelernt|Hast du heute etwas Neues gelernt?
+gelernt|Was hast du inzwischen begriffen
+gelernt|Merkst du dir, was man dir beibringt
+gelernt|welche erkenntnisse hast du gesammelt
+gefahr|Gibt es da etwas, wovor ich mein Kind warnen sollte
+gefahr|Ist es gefährlich, was du da machst?
+gefahr|Wovor nimmst du dich in Acht
+gefahr|Fürchtest du dich vor Gewitter|gewitter
+gefahr|Sind diese Skelette sehr schlimm|skelett
+personen|Mit wem bist du befreundet?
+personen|Kennst du meinen Sohn Jonas|jonas
+personen|Wer hat dir denn das Holz gebracht|holz
+personen|Gibt es Leute, die gemein zu dir waren
+personen|erzähl mir von den leuten die du kennst
+ueber_mich|Weißt du noch, wie ich heiße?|name
+ueber_mich|Was hast du dir über mich gemerkt
+ueber_mich|Haben wir uns schon einmal unterhalten
+ueber_mich|Kannst du dich erinnern, was ich gern mag
+was_ist|Was ist eigentlich eine Werkbank?|werkbank
+was_ist|Sag mir, was Respawn bedeutet|respawn
+was_ist|Kennst du den Begriff Biom|biom
+was_ist|Was soll denn ein Enderman sein|enderman
+meinung|Was gefällt dir am besten an deiner Welt?|welt
+meinung|Magst du Kinder|kind
+meinung|Wie findest du Regenwetter|regen
+meinung|Hast du eine Lieblingsbeschäftigung
+anderes|Kannst du meinem Kind sagen, dass jetzt Schlafenszeit ist|schlafenszeit
+anderes|Wie spät ist es eigentlich
+anderes|Danke, dass du so lieb mit ihr redest

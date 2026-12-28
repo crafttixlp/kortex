@@ -1,0 +1,7 @@
+du: 100, getraut 1.00, davon richtig 1.000
+frage: 80, getraut 1.00, davon richtig 1.000
+weil: 100, getraut 0.99, davon richtig 0.970
+wen: 100, getraut 0.64, davon richtig 1.000
+viele: 7, getraut 0.57, davon richtig 0.750, stur 0.000, Unterschied über alle +0.429 [+0.143, +0.857]
+erfunden: 119, getraut 0.60, davon richtig 0.958, stur 0.193, Unterschied über alle +0.378 [+0.261, +0.487]
+verlernt nach einer Berichtigung 120/120

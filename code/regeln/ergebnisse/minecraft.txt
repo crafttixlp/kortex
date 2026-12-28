@@ -1,0 +1,14 @@
+aus           hand 0.318  holz 0.092  eisen 0.017  alle 0.142
+übertragen    hand 0.087  holz 0.090  eisen 0.275  alle 0.151
+leichtgläubig hand 0.074  holz 0.088  eisen 0.262  alle 0.141
+regeln        hand 0.070  holz 0.072  eisen 0.123  alle 0.088
+regeln minus übertragen: hand -0.017 [-0.021, -0.013] | holz -0.018 [-0.023, -0.013] | eisen -0.152 [-0.173, -0.131] | alle -0.062 [-0.071, -0.054]
+regeln minus leichtgläubig: hand -0.004 [-0.009, +0.001] | holz -0.016 [-0.022, -0.011] | eisen -0.139 [-0.161, -0.117] | alle -0.053 [-0.063, -0.044]
+Beispiel:
+Beispiel:
+Beispiel:
+  abbauen: Wenn stoff des Dings mineable/pickaxe ist und ich nicht etwas habe, dessen werkzeug zu stoff des Dings passt, klappt es nicht. (2 von 2 Vorhersagen richtig)
+  abbauen: Wenn stoff des Dings nicht mineable/pickaxe ist, klappt es. (17 von 17 Vorhersagen richtig)
+  abbauen: Wenn haerte des Dings unter 1.25 ist, klappt es. (13 von 13 Vorhersagen richtig)
+  abbauen: Wenn stoff des Dings mineable/pickaxe ist und ich nicht etwas mit werkzeug mineable/pickaxe habe, klappt es nicht. (2 von 2 Vorhersagen richtig)
+  abbauen: Wenn stoff des Dings mineable/pickaxe ist und ich nichts habe, dessen haltbar mindestens so groß ist wie haerte des Dings, klappt es nicht. (2 von 2 Vorhersagen richtig)

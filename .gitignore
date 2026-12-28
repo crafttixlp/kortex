@@ -14,3 +14,9 @@ node_modules/
 # Gehirnzustände und private Daten
 daten/
 *.sqlite*
+*.db
+*.pkl
+*.wissen
+.panel/
+*geheim*.jsonl
+pruefer-ablage/

@@ -1,0 +1,144 @@
+{"universum": 10, "variante": "vorher~", "welt": 0, "meilen": 8, "sieg": null, "schritte": 5000, "tode_n": 8, "tode": 1.6}
+{"universum": 10, "variante": "vorher~", "welt": 1, "meilen": 7, "sieg": null, "schritte": 5000, "tode_n": 12, "tode": 2.4}
+{"universum": 10, "variante": "vorher~", "welt": 2, "meilen": 8, "sieg": null, "schritte": 5000, "tode_n": 15, "tode": 3.0}
+{"universum": 10, "variante": "vorher~", "welt": 3, "meilen": 4, "sieg": null, "schritte": 5000, "tode_n": 10, "tode": 2.0}
+{"universum": 10, "variante": "korrigiert~", "welt": 0, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 7, "tode": 1.4}
+{"universum": 10, "variante": "korrigiert~", "welt": 1, "meilen": 8, "sieg": null, "schritte": 5000, "tode_n": 7, "tode": 1.4}
+{"universum": 10, "variante": "korrigiert~", "welt": 2, "meilen": 8, "sieg": null, "schritte": 5000, "tode_n": 15, "tode": 3.0}
+{"universum": 10, "variante": "korrigiert~", "welt": 3, "meilen": 5, "sieg": null, "schritte": 5000, "tode_n": 7, "tode": 1.4}
+{"universum": 10, "variante": "wissen, netze leer~", "welt": 0, "lern_tode": 54, "lern_siege": 0, "meilen": 12, "sieg": 3253, "schritte": 3253, "tode_n": 2, "tode": 0.6148170919151552}
+{"universum": 10, "variante": "wissen, netze leer~", "welt": 1, "lern_tode": 54, "lern_siege": 0, "meilen": 12, "sieg": 2811, "schritte": 2811, "tode_n": 2, "tode": 0.711490572749911}
+{"universum": 10, "variante": "wissen, netze leer~", "welt": 2, "lern_tode": 54, "lern_siege": 0, "meilen": 12, "sieg": 2571, "schritte": 2571, "tode_n": 2, "tode": 0.7779074290159471}
+{"universum": 10, "variante": "wissen, netze leer~", "welt": 3, "lern_tode": 54, "lern_siege": 0, "meilen": 12, "sieg": 3517, "schritte": 3517, "tode_n": 1, "tode": 0.2843332385555872}
+{"universum": 10, "variante": "wissen~", "welt": 0, "lern_tode": 54, "lern_siege": 0, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 3, "tode": 0.6}
+{"universum": 10, "variante": "wissen~", "welt": 1, "lern_tode": 54, "lern_siege": 0, "meilen": 12, "sieg": 2811, "schritte": 2811, "tode_n": 2, "tode": 0.711490572749911}
+{"universum": 10, "variante": "wissen~", "welt": 2, "lern_tode": 54, "lern_siege": 0, "meilen": 12, "sieg": 3349, "schritte": 3349, "tode_n": 2, "tode": 0.5971931919976112}
+{"universum": 10, "variante": "wissen~", "welt": 3, "lern_tode": 54, "lern_siege": 0, "meilen": 12, "sieg": 3061, "schritte": 3061, "tode_n": 1, "tode": 0.3266906239790918}
+{"universum": 10, "variante": "wissen, ohne netze~", "welt": 0, "lern_tode": 43, "lern_siege": 0, "meilen": 12, "sieg": 1513, "schritte": 1513, "tode_n": 1, "tode": 0.6609385327164574}
+{"universum": 10, "variante": "wissen, ohne netze~", "welt": 1, "lern_tode": 43, "lern_siege": 0, "meilen": 12, "sieg": 2418, "schritte": 2418, "tode_n": 1, "tode": 0.41356492969396197}
+{"universum": 10, "variante": "wissen, ohne netze~", "welt": 2, "lern_tode": 43, "lern_siege": 0, "meilen": 12, "sieg": 2626, "schritte": 2626, "tode_n": 0, "tode": 0.0}
+{"universum": 10, "variante": "wissen, ohne netze~", "welt": 3, "lern_tode": 43, "lern_siege": 0, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 2, "tode": 0.4}
+{"universum": 11, "variante": "vorher~", "welt": 0, "meilen": 12, "sieg": 2453, "schritte": 2453, "tode_n": 5, "tode": 2.038320423970648}
+{"universum": 11, "variante": "vorher~", "welt": 1, "meilen": 8, "sieg": null, "schritte": 5000, "tode_n": 0, "tode": 0.0}
+{"universum": 11, "variante": "vorher~", "welt": 2, "meilen": 8, "sieg": null, "schritte": 5000, "tode_n": 24, "tode": 4.8}
+{"universum": 11, "variante": "vorher~", "welt": 3, "meilen": 12, "sieg": 4212, "schritte": 4212, "tode_n": 7, "tode": 1.6619183285849952}
+{"universum": 11, "variante": "korrigiert~", "welt": 0, "meilen": 12, "sieg": 1801, "schritte": 1801, "tode_n": 5, "tode": 2.77623542476402}
+{"universum": 11, "variante": "korrigiert~", "welt": 1, "meilen": 12, "sieg": 1468, "schritte": 1468, "tode_n": 0, "tode": 0.0}
+{"universum": 11, "variante": "korrigiert~", "welt": 2, "meilen": 8, "sieg": null, "schritte": 5000, "tode_n": 27, "tode": 5.4}
+{"universum": 11, "variante": "korrigiert~", "welt": 3, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 8, "tode": 1.6}
+{"universum": 10, "variante": "wissen, pendelt~", "welt": 0, "lern_tode": 54, "lern_siege": 0, "meilen": 12, "sieg": 2885, "schritte": 2885, "tode_n": 0, "tode": 0.0}
+{"universum": 10, "variante": "wissen, pendelt~", "welt": 1, "lern_tode": 54, "lern_siege": 0, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 5, "tode": 1.0}
+{"universum": 10, "variante": "wissen, pendelt~", "welt": 2, "lern_tode": 54, "lern_siege": 0, "meilen": 12, "sieg": 2399, "schritte": 2399, "tode_n": 3, "tode": 1.2505210504376825}
+{"universum": 10, "variante": "wissen, pendelt~", "welt": 3, "lern_tode": 54, "lern_siege": 0, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 9, "tode": 1.8}
+{"universum": 11, "variante": "wissen, ohne netze~", "welt": 0, "lern_tode": 42, "lern_siege": 1, "meilen": 12, "sieg": 757, "schritte": 757, "tode_n": 1, "tode": 1.321003963011889}
+{"universum": 11, "variante": "wissen, ohne netze~", "welt": 1, "lern_tode": 42, "lern_siege": 1, "meilen": 12, "sieg": 484, "schritte": 484, "tode_n": 0, "tode": 0.0}
+{"universum": 11, "variante": "wissen, ohne netze~", "welt": 2, "lern_tode": 42, "lern_siege": 1, "meilen": 12, "sieg": 1277, "schritte": 1277, "tode_n": 1, "tode": 0.7830853563038371}
+{"universum": 11, "variante": "wissen, ohne netze~", "welt": 3, "lern_tode": 42, "lern_siege": 1, "meilen": 12, "sieg": 1851, "schritte": 1851, "tode_n": 3, "tode": 1.6207455429497568}
+{"universum": 11, "variante": "wissen~", "welt": 0, "lern_tode": 40, "lern_siege": 0, "meilen": 12, "sieg": 2949, "schritte": 2949, "tode_n": 0, "tode": 0.0}
+{"universum": 11, "variante": "wissen~", "welt": 1, "lern_tode": 40, "lern_siege": 0, "meilen": 12, "sieg": 4922, "schritte": 4922, "tode_n": 7, "tode": 1.422186103210077}
+{"universum": 11, "variante": "wissen~", "welt": 2, "lern_tode": 40, "lern_siege": 0, "meilen": 12, "sieg": 3102, "schritte": 3102, "tode_n": 0, "tode": 0.0}
+{"universum": 11, "variante": "wissen~", "welt": 3, "lern_tode": 40, "lern_siege": 0, "meilen": 12, "sieg": 2751, "schritte": 2751, "tode_n": 0, "tode": 0.0}
+{"universum": 11, "variante": "wissen, netze leer~", "welt": 0, "lern_tode": 40, "lern_siege": 0, "meilen": 12, "sieg": 2794, "schritte": 2794, "tode_n": 0, "tode": 0.0}
+{"universum": 11, "variante": "wissen, netze leer~", "welt": 1, "lern_tode": 40, "lern_siege": 0, "meilen": 11, "sieg": 3519, "schritte": 3519, "tode_n": 2, "tode": 0.5683432793407218}
+{"universum": 11, "variante": "wissen, netze leer~", "welt": 2, "lern_tode": 40, "lern_siege": 0, "meilen": 12, "sieg": 3290, "schritte": 3290, "tode_n": 2, "tode": 0.60790273556231}
+{"universum": 11, "variante": "wissen, netze leer~", "welt": 3, "lern_tode": 40, "lern_siege": 0, "meilen": 12, "sieg": 4833, "schritte": 4833, "tode_n": 5, "tode": 1.0345541071798054}
+{"universum": 11, "variante": "wissen, pendelt~", "welt": 0, "lern_tode": 37, "lern_siege": 0, "meilen": 9, "sieg": null, "schritte": 5000, "tode_n": 2, "tode": 0.4}
+{"universum": 11, "variante": "wissen, pendelt~", "welt": 1, "lern_tode": 37, "lern_siege": 0, "meilen": 5, "sieg": null, "schritte": 5000, "tode_n": 1, "tode": 0.2}
+{"universum": 11, "variante": "wissen, pendelt~", "welt": 2, "lern_tode": 37, "lern_siege": 0, "meilen": 9, "sieg": null, "schritte": 5000, "tode_n": 3, "tode": 0.6}
+{"universum": 11, "variante": "wissen, pendelt~", "welt": 3, "lern_tode": 37, "lern_siege": 0, "meilen": 9, "sieg": null, "schritte": 5000, "tode_n": 2, "tode": 0.4}
+{"universum": 12, "variante": "vorher~", "welt": 0, "meilen": 9, "sieg": null, "schritte": 5000, "tode_n": 6, "tode": 1.2}
+{"universum": 12, "variante": "vorher~", "welt": 1, "meilen": 9, "sieg": null, "schritte": 5000, "tode_n": 3, "tode": 0.6}
+{"universum": 12, "variante": "vorher~", "welt": 2, "meilen": 12, "sieg": 3450, "schritte": 3450, "tode_n": 4, "tode": 1.1594202898550725}
+{"universum": 12, "variante": "vorher~", "welt": 3, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 16, "tode": 3.2}
+{"universum": 12, "variante": "korrigiert~", "welt": 0, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 17, "tode": 3.4}
+{"universum": 12, "variante": "korrigiert~", "welt": 1, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 4, "tode": 0.8}
+{"universum": 12, "variante": "korrigiert~", "welt": 2, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 4, "tode": 0.8}
+{"universum": 12, "variante": "korrigiert~", "welt": 3, "meilen": 10, "sieg": null, "schritte": 5000, "tode_n": 15, "tode": 3.0}
+{"universum": 12, "variante": "wissen, ohne netze~", "welt": 0, "lern_tode": 37, "lern_siege": 0, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 9, "tode": 1.8}
+{"universum": 12, "variante": "wissen, ohne netze~", "welt": 1, "lern_tode": 37, "lern_siege": 0, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 4, "tode": 0.8}
+{"universum": 12, "variante": "wissen, ohne netze~", "welt": 2, "lern_tode": 37, "lern_siege": 0, "meilen": 12, "sieg": 4949, "schritte": 4949, "tode_n": 1, "tode": 0.2020610224287735}
+{"universum": 12, "variante": "wissen, ohne netze~", "welt": 3, "lern_tode": 37, "lern_siege": 0, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 9, "tode": 1.8}
+{"universum": 12, "variante": "wissen~", "welt": 0, "lern_tode": 43, "lern_siege": 0, "meilen": 9, "sieg": null, "schritte": 5000, "tode_n": 2, "tode": 0.4}
+{"universum": 12, "variante": "wissen~", "welt": 1, "lern_tode": 43, "lern_siege": 0, "meilen": 9, "sieg": null, "schritte": 5000, "tode_n": 9, "tode": 1.8}
+{"universum": 12, "variante": "wissen~", "welt": 2, "lern_tode": 43, "lern_siege": 0, "meilen": 9, "sieg": null, "schritte": 5000, "tode_n": 10, "tode": 2.0}
+{"universum": 12, "variante": "wissen~", "welt": 3, "lern_tode": 43, "lern_siege": 0, "meilen": 9, "sieg": null, "schritte": 5000, "tode_n": 0, "tode": 0.0}
+{"universum": 12, "variante": "wissen, netze leer~", "welt": 0, "lern_tode": 43, "lern_siege": 0, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 1, "tode": 0.2}
+{"universum": 12, "variante": "wissen, netze leer~", "welt": 1, "lern_tode": 43, "lern_siege": 0, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 4, "tode": 0.8}
+{"universum": 12, "variante": "wissen, netze leer~", "welt": 2, "lern_tode": 43, "lern_siege": 0, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 3, "tode": 0.6}
+{"universum": 12, "variante": "wissen, netze leer~", "welt": 3, "lern_tode": 43, "lern_siege": 0, "meilen": 12, "sieg": 4879, "schritte": 4879, "tode_n": 0, "tode": 0.0}
+{"universum": 12, "variante": "wissen, pendelt~", "welt": 0, "lern_tode": 42, "lern_siege": 0, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 2, "tode": 0.4}
+{"universum": 12, "variante": "wissen, pendelt~", "welt": 1, "lern_tode": 42, "lern_siege": 0, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 6, "tode": 1.2}
+{"universum": 12, "variante": "wissen, pendelt~", "welt": 2, "lern_tode": 42, "lern_siege": 0, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 1, "tode": 0.2}
+{"universum": 12, "variante": "wissen, pendelt~", "welt": 3, "lern_tode": 42, "lern_siege": 0, "meilen": 12, "sieg": 3866, "schritte": 3866, "tode_n": 2, "tode": 0.5173305742369374}
+{"universum": 13, "variante": "korrigiert~", "welt": 0, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 14, "tode": 2.8}
+{"universum": 13, "variante": "korrigiert~", "welt": 1, "meilen": 12, "sieg": 2395, "schritte": 2395, "tode_n": 8, "tode": 3.3402922755741127}
+{"universum": 13, "variante": "korrigiert~", "welt": 2, "meilen": 12, "sieg": 3973, "schritte": 3973, "tode_n": 12, "tode": 3.0203876164107726}
+{"universum": 13, "variante": "korrigiert~", "welt": 3, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 6, "tode": 1.2}
+{"universum": 13, "variante": "vorher~", "welt": 0, "meilen": 10, "sieg": null, "schritte": 5000, "tode_n": 22, "tode": 4.4}
+{"universum": 13, "variante": "vorher~", "welt": 1, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 7, "tode": 1.4}
+{"universum": 13, "variante": "vorher~", "welt": 2, "meilen": 8, "sieg": null, "schritte": 5000, "tode_n": 10, "tode": 2.0}
+{"universum": 13, "variante": "vorher~", "welt": 3, "meilen": 12, "sieg": 4515, "schritte": 4515, "tode_n": 6, "tode": 1.3289036544850499}
+{"universum": 13, "variante": "wissen, pendelt~", "welt": 0, "lern_tode": 49, "lern_siege": 1, "meilen": 12, "sieg": 2077, "schritte": 2077, "tode_n": 7, "tode": 3.370245546461242}
+{"universum": 13, "variante": "wissen, pendelt~", "welt": 1, "lern_tode": 49, "lern_siege": 1, "meilen": 12, "sieg": 531, "schritte": 531, "tode_n": 0, "tode": 0.0}
+{"universum": 13, "variante": "wissen, pendelt~", "welt": 2, "lern_tode": 49, "lern_siege": 1, "meilen": 12, "sieg": 868, "schritte": 868, "tode_n": 3, "tode": 3.456221198156682}
+{"universum": 13, "variante": "wissen, pendelt~", "welt": 3, "lern_tode": 49, "lern_siege": 1, "meilen": 12, "sieg": 2496, "schritte": 2496, "tode_n": 10, "tode": 4.006410256410256}
+{"universum": 13, "variante": "wissen, ohne netze~", "welt": 0, "lern_tode": 46, "lern_siege": 0, "meilen": 12, "sieg": 3068, "schritte": 3068, "tode_n": 4, "tode": 1.303780964797914}
+{"universum": 13, "variante": "wissen, ohne netze~", "welt": 1, "lern_tode": 46, "lern_siege": 0, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 0, "tode": 0.0}
+{"universum": 13, "variante": "wissen, ohne netze~", "welt": 2, "lern_tode": 46, "lern_siege": 0, "meilen": 12, "sieg": 4805, "schritte": 4805, "tode_n": 2, "tode": 0.4162330905306972}
+{"universum": 13, "variante": "wissen, ohne netze~", "welt": 3, "lern_tode": 46, "lern_siege": 0, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 1, "tode": 0.2}
+{"universum": 13, "variante": "wissen~", "welt": 0, "lern_tode": 45, "lern_siege": 1, "meilen": 12, "sieg": 2304, "schritte": 2304, "tode_n": 8, "tode": 3.4722222222222223}
+{"universum": 13, "variante": "wissen~", "welt": 1, "lern_tode": 45, "lern_siege": 1, "meilen": 12, "sieg": 4175, "schritte": 4175, "tode_n": 12, "tode": 2.874251497005988}
+{"universum": 13, "variante": "wissen~", "welt": 2, "lern_tode": 45, "lern_siege": 1, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 2, "tode": 0.4}
+{"universum": 13, "variante": "wissen~", "welt": 3, "lern_tode": 45, "lern_siege": 1, "meilen": 12, "sieg": 959, "schritte": 959, "tode_n": 9, "tode": 9.384775808133472}
+{"universum": 13, "variante": "wissen, netze leer~", "welt": 0, "lern_tode": 45, "lern_siege": 1, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 11, "tode": 2.2}
+{"universum": 13, "variante": "wissen, netze leer~", "welt": 1, "lern_tode": 45, "lern_siege": 1, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 7, "tode": 1.4}
+{"universum": 13, "variante": "wissen, netze leer~", "welt": 2, "lern_tode": 45, "lern_siege": 1, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 2, "tode": 0.4}
+{"universum": 13, "variante": "wissen, netze leer~", "welt": 3, "lern_tode": 45, "lern_siege": 1, "meilen": 12, "sieg": 1168, "schritte": 1168, "tode_n": 10, "tode": 8.561643835616438}
+{"universum": 14, "variante": "korrigiert~", "welt": 0, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 4, "tode": 0.8}
+{"universum": 14, "variante": "korrigiert~", "welt": 1, "meilen": 12, "sieg": 3583, "schritte": 3583, "tode_n": 4, "tode": 1.1163829193413342}
+{"universum": 14, "variante": "korrigiert~", "welt": 2, "meilen": 6, "sieg": null, "schritte": 5000, "tode_n": 16, "tode": 3.2}
+{"universum": 14, "variante": "korrigiert~", "welt": 3, "meilen": 12, "sieg": 3411, "schritte": 3411, "tode_n": 3, "tode": 0.8795074758135444}
+{"universum": 14, "variante": "vorher~", "welt": 0, "meilen": 12, "sieg": 3141, "schritte": 3141, "tode_n": 7, "tode": 2.2285896211397644}
+{"universum": 14, "variante": "vorher~", "welt": 1, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 6, "tode": 1.2}
+{"universum": 14, "variante": "vorher~", "welt": 2, "meilen": 6, "sieg": null, "schritte": 5000, "tode_n": 21, "tode": 4.2}
+{"universum": 14, "variante": "vorher~", "welt": 3, "meilen": 12, "sieg": 3996, "schritte": 3996, "tode_n": 3, "tode": 0.7507507507507507}
+{"universum": 14, "variante": "wissen~", "welt": 0, "lern_tode": 57, "lern_siege": 1, "meilen": 12, "sieg": 3873, "schritte": 3873, "tode_n": 1, "tode": 0.2581977794990963}
+{"universum": 14, "variante": "wissen~", "welt": 1, "lern_tode": 57, "lern_siege": 1, "meilen": 12, "sieg": 2369, "schritte": 2369, "tode_n": 1, "tode": 0.42211903756859437}
+{"universum": 14, "variante": "wissen~", "welt": 2, "lern_tode": 57, "lern_siege": 1, "meilen": 12, "sieg": 1258, "schritte": 1258, "tode_n": 1, "tode": 0.794912559618442}
+{"universum": 14, "variante": "wissen~", "welt": 3, "lern_tode": 57, "lern_siege": 1, "meilen": 11, "sieg": 2781, "schritte": 2781, "tode_n": 2, "tode": 0.7191657677094571}
+{"universum": 14, "variante": "wissen, ohne netze~", "welt": 0, "lern_tode": 52, "lern_siege": 1, "meilen": 12, "sieg": 4679, "schritte": 4679, "tode_n": 11, "tode": 2.3509296858303057}
+{"universum": 14, "variante": "wissen, ohne netze~", "welt": 1, "lern_tode": 52, "lern_siege": 1, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 5, "tode": 1.0}
+{"universum": 14, "variante": "wissen, ohne netze~", "welt": 2, "lern_tode": 52, "lern_siege": 1, "meilen": 12, "sieg": 1155, "schritte": 1155, "tode_n": 0, "tode": 0.0}
+{"universum": 14, "variante": "wissen, ohne netze~", "welt": 3, "lern_tode": 52, "lern_siege": 1, "meilen": 12, "sieg": 1450, "schritte": 1450, "tode_n": 7, "tode": 4.827586206896552}
+{"universum": 14, "variante": "wissen, netze leer~", "welt": 0, "lern_tode": 57, "lern_siege": 1, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 1, "tode": 0.2}
+{"universum": 14, "variante": "wissen, netze leer~", "welt": 1, "lern_tode": 57, "lern_siege": 1, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 2, "tode": 0.4}
+{"universum": 14, "variante": "wissen, netze leer~", "welt": 2, "lern_tode": 57, "lern_siege": 1, "meilen": 12, "sieg": 879, "schritte": 879, "tode_n": 1, "tode": 1.1376564277588168}
+{"universum": 14, "variante": "wissen, netze leer~", "welt": 3, "lern_tode": 57, "lern_siege": 1, "meilen": 11, "sieg": 2781, "schritte": 2781, "tode_n": 2, "tode": 0.7191657677094571}
+{"universum": 15, "variante": "vorher~", "welt": 0, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 3, "tode": 0.6}
+{"universum": 15, "variante": "vorher~", "welt": 1, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 6, "tode": 1.2}
+{"universum": 15, "variante": "vorher~", "welt": 2, "meilen": 8, "sieg": null, "schritte": 5000, "tode_n": 18, "tode": 3.6}
+{"universum": 15, "variante": "vorher~", "welt": 3, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 11, "tode": 2.2}
+{"universum": 14, "variante": "wissen, pendelt~", "welt": 0, "lern_tode": 53, "lern_siege": 0, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 2, "tode": 0.4}
+{"universum": 14, "variante": "wissen, pendelt~", "welt": 1, "lern_tode": 53, "lern_siege": 0, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 0, "tode": 0.0}
+{"universum": 14, "variante": "wissen, pendelt~", "welt": 2, "lern_tode": 53, "lern_siege": 0, "meilen": 12, "sieg": 4307, "schritte": 4307, "tode_n": 0, "tode": 0.0}
+{"universum": 14, "variante": "wissen, pendelt~", "welt": 3, "lern_tode": 53, "lern_siege": 0, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 2, "tode": 0.4}
+{"universum": 15, "variante": "korrigiert~", "welt": 0, "meilen": 9, "sieg": null, "schritte": 5000, "tode_n": 6, "tode": 1.2}
+{"universum": 15, "variante": "korrigiert~", "welt": 1, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 3, "tode": 0.6}
+{"universum": 15, "variante": "korrigiert~", "welt": 2, "meilen": 7, "sieg": null, "schritte": 5000, "tode_n": 19, "tode": 3.8}
+{"universum": 15, "variante": "korrigiert~", "welt": 3, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 3, "tode": 0.6}
+{"universum": 15, "variante": "wissen~", "welt": 0, "lern_tode": 57, "lern_siege": 1, "meilen": 12, "sieg": 2353, "schritte": 2353, "tode_n": 3, "tode": 1.274968125796855}
+{"universum": 15, "variante": "wissen~", "welt": 1, "lern_tode": 57, "lern_siege": 1, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 1, "tode": 0.2}
+{"universum": 15, "variante": "wissen~", "welt": 2, "lern_tode": 57, "lern_siege": 1, "meilen": 12, "sieg": 1333, "schritte": 1333, "tode_n": 1, "tode": 0.7501875468867217}
+{"universum": 15, "variante": "wissen~", "welt": 3, "lern_tode": 57, "lern_siege": 1, "meilen": 12, "sieg": 2774, "schritte": 2774, "tode_n": 0, "tode": 0.0}
+{"universum": 15, "variante": "wissen, netze leer~", "welt": 0, "lern_tode": 57, "lern_siege": 1, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 2, "tode": 0.4}
+{"universum": 15, "variante": "wissen, netze leer~", "welt": 1, "lern_tode": 57, "lern_siege": 1, "meilen": 12, "sieg": 2017, "schritte": 2017, "tode_n": 1, "tode": 0.495785820525533}
+{"universum": 15, "variante": "wissen, netze leer~", "welt": 2, "lern_tode": 57, "lern_siege": 1, "meilen": 12, "sieg": 1071, "schritte": 1071, "tode_n": 0, "tode": 0.0}
+{"universum": 15, "variante": "wissen, netze leer~", "welt": 3, "lern_tode": 57, "lern_siege": 1, "meilen": 12, "sieg": 3137, "schritte": 3137, "tode_n": 0, "tode": 0.0}
+{"universum": 15, "variante": "wissen, ohne netze~", "welt": 0, "lern_tode": 41, "lern_siege": 0, "meilen": 12, "sieg": 4404, "schritte": 4404, "tode_n": 0, "tode": 0.0}
+{"universum": 15, "variante": "wissen, ohne netze~", "welt": 1, "lern_tode": 41, "lern_siege": 0, "meilen": 11, "sieg": null, "schritte": 5000, "tode_n": 0, "tode": 0.0}
+{"universum": 15, "variante": "wissen, ohne netze~", "welt": 2, "lern_tode": 41, "lern_siege": 0, "meilen": 12, "sieg": 3856, "schritte": 3856, "tode_n": 1, "tode": 0.25933609958506226}
+{"universum": 15, "variante": "wissen, ohne netze~", "welt": 3, "lern_tode": 41, "lern_siege": 0, "meilen": 12, "sieg": 4720, "schritte": 4720, "tode_n": 5, "tode": 1.0593220338983051}
+{"universum": 15, "variante": "wissen, pendelt~", "welt": 0, "lern_tode": 57, "lern_siege": 1, "meilen": 3, "sieg": null, "schritte": 5000, "tode_n": 5, "tode": 1.0}
+{"universum": 15, "variante": "wissen, pendelt~", "welt": 1, "lern_tode": 57, "lern_siege": 1, "meilen": 12, "sieg": 1968, "schritte": 1968, "tode_n": 0, "tode": 0.0}
+{"universum": 15, "variante": "wissen, pendelt~", "welt": 2, "lern_tode": 57, "lern_siege": 1, "meilen": 4, "sieg": null, "schritte": 5000, "tode_n": 22, "tode": 4.4}
+{"universum": 15, "variante": "wissen, pendelt~", "welt": 3, "lern_tode": 57, "lern_siege": 1, "meilen": 12, "sieg": 1994, "schritte": 1994, "tode_n": 6, "tode": 3.009027081243731}

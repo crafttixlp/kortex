@@ -1,0 +1,356 @@
+diff -ruN weg.alt/kortex/ballast.py weg/kortex/ballast.py
+--- a/kortex/ballast.py	1970-01-01 00:00:00.000000000 +0000
++++ a/kortex/ballast.py	2026-12-28 03:21:11.226890028 +0000
+@@ -0,0 +1,45 @@
++"""Ballast: Ist kaum noch Platz, gibt es her, was ihm am wenigsten nützt.
++
++Der Körper meldet eine Fähigkeit mit "hilft": ["platz"] und in "geht", was er dafür anbietet; leer heißt, es ist genug Platz.
++Was etwas nützt, folgt nur aus Erfahrung und aus "braucht": Wozu kommt man damit, auch über mehrere Schritte?
++"""
++PLATZ = "platz"
++GEHABT = 0.2            # so viel zählt, wozu man damit kommt, wenn es das schon einmal hatte
++
++
++def verb(instinkt):
++    return next((v for v, hilft in instinkt.items() if PLATZ in hilft), None)
++
++
++def nutzen(modell, gehabt):
++    """-> (funktion ding -> wie viel sich damit erreichen lässt, {ding: größte Menge, die etwas auf einmal braucht})"""
++    fuehrt, menge = {}, {}
++    for h in modell.bedarf.keys() | modell.wissen.keys():
++        voraus, folgen, _, _ = modell.erwarte(h)
++        ziele = {k[4:] if k.startswith("hat:") else k for k in folgen if k.startswith(("hat:", "in:", "besiegt:"))}
++        if not folgen and h in modell.bedarf:   # weiß noch nicht, was dabei herauskommt: Dann zählt die Möglichkeit
++            ziele = {h}
++        for k, n in voraus.items():
++            if k.startswith("hat:"):
++                fuehrt.setdefault(k[4:], set()).update(ziele - {k[4:]})
++                menge[k[4:]] = max(menge.get(k[4:], 1), n)
++
++    def wert(ding):
++        da, offen = {ding}, [ding]
++        while offen:
++            for z in fuehrt.get(offen.pop(), ()):
++                if z not in da:
++                    da.add(z)
++                    offen.append(z)
++        return sum(GEHABT if z in gehabt else 1.0 for z in da - {ding})
++    return wert, menge
++
++
++def waehle(angebot, lage, modell, gehabt, tabu=()):
++    """-> (ding, wert) mit dem kleinsten Nutzen; viel Vorrat davon macht es entbehrlicher. None, wenn alles gebraucht wird."""
++    wert, menge = nutzen(modell, gehabt)
++    moeglich = [(wert(x) / (1 + lage.get("hat:" + x, 0) / menge.get(x, 1)), x) for x in angebot if x not in tabu]
++    if not moeglich:
++        return None
++    v, x = min(moeglich)
++    return x, v
+diff -ruN weg.alt/kortex/gehirn.py weg/kortex/gehirn.py
+--- a/kortex/gehirn.py	2026-12-28 03:03:35.731510527 +0000
++++ a/kortex/gehirn.py	2026-12-28 03:19:03.212980930 +0000
+@@ -2,7 +2,7 @@
+ import random
+ from dataclasses import dataclass, replace
+ 
+-from . import ziele
++from . import ballast, ziele
+ from .aufmerksamkeit import REAKTION, Aufmerksamkeit
+ from .bekannte import GEBEN, Bekannte, eigenwert, ersatz, naechste
+ from .bedrohung import WEITER, Bedrohung
+@@ -54,6 +54,7 @@
+     geht_streng: bool = True    # ... auch nicht, wenn es ein Rezept kennt, aber keinen Weg zum Material
+     folge_pruefen: bool = True  # was zur Art der Handlung nicht passt (Hinstellen bringt etwas ein), muss sich erst wiederholen
+     geduld: bool = True         # was mehrmals hintereinander scheiterte, ruht immer länger, bis das Fehlende da ist
++    ballast: bool = True        # gibt bei fast vollem Besitz her, was am wenigsten nützt (nur wo der Körper "hilft: platz" meldet)
+     ueben: bool = False         # übt ungefährlich, was sein Ziel verlangt und noch nicht sicher klappt (aus: mehr Tode)
+     stufen: bool = False        # grob planen, gleich genug mitnehmen (aus: kein belegter Nutzen)
+     muster: bool = True         # schätzt Unbekanntes nach Ähnlichem ein (nur zusammen mit begriffe belegt)
+@@ -137,6 +138,8 @@
+             from .begriffe import OderBegriffe, UndBegriffe
+             self.oder = OderBegriffe() if self.s.begriffe in ("oder", "beide") else None
+             self.und = UndBegriffe(saat) if self.s.begriffe in ("und", "beide", "und ohne hat") else None
++        self.platz = ballast.verb(self.instinkt)    # womit es Platz schaffen kann
++        self.hergegeben = set()                 # davon sammelt es nicht gleich wieder auf Vorrat, bis es alles verliert
+         self.wehr = [v for v, h in self.instinkt.items() if "bedrohung" in h]     # womit es auf Angreifer reagieren kann
+         self.bedrohung = Bedrohung(self.s.fernschuss) if self.s.bedrohung and self.wehr else None
+         self.pech = {}                          # handlung -> (Fehlschläge in Folge, wann zuletzt, was da fehlte, hunger)
+@@ -279,6 +282,12 @@
+             self.bekannte.erlebe(w0, h, bool(erg["ok"]) and not tot, e["ereignisse"], e["nach"]["t"], self.nr)
+             if h.partition(":")[0] == GEBEN:    # was dabei herauskommt, hängt an der Person, nicht an Regeln über Dinge
+                 return
++        if tot:
++            self.hergegeben.clear()
++        if self.platz and h.partition(":")[0] == self.platz:    # Hergeben ist keine Regel über Dinge
++            if erg["ok"] and "hat:" + h.partition(":")[2] not in self.lage:
++                self.hergegeben.add(h.partition(":")[2])
++            return
+         schaden = sum((x.get("daten") or {}).get("menge") or 0 for x in e["ereignisse"] if x["art"] == "schaden")
+         if self.bedrohung:                      # auch wenn die Handlung unterbrochen wurde
+             self.bedrohung.lerne(w0, h.partition(":")[0], self.wehr, vor.get("leben", 1) if tot else schaden, tot, e["nach"]["t"])
+@@ -372,6 +381,8 @@
+         """Alle Handlungen, die es überhaupt kennt."""
+         dim = self.w["ich"].get("dimension")
+         for name, a in self.faehig.items():
++            if name == self.platz:              # nie aus Neugier, siehe ballast.py
++                continue
+             if a is None:
+                 yield name
+             elif a["art"] == "person":          # Geben entscheidet sich an der Person, siehe bekannte.py
+@@ -433,6 +444,22 @@
+         self.bisher, self.warum = "neugier", f"geben: {ding} an {wer} ({reiz:.2f})"
+         return f"{verb}:{wer}|{ding}", verb, {self.faehig[verb]["name"]: wer, "gegenstand": ding, "anzahl": n}
+ 
++    def _eng(self, w):
++        return bool(self.platz and (w.get("geht") or {}).get(self.platz))
++
++    def _platz_schaffen(self):
++        """-> eine Handlung, die Entbehrliches hergibt, wenn kaum noch Platz ist"""
++        if not self.s.ballast or not self._eng(self.w):
++            return None
++        essen = {x for v, hilft in self.instinkt.items() if "hunger" in hilft for x in self.entdeckt.get(v, ())}
++        tabu = essen | {k[4:] for k, _ in self.fernziele if k.startswith("hat:")}
++        x = ballast.waehle([x for x in self.w["geht"][self.platz] if not self.umsonst.get(f"{self.platz}:{x}", 0)], self.lage,
++                           self.modell, self.bekannt["gegenstand"], tabu)
++        if not x:
++            return None
++        self.warum = f"platz: {x[0]} ({x[1]:.2f})"
++        return f"{self.platz}:{x[0]}"
++
+     def _wehren(self, zufall):
+         """-> die Reaktion auf einen nahen Angreifer oder None"""
+         art = self.bedrohung.angreifer(self.w)
+@@ -502,6 +529,10 @@
+         if h:
+             verb, _, arg = h.partition(":")
+             return h, verb, {self.faehig[verb]["name"]: arg} if arg else {}
++        h = self._platz_schaffen()
++        if h:
++            verb, _, arg = h.partition(":")
++            return h, verb, {self.faehig[verb]["name"]: arg}
+         if self.worte and max(dringlichkeit(self.lage).values()) < ziele.FERNZIEL_WERT and (b := self.worte.schritt(self.lage)):
+             verb, _, arg = b.partition(":")
+             self.bisher, self.warum = "bitte", f"bitte: {' '.join(self.worte.bitte['worte'])} -> {self.worte.bitte['meint']}"
+@@ -759,7 +790,7 @@
+                 gebraucht |= {k for b in gebraucht & self.oder.teile.keys() for k in self.oder.teile[b]}
+             for f, preis in plan.preis.items():
+                 w = self.modell.wissen.get(plan.weg.get(f))
+-                if f.startswith("hat:") and w and w.gut:
++                if f.startswith("hat:") and w and w.gut and f[4:] not in self.hergegeben:
+                     v = (self.SUCHE if noete and not self.lage.get(f) and self._unerprobt(f[4:], noete) else 1) * self.SAMMELN * self.neugier.sammelwert(f, self.lage, gebraucht) / (1 + preis / 10) ** 0.5
+                     kandidaten.append((v, f, True))
+         for v, x, mit_plan in sorted(kandidaten, reverse=True):
+diff -ruN weg.alt/pruefen/test_ballast.py weg/pruefen/test_ballast.py
+--- a/pruefen/test_ballast.py	1970-01-01 00:00:00.000000000 +0000
++++ a/pruefen/test_ballast.py	2026-12-28 03:21:11.227520880 +0000
+@@ -0,0 +1,97 @@
++"""Prüft ballast.py: hergeben nur bei wenig Platz, das Unnützeste zuerst, nie Essen, nichts daraus lernen.  python pruefen/test_ballast.py"""
++import sys
++from pathlib import Path
++
++sys.path[:0] = [str(Path(__file__).parent), str(Path(__file__).parent.parent)]
++from kortex import Gehirn, Schalter             # noqa: E402
++from messen import FERN                         # noqa: E402
++from werkwelt import Werkwelt                   # noqa: E402
++
++HALLO = {"welt": "t", "sichtweite": 16, "faehigkeiten": [
++    {"name": "erkunden", "argumente": []},
++    {"name": "essen", "argumente": [{"name": "gegenstand", "art": "gegenstand"}], "hilft": ["hunger"]},
++    {"name": "bauen", "argumente": [{"name": "gegenstand", "art": "gegenstand"}]},
++    {"name": "lassen", "argumente": [{"name": "gegenstand", "art": "gegenstand"}], "hilft": ["platz"]}]}
++BRAUCHT = {"bauen": {"barren": {"hat": {"erz": 1}}, "hacke": {"hat": {"barren": 3}}, "ding": {"hat": {"holz": 2}}}}
++
++
++def lage(t, inv, angebot, essen=()):
++    return {"t": t, "ich": {"pos": [0, 0, 0], "leben": 1.0, "hunger": 0.9, "dimension": "d"}, "inventar": inv, "bloecke": [], "wesen": [],
++            "geht": {"lassen": list(angebot), "essen": list(essen), "bauen": []}, "braucht": BRAUCHT}
++
++
++def neu(**k):
++    return Gehirn(HALLO, [("besiegt:x", 1)], 1, Schalter(gedankenstrom="", **k))
++
++
++def test_unnuetzes_zuerst():
++    inv = {"erz": 1, "knopf": 5, "holz": 1, "brot": 1}
++    g, t = neu(), -99
++    for x in ("barren", "ding", "barren", "ding"):      # Bauen bringt ein, was man baut
++        g.wahrnehmen(lage(t, {"erz": 9, "holz": 9}, ()))
++        g.erlebe("bauen:" + x, {"ok": True}, lage(t + 1, {"erz": 9, "holz": 9, x: 1}, ()))
++        t += 9
++    g.wahrnehmen(lage(0, inv, inv, ["brot"]))
++    assert g.entscheide() == ("lassen:knopf", "lassen", {"gegenstand": "knopf"})
++    ohne = {k: n for k, n in inv.items() if k != "knopf"}
++    g.wahrnehmen(lage(1, ohne, ohne, ["brot"]))
++    assert g.entscheide()[0] == "lassen:holz"   # Erz führt weiter (Barren, Hacke), Holz nur zu einem Ding
++    g.wahrnehmen(lage(2, {"brot": 1}, ["brot"], ["brot"]))
++    assert g.entscheide()[1] != "lassen"        # Essen behält es
++
++
++def test_nur_wenn_es_eng_ist():
++    inv = {"knopf": 5}
++    for g, angebot in ((neu(), ()), (neu(ballast=False), inv)):
++        for t in range(40):                     # auch nicht aus Neugier
++            g.wahrnehmen(lage(t, inv, angebot))
++            h, verb, _ = g.entscheide()
++            assert verb != "lassen"
++            g.erlebe(h, {"ok": False}, lage(t + 1, inv, angebot))
++
++
++def test_lernt_nichts_daraus():
++    """Hebt es dabei etwas auf, hält es Hergeben nicht für eine Quelle. Hergegebenes sammelt es nicht gleich wieder."""
++    g = neu()
++    g.wahrnehmen(lage(0, {"knopf": 5}, ["knopf"]))
++    g.erlebe("lassen:knopf", {"ok": True}, lage(20, {"holz": 3}, ["holz"]))
++    assert not any(h.startswith("lassen") for h in g.modell.wissen) and g.hergegeben == {"knopf"}
++    g.erlebe("erkunden", {"ok": False}, lage(40, {}, ()), [{"art": "tod", "daten": {}}])
++    assert not g.hergegeben
++
++
++def folge(welt, schalter):
++    g, liste = Gehirn(welt.hallo(), FERN, 5, schalter), []
++    g.wahrnehmen(welt.wahrnehmung())
++    while welt.t < 24000:
++        h, verb, a = g.entscheide()
++        e, er = welt.handle(verb, next(iter(a.values()), None))
++        liste.append(h)
++        g.erlebe(h, e, welt.wahrnehmung(), er)
++    return liste
++
++
++def test_ohne_meldung_unveraendert():
++    a, b = (folge(Werkwelt(1003, braucht=True, unscharf=True, kram=40), Schalter(gedankenstrom="", ballast=x)) for x in (True, False))
++    assert a == b
++
++
++def test_welt_nur_bei_wenig_platz():
++    w = Werkwelt(1004, braucht=True, unscharf=True, kram=40, enge=True)
++    g, mal = Gehirn(w.hallo(), FERN, 1004, Schalter(gedankenstrom="")), 0
++    g.wahrnehmen(w.wahrnehmung())
++    while w.t < 72000:
++        h, verb, a = g.entscheide()
++        if verb == "wegwerfen":
++            mal += 1
++            assert w._belegt() >= 34
++        e, er = w.handle(verb, next(iter(a.values()), None))
++        g.erlebe(h, e, w.wahrnehmung(), er)
++    assert mal and not getattr(w, "verloren", 0)
++
++
++if __name__ == "__main__":
++    for name, f in list(globals().items()):
++        if name.startswith("test_"):
++            f()
++            print("ok", name)
+diff -ruN weg.alt/pruefen/werk_messen.py weg/pruefen/werk_messen.py
+--- a/pruefen/werk_messen.py	2026-12-28 03:03:35.732957887 +0000
++++ a/pruefen/werk_messen.py	2026-12-28 03:19:03.213369837 +0000
+@@ -1,6 +1,6 @@
+ """Weg von Holz bis Eisen. python pruefen/werk_messen.py <erste saat> <anzahl> <tage> <datei.jsonl> <fassung,...> [a:b,...]
+ 
+-Fassungen: jetzt oder Teile mit + verbunden: oeffner, braucht, sinn (Werkzeugsinn), werkzeug (der Körper sagt auch, welches Werkzeug ein Block verlangt), voll (40 nutzlose Rezepte mehr). Jede wird gegen die erste verglichen, dazu a gegen b. Schalter wie auf dem Server.
++Fassungen: jetzt oder Teile mit + verbunden: oeffner, braucht, sinn (Werkzeugsinn), werkzeug (der Körper sagt auch, welches Werkzeug ein Block verlangt), voll (40 nutzlose Rezepte mehr), eng (nur 36 Plätze), ballast (gibt Entbehrliches her). Jede wird gegen die erste verglichen, dazu a gegen b. Schalter wie auf dem Server.
+ """
+ import json
+ import random
+@@ -15,13 +15,13 @@
+ from werkwelt import Werkwelt                   # noqa: E402
+ 
+ STUFEN = ["planks", "crafting_table", "wooden_pickaxe", "cobblestone", "stone_pickaxe", "furnace", "raw_iron", "iron_ingot", "iron_pickaxe"]
+-MASSE = "stufen", "stein", "steinhacke", "eisenbarren", "eisenhacke", "wieder", "tode", "sinnlos", "ms"
++MASSE = "stufen", "stein", "steinhacke", "eisenbarren", "eisenhacke", "wieder", "tode", "sinnlos", "ms", "verloren", "weg"
+ 
+ 
+ def leben(auftrag):
+     name, saat, tage = auftrag
+-    welt = Werkwelt(saat, braucht="braucht" in name, unscharf=True, werkzeug="werkzeug" in name, kram=40 * ("voll" in name))
+-    g = Gehirn(welt.hallo(), FERN, saat, Schalter(gedankenstrom="", muster=False, begriffe="", oeffner="oeffner" in name, braucht="braucht" in name, werkzeugsinn="sinn" in name))
++    welt = Werkwelt(saat, braucht="braucht" in name, unscharf=True, werkzeug="werkzeug" in name, kram=40 * ("voll" in name), enge="eng" in name)
++    g = Gehirn(welt.hallo(), FERN, saat, Schalter(gedankenstrom="", muster=False, begriffe="", oeffner="oeffner" in name, braucht="braucht" in name, werkzeugsinn="sinn" in name, ballast="ballast" in name))
+     g.wahrnehmen(welt.wahrnehmung())
+     i, sinnlos, rechnen, wieder, verloren = 0, 0, 0.0, 0, False
+     while welt.t < 24000 * tage:
+@@ -42,7 +42,7 @@
+     da = welt.erreicht
+     return {"fassung": name, "saat": saat, "stufen": sum(x in da for x in STUFEN), "stein": "cobblestone" in da, "steinhacke": "stone_pickaxe" in da,
+             "eisenbarren": "iron_ingot" in da, "eisenhacke": "iron_pickaxe" in da, "wieder": wieder, "tode": welt.tode / tage,
+-            "sinnlos": 100 * sinnlos / i, "ms": 1000 * rechnen / i, "wann": {x: round(da[x] / 24000, 2) for x in STUFEN if x in da}, "n": i}
++            "sinnlos": 100 * sinnlos / i, "ms": 1000 * rechnen / i, "verloren": getattr(welt, "verloren", 0) / tage, "weg": getattr(welt, "weg", 0) / tage, "wann": {x: round(da[x] / 24000, 2) for x in STUFEN if x in da}, "n": i}
+ 
+ 
+ if __name__ == "__main__":
+diff -ruN weg.alt/pruefen/werkwelt.py weg/pruefen/werkwelt.py
+--- a/pruefen/werkwelt.py	2026-12-28 03:03:35.732968087 +0000
++++ a/pruefen/werkwelt.py	2026-12-28 03:11:44.622045855 +0000
+@@ -7,14 +7,15 @@
+ from kargwelt import Kargwelt
+ 
+ HALTBAR = {"wooden": 59, "stone": 131, "iron": 250, "diamond": 1561}
++ART = "pickaxe", "axe", "shovel", "sword"
+ BRENNT = "coal", "planks", "log"
+ 
+ 
+ class Werkwelt(Kargwelt):
+-    def __init__(self, saat, braucht=False, pech=1 / 6, werkzeug=False, kram=0, **k):
++    def __init__(self, saat, braucht=False, pech=1 / 6, werkzeug=False, kram=0, enge=False, **k):
+         super().__init__(saat, instinkt=True, hunger=1.5, **k)
+         del self._platzieren                                # in der kargen Welt eine Sackgasse, hier nicht
+-        self.braucht, self.pech, self.gehabt, self.benutzt, self.werkzeug = braucht, pech, set(), {}, werkzeug
++        self.braucht, self.pech, self.gehabt, self.benutzt, self.werkzeug, self.enge = braucht, pech, set(), {}, werkzeug, enge
+         for n in ("stone", "coal_ore", "iron_ore"):         # wie im Dschungel: kaum Stein an der Oberfläche
+             for i, o in enumerate(self.orte["overworld"].values()):
+                 if n in o and i % 4:
+@@ -51,8 +52,44 @@
+         h = super().hallo()
+         h["faehigkeiten"] = [f for f in h["faehigkeiten"] if f["name"] != "platzieren"] + [
+             {"name": "platzieren", "argumente": [{"name": "gegenstand", "art": "gegenstand"}]}, {"name": "graben", "argumente": []}]
++        if self.enge:
++            h["faehigkeiten"].append({"name": "wegwerfen", "argumente": [{"name": "gegenstand", "art": "gegenstand"}], "hilft": ["platz"]})
+         return h
+ 
++    def _stapel(self, ding):
++        return 1 if ding.rpartition("_")[2] in ART or ding in ("bow", "bucket", "iron_armor") else 64
++
++    def _belegt(self):
++        return sum(-(-n // self._stapel(k)) for k, n in self.inv.items())
++
++    def _gib(self, k, n):
++        if n > 0 and self.enge:                             # 36 Plätze; was nicht hineinpasst, ist weg
++            s, da = self._stapel(k), self.inv.get(k, 0)
++            passt = -da % s + s * max(0, 36 - self._belegt())
++            if passt < n:
++                self.verloren = getattr(self, "verloren", 0) + 1
++            n = min(n, passt)
++        if n:
++            super()._gib(k, n)
++
++    def _entbehrlich(self):
++        """Was der Körper zum Wegwerfen anbietet: nur bei höchstens zwei freien Plätzen, das beste Werkzeug je Art nie."""
++        if self._belegt() < 34:
++            return []
++        beste = {}
++        for i, stoff in enumerate(HALTBAR):
++            for a in ART:
++                if f"{stoff}_{a}" in self.inv:
++                    beste[a] = f"{stoff}_{a}"
++        return [d for d in self.inv if self.inv[d] > 1 or d not in beste.values() and d not in ("bow", "iron_armor")]
++
++    def _wegwerfen(self, ding):
++        if ding not in self._entbehrlich():
++            return False, 10
++        self._gib(ding, -min(self.inv[ding], self._stapel(ding)))
++        self.weg = getattr(self, "weg", 0) + 1
++        return True, 20
++
+     def _brennstoff(self, zutaten):
+         return next((b for b in BRENNT if self.inv.get(b, 0) > zutaten.get(b, 0)), None)
+ 
+@@ -66,6 +103,8 @@
+         self.gehabt |= self.inv.keys()
+         w["geht"].update(essen=[d for d in self.inv if d in self.essbar] if self.hunger <= 0.98 else [], herstellen=[d for d in self.rezept if self._machbar(d)], platzieren=[d for d in self.inv if d in self.setzbar])
+         w["bloecke"] = w["bloecke"][:60]
++        if self.enge:
++            w["geht"]["wegwerfen"] = self._entbehrlich()
+         if self.braucht:
+             b = w["braucht"] = {"herstellen": {}}
+             for d, (zutaten, wo, _, _) in self.rezept.items():

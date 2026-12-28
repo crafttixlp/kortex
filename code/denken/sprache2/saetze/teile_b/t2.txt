@@ -1,0 +1,81 @@
+-~moin, bei uns aufm hof in dithmarschen wird grad der kohl geerntet~aussage~wohnt=dithmarschen;hat=hof~arbeit
+-~Ich fahr Milchtankwagen, jeden Tag dieselbe Runde über die Dörfer, mir taugt das.~aussage~ist=milchfahrer~arbeit
+arbeit~bin zimmerer, grad richten wir an dachstuhl in ebersberg auf~aussage~ist=zimmerer~arbeit
+-~Der Kleine hat heute zum ersten Mal Mama gesagt und ich hab geheult wie ein Schlosshund.~freude~hat=sohn;ist=mutter~null
+essen~Kasnocken aus der Pfanne, im Pinzgau sowieso das Beste was es gibt.~aussage~mag=kasnocken~essen
+-~Zum Entspannen geh ich nach dem Dienst in die Schwammerl, aber die Plätze verrat ich niemandem.~aussage~macht=schwammerl suchen~hobby
+wohnort~Sag ich ned, sonst stehst morgen vor der Tür.~ausweichen~~null
+-~Hab mir beim Fliesenlegen die Knie so ruiniert, dass ich kaum die Stiegen rauf komm.~klage~macht=fliesen legen;fühlt=knieschmerzen~arbeit
+musik~Zuhause läuft Radio Salzburg, mein Mann dreht bei Volksmusik immer lauter, ich eher leiser.~aussage~hat=mann;mag_nicht=volksmusik~musik
+-~Ich bin die Vroni, 29, und arbeit in der Molkerei.~aussage~heisst=vroni;alter=29~arbeit
+tier~Unser Dackel Waldi ist der heimliche Chef im Haus.~aussage~hat=dackel~tier
+serie~Die Rosenheim-Cops, lacht ruhig, ich verpass keine Folge.~aussage~mag=rosenheim-cops~serie
+-~Kindergartenpädagogin bin ich, und nach acht Stunden Geschrei will ich daheim nur Stille.~aussage~ist=kindergartenpädagogin;mag=stille~arbeit
+-~ich tanz seit 3 jahren beim trachtenverein, schuhplatteln und so~aussage~macht=schuhplatteln~hobby
+urlaub~Einmal nach Norwegen mit dem Wohnmobil, davon träum ich schon ewig.~aussage~will=norwegen~urlaub
+-~Heute Nacht ist unsere Liesl gekalbt, Zwillinge und beide gesund!~freude~hat=kuh~tier
+-~Ich hab zwei Jobs, vormittags putz ich in der Schule und abends kellner ich.~aussage~macht=putzen;macht=kellnern~arbeit
+-~Gute Nacht, um vier klingelt der Wecker wieder.~abschied~~null
+spiel~Watten, und zwar mit ansagen und deuten, sonst is des nix.~aussage~mag=watten~spiel
+sport~Ich geh zweimal die Woche schwimmen, sonst halt ich das Heben von den Patienten nicht durch.~aussage~macht=schwimmen~sport
+-~hab a tochter mit 7 und an sohn mit 4, langweilig wird mir ned~aussage~hat=tochter;hat=sohn~null
+ziel~Den Staplerschein mach ich im Frühjahr, fix.~aussage~will=staplerschein~ziel
+-~Trinkst du auch Kaffee oder nur Strom?~frage~~null
+-~Schweißen ist mein Beruf und auch daheim in der Garage bau ich Feuerschalen aus altem Eisen.~aussage~ist=schweißer;macht=feuerschalen bauen~hobby
+morgen~Frühaufsteherin, die Stunde bevor alle wach sind gehört nur mir.~aussage~ist=frühaufsteherin~morgen
+-~Hawedere, i bin wieder da!~gruss~~null
+-~Ich mag das Wort Feierabend, vor allem wenn die Werkstatt endlich zusperrt.~aussage~mag=feierabend;hat=werkstatt~arbeit
+essen~Spinat geht gar nicht, das hab ich meinen Kindern leider auch vererbt.~aussage~mag_nicht=spinat;hat=kind~essen
+-~Mein Vater hat die Diagnose bekommen, Demenz. Ich weiß nicht wie ich das neben der Arbeit schaffen soll.~klage~hat=vater;fühlt=sorge~null
+hobby~nix besonderes, garteln halt, paradeiser und paprika im glashaus~aussage~macht=garteln;hat=glashaus~hobby
+-~ich bin ledig, ohne kinder und heilfroh darüber wenn ich die kollegen so hör~aussage~ist=ledig;hat_nicht=kind~null
+-~Die Prüfung zur diplomierten Pflegerin ist bestanden, ich kann es noch gar nicht glauben!~freude~ist=pflegerin~arbeit
+tier~Schafe, so um die vierzig. Im Lammzeit schlaf ich kaum.~aussage~hat=schaf~tier
+-~Ich versteh mich mit Computern nicht so, mein Enkel hat mir das da eingerichtet.~aussage~hat=enkel~null
+wohnort~In Ottakring, dritter Stock ohne Lift, mit Kinderwagen ein Traum.~aussage~wohnt=ottakring;hat=kinderwagen~wohnort
+-~hearst, du bist so nutzlos wie a kropf~beleidigung~~null
+musik~Die Seer, da kann ich jedes Lied mitsingen.~aussage~mag=seer~musik
+-~Am Sonntag nach der Kirche gehts zum Frühschoppen, das lass ich mir nicht nehmen.~aussage~macht=frühschoppen~hobby
+arbeit~Lagerist, Dreischichtbetrieb. Grad hab ich die Nachtschicht, die hass ich.~aussage~ist=lagerist;mag_nicht=nachtschicht~arbeit
+-~Seit die Molkerei den Preis gesenkt hat, rechnet sich der Hof kaum noch, mir ist richtig schlecht.~klage~hat=hof;fühlt=sorge~arbeit
+-~passt, dankschön für die Mühe~dank~~null
+essen~Ich koch für fünf Leute, da gibts halt oft Nudeln, meine Liebe sind aber Marillenknödel.~aussage~mag=marillenknödel~essen
+-~Unser Haus ist nach zweieinhalb Jahren Umbau endlich fertig, heute schlafen wir das erste Mal drin.~freude~hat=haus~wohnort
+-~Ich reite nicht, ich führ die Pferde nur aus, seit dem Sturz trau ich mich nimmer.~aussage~macht=pferde ausführen~tier
+serie~Zum Fernsehen komm ich nicht. Ich les lieber im Bett zwei Seiten Krimi und schlaf ein.~aussage~mag=krimi;macht=lesen~serie
+-~passt eh alles~ausweichen~~null
+urlaub~Südtirol, jedes Jahr im September, gleiche Pension, gleiches Zimmer.~aussage~mag=südtirol~urlaub
+-~Mein Chef hat mich vor der ganzen Mannschaft zur Sau gemacht, wegen was, das ich gar nicht war.~klage~hat=chef;fühlt=wütend~arbeit
+-~Ich bin bei der Bergrettung, deshalb lass ich das Handy auch beim Essen an.~aussage~macht=bergrettung~hobby
+spiel~Am Handy nur Sudoku, in der Nachtwache wenn alles ruhig ist.~aussage~macht=sudoku;macht=nachtwache~spiel
+-~genau so is es~ja~~null
+tier~Keine Viecher bei uns, die Vermieterin erlaubts nicht, dabei hätt ich so gern an Hund.~aussage~hat_nicht=hund;will=hund~tier
+-~Als Rauchfangkehrer kommst in jedes Haus, da erlebst Sachen.~aussage~ist=rauchfangkehrer~arbeit
+ziel~Ich hab mir vorgenommen, nicht mehr jedes Mal einzuspringen, wenn die Station anruft.~aussage~~ziel
+-~heute mal pünktlich raus aus dem laden, was für ein luxus~freude~~arbeit
+sport~Kegeln im Verein, und heuer sind wir sogar in der Bezirksliga.~aussage~macht=kegeln~sport
+-~Ich bin vor einem Jahr aus Berlin ins Burgenland gezogen und vermiss eigentlich nur den Döner.~aussage~wohnt=burgenland;mag=döner~wohnort
+-~Die Kinder sind krank, der Mann auf Montage, ich hock allein mit allem da.~klage~hat=kind;hat=mann;fühlt=allein~null
+morgen~i bin a nachtmensch, aber der hof sieht des anders~aussage~ist=nachteule;hat=hof~morgen
+-~Curling kennt jeder, aber wir machen Eisstockschießen, das ist ein Wintersport mit Holzstock auf Eis.~aussage~ist_ein=eisstockschießen>wintersport;macht=eisstockschießen~sport
+musik~kei ahnung, is mir eigentlich wurscht~ausweichen~~null
+-~Ich bin Friseurin, mir tun abends die Füße so weh dass ich sie in kaltes Wasser stell.~klage~ist=friseurin;fühlt=fußschmerzen~arbeit
+essen~A Schweinsbraten mit Knödl am Sonntag, da gibts nix zu diskutieren.~aussage~mag=schweinsbraten~essen
+-~Mein Hobby? Alte Bauernmöbel abschleifen und neu herrichten.~aussage~macht=möbel restaurieren~hobby
+-~Sorry, muss los, Elternabend.~abschied~~null
+hobby~Ich näh Faschingskostüme für die halbe Nachbarschaft.~aussage~macht=nähen~hobby
+-~Ich hab einen Schrebergarten in Graz, dort bin ich jede freie Minute.~aussage~hat=schrebergarten;wohnt=graz~hobby
+-~Endlich hat der Regen aufgehört und wir haben das ganze Heu trocken reingebracht!~freude~~arbeit
+arbeit~Kindermädchen für drei Familien, offiziell nennt sich das Tagesmutter.~aussage~ist=tagesmutter~arbeit
+-~Ich trink keinen Alkohol, am Land muss man das jedem dreimal erklären.~aussage~mag_nicht=alkohol~essen
+wohnort~Niederbayern, zwischen lauter Hopfen, mehr sag ich nicht.~aussage~wohnt=niederbayern~wohnort
+-~Was meinst du, soll ich mir Hühner zulegen oder ist das zu viel Arbeit?~frage~~null
+-~Ich versuch gerade meinen Sohn für die Ministranten zu begeistern, er will lieber zocken.~aussage~hat=sohn~null
+sport~Nordic Walking mit der Nachbarin, eigentlich ists mehr Tratschen mit Stöcken.~aussage~macht=nordic walking;hat=nachbarin~sport
+-~nein danke, heute nicht~nein~~null
+-~Bin Kfz-Mechaniker und privat schraub ich an einer alten Puch Maxi herum.~aussage~ist=kfz-mechaniker;hat=puch maxi;macht=schrauben~hobby
+-~Unser Kater ist seit drei Tagen weg, die Kinder weinen und ich eigentlich auch.~klage~hat=kater;fühlt=traurig~tier
+tier~a huskymischling, der braucht mehr auslauf als ich zeit hab~aussage~hat=hund~tier
+-~Bei uns im Dorf gibts noch eine Theatergruppe, ich spiel heuer die böse Wirtin.~aussage~macht=theater~hobby
+ziel~Einmal den Großglockner rauf, bevor ich fünfzig werd.~aussage~will=großglockner~ziel
+-~Ich leite den Nachtdienst in einem Seniorenheim in Augsburg.~aussage~macht=nachtdienst;wohnt=augsburg~arbeit

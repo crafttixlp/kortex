@@ -1,0 +1,101 @@
+wer|Entschuldigung, bist du ein lebendiger Mensch?
+wer|Mein Enkel hat mir das hier eingerichtet, wer bist du denn
+wer|Wie nennt man dich, junger Mann
+wer|Bist du so eine künstliche Intelligenz aus dem Fernsehen
+wer|Denkst du selber oder liest du nur was vor
+geht|Na, mein Lieber, wie ist das werte Befinden
+geht|Hast du Schmerzen?
+geht|Du hast doch hoffentlich keinen Hunger|hunger
+geht|Fühlst du dich einsam
+geht|Bist du wieder gesund nach dem Sturz|sturz
+jetzt|Was treibst du denn Schönes
+jetzt|Wo hast du dich denn jetzt hinbegeben
+jetzt|Siehst du Blumen dort, wo du bist|blume
+jetzt|Ist bei dir gerade Tag oder Nacht|tag
+jetzt|Arbeitest du noch oder machst du Pause
+jetzt|Schau dich mal um und sag mir was du siehst
+jetzt|Was tust du in diesem Augenblick
+jetzt|sind da tiere bei dir|tier
+vorhaben|Was nimmst du dir für die kommende Woche vor
+vorhaben|Willst du den Acker heute noch bestellen|acker
+vorhaben|Hast du Wünsche für die Zukunft
+vorhaben|Und was machst du, wenn es dunkel wird|dunkelheit
+vorhaben|Wirst du dir ein ordentliches Dach bauen|dach
+vorhaben|Magst du mir deine Pläne verraten
+vorhaben|Ziehst du bald weiter
+vorhaben|Was soll aus deiner Hütte noch werden|hütte
+erlebt|Erzähl einer alten Frau, was du erlebt hast
+erlebt|Ist seit unserem letzten Gespräch etwas vorgefallen
+erlebt|Hast du heute fleißig gearbeitet
+erlebt|Stimmt es, dass du gestorben bist?
+erlebt|Hast du die Schafe wiedergefunden|schaf
+erlebt|Was war denn das Schönste bisher
+erlebt|Hat dich das Ungeheuer erwischt|monster
+erlebt|Bist du gut durch die Nacht gekommen|nacht
+kann|Verstehst du etwas vom Gärtnern?|gärtnern
+kann|Kannst du Suppe kochen|suppe
+kann|Kannst du mir auch zuhören
+kann|Ob du wohl ein Fenster einbauen kannst|fenster
+kann|Kannst du Kürbisse ziehen|kürbis
+kann|Beherrschst du ein Handwerk
+kann|Kannst du reiten, so wie ich früher|reiten
+kann|Kannst du Karten spielen|kartenspiel
+kann_nicht|Was will dir einfach nicht gelingen
+kann_nicht|Tust du dich beim Bauen schwer|bauen
+kann_nicht|Gibt es Dinge, die über deinen Verstand gehen
+kann_nicht|Ist dir etwas missglückt
+kann_nicht|Hast du dich vielleicht geirrt
+kann_nicht|Womit kommst du gar nicht zurecht
+kann_nicht|Findest du manchmal den Heimweg nicht|heimweg
+warum|Warum um Himmels willen kletterst du da hinauf
+warum|Weshalb hast du das Feld zertrampelt|feld
+warum|Wie kommt es, dass du kein Licht gemacht hast|licht
+warum|Wieso hast du deine Sachen verloren|sache
+warum|Aus welchem Grund schlägst du die armen Schweine|schwein
+warum|Warum bist du heute so langsam
+warum|Woran lag es denn, dass es misslungen ist
+besitz|Hast du auch eine warme Decke|decke
+besitz|Wie viele Eier hast du gesammelt|ei
+besitz|Was liegt in deiner Vorratskiste|vorratskiste
+besitz|Hast du ein Werkzeug zur Hand|werkzeug
+besitz|Ist noch Fleisch da|fleisch
+besitz|Trägst du eigentlich Schuhe|schuh
+besitz|Hast du Samen eingesteckt|samen
+wie|Wie fertigt man eigentlich einen Eimer|eimer
+wie|Sag mir doch, wie man Wolle färbt|wolle
+wie|Was muss man tun, damit der Weizen wächst|weizen
+wie|Wie baut man so eine Treppe|treppe
+wie|Womit macht man Feuer|feuer
+wie|Wie kommt man zu Lehm für Ziegel|lehm
+wie|Wie pflanzt man einen neuen Baum|baum
+wie|Wie bereitet man Pilzsuppe zu|pilzsuppe
+gelernt|Was hast du Kluges dazugelernt
+gelernt|Hat dir heute jemand etwas Neues gezeigt
+gelernt|Weißt du inzwischen mehr über die Welt da drin
+gelernt|Behältst du das Gelernte auch im Kopf
+gefahr|Lauern dort böse Gestalten
+gefahr|Wovor muss man sich bei dir hüten
+gefahr|Ängstigt dich die Finsternis
+gefahr|Ist der Fluss tief und gefährlich|fluss
+gefahr|Gib acht, hast du keine Angst vor Schlangen|schlange
+personen|Hast du jemanden, der auf dich aufpasst
+personen|Kennst du meinen Enkel, den Maxi|maxi
+personen|Wer hat dir so etwas Gutes geschenkt
+personen|Hast du Nachbarn
+personen|Von wem sprichst du am liebsten
+ueber_mich|Weißt du noch, dass ich Gertrud bin|gertrud
+ueber_mich|Was habe ich dir letztens anvertraut
+ueber_mich|Hast du mich schon wieder vergessen
+ueber_mich|Kennst du eigentlich meinen Geburtstag|geburtstag
+was_ist|Was bitte ist ein Kriepa|creeper
+was_ist|Was versteht man unter einer Lore|lore
+was_ist|Kennst du eine Sense|sense
+was_ist|Was meint mein Enkel mit Nether|nether
+meinung|Hast du eine Lieblingsblume|blume
+meinung|Gefällt dir Volksmusik|volksmusik
+meinung|Was hältst du vom Frühaufstehen|frühaufstehen
+meinung|Schmeckt dir das Brot eigentlich|brot
+anderes|Früher hatten wir sowas nicht, weißt du
+anderes|Ich wünsche dir eine gute Nacht
+anderes|Kennst du ein gutes Rezept für Apfelstrudel|apfelstrudel
+personen|hast du heute jemanden getroffen

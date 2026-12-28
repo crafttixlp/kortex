@@ -1,0 +1,214 @@
+"""Weltmodell auf Ebene der Fähigkeiten: Was braucht eine Handlung, was bewirkt sie, wie gefährlich ist sie?
+
+Gelernt wird nur aus eigenen Versuchen. Handlung = "fähigkeit:argument", z. B. "abbauen:stone".
+- Voraussetzungen: Was war bei JEDEM Erfolg da? Davon zählt, was verbraucht wurde
+  oder was Fehlschläge erklärt (weil es dort fehlte).
+- Folgen: Wie oft und wie stark änderte sich ein Fakt bei Erfolg?
+- Übertragen: Hat "abbauen:X" bei mehreren X zu "hat:X" geführt, wird das auch für neue X erwartet.
+Folgen, Gefahr und Erfolgsquote stammen aus den letzten Versuchen, damit sich das Modell anpasst.
+"""
+from collections import deque
+
+FENSTER = 40
+KOERPER = ("leben", "hunger")
+SPUERBAR = 0.03         # kleinere Änderungen an Leben/Hunger sind nur vergangene Zeit
+
+
+def ursachen(lage):
+    """Nur diese Fakten kommen als Voraussetzung in Frage."""
+    return {k: v for k, v in lage.items() if k not in KOERPER and not k.startswith("besiegt:")}
+
+
+class Fehlschlag(dict):
+    """Ursachen, die bei einem Fehlschlag da waren; neugier.py merkt sie sich daran als Bits."""
+    bits = None
+    hunger = 0                  # so satt war es dabei
+
+
+class Wissen:
+    """Alles, was über eine einzelne Handlung bekannt ist."""
+
+    def __init__(self, arg, satt=True, satt_genau=True):
+        self.arg, self.satt, self.satt_genau = arg, satt, satt and satt_genau
+        self.immer = None                       # bei jedem Erfolg vorhanden (kleinste Menge)
+        self.gut = deque(maxlen=FENSTER)        # (lage vorher, änderung)
+        self.schlecht = []                      # nur die am besten ausgestatteten Fehlschläge
+        self.letzte = deque(maxlen=FENSTER)     # (ursachen, ok, hunger)
+        self.verlust = deque(maxlen=FENSTER)    # verlorenes Leben je Versuch
+        self.schlimmstes = 0.0
+        self.dauer, self.versuche, self.fehler = 100.0, 0, 0
+        self.seit = 0                           # eigene Versuche, nicht aus dem Grundwissen
+        self.ernsthaft = 0                      # Versuche, bei denen da war, worauf sich die Handlung richtet
+        self.hinweis = {}                       # "fehlt" vom Körper
+        self.verbraucht = set()                 # Voraussetzungen, die sicher sind
+        self.voraus, self.folgen, self.p_ok = {}, {}, 0.5
+        self.satt_ab = 1.0                      # darüber macht die Handlung nicht mehr satt
+        self.hunger_ab = 0.0                    # darunter heilt die Handlung nicht
+
+    def lerne(self, vor, delta, ok, dauer, verlust, fehlt, vergessen=True):
+        self.versuche += 1
+        self.ernsthaft += not self.arg or "nahe:" + self.arg in vor or "hat:" + self.arg in vor
+        self.seit += 1
+        self.dauer += (dauer - self.dauer) / min(self.versuche, 10)
+        self.verlust.append(verlust)
+        self.schlimmstes = max(self.verlust)
+        u = ursachen(vor)
+        self.letzte.append((u, ok, vor.get("hunger", 1)))
+        if ok:
+            self.gut.append((vor, delta))
+            self.immer = u if self.immer is None else {k: min(v, u[k]) for k, v in self.immer.items() if k in u}
+        else:
+            self.fehler += 1
+            if fehlt:
+                self.hinweis = {"hat:" + k: n for k, n in fehlt.items()}
+            neu = Fehlschlag(u)
+            if self.satt_genau:                 # ein Fehlschlag im satten Zustand ersetzt keinen im hungrigen
+                neu.hunger = vor.get("hunger", 1)
+            if not any(g.hunger <= neu.hunger and all(g.get(k, 0) >= v for k, v in u.items()) for g in self.schlecht):
+                self.schlecht = [g for g in self.schlecht if g.hunger < neu.hunger or any(
+                    u.get(k, 0) < v for k, v in g.items())][-FENSTER:] + [neu]
+            zuletzt = list(self.letzte)[-12:]   # klappt trotz allem nicht mehr: Welt hat sich geändert
+            if vergessen and self.gut and len(zuletzt) == 12 and self.seit >= 12 and not any(o for _, o, _ in zuletzt) and all(
+                    self._sollte_gehen(x, hunger) for x, _, hunger in zuletzt):
+                self.gut.clear()
+                self.immer = None
+        self._auswerten()
+
+    def _sollte_gehen(self, u, hunger):
+        """Satt scheitert Essen: Das sagt nichts gegen das Essen."""
+        return (not self.satt or hunger <= self.satt_ab) and all(u.get(k, 0) >= n for k, n in self.voraus.items())
+
+    def _auswerten(self):
+        self.satt_ab = 1.0
+        if not self.gut:
+            self.voraus, self.folgen = dict(self.hinweis), {}
+            self.p_ok = 0.3 / (1 + self.fehler)
+            return
+        n = len(self.gut)
+        summe, zahl, brauch = {}, {}, {}
+        for _, d in self.gut:
+            for k, v in d.items():
+                if k in KOERPER:
+                    continue
+                if v > 0:
+                    summe[k] = summe.get(k, 0) + v
+                    zahl[k] = zahl.get(k, 0) + 1
+                elif k in self.immer and k.startswith("hat:"):
+                    brauch.setdefault(k, []).append(-v)
+        self.folgen = {k: (zahl[k] / n, summe[k] / zahl[k]) for k in summe}
+        for b in KOERPER:                       # nur Versuche, bei denen noch etwas zu füllen war
+            platz = [(vor.get("hunger", 1), d.get(b, 0)) for vor, d in self.gut if vor.get(b, 1) < 0.9]
+            plus = [(h, d) for h, d in platz if d >= SPUERBAR]
+            if plus:
+                self.folgen[b] = (len(plus) / len(platz), sum(d for _, d in plus) / len(plus))
+                if b == "hunger" and self.satt:
+                    self.satt_ab = max(vor.get("hunger", 1) for vor, _ in self.gut)
+                if b == "leben":
+                    self.hunger_ab = min(h for h, _ in plus)
+        voraus = {k: min(self.immer[k], min(v)) for k, v in brauch.items() if len(v) >= 0.8 * n}
+        self.verbraucht = set(voraus)
+        offen = [f for f in self.schlecht if f.hunger <= self.satt_ab and all(f.get(k, 0) >= v for k, v in voraus.items())]
+        while offen:                            # welcher fehlende Fakt erklärt die meisten Fehlschläge?
+            best, wert, menge = None, (), 0
+            ort = any(k.startswith("nahe:") for k in voraus)
+            for k, v in self.immer.items():
+                if ort and k.startswith("nahe:"):
+                    continue                    # man ist immer nur an einem Ort
+                da = [n for f in offen if (n := f.get(k, 0)) < v]
+                if not da:
+                    continue
+                g = max(da) + 1                 # bei Gleichstand gewinnt die einfachste Erklärung
+                w = (k.partition(":")[2] == self.arg, len(da), 2 * k.startswith("begriff:") + k.startswith("hat:"), -g, k)
+                if w > wert:
+                    best, wert, menge = k, w, g
+            if best is None:
+                break
+            voraus[best] = max(voraus.get(best, 0), menge)
+            offen = [f for f in offen if f.get(best, 0) >= menge]
+        self.voraus = voraus
+        passend = [ok for u, ok, hunger in self.letzte if ok or self._sollte_gehen(u, hunger)]
+        self.p_ok = (sum(passend) + 0.5) / (len(passend) + 1)
+
+    def risiko(self, leben):
+        """Anteil der Versuche, die mit dem jetzigen Leben tödlich gewesen wären."""
+        if self.schlimmstes < leben:
+            return 0.0
+        return sum(v >= leben for v in self.verlust) / len(self.verlust)
+
+
+class Weltmodell:
+    def __init__(self, vergessen=True, satt=True, satt_genau=True, tod_zaehlt=True):
+        self.tod_zaehlt = tod_zaehlt            # aus: Wer mittendrin stirbt, weiß nicht, ob es geklappt hätte
+        self.satt_genau = satt_genau            # aus: satt gescheitertes Essen erklärt es mit fehlenden Dingen (Aberglaube)
+        self.muster = None                      # schätzt die Gefahr von Unbekanntem nach Ähnlichem
+        self.satt = satt                        # aus: satt gescheitertes Essen zählt als Fehlschlag (nur zum Vergleich)
+        self.vergessen = vergessen              # aus: für Grundwissen, wo Fehlschläge aus mehreren Leben gemischt ankommen
+        self.wissen = {}                        # handlung -> Wissen
+        self.muster_folge, self.muster_voraus = {}, {}
+        self.verluste = {}                      # fähigkeit -> verlorenes Leben bei den letzten Versuchen
+        self.wichtig = {}                       # fähigkeit -> Vorsilben, auf die es bisher ankam
+
+    def lerne(self, handlung, vor, delta, ok, dauer, verlust, fehlt=None):
+        verb, _, arg = handlung.partition(":")
+        w = self.wissen.get(handlung)
+        if w is None:
+            w = self.wissen[handlung] = Wissen(arg, self.satt, self.satt_genau)
+        self.verluste.setdefault(verb, deque(maxlen=FENSTER)).append(verlust)
+        if verlust >= vor.get("leben", 1) and not ok and not self.tod_zaehlt:
+            w.versuche += 1
+            w.verlust.append(verlust)
+            w.schlimmstes = max(w.verlust)
+            return
+        w.lerne(vor, delta, ok, dauer, verlust, fehlt, self.vergessen)
+        self._muster(verb)
+
+    def _muster(self, verb):
+        """Regeln über Namen: Welche Vorsilbe passt bei dieser Fähigkeit zum Argument?"""
+        ws = [w for h, w in self.wissen.items() if h.partition(":")[0] == verb and w.arg and w.gut]
+        for ziel, quelle in ((self.muster_folge, "folgen"), (self.muster_voraus, "voraus")):
+            z = {}
+            for w in ws:
+                for k in getattr(w, quelle):
+                    vs, _, name = k.partition(":")
+                    if name == w.arg:
+                        z[vs] = z.get(vs, 0) + 1
+            ziel[verb] = [vs for vs, n in sorted(z.items()) if len(ws) >= 2 and n >= 0.6 * len(ws)]
+        if len(ws) >= 3:
+            self.wichtig[verb] = {k.partition(":")[0] for w in ws for k in w.voraus}
+
+    def bringt(self, verb):
+        """Anteil der gelungenen Handlungen dieser Fähigkeit, die etwas einbrachten"""
+        ws = [w for h, w in self.wissen.items() if h.partition(":")[0] == verb and w.gut]
+        return sum(any(k.startswith("hat:") for k in w.folgen) for w in ws) / len(ws) if ws else 0.0
+
+    def gewicht(self, verb):
+        """-> (Vorsilben, auf die es ankommt, oder None = alle; zählt von den Orten nur der eigene?)"""
+        wichtig = self.wichtig.get(verb)        # Werkzeug kann immer eine Rolle spielen
+        return wichtig and wichtig | {"hat", "hungrig"}, "nahe" in self.muster_voraus.get(verb, ())
+
+    def erwarte(self, handlung):
+        """-> (voraussetzungen, folgen {fakt: (wahrscheinlichkeit, menge)}, p_ok, dauer)"""
+        verb, _, arg = handlung.partition(":")
+        w = self.wissen.get(handlung)
+        if w and w.gut:
+            return w.voraus, w.folgen, w.p_ok, w.dauer
+        voraus = {vs + ":" + arg: 1 for vs in self.muster_voraus.get(verb, ())}
+        folgen = {vs + ":" + arg: (1.0, 1) for vs in self.muster_folge.get(verb, ())}
+        if w:
+            voraus.update(w.voraus)
+            return voraus, folgen, w.p_ok, w.dauer
+        return voraus, folgen, 0.3, 100.0
+
+    def risiko(self, handlung, leben):
+        w = self.wissen.get(handlung)
+        return w.risiko(leben) if w else 0.0
+
+    def ahnung(self, handlung, leben):
+        """Gefahr einer kaum bekannten Handlung: Wie ging es bei anderen Handlungen dieser Fähigkeit aus?"""
+        w = self.wissen.get(handlung)
+        n = w.versuche if w else 0
+        v = self.verluste.get(handlung.partition(":")[0])
+        fremd = sum(x >= leben for x in v) / len(v) if v else 0.0
+        if self.muster:
+            fremd = self.muster.gefahr(handlung, self.wissen, leben, fremd)
+        return (n * self.risiko(handlung, leben) + 3 * fremd) / (n + 3)

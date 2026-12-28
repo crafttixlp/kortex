@@ -1,0 +1,29 @@
+gemischt, Saaten 90000-90047, 8 Tage
+ohne  meilen 7.90  tode 0.21  sieg 0.00  gaben 0.00  gaben_spaet 0.00  erhalten 17.83  angriffe 6.65
+    spät an: {'dankbar': 0.0, 'friedlich': 0.0, 'still': 0.0, 'grosszuegig': 0.0, 'raeuber': 0.0}
+    spät gegen: {'dankbar': 0.27, 'friedlich': 0.35, 'still': 0.42, 'grosszuegig': 0.46, 'raeuber': 0.25}
+erkenntmeilen 8.27  tode 0.21  sieg 0.02  gaben 0.00  gaben_spaet 0.00  erhalten 17.77  angriffe 5.88
+    spät an: {'dankbar': 0.0, 'friedlich': 0.0, 'still': 0.0, 'grosszuegig': 0.0, 'raeuber': 0.0}
+    spät gegen: {'dankbar': 0.27, 'friedlich': 0.42, 'still': 0.29, 'grosszuegig': 0.02, 'raeuber': 0.29}
+mit   meilen 8.71  tode 0.15  sieg 0.00  gaben 47.12  gaben_spaet 45.19  erhalten 37.96  angriffe 5.67
+    spät an: {'dankbar': 13.35, 'friedlich': 11.46, 'still': 4.73, 'grosszuegig': 5.44, 'raeuber': 10.21}
+    spät gegen: {'dankbar': 0.15, 'friedlich': 0.21, 'still': 0.19, 'grosszuegig': 0.17, 'raeuber': 0.33}
+  Dinge: [('coal', 454), ('raw_iron', 378), ('stick', 343), ('wooden_pickaxe', 300), ('stone_sword', 294), ('dirt', 288), ('planks', 277), ('stone_pickaxe', 272)]
+  spät Gaben dankbar minus still: +8.62 [+7.19, +10.06]
+  spät Gaben friedlich minus still: +6.73 [+5.12, +8.35]
+  Gaben spät minus früh: -1.94 [-7.58, +3.69]
+  Angriffe spät: Nette (dankbar, grosszuegig) minus Räuber: -0.18 [-0.40, +0.04]
+  mit minus ohne, meilen: +0.81 [+0.31, +1.33]
+  mit minus ohne, tode: -0.06 [-0.14, +0.02]
+  mit minus ohne, sieg: +0.00 [+0.00, +0.00]
+  mit minus ohne, gaben: +47.12 [+42.90, +51.54]
+  mit minus ohne, gaben_spaet: +45.19 [+41.98, +48.67]
+  mit minus ohne, erhalten: +20.12 [+17.31, +22.98]
+  mit minus ohne, angriffe: -0.98 [-2.02, -0.02]
+  mit minus erkennt, meilen: +0.44 [+0.00, +0.90]
+  mit minus erkennt, tode: -0.06 [-0.13, +0.02]
+  mit minus erkennt, sieg: -0.02 [-0.06, +0.00]
+  mit minus erkennt, gaben: +47.12 [+42.90, +51.54]
+  mit minus erkennt, gaben_spaet: +45.19 [+41.98, +48.67]
+  mit minus erkennt, erhalten: +20.19 [+17.60, +22.73]
+  mit minus erkennt, angriffe: -0.21 [-0.85, +0.46]

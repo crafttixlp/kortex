@@ -1,0 +1,99 @@
+wer|yo bist du npc oder spieler
+wer|läuft bei dir ein neuronales netz oder nur if abfragen
+wer|wie alt ist dein code eigentlich
+wer|bist du so ein llm ding
+wer|erklär mal wie du denkst
+geht|hp check
+geht|wie steht deine hungerleiste|hunger
+geht|hast du schaden kassiert|schaden
+geht|gehts noch oder bist du gleich tot
+geht|nervlich alles stabil bei dir?
+jetzt|statusbericht bitte
+jetzt|bist du grad am farmen
+jetzt|gegen wen kämpfst du da
+jetzt|in welchem biom hängst du rum|biom
+jetzt|hast du grad mobs um dich|mob
+jetzt|was ist deine aktuelle aufgabe
+jetzt|liegt neben dir irgendwo erz|erz
+jetzt|was passiert grad auf deinem screen
+vorhaben|nächster schritt?
+vorhaben|rushst du jetzt diamanten|diamant
+vorhaben|willst du endlich mal ne base bauen|base
+vorhaben|gehst du looten
+vorhaben|wann machst du das netherportal|netherportal
+vorhaben|was willst du heute noch grinden
+vorhaben|speedrun oder chillen, was hast du vor
+vorhaben|holst du dir als nächstes kohle|kohle
+erlebt|wie viele zombies hast du schon gelegt|zombie
+erlebt|death count?
+erlebt|hast du irgendwelche achievements geholt
+erlebt|gg, was ist da grad abgegangen
+erlebt|bist du in lava gelandet rip|lava
+erlebt|schon irgendwas legendäres erlebt
+erlebt|hat das mit dem ofen am ende geklappt|ofen
+erlebt|was hast du in der session so gemacht
+kann|kannst du pvp
+kann|kannst du mlg water bucket|wassereimer
+kann|beherrschst du strip mining|mining
+kann|kannst du tnt bauen|tnt
+kann|packst du den wither|wither
+kann|kannst du sprinten
+kann|kannst du nen eimer craften|eimer
+kann|hast du irgendwelche skills
+kann_nicht|wo suckst du am meisten
+kann_nicht|was kriegst du partout nicht gebacken
+kann_nicht|bugst du gerade rum
+kann_nicht|bist du etwa lost
+kann_nicht|triffst du überhaupt was mit dem bogen|bogen
+kann_nicht|welche sachen verkackst du regelmäßig
+kann_nicht|fehleranalyse bitte, was lief mies
+warum|wieso nimmst du ein holzschwert gegen nen creeper|holzschwert
+warum|warum farmst du nicht einfach
+warum|erklär mir den move gerade eben
+warum|wieso hast du die spitzhacke kaputt gemacht|spitzhacke
+warum|why bist du gestorben
+warum|weshalb baust du aus dreck, ernsthaft|dreck
+warum|warum ignorierst du das eisen da|eisen
+besitz|loot zeigen
+besitz|hast du diamanten am start|diamant
+besitz|wie viele blöcke hast du noch|block
+besitz|ender perlen vorhanden?|enderperle
+besitz|hast du gold|gold
+besitz|was für waffen trägst du|waffe
+besitz|wie voll sind deine taschen mit cobble|bruchstein
+wie|wie macht man nen brautstand|braustand
+wie|beste methode um an fäden zu kommen|faden
+wie|wie baut man ne druckplatte|druckplatte
+wie|was brauch ich für ne angel|angel
+wie|tutorial für eisenschwert pls|eisenschwert
+wie|wie komm ich ins end|end
+wie|wie pflanzt man zuckerrohr|zuckerrohr
+wie|wie zähmt man wölfe|wolf
+gelernt|hast du was neues freigeschaltet im kopf
+gelernt|lernst du aus deinen fails
+gelernt|was war deine letzte erkenntnis
+gelernt|seit dem letzten tod schlauer geworden?
+gefahr|größte bedrohung aktuell?
+gefahr|wie gefährlich ist der warden für dich|warden
+gefahr|hast du respekt vor hexen|hexe
+gefahr|welche gegend meidest du lieber
+gefahr|kann dich fallschaden killen|fallschaden
+personen|hast du nen teampartner
+personen|kennst du noch andere spieler hier
+personen|wer hat dich zuletzt gehauen
+personen|ist der nico dein kumpel|nico
+ueber_mich|weißt du meinen gamertag noch|gamertag
+ueber_mich|was für ein spielertyp bin ich denn
+ueber_mich|hab ich dich schon mal verprügelt
+ueber_mich|sagt dir mein name was
+was_ist|was ist ein spawner|spawner
+was_ist|weißt du was lag ist|lag
+was_ist|was sind shulker|shulker
+was_ist|definiere griefing|griefing
+meinung|team schwert oder team axt
+meinung|was ist dein liebstes biom|biom
+meinung|nervt dich das grinden
+meinung|wie findest du creeper so|creeper
+anderes|was hältst du von der neuen grafikkarte|grafikkarte
+anderes|gib mir mal nen like
+anderes|xD du bist so random

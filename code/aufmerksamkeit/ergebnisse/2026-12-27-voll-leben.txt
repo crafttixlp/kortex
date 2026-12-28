@@ -1,0 +1,5 @@
+Saaten 63000-63059, höchstens 3000 Handlungen. Unterschied = voll@ minus Variante [95 %]
+Variante                Drache Meilen Tode/1000 | je Vorfall: getroffen(von schwer) abbruch umsonst | Meilen, Tode
+voll@                      7/60   9.65   1.46 | 0.19 0.79 0.44    31
+buehne@                    8/60   9.68   1.23 | 0.20 0.80 0.42    36 | -0.03 [-0.62, +0.57] | +0.23 [-0.10, +0.57]
+ruhig@                     8/60  10.03   1.32 | 0.22 0.78 0.37    43 | -0.38 [-0.92, +0.13] | +0.14 [-0.16, +0.45]

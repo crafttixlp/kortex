@@ -1,0 +1,22 @@
+aus
+  sieht aus wie erde {'gesamt': 29, 'gesehen': 23, 'zeit': 797, 'versucht': 23, 'gut': 23}
+  sieht aus wie erz {'gesamt': 20, 'gesehen': 18, 'zeit': 759, 'versucht': 18, 'gut': 17}
+  sieht aus wie holz {'gesamt': 19, 'gesehen': 16, 'zeit': 602, 'versucht': 15, 'gut': 15}
+  sieht aus wie kleintier {'gesamt': 15, 'gesehen': 15, 'zeit': 500, 'versucht': 7, 'gut': 5}
+  sieht aus wie nessel {'gesamt': 25, 'gesehen': 23, 'zeit': 1180, 'versucht': 23, 'gut': 21}
+  sieht aus wie raubtier {'gesamt': 30, 'gesehen': 27, 'zeit': 1158, 'versucht': 18, 'gut': 14}
+  sieht aus wie riese {'gesamt': 29, 'gesehen': 26, 'zeit': 734, 'versucht': 16, 'gut': 12}
+  sieht aus wie stein {'gesamt': 31, 'gesehen': 28, 'zeit': 1045, 'versucht': 26, 'gut': 24}
+  sieht aus wie strauch {'gesamt': 20, 'gesehen': 20, 'zeit': 935, 'versucht': 20, 'gut': 20}
+  sieht aus wie weidetier {'gesamt': 21, 'gesehen': 20, 'zeit': 747, 'versucht': 7, 'gut': 7}
+an
+  sieht aus wie erde {'gesamt': 29, 'gesehen': 29, 'zeit': 1262, 'versucht': 29, 'gut': 29}
+  sieht aus wie erz {'gesamt': 20, 'gesehen': 18, 'zeit': 816, 'versucht': 13, 'gut': 12}
+  sieht aus wie holz {'gesamt': 19, 'gesehen': 19, 'zeit': 791, 'versucht': 19, 'gut': 19}
+  sieht aus wie kleintier {'gesamt': 15, 'gesehen': 14, 'zeit': 441, 'versucht': 9, 'gut': 7}
+  sieht aus wie nessel {'gesamt': 25, 'gesehen': 24, 'zeit': 1081, 'versucht': 21, 'gut': 20}
+  sieht aus wie raubtier {'gesamt': 30, 'gesehen': 30, 'zeit': 1149, 'versucht': 6, 'gut': 5}
+  sieht aus wie riese {'gesamt': 29, 'gesehen': 28, 'zeit': 887, 'versucht': 2, 'gut': 2}
+  sieht aus wie stein {'gesamt': 31, 'gesehen': 31, 'zeit': 1190, 'versucht': 20, 'gut': 19}
+  sieht aus wie strauch {'gesamt': 20, 'gesehen': 19, 'zeit': 645, 'versucht': 19, 'gut': 18}
+  sieht aus wie weidetier {'gesamt': 21, 'gesehen': 19, 'zeit': 669, 'versucht': 4, 'gut': 3}

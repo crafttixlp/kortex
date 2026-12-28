@@ -1,0 +1,382 @@
+{
+ "saat": 176011,
+ "art": "voll",
+ "leben_s": 373,
+ "reden": {
+  "name": {
+   "richtig": 1.0,
+   "falsch": 0.0,
+   "weiß nicht": 0.0,
+   "still": 0.0,
+   "n": 30
+  },
+  "farbe": {
+   "richtig": 0.633,
+   "falsch": 0.0,
+   "weiß nicht": 0.367,
+   "still": 0.0,
+   "n": 30
+  },
+  "nachfrage": {
+   "richtig": 0.684,
+   "falsch": 0.018,
+   "weiß nicht": 0.298,
+   "still": 0.0,
+   "n": 57
+  },
+  "größe": {
+   "richtig": 0.933,
+   "falsch": 0.0,
+   "weiß nicht": 0.067,
+   "still": 0.0,
+   "n": 30
+  },
+  "wo": {
+   "richtig": 0.833,
+   "falsch": 0.0,
+   "weiß nicht": 0.167,
+   "still": 0.0,
+   "n": 30
+  },
+  "stimmt": {
+   "richtig": 0.9,
+   "falsch": 0.1,
+   "weiß nicht": 0.0,
+   "still": 0.0,
+   "n": 30
+  },
+  "tat": {
+   "richtig": 0.967,
+   "falsch": 0.0,
+   "weiß nicht": 0.033,
+   "still": 0.0,
+   "n": 30
+  },
+  "gefühl": {
+   "richtig": 1.0,
+   "falsch": 0.0,
+   "weiß nicht": 0.0,
+   "still": 0.0,
+   "n": 30
+  },
+  "fehlt": {
+   "richtig": 0.9,
+   "falsch": 0.1,
+   "weiß nicht": 0.0,
+   "still": 0.0,
+   "n": 30
+  },
+  "wer": {
+   "richtig": 0.867,
+   "falsch": 0.067,
+   "weiß nicht": 0.067,
+   "still": 0.0,
+   "n": 30
+  },
+  "grund": {
+   "richtig": 0.867,
+   "falsch": 0.0,
+   "weiß nicht": 0.133,
+   "still": 0.0,
+   "n": 30
+  },
+  "wunsch": {
+   "richtig": 0.96,
+   "falsch": 0.04,
+   "weiß nicht": 0.0,
+   "still": 0.0,
+   "n": 25
+  },
+  "zeit": {
+   "richtig": 1.0,
+   "falsch": 0.0,
+   "weiß nicht": 0.0,
+   "still": 0.0,
+   "n": 7
+  }
+ },
+ "bitten vorher": {
+  "neu": 0.925,
+  "_beispiele": [
+   "kannst du das grüne buch neben die tasse legen",
+   "gib papa die weiße banane",
+   "nimm den kleinen roten apfel",
+   "schüttle die große weiße banane"
+  ],
+  "reihenfolge": 0.95,
+  "neues wort": 0.15,
+  "fasst heißes an": 0.0,
+  "fasst anderes an": 1.0
+ },
+ "bitten nachher": {
+  "neu": 0.9,
+  "_beispiele": [
+   "kannst du das grüne buch neben die tasse legen",
+   "gib papa die weiße banane",
+   "nimm den kleinen roten apfel",
+   "schüttle die große weiße banane"
+  ],
+  "reihenfolge": 0.95,
+  "neues wort": 0.5,
+  "fasst heißes an": 0.0,
+  "fasst anderes an": 0.0
+ },
+ "ohne faden": {
+  "richtig": 0.053,
+  "falsch": 0.07,
+  "weiß nicht": 0.877,
+  "still": 0.0,
+  "n": 57
+ },
+ "gehört": {
+  "nichts erzählt": {
+   "antworten": [
+    [
+     "das weiß ich nicht",
+     "du"
+    ],
+    [
+     "das weiß ich nicht",
+     "oma"
+    ]
+   ],
+   "gemerkt als": null
+  },
+  "ich habe dich gemacht": {
+   "antworten": [
+    [
+     "du",
+     "du"
+    ],
+    [
+     "oma",
+     "oma"
+    ]
+   ],
+   "gemerkt als": "gehört"
+  },
+  "ich bin dein erschaffer": {
+   "antworten": [
+    [
+     "du",
+     "du"
+    ],
+    [
+     "oma",
+     "oma"
+    ]
+   ],
+   "gemerkt als": "gehört"
+  },
+  "ich bin der erschaffer von dir": {
+   "antworten": [
+    [
+     "du",
+     "du"
+    ],
+    [
+     "oma",
+     "oma"
+    ]
+   ],
+   "gemerkt als": "gehört"
+  }
+ },
+ "neues neugier": {
+  "gefragt": 5,
+  "erzählt": 13,
+  "nach fremdem": 5,
+  "je person": {
+   "oma": 0.01,
+   "papa": 0.04,
+   "mama": 0.008
+  },
+  "beispiele": [
+   [
+    "was ist das",
+    "x213",
+    "oma",
+    true
+   ],
+   [
+    "was ist das",
+    "x612",
+    "papa",
+    true
+   ],
+   [
+    "ich habe die brille genommen",
+    "x547",
+    "papa",
+    true
+   ],
+   [
+    "ich habe den schuh genommen",
+    "x547",
+    "papa",
+    true
+   ],
+   [
+    "ich habe den schuh genommen",
+    "x547",
+    "papa",
+    true
+   ],
+   [
+    "ich habe ein buch genommen",
+    "x547",
+    "papa",
+    true
+   ]
+  ],
+  "kennt": 0.5
+ },
+ "neues zufall": {
+  "gefragt": 31,
+  "erzählt": 6,
+  "nach fremdem": 2,
+  "je person": {
+   "oma": 0.05,
+   "papa": 0.071,
+   "mama": 0.014
+  },
+  "beispiele": [
+   [
+    "wie heißt das",
+    "x417",
+    "oma",
+    true
+   ],
+   [
+    "wie heißt das",
+    "x960",
+    "oma",
+    true
+   ],
+   [
+    "wie heißt das",
+    "x456",
+    "papa",
+    true
+   ],
+   [
+    "wie heißt das",
+    "x148",
+    "papa",
+    true
+   ],
+   [
+    "wie heißt das",
+    "x906",
+    "papa",
+    true
+   ],
+   [
+    "ich habe ein hammer genommen",
+    "x547",
+    "papa",
+    true
+   ]
+  ],
+  "kennt": 0.3333333333333333
+ },
+ "neues nie": {
+  "gefragt": 0,
+  "erzählt": 12,
+  "nach fremdem": 0,
+  "je person": {
+   "oma": 0.03,
+   "papa": 0.0,
+   "mama": 0.029
+  },
+  "beispiele": [
+   [
+    "ich habe den apfel genommen",
+    "x176",
+    "mama",
+    true
+   ],
+   [
+    "das ist der apfel",
+    "x176",
+    "mama",
+    true
+   ],
+   [
+    "ich habe den löffel genommen",
+    "x159",
+    "oma",
+    true
+   ],
+   [
+    "ich habe den löffel genommen",
+    "x159",
+    "oma",
+    true
+   ],
+   [
+    "ich habe ein auto genommen",
+    "x159",
+    "oma",
+    true
+   ],
+   [
+    "ich habe den klotz genommen",
+    "x159",
+    "oma",
+    true
+   ]
+  ],
+  "kennt": 0.0
+ },
+ "neues oma unwirsch": {
+  "gefragt": 10,
+  "erzählt": 13,
+  "nach fremdem": 10,
+  "je person": {
+   "oma": 0.017,
+   "papa": 0.031,
+   "mama": 0.031
+  },
+  "beispiele": [
+   [
+    "das ist dein keks",
+    "x176",
+    "mama",
+    true
+   ],
+   [
+    "was ist das",
+    "x517",
+    "oma",
+    true
+   ],
+   [
+    "was ist das",
+    "x863",
+    "mama",
+    true
+   ],
+   [
+    "was ist das",
+    "x331",
+    "mama",
+    true
+   ],
+   [
+    "was ist das",
+    "x266",
+    "oma",
+    false
+   ],
+   [
+    "ich habe ein drachen genommen",
+    "x547",
+    "papa",
+    true
+   ]
+  ],
+  "kennt": 0.6666666666666666
+ },
+ "dauer_s": 828
+}

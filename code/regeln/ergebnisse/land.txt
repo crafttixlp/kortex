@@ -1,0 +1,40 @@
+vergleich, Saaten 162000-162059
+  aus           erst 38.63  gelungen 11.13  frueh 6.26  hart 0.13  hfrueh 0.03  vergeblich 25.31  tode 0.02  zeit 1.87
+  an            erst 49.54  gelungen 11.27  frueh 7.46  hart 0.13  hfrueh 0.05  vergeblich 20.38  tode 0.02  zeit 3.49
+  leichtgläubig erst 53.60  gelungen 11.60  frueh 7.98  hart 0.17  hfrueh 0.09  vergeblich 19.93  tode 0.02  zeit 4.11  Regeln 1.0, sagt etwas zu 32 %, davon falsch 34 %, Welten mit Aberglaube 17
+  regeln        erst 53.43  gelungen 11.67  frueh 8.04  hart 0.33  hfrueh 0.12  vergeblich 20.27  tode 0.02  zeit 4.01  Regeln 1.5, sagt etwas zu 16 %, davon falsch 4 %, Welten mit Aberglaube 1
+  ohne reiz     erst 53.32  gelungen 11.38  frueh 7.66  hart 0.10  hfrueh 0.04  vergeblich 19.34  tode 0.02  zeit 4.08  Regeln 1.5, sagt etwas zu 14 %, davon falsch 1 %, Welten mit Aberglaube 1
+  regeln minus aus: erst +14.80 [+12.28, +17.58] | gelungen +0.53 [+0.10, +0.98] | frueh +1.77 [+1.44, +2.13] | hart +0.20 [-0.13, +0.58] | hfrueh +0.08 [-0.04, +0.24] | vergeblich -5.04 [-6.89, -3.29] | tode +0.00 [+0.00, +0.00]
+  regeln minus an: erst +3.90 [+1.83, +6.16] | gelungen +0.40 [+0.05, +0.80] | frueh +0.57 [+0.36, +0.80] | hart +0.20 [-0.08, +0.52] | hfrueh +0.07 [-0.05, +0.22] | vergeblich -0.11 [-1.18, +1.04] | tode +0.00 [+0.00, +0.00]
+  regeln minus leichtgläubig: erst -0.17 [-2.55, +2.23] | gelungen +0.07 [-0.28, +0.47] | frueh +0.05 [-0.18, +0.29] | hart +0.17 [-0.20, +0.55] | hfrueh +0.03 [-0.14, +0.20] | vergeblich +0.33 [-0.64, +1.36] | tode +0.00 [+0.00, +0.00]
+  regeln minus ohne reiz: erst +0.11 [-1.91, +2.40] | gelungen +0.28 [-0.03, +0.63] | frueh +0.38 [+0.18, +0.59] | hart +0.23 [-0.07, +0.58] | hfrueh +0.08 [-0.05, +0.23] | vergeblich +0.92 [+0.11, +1.87] | tode +0.00 [+0.00, +0.00]
+schloss, Saaten 162000-162059
+  aus           erst 40.53  gelungen 11.50  frueh 6.86  hart 0.12  hfrueh 0.04  vergeblich 25.63  tode 0.07  zeit 2.32
+  an            erst 49.73  gelungen 11.52  frueh 7.80  hart 0.08  hfrueh 0.02  vergeblich 22.22  tode 0.00  zeit 4.09
+  leichtgläubig erst 55.78  gelungen 11.78  frueh 8.19  hart 0.25  hfrueh 0.08  vergeblich 21.21  tode 0.00  zeit 4.67  Regeln 1.0, sagt etwas zu 29 %, davon falsch 34 %, Welten mit Aberglaube 11
+  regeln        erst 52.17  gelungen 11.63  frueh 8.05  hart 0.20  hfrueh 0.07  vergeblich 20.89  tode 0.00  zeit 4.65  Regeln 1.9, sagt etwas zu 11 %, davon falsch 4 %, Welten mit Aberglaube 6
+  ohne reiz     erst 52.71  gelungen 11.53  frueh 7.81  hart 0.10  hfrueh 0.03  vergeblich 20.34  tode 0.00  zeit 4.83  Regeln 1.9, sagt etwas zu 11 %, davon falsch 4 %, Welten mit Aberglaube 4
+  regeln minus aus: erst +11.64 [+9.32, +14.06] | gelungen +0.13 [-0.27, +0.53] | frueh +1.19 [+0.79, +1.60] | hart +0.08 [-0.13, +0.30] | hfrueh +0.03 [-0.04, +0.11] | vergeblich -4.74 [-6.29, -3.20] | tode -0.07 [-0.13, -0.02]
+  regeln minus an: erst +2.44 [+1.31, +3.63] | gelungen +0.12 [-0.15, +0.38] | frueh +0.26 [+0.09, +0.42] | hart +0.12 [+0.02, +0.25] | hfrueh +0.05 [+0.01, +0.11] | vergeblich -1.33 [-2.17, -0.48] | tode +0.00 [+0.00, +0.00]
+  regeln minus leichtgläubig: erst -3.62 [-5.43, -2.06] | gelungen -0.15 [-0.45, +0.12] | frueh -0.13 [-0.32, +0.05] | hart -0.05 [-0.20, +0.07] | hfrueh -0.01 [-0.09, +0.04] | vergeblich -0.32 [-1.20, +0.53] | tode +0.00 [+0.00, +0.00]
+  regeln minus ohne reiz: erst -0.55 [-1.95, +0.75] | gelungen +0.10 [-0.13, +0.33] | frueh +0.25 [+0.12, +0.38] | hart +0.10 [+0.02, +0.23] | hfrueh +0.05 [+0.01, +0.10] | vergeblich +0.54 [-0.26, +1.36] | tode +0.00 [+0.00, +0.00]
+schwelle, Saaten 162000-162059
+  aus           erst 51.04  gelungen 14.60  frueh 8.76  hart 0.00  hfrueh 0.00  vergeblich 25.23  tode 0.03  zeit 2.46
+  an            erst 62.92  gelungen 14.88  frueh 9.74  hart 0.00  hfrueh 0.00  vergeblich 21.07  tode 0.00  zeit 3.89
+  leichtgläubig erst 69.04  gelungen 14.80  frueh 9.90  hart 0.00  hfrueh 0.00  vergeblich 19.21  tode 0.00  zeit 4.34  Regeln 1.0, sagt etwas zu 44 %, davon falsch 2 %, Welten mit Aberglaube 0
+  regeln        erst 66.03  gelungen 14.75  frueh 10.19  hart 0.00  hfrueh 0.00  vergeblich 19.97  tode 0.00  zeit 4.40  Regeln 1.3, sagt etwas zu 21 %, davon falsch 1 %, Welten mit Aberglaube 0
+  ohne reiz     erst 66.40  gelungen 14.90  frueh 9.93  hart 0.00  hfrueh 0.00  vergeblich 19.59  tode 0.00  zeit 4.35  Regeln 1.4, sagt etwas zu 20 %, davon falsch 1 %, Welten mit Aberglaube 0
+  regeln minus aus: erst +14.99 [+12.25, +17.79] | gelungen +0.15 [-0.22, +0.55] | frueh +1.43 [+0.99, +1.86] | hart +0.00 [+0.00, +0.00] | hfrueh +0.00 [+0.00, +0.00] | vergeblich -5.27 [-6.84, -3.79] | tode -0.03 [-0.08, +0.00]
+  regeln minus an: erst +3.11 [+1.12, +5.16] | gelungen -0.13 [-0.40, +0.13] | frueh +0.45 [+0.21, +0.72] | hart +0.00 [+0.00, +0.00] | hfrueh +0.00 [+0.00, +0.00] | vergeblich -1.10 [-1.97, -0.24] | tode +0.00 [+0.00, +0.00]
+  regeln minus leichtgläubig: erst -3.01 [-4.88, -1.04] | gelungen -0.05 [-0.32, +0.22] | frueh +0.29 [+0.08, +0.52] | hart +0.00 [+0.00, +0.00] | hfrueh +0.00 [+0.00, +0.00] | vergeblich +0.76 [-0.19, +1.61] | tode +0.00 [+0.00, +0.00]
+  regeln minus ohne reiz: erst -0.37 [-2.12, +1.33] | gelungen -0.15 [-0.37, +0.03] | frueh +0.27 [+0.06, +0.47] | hart +0.00 [+0.00, +0.00] | hfrueh +0.00 [+0.00, +0.00] | vergeblich +0.38 [-0.58, +1.39] | tode +0.00 [+0.00, +0.00]
+keins, Saaten 162000-162059
+  aus           erst 49.09  gelungen 14.22  frueh 8.55  hart 0.00  hfrueh 0.00  vergeblich 26.33  tode 0.03  zeit 3.05
+  an            erst 52.27  gelungen 13.07  frueh 8.08  hart 0.00  hfrueh 0.00  vergeblich 23.96  tode 0.00  zeit 4.86
+  leichtgläubig erst 52.42  gelungen 12.95  frueh 8.07  hart 0.00  hfrueh 0.00  vergeblich 23.91  tode 0.00  zeit 5.23  Regeln 0.4, sagt etwas zu 8 %, davon falsch 53 %, Welten mit Aberglaube 24
+  regeln        erst 52.39  gelungen 12.93  frueh 8.09  hart 0.00  hfrueh 0.00  vergeblich 23.59  tode 0.00  zeit 5.29  Regeln 0.1, sagt etwas zu 1 %, davon falsch 57 %, Welten mit Aberglaube 4
+  ohne reiz     erst 52.30  gelungen 13.05  frueh 8.06  hart 0.00  hfrueh 0.00  vergeblich 23.64  tode 0.02  zeit 5.39  Regeln 0.1, sagt etwas zu 2 %, davon falsch 57 %, Welten mit Aberglaube 6
+  regeln minus aus: erst +3.30 [+0.78, +5.88] | gelungen -1.28 [-1.80, -0.75] | frueh -0.45 [-0.84, -0.08] | hart +0.00 [+0.00, +0.00] | hfrueh +0.00 [+0.00, +0.00] | vergeblich -2.74 [-4.27, -1.23] | tode -0.03 [-0.08, +0.00]
+  regeln minus an: erst +0.13 [-0.34, +0.65] | gelungen -0.13 [-0.35, +0.05] | frueh +0.01 [-0.13, +0.12] | hart +0.00 [+0.00, +0.00] | hfrueh +0.00 [+0.00, +0.00] | vergeblich -0.37 [-0.80, +0.03] | tode +0.00 [+0.00, +0.00]
+  regeln minus leichtgläubig: erst -0.02 [-0.80, +0.69] | gelungen -0.02 [-0.28, +0.22] | frueh +0.02 [-0.10, +0.15] | hart +0.00 [+0.00, +0.00] | hfrueh +0.00 [+0.00, +0.00] | vergeblich -0.32 [-0.99, +0.28] | tode +0.00 [+0.00, +0.00]
+  regeln minus ohne reiz: erst +0.09 [-0.47, +0.66] | gelungen -0.12 [-0.32, +0.05] | frueh +0.03 [-0.10, +0.15] | hart +0.00 [+0.00, +0.00] | hfrueh +0.00 [+0.00, +0.00] | vergeblich -0.06 [-0.48, +0.37] | tode -0.02 [-0.05, +0.00]

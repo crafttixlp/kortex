@@ -1,0 +1,24 @@
+vergleich geht, Saaten 166000-166059
+  an            erst 90.62  gelungen 19.05  frueh 12.49  hart 7.85  hfrueh 4.55  vergeblich 2.92  tode 0.00  zeit 1.89
+  regeln        erst 91.18  gelungen 19.63  frueh 13.08  hart 8.35  hfrueh 5.21  vergeblich 2.80  tode 0.00  zeit 3.36  Regeln 3.6, sagt etwas zu 82 %, davon falsch 3 %, Welten mit Aberglaube 2
+  bewährt       erst 90.72  gelungen 19.55  frueh 12.97  hart 8.27  hfrueh 5.12  vergeblich 3.00  tode 0.00  zeit 4.17  Regeln 3.6, sagt etwas zu 77 %, davon falsch 4 %, Welten mit Aberglaube 2
+  bewährt minus an: erst +0.10 [-0.65, +0.86] | gelungen +0.50 [+0.27, +0.75] | frueh +0.48 [+0.23, +0.73] | hart +0.42 [+0.18, +0.67] | hfrueh +0.56 [+0.32, +0.81] | vergeblich +0.08 [-0.22, +0.39] | tode +0.00 [+0.00, +0.00]
+  bewährt minus regeln: erst -0.46 [-0.90, -0.05] | gelungen -0.08 [-0.27, +0.07] | frueh -0.11 [-0.32, +0.08] | hart -0.08 [-0.23, +0.03] | hfrueh -0.10 [-0.25, +0.05] | vergeblich +0.20 [-0.02, +0.44] | tode +0.00 [+0.00, +0.00]
+schloss geht, Saaten 166000-166059
+  an            erst 90.26  gelungen 18.23  frueh 11.62  hart 7.22  hfrueh 3.87  vergeblich 2.97  tode 0.00  zeit 1.97
+  regeln        erst 90.87  gelungen 18.43  frueh 11.86  hart 7.38  hfrueh 4.08  vergeblich 2.98  tode 0.00  zeit 3.32  Regeln 2.9, sagt etwas zu 61 %, davon falsch 6 %, Welten mit Aberglaube 5
+  bewährt       erst 90.83  gelungen 18.70  frueh 11.76  hart 7.53  hfrueh 4.11  vergeblich 2.98  tode 0.00  zeit 4.00  Regeln 3.1, sagt etwas zu 64 %, davon falsch 7 %, Welten mit Aberglaube 7
+  bewährt minus an: erst +0.56 [-0.41, +1.55] | gelungen +0.47 [+0.05, +0.90] | frueh +0.14 [-0.19, +0.45] | hart +0.32 [-0.03, +0.68] | hfrueh +0.24 [-0.05, +0.51] | vergeblich +0.01 [-0.36, +0.36] | tode +0.00 [+0.00, +0.00]
+  bewährt minus regeln: erst -0.05 [-0.88, +0.82] | gelungen +0.27 [+0.02, +0.57] | frueh -0.10 [-0.31, +0.09] | hart +0.15 [-0.05, +0.37] | hfrueh +0.03 [-0.09, +0.15] | vergeblich -0.00 [-0.24, +0.26] | tode +0.00 [+0.00, +0.00]
+schwelle geht, Saaten 166000-166059
+  an            erst 88.01  gelungen 14.98  frueh 10.34  hart 0.00  hfrueh 0.00  vergeblich 3.06  tode 0.02  zeit 1.95
+  regeln        erst 88.22  gelungen 14.97  frueh 10.33  hart 0.00  hfrueh 0.00  vergeblich 3.06  tode 0.02  zeit 3.22  Regeln 2.2, sagt etwas zu 69 %, davon falsch 2 %, Welten mit Aberglaube 0
+  bewährt       erst 88.58  gelungen 15.02  frueh 10.34  hart 0.00  hfrueh 0.00  vergeblich 2.99  tode 0.02  zeit 4.10  Regeln 2.2, sagt etwas zu 72 %, davon falsch 3 %, Welten mit Aberglaube 1
+  bewährt minus an: erst +0.56 [+0.05, +1.09] | gelungen +0.03 [-0.03, +0.10] | frueh -0.00 [-0.07, +0.07] | hart +0.00 [+0.00, +0.00] | hfrueh +0.00 [+0.00, +0.00] | vergeblich -0.07 [-0.21, +0.09] | tode +0.00 [+0.00, +0.00]
+  bewährt minus regeln: erst +0.36 [+0.01, +0.79] | gelungen +0.05 [+0.00, +0.13] | frueh +0.01 [-0.04, +0.08] | hart +0.00 [+0.00, +0.00] | hfrueh +0.00 [+0.00, +0.00] | vergeblich -0.07 [-0.19, +0.07] | tode +0.00 [+0.00, +0.00]
+keins geht, Saaten 166000-166059
+  an            erst 79.05  gelungen 13.08  frueh 9.50  hart 0.00  hfrueh 0.00  vergeblich 3.30  tode 0.05  zeit 2.05
+  regeln        erst 79.05  gelungen 13.08  frueh 9.51  hart 0.00  hfrueh 0.00  vergeblich 3.30  tode 0.05  zeit 3.41  Regeln 0.5, sagt etwas zu 9 %, davon falsch 48 %, Welten mit Aberglaube 20
+  bewährt       erst 79.22  gelungen 13.12  frueh 9.53  hart 0.00  hfrueh 0.00  vergeblich 3.27  tode 0.05  zeit 4.22  Regeln 0.5, sagt etwas zu 10 %, davon falsch 48 %, Welten mit Aberglaube 21
+  bewährt minus an: erst +0.17 [+0.00, +0.49] | gelungen +0.03 [+0.00, +0.08] | frueh +0.03 [+0.00, +0.07] | hart +0.00 [+0.00, +0.00] | hfrueh +0.00 [+0.00, +0.00] | vergeblich -0.03 [-0.10, +0.00] | tode +0.00 [+0.00, +0.00]
+  bewährt minus regeln: erst +0.17 [+0.00, +0.49] | gelungen +0.03 [+0.00, +0.08] | frueh +0.02 [+0.00, +0.07] | hart +0.00 [+0.00, +0.00] | hfrueh +0.00 [+0.00, +0.00] | vergeblich -0.03 [-0.10, +0.00] | tode +0.00 [+0.00, +0.00]

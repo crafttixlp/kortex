@@ -1,0 +1,53 @@
+--- a/pruefen/werkwelt.py
++++ b/pruefen/werkwelt.py
+@@ -11,10 +11,10 @@
+ 
+ 
+ class Werkwelt(Kargwelt):
+-    def __init__(self, saat, braucht=False, pech=1 / 6, **k):
++    def __init__(self, saat, braucht=False, pech=1 / 6, werkzeug=False, kram=0, **k):
+         super().__init__(saat, instinkt=True, hunger=1.5, **k)
+         del self._platzieren                                # in der kargen Welt eine Sackgasse, hier nicht
+-        self.braucht, self.pech, self.gehabt, self.benutzt = braucht, pech, set(), {}
++        self.braucht, self.pech, self.gehabt, self.benutzt, self.werkzeug = braucht, pech, set(), {}, werkzeug
+         for n in ("stone", "coal_ore", "iron_ore"):         # wie im Dschungel: kaum Stein an der Oberfläche
+             for i, o in enumerate(self.orte["overworld"].values()):
+                 if n in o and i % 4:
+@@ -35,6 +35,8 @@
+         r["bowl"], r["bucket"], r["torch"] = ({"planks": 3}, tisch, None, 4), ({"iron_ingot": 3}, tisch, None, 1), ({"coal": 1, "stick": 1}, hand, None, 4)
+         for n in ("bread", "bow", "iron_armor"):
+             r[n] = (r[n][0], tisch, None, 1)
++        for i in range(kram):                               # wie im Spiel: viel Herstellbares, das nichts Neues ermöglicht
++            r[f"brettding{i}"] = {"planks": 1 + i % 6}, tisch if i % 3 else hand, None, 1
+         self.setzbar = {"crafting_table", "furnace", "chest", "door", "ladder", "torch", "planks", "log", "cobblestone", "dirt"}
+         for n in self.setzbar:                              # Hingestelltes lässt sich wieder abbauen
+             self.abbau.setdefault(n, ((), n, 1))
+@@ -74,6 +76,9 @@
+                     elif wo and wo != "crafting_table":
+                         hat[wo] = 1
+                     b["herstellen"][d] = {"hat": hat, "nahe": [wo] if wo in ("crafting_table", "furnace") else []}
++            if self.werkzeug:                               # auch, welches Werkzeug ein Block verlangt: das erste, von dem es schon eine Zutat kennt
++                b["abbauen"] = {n: {"hat": {t: 1}, "nahe": []} for n in self._hier() if n in self.abbau and self.abbau[n][0]
++                                and (t := next((t for t in self.abbau[n][0] if t in self.inv or t in self.gehabt or t in b["herstellen"]), None))}
+         return w
+ 
+     def handle(self, faehigkeit, arg=None):
+--- a/pruefen/werk_messen.py
++++ b/pruefen/werk_messen.py
+@@ -1,6 +1,6 @@
+ """Weg von Holz bis Eisen. python pruefen/werk_messen.py <erste saat> <anzahl> <tage> <datei.jsonl> <fassung,...> [a:b,...]
+ 
+-Fassungen: jetzt oder Teile mit + verbunden: oeffner, braucht, sinn (Werkzeugsinn). Jede wird gegen die erste verglichen, dazu a gegen b. Schalter wie auf dem Server.
++Fassungen: jetzt oder Teile mit + verbunden: oeffner, braucht, sinn (Werkzeugsinn), werkzeug (der Körper sagt auch, welches Werkzeug ein Block verlangt), voll (40 nutzlose Rezepte mehr). Jede wird gegen die erste verglichen, dazu a gegen b. Schalter wie auf dem Server.
+ """
+ import json
+ import random
+@@ -20,7 +20,7 @@
+ 
+ def leben(auftrag):
+     name, saat, tage = auftrag
+-    welt = Werkwelt(saat, braucht="braucht" in name, unscharf=True)
++    welt = Werkwelt(saat, braucht="braucht" in name, unscharf=True, werkzeug="werkzeug" in name, kram=40 * ("voll" in name))
+     g = Gehirn(welt.hallo(), FERN, saat, Schalter(gedankenstrom="", muster=False, begriffe="", oeffner="oeffner" in name, braucht="braucht" in name, werkzeugsinn="sinn" in name))
+     g.wahrnehmen(welt.wahrnehmung())
+     i, sinnlos, rechnen, wieder, verloren = 0, 0, 0.0, 0, False

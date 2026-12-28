@@ -1,0 +1,55 @@
+--- start.py
++++ start.py
+@@ -236,6 +236,28 @@
+                 setattr(self, teil, starte(befehl, ordner, self.env, self.vorsatz))
+ 
+ 
++class LivePanel:
++    """Die Webseite zum Zusehen (Ordner panel). Sie liest nur; fällt sie aus, merken die Kortexe nichts."""
++
++    def __init__(self, env):
++        self.an = env.get("PANEL") != "nein" and os.path.isdir(os.path.join(HIER, "panel"))
++        # Nur was sie braucht, nicht alle Einstellungen.
++        self.env = {n: env[n] for n in ("PATH", "ANZAHL", "MC_NAME", "SERVER_IP", "PANEL_PORT", "PANEL_PROXY", "PYTHONUNBUFFERED")
++                    if env.get(n)}
++        self.p, self.ab, self.pause = None, 0.0, 10
++
++    def pflege(self, jetzt):
++        try:
++            if self.p is not None and self.p.poll() is not None:
++                sag(f"Live-Panel ist ausgefallen, neu in {self.pause} Sekunden. Kortex läuft weiter.")
++                self.p, self.ab, self.pause = None, jetzt + self.pause, min(600, self.pause * 2)
++            elif self.an and self.p is None and jetzt >= self.ab:
++                self.p = starte([sys.executable, "-m", "panel"], ".", self.env, "")
++        except Exception as e:
++            self.an = False
++            sag(f"Live-Panel aus: {e}")
++
++
+ def erzeuge_wissen(alle, env, daten):
+     """Legt alle Tagebücher zu daten/grundwissen.wissen zusammen. Die Kortexe pausieren dabei."""
+     leben = sorted(glob.glob(os.path.join(daten, "leben*.db")))
+@@ -276,6 +298,7 @@
+     rechner_melden()
+     abstand = 20    # Sekunden zwischen zwei Kortexen, damit der Server nicht alle auf einmal bekommt
+     alle = [Kortex(nr, anzahl, env, daten) for nr in range(1, anzahl + 1)]
++    panel = LivePanel(env)
+     threading.Thread(target=konsole, daemon=True).start()
+     start = gemeldet = time.monotonic()
+     sag(f"Starte {anzahl} Kortex(e). Befehle: stop, wissen")
+@@ -288,6 +311,7 @@
+         if jetzt >= gemeldet + 60:
+             gemeldet = jetzt
+             rechner_melden()
++        panel.pflege(jetzt)
+         for k in alle:
+             if jetzt >= start + (k.nr - 1) * abstand:
+                 k.pflege(jetzt)
+@@ -296,6 +320,7 @@
+         beende(k.kern)
+     for k in alle:
+         beende(k.koerper)
++    beende(panel.p)
+     sag("Angehalten.")
+ 
+ 

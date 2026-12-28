@@ -1,0 +1,4 @@
+weide, Saaten 51300-51395, 4 Tage. tode und gegessen je Tag, hungerzeit = Zeit mit Hunger unter 35 % in %, schwach = Handlungen mit Leben unter 35 % in %
+jetzt             meilen 5.93  tode 1.14  hungerzeit 18.90  schwach 13.56  gegessen 5.71
+hingehen+faehrte  meilen 5.05  tode 1.13  hungerzeit 16.90  schwach 11.23  gegessen 6.08
+hingehen+faehrte minus jetzt: meilen -0.88 [-1.30, -0.46] | tode -0.01 [-0.15, +0.12] | hungerzeit -2.00 [-4.20, +0.24] | schwach -2.33 [-4.45, -0.09] | gegessen +0.37 [-0.13, +0.90]

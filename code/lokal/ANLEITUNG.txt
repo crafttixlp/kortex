@@ -1,0 +1,67 @@
+KORTEX ZU HAUSE
+
+Kortex läuft ganz auf deinem Computer, ohne Sprachmodell und ohne Internet.
+
+
+STARTEN
+
+1. Entpacke die ZIP-Datei in einen eigenen Ordner. Starte nichts direkt aus der ZIP heraus.
+2. Du brauchst Python 3.11 oder neuer, kostenlos auf https://www.python.org/downloads/
+   Unter Windows beim Installieren den Haken bei "Add python.exe to PATH" setzen.
+3. Doppelklicke die Startdatei:
+     Windows   Start-Windows.bat
+     Mac       Start-Mac.command
+     Linux     Start-Linux.sh (oder im Terminal: sh Start-Linux.sh)
+4. Dein Browser öffnet das Chatfenster. Das schwarze Fenster muss offen bleiben, solange du mit ihm redest.
+
+Dein Computer kann beim ersten Start warnen, weil er die Datei nicht kennt.
+   Windows: "Weitere Informationen", dann "Trotzdem ausführen".
+   Mac: Öffne das Programm Terminal, tippe  sh  und ein Leerzeichen, zieh Start-Mac.command in das Fenster und drück die Eingabetaste.
+
+
+REDEN
+
+Erzähl ihm von dir oder frag ihn nach seinem Leben in der Übungswelt. Kennt er ein Wort nicht, fragt er, und du erklärst es ihm.
+
+
+Versteht er einen Satz nicht, sag es ihm gleich danach einfacher, zum Beispiel:
+     Du: ohne kaffee geht bei mir gar nix
+     Du: ich meine, ich mag kaffee
+Dann versteht er auch "ohne tee geht bei mir gar nix".
+Klingt etwas komisch, schreib: sag lieber: du spielst gitarre
+Beugt er ein Wort falsch, zeig es ihm: ich koche, du kochst
+Die Regel dahinter findet er selbst und probiert sie an anderen Wörtern aus.
+Hat er etwas falsch verstanden, schreib: nein, das stimmt nicht
+
+
+SÄTZE ÜBEN
+
+1. Klick oben auf "Sätze üben" und schreib einen Satz so, wie du ihn wirklich sagen würdest.
+2. Er zeigt, was er versteht. Klick auf "Stimmt so" oder auf "Berichtigen".
+3. Ab etwa 20 Sätzen lohnt sich "Mit meinen Sätzen üben". Das dauert ein paar Minuten.
+   Versteht er danach andere Sätze schlechter, verwirft er das Geübte von selbst.
+
+Für Schritt 3 braucht er das Zusatzpaket numpy. Einmal im Terminal (Windows: "Eingabeaufforderung") eingeben, dafür brauchst du Internet:
+     Windows       py -m pip install numpy
+     Mac           python3 -m pip install numpy
+     Linux         das Paket python3-numpy über die Paketverwaltung
+Ohne numpy gelten deine Sätze trotzdem, aber nur, wenn du sie genauso wieder schreibst.
+
+
+TEXTE LESEN
+
+Klick oben auf "Texte lesen" und wähle Textdateien (.txt). Word- und PDF-Dateien musst du vorher als Text speichern.
+Er lernt daraus Wörter: ob es der, die oder das heißt, und was ein unbekanntes Wort vermutlich ist.
+Ganze Sätze versteht er dadurch nicht besser, das haben wir gemessen. Dafür sind Gespräche und eigene Sätze da.
+Die Texte liegen mit in seinem Gedächtnis. Löschst du einen, vergisst er auch, was er nur daraus wusste.
+
+
+SEIN GEDÄCHTNIS
+
+Alles liegt in einer Datei in deinem Benutzerordner:
+     Kortex-Gedaechtnis / kortex-gedaechtnis.db
+Sie ist nicht verschlüsselt. Wer sie öffnen kann, kann eure Gespräche lesen.
+   Sichern: Kortex beenden, dann die Datei kopieren.
+   Neue Fassung: neues Paket entpacken und starten. Er findet sein Gedächtnis wieder.
+   Ganz von vorn: Kortex beenden und die Datei löschen.
+Nach einer neuen Fassung kann sein Leben in der Übungswelt anders verlaufen sein. Was du ihm erzählt hast, bleibt.
