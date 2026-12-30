@@ -11,17 +11,20 @@ Ein dauerhaft lernendes künstliches Gehirn nach dem Vorbild des Menschen. Stand
 | `code/panel/` | Webseite zum Zusehen |
 | `code/wortwelt/` | Übungswelt, in der Kortex Wörter durch Erleben lernt |
 | `code/uebersetzer/` | macht aus Fakten deutsche Sätze |
+| `code/sprachteil2/` | Sprachteil und Textnetz-Einbau von Les PC, nicht in Betrieb |
 | `code/lokal/` | Paket zum Üben auf dem eigenen Rechner |
 | übrige Ordner in `code/` | einzelne Versuche mit Hürden und Ergebnissen, oft mit eigener Kopie des Kerns |
 | `pterodactyl/` | Start auf dem Server, Anleitung und Hilfsskripte |
 | `minecraft-server/` | Einstellungen des Login-Plugins |
 | `kindergarten/` | Regeln der Deutsch-Prüfung, ohne die geheimen Aufgaben |
 | `kopf3d/`, `standseite/` | Webseiten zum Anschauen |
-| `werkzeuge/` | Abgleich mit dem Projektordner und Suche nach Geheimnissen |
+| `werkzeuge/` | Server-Paket bauen, Suche nach Geheimnissen, alter Abgleich |
 
 **Tests:** `bash code/gemeinsam/pruefen/alletests.sh code/gemeinsam` (Python 3.12 oder neuer, numpy).
 
-**Auf den neuesten Stand bringen:** `python3 werkzeuge/abgleich.py`, dann `python3 werkzeuge/geheimnisse.py`. Erst bei 0 Funden committen. Änderungen am Code gehören in den Projektordner, der Abgleich überschreibt sie sonst hier.
+**Arbeiten am Code:** Dieses Repo ist die Quelle. Vor jeder Arbeit `git pull`. Je Thema ein Branch, kleine Commits, Pull Request; nach `main` nur mit grünen Tests. Vor jedem Commit `python3 werkzeuge/geheimnisse.py`, es muss 0 Funde melden.
+
+Der Projektordner ist nur noch für Daten und Messergebnisse (Tagebücher, `server-stand/`, `sicherung/`, geheime Prüfungen). Code wird dort nicht mehr geändert. Ein Server-Paket baut `python3 werkzeuge/paket.py`. Den Stand vor dem Aufräumen markiert der Tag `vor-aufraeumen`.
 
 ## Anfang: Auftrag und Forschung
 
