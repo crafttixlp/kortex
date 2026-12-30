@@ -65,7 +65,6 @@ class Schalter:
     geduld: bool = True         # was mehrmals hintereinander scheiterte, ruht immer länger, bis das Fehlende da ist
     hoehen: bool = True         # lernt aus Toden, welche Höhen gefährlich sind, und geht nicht aus bloßer Neugier dorthin
     heimkehr: bool = True       # merkt sich je Höhe, wie oft es von dort lebend heimkam, und geht nicht aus Neugier in eine Falle
-    auftauchen: bool = False    # ... und will aus einer gefährlichen Höhe wieder heraus (aus: in der Übungswelt kein Nutzen)
     enge: bool = False          # spürt, wenn es feststeckt, und versucht dann, was es erfahrungsgemäß fortbringt (aus: sitzt seltener fest, kommt in der kargen Welt aber im Mittel weniger weit)
     muede: bool = False         # spürt Müdigkeit, wo der Körper "wach" meldet; was dagegen hilft, lernt es (aus: weniger Tode, aber weniger weit)
     sicher: float = 0           # spürt bis so viele Ticks voraus, woran es Gefahr merkt (gelernt), und will dann dorthin, wo es sicherer ist (0 = aus; Hürde bestanden mit 2400, noch aus)
@@ -352,8 +351,6 @@ class Gehirn:
             gesagt = self._roh(h, voraus, p if erfuellt(voraus, vor) else 0.0)
         naeher = 0
         if self.gegend:
-            if self.s.auftauchen and not tot:
-                naeher = self.gegend.richtung(w0["ich"]) * (e["nach"]["ich"]["pos"][1] - w0["ich"]["pos"][1])
             self.gegend.lerne(w0, h, e["nach"], tot)
         if self.enge:
             eng = self.enge.drang() > 0
@@ -1061,8 +1058,6 @@ class Gehirn:
                 v *= SUCHT
             v *= self._schonung(h)
             if self.gegend:
-                if self.s.auftauchen and not fehlt:
-                    v = max(v, self.gegend.drang(self.w["ich"], h))
                 v *= self._ortslust(h)
             if self.worte and arg:
                 v *= self.worte.lust(arg)

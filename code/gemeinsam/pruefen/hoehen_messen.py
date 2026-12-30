@@ -1,6 +1,6 @@
 """Gefährliche Höhen lernen. python pruefen/hoehen_messen.py <erste saat> <anzahl> <tage> <datei.jsonl> <gefahr> <fassung,...>
 
-Fassungen: ohne (wie bisher), hoehen (lernt gefährliche Höhen), auftauchen (will dort auch wieder heraus),
+Fassungen: ohne (wie bisher), hoehen (lernt gefährliche Höhen),
 heim (dazu: von wo kommt es lebend heim?).
 Ein z hinter der Gefahr: hinaus geht nur in kleinen Stufen. Ein f: fast nie, eine Falle.
 """
@@ -21,7 +21,7 @@ MASSE = "meilen", "tode", "tieftode", "unten", "eisen"
 def leben(auftrag):
     gefahr, art, name, saat, tage = auftrag
     welt = Tiefwelt(saat, abs(gefahr), zaeh=art == "z", falle=art == "f")
-    g = Gehirn(welt.hallo(), FERN, saat, Schalter(gedankenstrom="", muster=False, begriffe="", personen=False, hoehen=name != "ohne", auftauchen=name == "auftauchen", heimkehr=name == "heim"))
+    g = Gehirn(welt.hallo(), FERN, saat, Schalter(gedankenstrom="", muster=False, begriffe="", personen=False, hoehen=name != "ohne", heimkehr=name == "heim"))
     g.wahrnehmen(welt.wahrnehmung())
     i = 0
     while welt.t < 24000 * tage and "besiegt:ender_dragon" not in welt.erreicht:

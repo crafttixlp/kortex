@@ -9,9 +9,6 @@ VORSCHUSS = 40      # so viele Handlungen lang zählt eine neue Schicht vor alle
 GEDAECHTNIS = 60    # so viele letzte Höhenänderungen je Fähigkeit
 SCHAERFE = 2        # doppelt so gefährlich: ein Viertel der Lust
 DAHEIM = 0.2        # so oft muss ein Leben in einer Schicht angefangen haben, damit sie als daheim gilt
-DRANG = 0.6         # so sehr reizt höchstens, was aus einer gefährlichen Höhe herausführt
-BEDENKLICH = 1.5    # so viel gefährlicher als der Durchschnitt muss eine Höhe dafür sein
-SCHRITT = 4         # so viele Blöcke in die richtige Richtung reizen voll
 SPRUNG = 100        # mehr Höhe auf einmal ist ein Neubeginn oder eine andere Welt, keine Folge der Handlung
 
 
@@ -79,20 +76,6 @@ class Gegend:
         n, tode = self.schicht.get(wo, (0, 0))
         mittel = (self.tode + 0.5) / (self.n + 50)
         return (tode + VORSCHUSS * mittel) / (n + VORSCHUSS)
-
-    def richtung(self, ich):
-        """1 oder -1: dorthin liegt die nächste Höhe, in der es nicht öfter stirbt als sonst. 0: Es ist hier gut, oder es kennt keine bessere."""
-        dim, hier = self._wo(ich)
-        mittel = (self.tode + 0.5) / (self.n + 50)
-        if not self.tode or self.gefahr((dim, hier)) < BEDENKLICH * mittel:
-            return 0
-        gut = [s for (d, s), (n, _) in self.schicht.items() if d == dim and n >= VORSCHUSS and self.gefahr((d, s)) <= mittel]
-        return 0 if not gut else 1 if min(gut, key=lambda s: abs(s - hier)) > hier else -1
-
-    def drang(self, ich, handlung):
-        """Wie sehr reizt eine Handlung, weil sie erfahrungsgemäß aus der Gefahr führt?"""
-        r, dy = self.richtung(ich), self.wohin.get(handlung.partition(":")[0])
-        return DRANG * max(0.0, min(1.0, r * sum(max(-SCHRITT, min(SCHRITT, d)) for d in dy) / len(dy) / SCHRITT)) if r and dy else 0.0
 
     def lust(self, ich, handlung, ziel=None):
         """-> Faktor bis 1: Führt die Handlung dorthin, wo es öfter stirbt als sonst, lohnt sie sich weniger."""

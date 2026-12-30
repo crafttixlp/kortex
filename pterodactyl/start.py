@@ -229,7 +229,7 @@ def beende(p):
         p.kill()
 
 
-ENTFERNT = ("SCHEU",)      # alte Einstellungen für entfernte Schalter
+ENTFERNT = ("SCHEU", "AUFTAUCHEN")      # alte Einstellungen für entfernte Schalter
 
 
 class Kortex:
@@ -274,9 +274,6 @@ class Kortex:
         if str(self.nr) in (self.env.get("BEDROHUNG") or "").replace(" ", "").split(","):
             b.append("--bedrohung")
             sag(f"{self.name}: mit Bedrohung")
-        # Aus gefährlicher Höhe heraus (Versuch): AUFTAUCHEN=2,4 wie BEDROHUNG.
-        if str(self.nr) in (self.env.get("AUFTAUCHEN") or "").replace(" ", "").split(","):
-            b.append("--auftauchen")
         # Zum Essen erst hingehen (Versuch): HINGEHEN=2,4 wie BEDROHUNG.
         if str(self.nr) in (self.env.get("HINGEHEN") or "").replace(" ", "").split(","):
             b.append("--hingehen")
@@ -427,7 +424,7 @@ def gruppen(weitere):
     mitschreiben(daten, "gruppen.log")
     env = einstellungen()
     # Gruppe 2 bis 4 richten sich nur nach ihrer eigenen einstellungen.txt, nicht nach den Feldern im Panel.
-    eigene = {"MC_HOST", "MC_PORT", "EIGENER_SERVER", "MC_NAME", "FERNZIEL", "ANZAHL", "SPIELER_ANGREIFEN", "BEDROHUNG", "AUFTAUCHEN", "HINGEHEN", "WERKZEUG",
+    eigene = {"MC_HOST", "MC_PORT", "EIGENER_SERVER", "MC_NAME", "FERNZIEL", "ANZAHL", "SPIELER_ANGREIFEN", "BEDROHUNG", "HINGEHEN", "WERKZEUG",
               "PERSONEN", "UEBERTRAGEN", "REGELN", "POST", "TIPPS", "SPIELCHAT", "BESITZ", "MITFUEHLEN", "ANSAGEN", "ZURUFE", "HILFE", "RAT", "JETZT", "VERSTEHEN", "ENGE", "SCHMERZ", "SICHER", "BALLAST", "EXTRA", "STOPP", "MITSCHREIBEN", "GRUNDWISSEN", "ZWISCHENZIELE", "AUFMERKSAMKEIT", "PANEL", "PANEL_PORT", "PANEL_PROXY"}
     env2 = {n: w for n, w in os.environ.items() if n not in eigene}
     env2["PATH"] = os.path.join(NODE_ORDNER, "bin") + os.pathsep + env2.get("PATH", "")

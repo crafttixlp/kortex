@@ -171,11 +171,6 @@ class Test(unittest.TestCase):
         self.assertEqual(g.lust(ich(60)["ich"], "warte"), 1.0)
         self.assertLess(g.lust(ich(60)["ich"], "gehe", (0, 85, 0)), 0.5)
         self.assertEqual(g.lust(ich(80)["ich"], "gehe", (0, 60, 0)), 1.0)
-        self.assertEqual((g.richtung(ich(60)["ich"]), g.richtung(ich(80)["ich"])), (0, -1))
-        for i in range(10):
-            g.lerne(ich(80), "sinke", ich(78), False)
-        self.assertGreater(g.drang(ich(80)["ich"], "sinke"), 0.2)       # auch kleine Schritte zählen
-        self.assertEqual((g.drang(ich(80)["ich"], "steige"), g.drang(ich(60)["ich"], "sinke")), (0, 0))
 
     def test_faehrte(self):
         """Ein Tier, das weiterlief, ist nicht weg. Ein Block schon. War es am alten Platz und nichts da, vergisst es ihn."""

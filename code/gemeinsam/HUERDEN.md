@@ -421,6 +421,8 @@ Ergebnis (`ergebnisse/2026-12-28-auftauchen-*`, je 96 Saaten): **verfehlt**, `au
 2. Gefahr 0z: kein Schaden (Tode +0,01 [−0,00, +0,02], Meilensteine und Eisen gleich).
 Beim Nachspielen der R5-Tagebücher hätte er tief unten in gut der Hälfte der Fälle hinaufgewollt, fast immer mit `hinaus`. Vermutung: In vier Übungstagen stirbt er zu selten in einer Höhe, um sie als gefährlich zu kennen; auf dem Server sind es viele Stunden. Das kann nur ein eigener Versuch dort zeigen. Saaten 51100–51195 sind verbraucht.
 
+`auftauchen`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
+
 # Plan und Hürde für den Server-Versuch Regeln selbst finden (festgelegt am 28.12.2026, vor dem Start)
 Le hat dem Versuch auf dem Testserver zugestimmt (28.12., 09:01 UTC). Einschalten im Kern oder auf dem ersten Server ist damit nicht entschieden.
 Testserver, die fünf vorhandenen Kortexe, neues Paket mit `REGELN`, über den ganzen Versuch unverändert. Beginn erst, wenn der laufende Versuch dort zu Ende ist.
