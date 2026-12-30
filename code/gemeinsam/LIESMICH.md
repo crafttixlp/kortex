@@ -13,6 +13,16 @@ Der Kern kennt keine Chat- und keine Minecraft-Begriffe; Tests prüfen das. Nur 
 | kortex/probe.py | testet Regeln mit und ohne | klug.js (ergebnis) | strengere Grenze |
 | chat/ | Stile, Lage erkennen, Reaktion deuten, Anweisung ans Sprachmodell | hirn.js, mind.js | sagt dazu, wie sicher die Deutung ist |
 
+Das Gehirn für Minecraft (`Gehirn`) steht seit dem 30.12.2026 in fünf Dateien, ohne geändertes Verhalten:
+
+| Datei | Inhalt |
+|---|---|
+| kortex/gehirn.py | baut die Teile zusammen, nimmt wahr, öffentliche Schnittstelle |
+| kortex/schalter.py | `Schalter` (weiter auch über `kortex.gehirn` erreichbar, das brauchen gespeicherte Zustände) |
+| kortex/erleben.py | was eine Handlung brachte, geht an alle Bereiche, die daraus lernen |
+| kortex/auswahl.py | welche Handlung als Nächstes kommt und ob sie das Risiko wert ist |
+| kortex/erkunden.py | was es aus Neugier, auf einen Tipp hin oder in der Not ausprobiert |
+
 Weggelassen, bis ein Nutzen gemessen ist: Gefühle, Träume, Stufen, eigene Wörter, Ziele.
 
 ## Aufmerksamkeit (eingebaut am 27.12.2026)
@@ -26,7 +36,7 @@ Weggelassen, bis ein Nutzen gemessen ist: Gefühle, Träume, Stufen, eigene Wör
 
 ## Selbstbild und Wagemut (eingebaut am 27.12.2026)
 `kortex/selbstbild.py`: Vor jeder Handlung legt sich Kortex fest, wie wahrscheinlich sie gelingt, und lernt danach seinen üblichen Irrtum. `g.selbst.erzaehle()` gibt das Selbstbild in Sätzen aus.
-Wagemut (`gehirn.py`): Angeschlagen erholt er sich zuerst. Je mehr er etwas will oder braucht, desto mehr Todesgefahr nimmt er an, höchstens 50 %. In Not reizt ihn Unbekanntes mehr als Bekanntes.
+Wagemut (`auswahl.py`): Angeschlagen erholt er sich zuerst. Je mehr er etwas will oder braucht, desto mehr Todesgefahr nimmt er an, höchstens 50 %. In Not reizt ihn Unbekanntes mehr als Bekanntes.
 - Gemessen in 60 neuen Übungswelten je Art: Vorhersagefehler etwa halbiert, rund ein Drittel bis fast die Hälfte weniger Tode, gleich viele Meilensteine. Der Nutzen kommt vom Wagemut, nicht vom Selbstbild allein.
 - Mit Aufmerksamkeit zusammen kam er belegt weniger weit als mit ihr allein. Standard `wagemut="allein"`: Achtet Kortex auf Signale, lernt das Selbstbild nur mit; `wagemut=True` erzwingt beides. `pruefen/zusammenspiel.py`
 - `g.selbst.fakten()`: das Selbstbild als Fakten fürs Sprechen.

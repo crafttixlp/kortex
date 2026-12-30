@@ -58,6 +58,13 @@ class Kern(unittest.TestCase):
             for n in namen - {"log"}:
                 self.assertNotIn(f'"{n}"', code, f.name)
 
+    def test_alte_gespeicherte_zustaende_laden_weiter(self):
+        """Sie nennen Klassen beim alten Modulnamen, Schalter stand früher in kortex.gehirn."""
+        import pickle
+        from kortex import Schalter
+        self.assertIs(pickle.loads(b"ckortex.gehirn\nSchalter\n."), Schalter)
+        self.assertIs(pickle.loads(b"ckortex.gehirn\nGehirn\n."), Gehirn)
+
     def test_neustart_gleicher_zustand_und_gleiche_entscheidungen(self):
         with tempfile.TemporaryDirectory() as d:
             w = Welt(3)

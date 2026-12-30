@@ -27,7 +27,7 @@ from .weltmodell import Weltmodell, ursachen
 from .auswahl import Auswahl
 from .erkunden import Erkunden
 from .erleben import Erleben
-from .schalter import Schalter
+from .schalter import Schalter     # auch für gespeicherte Zustände: Sie suchen ihn hier
 
 
 class Gehirn(Erleben, Auswahl, Erkunden):
@@ -44,6 +44,28 @@ class Gehirn(Erleben, Auswahl, Erkunden):
         self.saat, self.welt = saat, hallo.get("welt")
         self.mitschrift = [] if mitschreiben else None      # Erfahrungen ohne Orte, fürs Grundwissen
         self.sichten = []                       # dazu, was wann möglich war
+        self._lies_koerper(hallo)
+        self._baue_denken(saat, set(hallo.get("reaktionen") or ()))
+        self._baue_schaetzer(saat)
+        self._baue_schutz()
+        self._baue_umgang(hallo, saat)
+        self.besiegt, self.bekannt = {}, {"block": set(), "wesen": set(), "gegenstand": set()}
+        self.pech = {}                          # handlung -> (Fehlschläge in Folge, wann zuletzt, was da fehlte, hunger)
+        self.eben_tot = False                   # war das letzte Erlebnis ein Tod?
+        self.umsonst = {}                       # handlung -> wie oft sie nichts änderte, seit sich zuletzt etwas änderte
+        self.entdeckt = {}                      # fähigkeit -> Argumente, die der Körper schon einmal als möglich gemeldet hat
+        self.laeuft = ""                        # die Handlung, die gerade läuft
+        self.hinauf = "hinaus"
+        self.davor = ""                         # die Handlung davor
+        self.tempo = 5.0                        # Ticks je Block, wird gelernt
+        self.nr, self.bisher, self.w, self.lage = 0, None, None, None
+        self.warum, self._merkmale = "", {}
+        self._erinnere(tagebuch, grundwissen)
+
+    # --- Aufbau ----------------------------------------------------------------
+
+    def _lies_koerper(self, hallo):
+        """Was kann der Körper, und wofür ist es da?"""
         self.weite = hallo.get("sichtweite") or 16
         self.faehig = {}
         for f in hallo["faehigkeiten"]:
@@ -52,6 +74,9 @@ class Gehirn(Erleben, Auswahl, Erkunden):
         self.arten = {n: a.get("arten") for n, a in self.faehig.items() if a}
         # Angeborenes, wenn der Körper es meldet: "hilft": ["hunger"] heißt, diese Fähigkeit ist dafür da
         self.instinkt = {f["name"]: set(f.get("hilft") or ()) for f in hallo["faehigkeiten"]}
+
+    def _baue_denken(self, saat, reaktionen):
+        """Weltmodell, Neugier, Selbstbild, Aufmerksamkeit und Gedankenstrom."""
         self.orte, self.modell, self.neugier = Ortsgedaechtnis(), Weltmodell(satt=self.s.satt, satt_genau=self.s.satt_genau, tod_zaehlt=not self.s.ruhen, zufall_pruefen=self.s.zufall_pruefen, folge_pruefen=self.s.folge_pruefen), Neugier()
         self.selbst = Selbstbild(self.s.verblassen) if self.s.selbstbild and self.s.weltmodell else None
         self.aufmerksamkeit = Aufmerksamkeit() if self.s.aufmerksamkeit else None
@@ -59,10 +84,13 @@ class Gehirn(Erleben, Auswahl, Erkunden):
         self.tipps = Tipps(self.s.tipps != "blind") if self.s.tipps else None
         self.gehoert = []                       # Tipps seit der letzten Handlung, kommen mit ihr ins Tagebuch
         self.gedacht = 0                        # Gedanken seit der letzten Handlung, zusätzlich zu den üblichen
-        wach = bool(self.aufmerksamkeit) and set(REAKTION.values()) <= set(hallo.get("reaktionen") or ())
+        wach = bool(self.aufmerksamkeit) and set(REAKTION.values()) <= reaktionen
         # Beides zusammen kam gemessen weniger weit als Aufmerksamkeit allein. Dann lernt das Selbstbild nur mit.
         self.wagemut = self.s.wagemut is True or self.s.wagemut == "allein" and not wach
         self.berichtigt = bool(self.selbst) and not (wach and self.s.wagemut == "allein")
+
+    def _baue_schaetzer(self, saat):
+        """Was Unbekanntes einschätzt: Netze, Ähnliches, Regeln über Eigenschaften, Begriffe."""
         self.netze = None
         if self.s.netze:
             try:
@@ -88,6 +116,9 @@ class Gehirn(Erleben, Auswahl, Erkunden):
         if self.s.begriffe:
             from .begriffe import UndBegriffe
             self.und = UndBegriffe(saat) if self.s.begriffe in ("und", "und ohne hat") else None
+
+    def _baue_schutz(self):
+        """Platz im Gepäck, Angreifer, gefährliche Höhen, Sicherheit."""
         self.platz = ballast.verb(self.instinkt)    # womit es Platz schaffen kann
         self.hergegeben = set()                 # davon sammelt es nicht gleich wieder auf Vorrat, bis es alles verliert
         self.wehr = [v for v, h in self.instinkt.items() if "bedrohung" in h]     # womit es auf Angreifer reagieren kann
@@ -95,10 +126,9 @@ class Gehirn(Erleben, Auswahl, Erkunden):
         self.bedrohung = Bedrohung(self.s.fernschuss) if self.s.bedrohung and self.wehr else None
         self.gegend = Gegend(self.s.heimkehr) if self.s.hoehen else None
         self.sicherheit = Sicherheit(self.s.sicher) if self.s.sicher else None
-        self.pech = {}                          # handlung -> (Fehlschläge in Folge, wann zuletzt, was da fehlte, hunger)
-        self.eben_tot = False                   # war das letzte Erlebnis ein Tod?
-        self.umsonst = {}                       # handlung -> wie oft sie nichts änderte, seit sich zuletzt etwas änderte
-        self.entdeckt = {}                      # fähigkeit -> Argumente, die der Körper schon einmal als möglich gemeldet hat
+
+    def _baue_umgang(self, hallo, saat):
+        """Personen, Besitz, Bitten, Worte und Zurufe."""
         self.bekannte = Bekannte(saat) if self.s.personen else None
         nimmt = {f["name"]: set(f["nimmt_aus"]) for f in hallo["faehigkeiten"] if f.get("nimmt_aus")}
         self.besitz = Besitz(nimmt, saat, (lambda wer: self.bekannte.erwartet(LASSEN, wer)) if self.s.mitgefuehl else None) if self.s.besitz and self.bekannte and nimmt else None
@@ -107,19 +137,15 @@ class Gehirn(Erleben, Auswahl, Erkunden):
         if self.s.worte:
             from .worte import Worte
             self.worte = Worte(self.faehig, saat, sprache=hallo.get("sprache") if self.s.sagen else None)
-        self.besiegt, self.bekannt = {}, {"block": set(), "wesen": set(), "gegenstand": set()}
         self.rufe = Rufe() if self.bekannte and self.s.rufe else None      # lernt aus Folgen, was ein Zuruf heißt
         self.folgen = Folgen(self.bekannte) if self.bekannte and self.s.folgen else None
-        self.laeuft = ""                        # die Handlung, die gerade läuft
         self.benennen = Benennen() if self.folgen and self.s.benennen else None
         self.auftrag = None                     # [wer, Handlung, wie oft noch], worum es jemand bat und was es tun will
         self.erledigt = None                    # (wer, Handlung, gelang es), bis es jemand abholt
-        self.hinauf = "hinaus"
         self.kommt = None                       # [zu wem es gerade will, wie oft es das noch versucht]
-        self.davor = ""                         # die Handlung davor
-        self.tempo = 5.0                        # Ticks je Block, wird gelernt
-        self.nr, self.bisher, self.w, self.lage = 0, None, None, None
-        self.warum, self._merkmale = "", {}
+
+    def _erinnere(self, tagebuch, grundwissen):
+        """Grundwissen aus früheren Leben übernehmen, dann das eigene Tagebuch nachspielen."""
         self.tagebuch = Tagebuch(tagebuch) if tagebuch else None
         if self.tagebuch:
             self.welt, grundwissen = self.tagebuch.beginne(self.welt, grundwissen)
