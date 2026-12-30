@@ -48,7 +48,7 @@ class Test(unittest.TestCase):
         self.assertGreater(neu.sage("gelingen", "geh:a", Bekannt, 0.5), 0.8)
         self.assertEqual((neu.fakten()[0]["urteil"], neu.fakten()[0]["wandel"]), ("kann", "besser"))
 
-    def test_weiss_wann_es_heikel_wird(self):
+    def test_weiss_wann_es_gefaehrlich_wird(self):
         s = Selbstbild()
         for i in range(400):
             s.erlebt(1.0, "geh", False, 0)
@@ -56,8 +56,6 @@ class Test(unittest.TestCase):
             s.erlebt(0.05, "iss", False, 0)
         self.assertLess(s.todesgefahr(1.0), 0.02)
         self.assertGreater(s.todesgefahr(0.05), 0.1)
-        self.assertGreater(s.heikel(0.05, "kaempf"), 0.1)
-        self.assertEqual(s.heikel(0.05, "iss"), 0)       # was es ohnehin riskiert, macht keine Angst
         self.assertEqual((s.befinden(0.05)["urteil"], s.befinden(1.0)["urteil"]), ("in Lebensgefahr", "gut"))
 
     def test_satt_ist_kein_fehlendes_ding(self):

@@ -39,7 +39,6 @@ Wagemut (`gehirn.py`): Angeschlagen erholt er sich zuerst. Je mehr er etwas will
 - `g.selbst.todesgefahr(leben, fähigkeit)`: wie oft er in diesem Zustand starb. `g.selbst.befinden(leben)`: wie es ihm geht, als Fakt fürs Sprechen. Er handelt noch nicht danach.
 - `fakten()` hat neu `zuletzt` (Quote der letzten Zeit) und `wandel` ("besser", "schlechter"). `urteil` und `neigung` gelten für zuletzt, `klappt` weiter für alle Versuche.
 - Gemessen an 20.797 neuen Handlungen aus zehn Tagebüchern: Fehler beim Gelingen 0,128 statt 0,141, bei allen zehn kleiner. Unter 20 % Leben sagt er 9,6 % Todesgefahr je Handlung (bisher 2,8), eingetreten sind 11,5 %.
-- `heikel` (danach handeln) ist aus: Hürde in Übungswelten knapp verfehlt.
 - Prüfen: `python pruefen/nachspielen.py <tagebücher neu> <tagebücher alt>`. Hürden: `../selbstbild/HUERDEN.md`. Stand davor: `../sicherung/gemeinsam-2026-12-27-vor-verblassen/`
 
 ## Gedankenstrom (eingebaut am 27.12.2026)

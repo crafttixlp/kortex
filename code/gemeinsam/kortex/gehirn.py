@@ -47,7 +47,6 @@ class Schalter:
     netze: str = "wachsend"     # "" aus, "wachsend" nur wo Regeln versagen, "immer" überall (Vergleich)
     selbstbild: bool = True     # kennt den eigenen Irrtum und berichtigt mit dem Wagemut zusammen die Schätzungen
     verblassen: float = 0.9     # so viel zählt früheres Gelingen im Selbstbild noch, wenn ein gleicher Fall dazukommt; 1 = wie bisher
-    heikel: bool = False        # meidet, woran es in diesem Zustand (wenig Leben, verletzt) öfter starb als an anderem
     wagemut: object = "allein"  # True, False oder "allein": nur, solange die Aufmerksamkeit nicht mitläuft. Leben zuerst; wie viel Gefahr es annimmt, hängt davon ab, wie sehr es etwas will
     ruhen: bool = True          # Gescheitertes ruht immer länger, Greifbares bekommt ein paar ernsthafte Versuche
     notsuche: bool = True       # weiß es gegen eine Not kein Mittel, sucht es gezielt danach (nur wo der Körper "hilft" meldet)
@@ -474,8 +473,6 @@ class Gehirn:
             p = self.selbst.sage("gelingen", h, w, p)
             if self.s.bremse and kenntnis(w) == NEU:    # Bekanntes schätzt das Weltmodell schon richtig
                 risiko = self.selbst.sage("gefahr", h, w, risiko)
-            if self.s.heikel and self.s.bremse:
-                risiko = max(risiko, self.selbst.heikel(self.lage.get("leben", 1), h.partition(":")[0]))
         return p, risiko
 
     def _roh(self, h, voraus, p, leben=None):

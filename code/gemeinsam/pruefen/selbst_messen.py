@@ -10,7 +10,7 @@ from kargwelt import Kargwelt                   # noqa: E402
 from kortex import Gehirn, Schalter             # noqa: E402
 from messen import FERN, MEILEN, spanne         # noqa: E402
 
-FASSUNGEN = {"bisher": dict(verblassen=1), "verblassen": {}, "heikel": dict(heikel=True)}
+FASSUNGEN = {"bisher": dict(verblassen=1), "verblassen": {}}
 
 
 def leben(auftrag):
@@ -40,7 +40,7 @@ if __name__ == "__main__":
     S = range(ab, ab + n)
     for v in WAHL:
         print(art, v.ljust(11), *(f"{m} {sum(r[v, s][m] for s in S) / n:.2f}" for m in ("meilen", "tode")))
-    for v, b in (("verblassen", "bisher"), ("heikel", "bisher"), ("heikel", "verblassen")):
+    for v, b in (("verblassen", "bisher"),):
         if v not in WAHL or b not in WAHL:
             continue
         print(f"{v} minus {b}: " + " | ".join(f"{m} %+.2f [%+.2f, %+.2f]" % spanne([r[v, s][m] - r[b, s][m] for s in S], random.Random(1)) for m in ("meilen", "tode")))
