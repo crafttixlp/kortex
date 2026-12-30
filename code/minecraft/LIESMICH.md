@@ -36,3 +36,13 @@ Nether (Portal bauen, Lohenruten) und Enderdrache.
 `SPIELCHAT=ja` (nur mit `PERSONEN=ja`, Standard aus): schreibt im Spielchat, was das Gehirn mit `sagen` schickt. Bremse und Bereinigung in `src/sprich.js`, Test `node test/sprich.js`. Alles Weitere in gemeinsam/spielchat/LIESMICH.md.
 
 `STOPP=ja` (nur mit `PERSONEN=ja`, Standard aus): Sagt ein Mensch ihm im Spielchat "stopp", "hör auf", "lass das", "bleib stehen" oder Ähnliches, bricht der Körper sofort ab und bleibt 10 s stehen. In Lava, unter Wasser und bei Angriff rettet er sich trotzdem. Ohne Namen gilt es für alle im Umkreis von 24 Blöcken, außer er redet gerade mit einem bestimmten Kortex: dann nur für diesen. Kortexe halten einander nicht an. Code `src/stopp.js`, Test `node test/stopp.js`. Gehört zusammen mit gemeinsam/kortex/steuerung.py ab 28.12.2026.
+
+## Mitschreiben fürs Weltmodell (`MITSCHREIBEN=ja`, sonst aus)
+
+Je Handlung eine Zeile JSON in `daten/mitschreiben-<Name>.jsonl`:
+
+- `bloecke`: sichtbare Änderungen bis 8 Blöcke: `lage` zur Figur, `vor` (25 Zellen, Abstand höchstens 2, Reihenfolge `FELDER` in `src/mitschreiben.js`, y = oben), `nach`. Verdecktes ist `?`.
+- `ruhig`: ebenso viele zufällige Zellen ohne Änderung.
+- `ich` und `wesen`: Orte alle 0,5 s relativ zum Start der Handlung, `null` = nicht gesehen.
+
+Deckel: 32 Änderungen, 8 Wesen, 10 Schritte je Handlung, 50 MB je Datei. Test: `node test/mitschreiben.js`.

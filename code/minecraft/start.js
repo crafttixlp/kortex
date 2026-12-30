@@ -24,6 +24,8 @@ const o = {
   spielchat: process.env.SPIELCHAT === 'ja', // im Spielchat schreiben, nur zusammen mit PERSONEN=ja
   // Zusätzliche Griffe, einzeln: EXTRA=wegwerfen,truhe_einzeln,nutzen,handeln,leiter,tueren (siehe src/haende.js)
   extra: (process.env.EXTRA || '').split(',').map((s) => s.trim()).filter(Boolean),
+  // Blockänderungen und Schritte der Wesen fürs Weltmodell mitschreiben (siehe src/mitschreiben.js)
+  mitschreiben: process.env.MITSCHREIBEN === 'ja' ? require('path').join(__dirname, '..', 'daten', `mitschreiben-${process.env.MC_NAME || 'Kortex'}.jsonl`) : null,
   stopp: process.env.STOPP === 'ja', // "stopp" im Spielchat hält ihn kurz an, nur zusammen mit PERSONEN=ja
   aufmerksamkeit: process.env.AUFMERKSAMKEIT === 'ja',
   fehlerDatei: require('path').join(__dirname, '..', 'daten', `lesefehler-${process.env.MC_NAME || 'Kortex'}.bin`)

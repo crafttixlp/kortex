@@ -14,6 +14,7 @@ const { horche, beobachteKisten, nimmGabe, nameVon, GEBEN } = require('./persone
 const { sprecher } = require('./sprich')
 const { halt } = require('./stopp')
 const { repariere, mitschneiden } = require('./protokoll-fix')
+const { mitschreiber } = require('./mitschreiben')
 
 const WICHTIG = /_log$|_ore$|^ancient_debris$|chest$|^barrel$|^crafting_table$|furnace$|_bed$|^bell$|^water$|^lava$|^wheat$|^carrots$|^potatoes$|_portal/
 // Dinge, keine Gegner (Spieler nur, wenn erlaubt): gar nicht erst als Ziel anbieten.
@@ -207,6 +208,7 @@ function starte (opt = {}) {
     let grund = null
     let fehlt
     const hoehe = /^(hinaus|graben)$/.test(faehigkeit) && k.bot.entity ? Math.round(k.bot.entity.position.y) : null
+    k.mit?.beginn()
     try {
       grund = (await Promise.race([(async () => {
         if (k.hort && !HAENDE.DRINNEN.test(faehigkeit)) await HAENDE.oeffneUnterschlupf(k, signal)
@@ -232,6 +234,7 @@ function starte (opt = {}) {
       if (k.tot) grund = 'tod'
     } else if (o.personen && grund !== 'tod' && k.bereit) await nimmGabe(k).catch(() => {})
     k.aktiv = null
+    k.mit?.ende(faehigkeit)
     // Für daten/konsole.log: jedes Häppchen und jeder Grund.
     console.log(`       ${faehigkeit}${Object.values(argumente || {}).length ? ' ' + Object.values(argumente).filter((x) => !Array.isArray(x) || x.every((y) => typeof y === 'number')).join(' ') : ''}: ${ok ? 'ok' : 'nein'}${grund ? ' (' + grund + ')' : ''}${wo}`)
     ergebnis(id, ok, grund, fehlt)
@@ -282,6 +285,7 @@ function starte (opt = {}) {
       bot.once('end', () => k.sprecher?.stopp())
     }
     if (o.fehlerDatei) mitschneiden(bot._client, o.fehlerDatei)
+    if (o.mitschreiben) bot.once('spawn', () => { k.mit?.stopp(); k.mit = mitschreiber(bot, o.mitschreiben) })
     let leben = null
     let inventarAlt = {}
     bot.once('spawn', () => {

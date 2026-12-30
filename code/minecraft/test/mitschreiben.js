@@ -1,0 +1,66 @@
+'use strict'
+// node test/mitschreiben.js: Mitschreiben an einer Attrappen-Welt (echte Chunks, Sichtstrahl von mineflayer).
+const assert = require('assert')
+const fs = require('fs')
+const os = require('os')
+const path = require('path')
+const { Vec3 } = require('vec3')
+const { welt } = require('./welt-attrappe')
+const { mitschreiber, FELDER } = require('../src/mitschreiben')
+
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mit-'))
+// Boden bis y=63, davor bei x=3 eine hohe, breite Wand; dahinter liegt alles verdeckt.
+const bot = welt((x, y, z) => y < 64 ? 'stone' : (x === 3 && y < 72 ? 'dirt' : 'air'))
+const setze = (p, n) => {
+  const alt = bot.blockAt(p)
+  bot.world.setBlockStateId(p, bot.registry.blocksByName[n].defaultState)
+  bot.emit('blockUpdate', alt, bot.blockAt(p)) // auf dem Server leitet mineflayer das weiter
+}
+const wesen = (id, name, p) => ({ id, name, position: p, height: 1.8 })
+bot.entities = { 1: bot.entity, 2: wesen(2, 'zombie', new Vec3(-2.5, 64, 0.5)), 3: wesen(3, 'creeper', new Vec3(6.5, 64, 0.5)) }
+const lies = (datei) => fs.readFileSync(datei, 'utf8').trim().split('\n').map((z) => JSON.parse(z))
+
+const datei = path.join(dir, 'a.jsonl')
+const m = mitschreiber(bot, datei, { takt: 10000 })
+assert.strictEqual(FELDER.length, 25)
+m.beginn()
+setze(new Vec3(1, 63, 0), 'air') // sichtbar
+setze(new Vec3(5, 64, 0), 'sand') // hinter der Wand
+setze(new Vec3(-20, 63, 0), 'air') // zu weit
+bot.entities[2].position = new Vec3(-1.5, 64, 0.5)
+m.ende('abbauen')
+const [z] = lies(datei)
+assert.strictEqual(z.handlung, 'abbauen')
+assert.strictEqual(z.bloecke.length, 1, 'nur die sichtbare Änderung in der Nähe')
+assert.deepStrictEqual(z.bloecke[0].lage, [1, -1, 0])
+const mitte = FELDER.findIndex((f) => f.every((n) => n === 0))
+assert.strictEqual(z.bloecke[0].vor[mitte], 'stone')
+assert.strictEqual(z.bloecke[0].nach, 'air')
+assert.strictEqual(z.bloecke[0].vor[FELDER.findIndex((f) => f.join() === '0,-2,0')], '?', 'unter dem Boden nichts verraten')
+assert.strictEqual(z.ruhig.length, 1)
+assert.deepStrictEqual(z.wesen.map((w) => w.art), ['zombie'], 'hinter der Wand kein Wesen')
+assert.strictEqual(z.wesen[0].orte.length, 2)
+assert.notDeepStrictEqual(z.wesen[0].orte[0], z.wesen[0].orte[1])
+
+// Deckel je Handlung und je Datei
+const klein = path.join(dir, 'b.jsonl')
+const n = mitschreiber(bot, klein, { takt: 10000, aenderungen: 2, bytes: 6000 })
+for (let i = 0; i < 20; i++) {
+  n.beginn()
+  for (let dz = -2; dz <= 2; dz++) setze(new Vec3(1, 63, dz), i % 2 ? 'stone' : 'dirt')
+  n.ende('graben')
+}
+assert.strictEqual(lies(klein)[0].bloecke.length, 2)
+assert.strictEqual(lies(klein)[0].weggelassen, 3)
+assert(fs.statSync(klein).size <= 6000)
+
+// Nach stopp() kommt nichts mehr; eine kaputte Datei stört nicht.
+m.stopp(); n.stopp()
+assert.strictEqual(bot.listenerCount('blockUpdate'), 0)
+const kaputt = mitschreiber(bot, path.join(dir, 'gibt', 'es', 'nicht'))
+const laut = console.error
+console.error = () => {}
+kaputt.beginn(); kaputt.ende('warten'); kaputt.stopp()
+console.error = laut
+fs.rmSync(dir, { recursive: true })
+console.log('mitschreiben: alles bestanden')
