@@ -1,6 +1,6 @@
 """Misst die Teile des Denkens in der Übungswelt.
 python pruefen/denken_messen.py <erste saat> <anzahl> <schritte> <variante,...> <werte.jsonl> [sekunden]
-Variante: Teile mit "+" verbunden: standard, stufen, muster, begriffe, ohnenetze. "~" am Ende: unscharfe Welt. Derselbe Befehl macht weiter."""
+Variante: Teile mit "+" verbunden: standard, muster, begriffe, ohnenetze. "~" am Ende: unscharfe Welt. Derselbe Befehl macht weiter."""
 import json
 import sys
 import time
@@ -20,14 +20,7 @@ def leben(a):
     name, saat, schritte = a
     teile = set(name.rstrip("~").split("+"))
     welt = Welt(saat, unscharf="~" in name)
-    Gehirn.GEDULD, Gehirn.VORRAT = 12, 24
-    if "g4" in teile:
-        Gehirn.GEDULD = 4
-    if "v0" in teile:
-        Gehirn.VORRAT = 0
-    if "v8" in teile:
-        Gehirn.VORRAT = 8
-    s = Schalter(stufen="stufen" in teile, muster="muster" in teile, begriffe="und" if "begriffe" in teile else "")
+    s = Schalter(muster="muster" in teile, begriffe="und" if "begriffe" in teile else "")
     if "ohnenetze" in teile:
         s.netze = ""
     g = Gehirn(welt.hallo(), FERN, saat, s)

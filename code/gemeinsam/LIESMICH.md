@@ -86,7 +86,6 @@ Anlass: Auf dem echten Server hackte er nie Holz und hungerte.
 - An sind beide in `Gehirn` von selbst, aus mit `Schalter(muster=False, begriffe="")`. In der Steuerung (Minecraft) sind sie vorerst aus, an mit `--begriffe`.
 - Gemessen in 120 neuen Übungswelten je Art: Drache in 56 statt 44 % der Leben, 10,8 statt 10,4 von 12 Meilensteinen, Tode gleich. Zusammen mit Gedankenstrom und Notsuche (80 Welten je Art): Meilensteine 11,0 statt 10,6 belegt, Drache 64 statt 59 % nicht belegt.
 - Einzeln ist kein Nutzen belegt, nur zusammen. Kortex rechnet damit etwa anderthalbmal so lange.
-- `stufen` (grob planen, gleich genug mitnehmen) ist eingebaut, aber aus: kein belegter Nutzen.
 - Nicht gemessen: in Minecraft, mit Grundwissen, mit Aufmerksamkeit in der Plotzwelt. Saaten 80000-80079, 81000-81119 und 82000-82079 sind verbraucht.
 - Hürden und Werte: `../denken/HUERDEN-DENKEN.md`, `ergebnisse/2026-12-27-denken-*`. Stand davor: `../sicherung/gemeinsam-2026-12-27-vor-begriffen/`
 

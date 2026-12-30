@@ -77,7 +77,6 @@ class Schalter:
     faehrte: bool = False       # vergisst ein Tier nicht, bloß weil es ein Stück weitergelaufen ist (aus: nur zusammen mit hingehen gemessen)
     ballast: bool = True        # gibt bei fast vollem Besitz her, was am wenigsten nützt (nur wo der Körper "hilft: platz" meldet)
     ueben: bool = False         # übt ungefährlich, was sein Ziel verlangt und noch nicht sicher klappt (aus: mehr Tode)
-    stufen: bool = False        # grob planen, gleich genug mitnehmen (aus: kein belegter Nutzen)
     muster: bool = True         # schätzt Unbekanntes nach Ähnlichem ein (nur zusammen mit begriffe belegt)
     personen: bool = True       # erkennt andere am Namen, lernt aus dem, was sie tun, und kann etwas geben (nur wo der Körper Namen meldet)
     besitz: bool = True        # lernt, wann es Ärger bringt, sich etwas zu nehmen (nur wo der Körper "nimmt_aus" meldet)
@@ -115,8 +114,6 @@ class Gehirn:
     ERNSTHAFT = 3               # so oft probiert es Greifbares, bevor es aufgibt: Einmal kann Pech sein
     GENUG = 8                   # so oft darf eine Handlung nacheinander nichts ändern
     UEBEN = 0.15                # Reiz des Übens, nimmt mit der Zahl der Versuche ab
-    GEDULD = 12                 # so viele Schritte bleibt es höchstens an einem Vorhaben
-    VORRAT = 24                 # mehr nimmt es auf Vorrat nicht mit
     WERKZEUG = 6.0              # so viel mehr reizt, was wohl Neues möglich macht
     SAMMELN = 0.3               # Gewicht von Sammeln gegenüber Ausprobieren
 
@@ -158,9 +155,6 @@ class Gehirn:
                 print("Hinweis: numpy fehlt, Kortex läuft ohne Netze.")
                 self.s = replace(self.s, netze="", vorsicht=False)
         self.oder = self.und = None
-        self.vorhaben = None                    # Stufen: [grobes Ziel der Neugier, übrige Schritte, Menge davon am Anfang]
-        self.zuletzt_h = None
-        self.zuletzt = None                     # (handlung, dabei bekommene Dinge), wenn die letzte gelang
         if self.s.muster:
             from .muster import Muster
             self.neugier.muster = self.modell.muster = Muster()
@@ -449,8 +443,6 @@ class Gehirn:
             d = entfernung(w0["ich"]["pos"], e["nach"]["ich"]["pos"])
             if d > 1:
                 self.tempo += 0.1 * (dauer / d - self.tempo)
-        self.zuletzt_h = h
-        self.zuletzt = (h, [k for k, n in delta.items() if n > 0 and k.startswith("hat:")]) if ok else None
         wo = self._gebiet(e["nach"])
         neue_gegend = wo != self._gebiet(w0)
         x = {k: v for k, v in merkmale(w0, vor, h.partition(":")[2]).items() if not k.startswith("hat:")}
@@ -895,17 +887,11 @@ class Gehirn:
                 k = self._wage(k, 1.0 if art == "fernziel" else min(1.0, 2 * wert), plan)
                 if k is None:                   # das ist es ihm nicht wert
                     continue
-            if self.s.stufen and art == "fernziel" and (mehr := self._gleich_genug(plan, {ziel[0]: ziel[1]}, ziel[0])):
-                h, self.bisher = mehr, art
-                break
             if zufall.random() < self.ZWEIFEL:
                 k = self._zweifel(kette) or k
             h, self.bisher = k, art
             self.warum = f"{art}: {ziel[0]} über " + " < ".join(kette[:6])
             break
-        if h is None and self.s.stufen:
-            h = self._bleib_dran(plan)
-            self.bisher = "neugier"
         if h is None:
             h = self._neugierig(moeglich, plan, zufall)
             self.bisher = "enge" if self.warum.startswith("enge") else "neugier"
@@ -944,42 +930,6 @@ class Gehirn:
                                              for z in self.fernziele):
             return 0.0
         return self.UEBEN * Selbstbild.ungewiss(p) / (1 + w.versuche / 20)
-
-    def _bleib_dran(self, plan):
-        """Stufen: ein angefangenes Vorhaben der Neugier zu Ende bringen, statt bei jedem Schritt neu zu wählen."""
-        if not self.vorhaben or not plan:
-            return None
-        x, rest, menge = self.vorhaben
-        hat = x.startswith("hat:")
-        if rest <= 0 or hat and self.lage.get(x, 0) > menge or not hat and self.zuletzt_h == x or not hat and x not in plan.optionen:
-            self.vorhaben = None
-            return None
-        kette = plan.schritte(x) if hat else plan.schritte_zu(x)
-        if not kette or "@" in kette[-1] or self.s.vorsicht and not self._mut(kette[-1], *self.modell.erwarte(kette[-1])[::2]):
-            self.vorhaben = None
-            return None
-        self.vorhaben[1] -= 1
-        ziel = {x: menge + 1} if hat else plan.optionen[x][0]
-        if mehr := self._gleich_genug(plan, ziel, x):
-            return mehr
-        self.warum = f"neugier: {x} (bleibt dran) über " + " < ".join(kette[:6])
-        return kette[-1]
-
-    def _gleich_genug(self, plan, ziele, name):
-        """Stufen: Reicht das eben Geholte für das ganze Vorhaben? Sonst noch einmal, solange es hier geht."""
-        if not self.zuletzt:
-            return None
-        h, dinge = self.zuletzt
-        o = plan.optionen.get(h)
-        if not dinge or not o or not erfuellt(o[0], self.lage) or h.partition(":")[0] == "angreifen" and self.lage.get("leben", 1) < 0.7:
-            return None
-        verbraucht = {k for w in self.modell.wissen.values() for k in w.verbraucht}
-        bedarf = plan.gesamt(ziele, verbraucht)
-        for f in dinge:
-            if self.lage.get(f, 0) < min(bedarf.get(f, 0), self.VORRAT) and plan.weg.get(f) == h:
-                self.warum = f"{'fernziel' if name.startswith('besiegt:') else 'neugier'}: {name} braucht insgesamt {bedarf[f]:.0f} {f}, gleich mitnehmen"
-                return h
-        return None
 
     def _zweifel(self, kette):
         """Aberglaube prüfen: Geht es vielleicht auch ohne die vermutete Voraussetzung?"""
@@ -1212,8 +1162,6 @@ class Gehirn:
             if kette and "@" not in kette[-1]:
                 if self.s.vorsicht and not self._mut(kette[-1], *self.modell.erwarte(kette[-1])[::2], v):
                     continue
-                if self.s.stufen and len(kette) > 1:
-                    self.vorhaben = [x, self.GEDULD, self.lage.get(x, 0)]
                 self.warum = f"neugier: {x} ({v:.2f}) über " + " < ".join(kette[:6])
                 if self.s.pruefend and len(kette) > 1 and zufall.random() < self.ZWEIFEL:
                     k = self._zweifel(kette)
