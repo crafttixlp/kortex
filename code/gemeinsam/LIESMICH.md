@@ -16,7 +16,7 @@ Der Kern kennt keine Chat- und keine Minecraft-Begriffe; Tests prüfen das. Nur 
 Weggelassen, bis ein Nutzen gemessen ist: Gefühle, Träume, Stufen, eigene Wörter, Ziele.
 
 ## Aufmerksamkeit (eingebaut am 27.12.2026)
-`kortex/aufmerksamkeit.py`: Taucht mitten in einer Handlung etwas auf, kommen nur die drei stärksten Signale auf die Bühne; Kortex macht weiter oder weicht aus. Zu Neuem hinlaufen (`nachsehen`) ist aus: In Minecraft lief er so zu Gegnern und brach 22 von 23 Wegen ab. Er lernt je Signal, ob es gefährlich, nützlich oder egal ist, aber nicht aus dem eigenen Tod.
+`kortex/aufmerksamkeit.py`: Taucht mitten in einer Handlung etwas auf, kommen nur die drei stärksten Signale auf die Bühne; Kortex macht weiter oder weicht aus. Er lernt je Signal, ob es gefährlich, nützlich oder egal ist, aber nicht aus dem eigenen Tod.
 - An ist es von selbst, wirkt aber nur, wenn der Körper `reaktionen` meldet (`SCHNITTSTELLE-AUFMERKSAMKEIT.md`). Sonst verhält sich Kortex genau wie vorher. Aus: `--ohne-aufmerksamkeit` oder `Schalter(aufmerksamkeit=False)`.
 - Das Gelernte steht im Tagebuch und ist nach einem Neustart wieder da.
 - Messung (nur Übungswelt): 1,16 gegen 1,57 Tode je 1000 Handlungen, siehe `../aufmerksamkeit/LIESMICH.md`.

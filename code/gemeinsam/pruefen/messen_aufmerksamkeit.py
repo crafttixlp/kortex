@@ -1,4 +1,4 @@
-"""Aufmerksamkeit in der Übungswelt mit plötzlichen Ereignissen: weg (nur ausweichen, Standard), hin (auch nachsehen), ohne.
+"""Aufmerksamkeit in der Übungswelt mit plötzlichen Ereignissen: weg (ausweichen, Standard), ohne.
 
 python pruefen/messen_aufmerksamkeit.py <erste saat> <anzahl> <schritte>
 """
@@ -26,12 +26,11 @@ def schritt(g, welt):
             v.update(buehne=a.waehle(signale), fund=False)
         r = a.reagiere(v["buehne"], schmerz, leben)
         v.update(schmerz=schmerz, reaktion=r)
-        return r and ("weg" if r[0] == "weg" else r)
-    inv = dict(welt.inv)
+        return r and "weg"
     erg, ereignisse, unterbrochen = welt.handle_wach(verb, next(iter(arg.values()), None), wache)
     if v:
         v["schaden"] = schaden_in(ereignisse)
-        v["fund"] = bool(v["reaktion"]) and v["reaktion"][0] == "hin" and any(n > inv.get(k, 0) for k, n in welt.inv.items())
+        v["fund"] = False
     if unterbrochen and not v:
         g.nr += 1
         g.wahrnehmen(welt.wahrnehmung())
@@ -43,7 +42,7 @@ def schritt(g, welt):
 def leben(auftrag):
     art, saat, schritte = auftrag
     welt = Plotzwelt(saat)
-    g = Gehirn(welt.hallo(), FERN, saat, Schalter(aufmerksamkeit=art != "ohne", nachsehen=art == "hin"))
+    g = Gehirn(welt.hallo(), FERN, saat, Schalter(aufmerksamkeit=art != "ohne"))
     g.wahrnehmen(welt.wahrnehmung())
     for i in range(schritte):
         schritt(g, welt)
@@ -55,7 +54,7 @@ def leben(auftrag):
 
 if __name__ == "__main__":
     ab, n, schritte = map(int, sys.argv[1:4])
-    arten, was = ("weg", "hin", "ohne"), ("Meilensteine", "Tode/1000", "Abbrüche je Vorfall")
+    arten, was = ("weg", "ohne"), ("Meilensteine", "Tode/1000", "Abbrüche je Vorfall")
     with Pool() as p:
         r = p.map(leben, [(a, s, schritte) for a in arten for s in range(ab, ab + n)], chunksize=1)
     r = {a: r[i * n:(i + 1) * n] for i, a in enumerate(arten)}

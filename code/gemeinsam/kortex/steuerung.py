@@ -68,11 +68,10 @@ def warte_auf(l, typ):
             return m
 
 
-def reagiere(l, nr, reaktion, vorfall, ereignisse, vorher):
-    """Die Handlung ist abgebrochen: ausweichen oder nachsehen. -> (ergebnis, wahrnehmung)"""
-    art, ziel = reaktion
+def reagiere(l, nr, reaktion, vorfall, ereignisse):
+    """Die Handlung ist abgebrochen: ausweichen. -> (ergebnis, wahrnehmung)"""
     ab = len(ereignisse)
-    l.sende(typ="aktion", id=nr, faehigkeit=REAKTION[art], argumente={"signal": ziel} if ziel else {})
+    l.sende(typ="aktion", id=nr, faehigkeit=REAKTION[reaktion[0]], argumente={})
     ergebnis = None
     while True:
         m = l.lies()
@@ -81,9 +80,7 @@ def reagiere(l, nr, reaktion, vorfall, ereignisse, vorher):
         elif m["typ"] == "ergebnis" and m.get("id") == nr:
             ergebnis = m
         elif m["typ"] == "wahrnehmung" and ergebnis:
-            alt = vorher.get("inventar") or {}
             vorfall["schaden"] += schaden_in(ereignisse[ab:])
-            vorfall["fund"] = art == "hin" and any(n > alt.get(k, 0) for k, n in (m.get("inventar") or {}).items())
             return ergebnis, m
 
 
@@ -93,7 +90,7 @@ def schaden_in(ereignisse):
 
 def fuehre_aus(l, g, nr, faehigkeit, argumente, ereignisse, wach=False):
     """Eine Handlung schicken und auf Ergebnis und frische Wahrnehmung warten.
-    wach: Der Körper kann ausweichen und nachsehen, also auf plötzliche Signale achten.
+    wach: Der Körper kann ausweichen (und meldet "zuwenden"), also auf plötzliche Signale achten.
     -> (ergebnis, wahrnehmung, vorfall oder None)"""
     l.sende(typ="aktion", id=nr, faehigkeit=faehigkeit, argumente=argumente)
     ergebnis, abgebrochen, vorfall, unterbrochen, zuletzt = None, False, None, False, g.w
@@ -143,7 +140,7 @@ def fuehre_aus(l, g, nr, faehigkeit, argumente, ereignisse, wach=False):
             zuletzt = m
             if ergebnis:                        # die frische Wahrnehmung nach dem Ergebnis
                 if vorfall and vorfall["reaktion"] and not any(x["art"] == "tod" for x in ereignisse):
-                    ergebnis, m = reagiere(l, f"{nr}-r", vorfall["reaktion"], vorfall, ereignisse, m)
+                    ergebnis, m = reagiere(l, f"{nr}-r", vorfall["reaktion"], vorfall, ereignisse)
                 if unterbrochen and not ergebnis["ok"] and not (vorfall and vorfall["reaktion"]):
                     vorfall = {"buehne": [], "reaktion": ("unterbrochen", None), "schmerz": 0.0, "schaden": 0.0, "fund": False}
                 if ergebnis.get("grund") == "gestoppt" and not (vorfall and vorfall["reaktion"]):       # jemand rief "stopp": nicht gescheitert

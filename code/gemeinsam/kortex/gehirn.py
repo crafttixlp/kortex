@@ -42,7 +42,6 @@ class Schalter:
     satt_genau: bool = True     # ... und auch nicht dafür, dass dabei etwas gefehlt hätte
     billig_zuerst: bool = True  # billigste Zutat zuerst holen, kein Pendeln
     aufmerksamkeit: bool = True # reagiert mitten in einer Handlung auf Plötzliches, wenn der Körper es meldet
-    nachsehen: bool = False     # bricht dafür auch ab, um zu Neuem hinzugehen
     gedankenstrom: str = "an"   # "" aus, "still" denkt, redet aber nicht mit, Vergleich: "zufall" rät, "stur" probiert bloß alles nochmal
     netze: str = "wachsend"     # "" aus, "wachsend" nur wo Regeln versagen, "immer" überall (Vergleich)
     selbstbild: bool = True     # kennt den eigenen Irrtum und berichtigt mit dem Wagemut zusammen die Schätzungen
@@ -133,7 +132,7 @@ class Gehirn:
         self.instinkt = {f["name"]: set(f.get("hilft") or ()) for f in hallo["faehigkeiten"]}
         self.orte, self.modell, self.neugier = Ortsgedaechtnis(), Weltmodell(satt=self.s.satt, satt_genau=self.s.satt_genau, tod_zaehlt=not self.s.ruhen, zufall_pruefen=self.s.zufall_pruefen, folge_pruefen=self.s.folge_pruefen), Neugier()
         self.selbst = Selbstbild(self.s.verblassen) if self.s.selbstbild and self.s.weltmodell else None
-        self.aufmerksamkeit = Aufmerksamkeit(self.s.nachsehen) if self.s.aufmerksamkeit else None
+        self.aufmerksamkeit = Aufmerksamkeit() if self.s.aufmerksamkeit else None
         self.strom = Gedankenstrom(saat, self.s.gedankenstrom == "zufall", self.s.gedankenstrom == "stur") if self.s.gedankenstrom else None
         self.tipps = Tipps(self.s.tipps != "blind") if self.s.tipps else None
         self.gehoert = []                       # Tipps seit der letzten Handlung, kommen mit ihr ins Tagebuch
