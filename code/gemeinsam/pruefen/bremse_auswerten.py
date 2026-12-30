@@ -54,7 +54,7 @@ for b in dict.fromkeys(k[0] for k in r):
         print(f"{f:20s} {sum(a['tode'] for a in x) / n / 3:6.2f}  {t[0]:+5.0f} % [{t[1]:+.0f}, {t[2]:+.0f}] [{t[3]:+.0f}, {t[4]:+.0f}]".ljust(68) + f"{sum(a['stufen'] for a in x) / n:5.2f} {st[0]:+.2f} [{st[1]:+.2f}, {st[2]:+.2f}] [{st[3]:+.2f}, {st[4]:+.2f}]  "
               + " ".join(f"{sum(a['je_stunde'][i] for a in x) / n:5.2f}" for i in range(3)) + f"  {h / n:6.0f} {sum(a['geaendert'] for a in x) / n:6.0f} {100 * sum(a['hungrig'] for a in x) / h:5.0f} % {100 * sum(a['schwach'] for a in x) / h:5.0f} %")
     print("Paarweise:")
-    for f, g in (("mehr_merken", "mehr"), ("alles_nutzen", "alles"), ("alles_lage", "alles"), ("alles_ziel", "alles"), ("geteilt", "mehr"), ("vorausschau_ehrlich", "alles"), ("vorausschau", "vorausschau_ehrlich")):
+    for f, g in (("mehr_merken", "mehr"), ("alles_nutzen", "alles"), ("alles_lage", "alles"), ("alles_ziel", "alles"), ("geteilt", "mehr"), ("lage_48", "weglaufen"), ("lage_48", "lage_12"), ("lage_12", "lage_4"), ("vorausschau_ehrlich", "alles"), ("vorausschau", "vorausschau_ehrlich")):
         if (b, f, saaten[0]) in r and (b, g, saaten[0]) in r:
             t, st = vergleich(b, f, g, lambda x: x["tode"], True), vergleich(b, f, g, lambda x: x["stufen"], False)
             print(f"  {f} gegen {g}: Tode {t[0]:+.0f} % [{t[1]:+.0f}, {t[2]:+.0f}], Stufen {st[0]:+.2f} [{st[1]:+.2f}, {st[2]:+.2f}]")

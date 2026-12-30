@@ -25,12 +25,14 @@ from kortex.grundwissen import Grundwissen      # noqa: E402
 from server_profil import STUNDE, zaehle        # noqa: E402
 from serverwelt import FISCHE, GEGNER, Serverwelt  # noqa: E402
 
+NACHPRUEFUNG = {"lage_4": "lage lage_4", "lage_12": "lage lage_12", "lage_48": "lage lage_48", "weglaufen": "weglaufen"}      # zweiter Lauf: wie viel Erfahrung braucht "lage", und ist es mehr als bloßes Weglaufen?
 BASEN = {"r11": R11, "heute": {}}               # wie auf dem Server geprüft / Standard des Kerns heute
 STUNDEN = 3
 FASSUNGEN = {                                   # Eingriffe je Fassung
     "ohne": "", "merken": "merken", "aehnlich": "aehnlich", "mehr": "mehr", "mehr_merken": "mehr merken", "geteilt": "geteilt",
     "alles": "alles weit", "nutzen": "nutzen", "alles_nutzen": "alles weit nutzen", "lage": "lage", "alles_lage": "alles weit lage lagewissen", "vorausschau": "vorausschau",
     "vorausschau_ehrlich": "vorausschau ehrlich", "ziel": "ziel", "alles_ziel": "alles weit ziel"}
+FASSUNGEN |= NACHPRUEFUNG
 VIEL, WEITER = 10 ** 9, 400                      # Fenster: ganz offen; zehnmal so weit wie üblich (ganz offen rechnet mit 144 Stunden Vorwissen zu lange)
 LEHRER = {}
 
@@ -297,7 +299,7 @@ def lebe(basis, eingriffe, saat, stunden=STUNDEN, gehirn=None, lagewissen=None, 
     echt = kern.lerne
     if "aehnlich" in e:
         kern.lerne = schenke_aehnliches(g)
-    lage = copy.deepcopy(LEHRER[basis, "lage"]) if "lagewissen" in e else Lage()
+    lage = next((copy.deepcopy(LEHRER[basis, x]) for x in ("lagewissen", "lage_4", "lage_12", "lage_48") if x in e), None) or Lage()
     zufall, geaendert, gefahren = random.Random(f"bremse{saat}"), 0, 0
     vor, eintraege, ende, verletzt, spur, erlebt = welt.wahrnehmung(), [], welt.t + STUNDE * stunden, False, [], Counter()
     g.wahrnehmen(vor)
@@ -313,6 +315,9 @@ def lebe(basis, eingriffe, saat, stunden=STUNDEN, gehirn=None, lagewissen=None, 
                     neu = best if m[best] < m[h] - 0.02 else h
                 elif "lage" in e:
                     neu = lage.waehle(vor, h, auswahl(g, vor, h))
+                elif "weglaufen" in e:
+                    f = feind(vor)
+                    neu = "fliehen" if f and f[0] < 9 and "fliehen" in auswahl(g, vor, h) else h
                 elif "vorausschau" in e:
                     neu = vorausschau(welt, g, h, auswahl(g, vor, h), zufall, "ehrlich" in e)
                 if neu != h:
@@ -378,6 +383,14 @@ def vorwissen(k):
     return w
 
 
+def lage_aus(paare):
+    summe = Lage()
+    for _, x in paare:
+        summe.n, summe.weiter, summe.tot = summe.n + x.n, summe.weiter + x.weiter, summe.tot + x.tot
+    summe.rechne()
+    return summe
+
+
 def Pool():
     return get_context("fork").Pool(int(os.environ.get("KERNE") or os.cpu_count()))      # die Lehrer werden vererbt
 
@@ -407,11 +420,10 @@ def bereite_vor(basen, fassungen, ab, ordner):
                 merken(WEITER)
                 LEHRER[b, "alles"] = vorwissen(k), gefuehl(k)
                 merken()
-                summe = Lage()
-                for _, x in paare:
-                    summe.n, summe.weiter, summe.tot = summe.n + x.n, summe.weiter + x.weiter, summe.tot + x.tot
-                summe.rechne()
-                LEHRER[b, "lage"] = summe
+                LEHRER[b, "lagewissen"] = lage_aus(paare)
+            for f in fassungen:
+                if f.startswith("lage_"):
+                    LEHRER[b, f] = lage_aus(alle(lehrer, [(b, ab + 100 + i, STUNDEN) for i in range(int(f[5:]))]))
             for f in ("mehr", "mehr_merken"):
                 if f in fassungen:
                     LEHRER[b, f] = alle(erfahren, [(b, ab + 200 + i, "merken" if "merken" in f else "") for i in range(VORHER)])
@@ -425,7 +437,7 @@ def eins(auftrag):
 
 if __name__ == "__main__":
     ab, erste, n, datei = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]), Path(sys.argv[4])
-    fassungen = sys.argv[5].split(",") if len(sys.argv) > 5 else list(FASSUNGEN)
+    fassungen = sys.argv[5].split(",") if len(sys.argv) > 5 else [f for f in FASSUNGEN if f not in NACHPRUEFUNG]
     basen = sys.argv[6].split(",") if len(sys.argv) > 6 else list(BASEN)
     if "PROBE" in os.environ:
         LANG, VORHER, VIELE = 2, 4, 6

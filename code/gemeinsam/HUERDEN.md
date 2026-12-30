@@ -949,3 +949,8 @@ Zwei Grundlagen: `r11` (Schalter, mit denen die Serverwelt geprüft ist; danach 
 Gemessen: Tode je Stunde (zuerst) und Stufen, gegen `ohne`, 95-%-Bootstrap über die Welten (bei `mehr` über die 16 Vorleben). Als belegt gilt ein Nutzen, wenn auch die strenge Spanne für 14 Vergleiche ganz unter bzw. über 0 liegt.
 Am meisten bremst, was die Tode am stärksten senkt. Belegt größer als das Nächste nur, wenn auch der direkte Vergleich die 0 ausschließt. Senkt keine Fassung die Tode belegt, heißt das Ergebnis „keiner dieser Engpässe“. Stufen nur mit Vorsicht (Grenze der Welt, siehe Paket 5).
 Berichtet ohne Hürde: Tode je Spielstunde im Verlauf, wie gut seine eigene Schätzung Tod von Überleben trennt, wie oft ihm die Todesursache vorher schon wehgetan hatte.
+
+**Nachprüfung** (festgelegt am 30.12.2026, nachdem die Hauptmessung auf `r11` vorlag, `heute` noch nicht): `alles_lage` halbierte dort die Tode, `lage` allein nichts. Offen ist, warum. 64 frische Welten (Saaten 54100 bis 54163), beide Grundlagen, gegen `ohne`:
+- `lage_4`, `lage_12`, `lage_48`: nur das Lagewissen aus 4, 12 oder 48 Leben zu je 3 Stunden, ohne das übrige Vorwissen. Wie viel Erfahrung braucht es?
+- `weglaufen`: feste Regel, bei einem Feind näher als 9 Blöcke fliehen. Ist `lage` mehr als das?
+Das Lagewissen trägt für sich, wenn `lage_48` auf beiden Grundlagen die Tode belegt senkt (strenge Spanne unter 0). Es ist mehr als Weglaufen, wenn es auch gegen `weglaufen` die 0 ausschließt.
