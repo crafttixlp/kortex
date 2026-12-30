@@ -29,21 +29,24 @@ def spricht(wer, m, was):
 
 
 t = lambda s: f"{100 * s[0]:.0f} % [{100 * s[1]:.0f}, {100 * s[2]:.0f}]"
+if __name__ != "__main__":
+    WER = []
 print(f"{len(neu)} Prüfsätze, {len({x['saat'] for x in r})} Leben")
 for wer, m in WER:
     print(f"{wer:10s}{m:5d}  versteht: " + "  ".join(f"{w} {t(spanne(saetze(wer, m, w)))}" for w in ("lage", "ding", "beides bekannt", "beides neu")) +
           "  | spricht verständlich: " + "  ".join(f"{w} {100 * spricht(wer, m, w):.0f} %" for w in ("ding", "lage", "beides_neu")))
-L = ("lehrer", 3000)
-h = lambda nr, gut, text: print(f"{nr}. {'gehalten' if gut else 'VERFEHLT'}: {text}")
-a = spanne(saetze(*L, "lage"), saetze("muster", 3000, "lage"))
-h(1, a[0] >= .10 and a[1] > 0, f"Lage, Lehrer minus feste Muster {t(a)}")
-a, b = spanne(saetze(*L, "lage")), spanne(saetze(*L, "ding"))
-h(2, a[0] >= .65 and b[0] >= .85, f"Lage {t(a)}, Ding {t(b)}")
-a = spanne(saetze(*L, "beides neu"))
-h(3, a[0] >= .5, f"nie gehörte Verbindungen {t(a)}")
-a, b = spricht(*L, "ding"), spricht(*L, "lage")
-h(4, min(a, b) >= .9, f"spricht verständlich: Ding {a:.0%}, Lage {b:.0%}")
-a, b, c = spricht("schueler2", 3000, "ding"), spricht("schueler2", 3000, "lage"), spanne(saetze("schueler2", 3000, "beides"))[0] / spanne(saetze(*L, "beides"))[0]
-h(5, min(a, b) >= .8 and c >= .7, f"zweiter Kortex: spricht Ding {a:.0%}, Lage {b:.0%}; versteht {c:.0%} von dem, was der erste versteht")
-a = spanne(saetze(*L, "ding"), saetze("zaehlen", 3000, "ding"))
-h(6, a[1] > 0, f"Ding, Werben minus Mitzählen {t(a)}")
+if __name__ == "__main__":
+    L = ("lehrer", 3000)
+    h = lambda nr, gut, text: print(f"{nr}. {'gehalten' if gut else 'VERFEHLT'}: {text}")
+    a = spanne(saetze(*L, "lage"), saetze("muster", 3000, "lage"))
+    h(1, a[0] >= .10 and a[1] > 0, f"Lage, Lehrer minus feste Muster {t(a)}")
+    a, b = spanne(saetze(*L, "lage")), spanne(saetze(*L, "ding"))
+    h(2, a[0] >= .65 and b[0] >= .85, f"Lage {t(a)}, Ding {t(b)}")
+    a = spanne(saetze(*L, "beides neu"))
+    h(3, a[0] >= .5, f"nie gehörte Verbindungen {t(a)}")
+    a, b = spricht(*L, "ding"), spricht(*L, "lage")
+    h(4, min(a, b) >= .9, f"spricht verständlich: Ding {a:.0%}, Lage {b:.0%}")
+    a, b, c = spricht("schueler2", 3000, "ding"), spricht("schueler2", 3000, "lage"), spanne(saetze("schueler2", 3000, "beides"))[0] / spanne(saetze(*L, "beides"))[0]
+    h(5, min(a, b) >= .8 and c >= .7, f"zweiter Kortex: spricht Ding {a:.0%}, Lage {b:.0%}; versteht {c:.0%} von dem, was der erste versteht")
+    a = spanne(saetze(*L, "ding"), saetze("zaehlen", 3000, "ding"))
+    h(6, a[1] > 0, f"Ding, Werben minus Mitzählen {t(a)}")

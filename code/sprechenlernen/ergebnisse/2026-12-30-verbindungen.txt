@@ -1,0 +1,13 @@
+296 Prüfsätze, 8 Leben
+lehrer     lage 77 % [73, 80]  ding 97 % [95, 98]  beides bekannt 76 % [70, 81]  beides neu 73 % [68, 79]
+vorher     lage 71 % [66, 76]  ding 97 % [95, 98]  beides bekannt 86 % [81, 91]  beides neu 54 % [47, 60]
+muster     lage 66 % [61, 71]  ding 89 % [86, 93]  beides bekannt 64 % [56, 72]  beides neu 56 % [48, 64]
+zaehlen    lage 71 % [67, 76]  ding 62 % [57, 66]  beides bekannt 57 % [50, 64]  beides neu 39 % [32, 45]
+schueler2  lage 47 % [42, 52]  ding 92 % [90, 95]  beides bekannt 74 % [68, 80]  beides neu 20 % [15, 25]
+schueler3  lage 46 % [41, 51]  ding 92 % [89, 95]  beides bekannt 74 % [68, 80]  beides neu 18 % [13, 23]
+1. gehalten: nie gehörte Verbindungen 73 % [68, 79]
+2. gehalten: neu minus vorher 20 % [15, 25]
+3. VERFEHLT: bekannte Verbindungen, neu minus vorher -10 % [-14, -7]
+4. gehalten: nie gehörte Verbindungen, Lehrer minus feste Muster 17 % [9, 26]
+5. gehalten: Lage 77 % [73, 80], Ding 97 % [95, 98]
+6. VERFEHLT: zweiter Kortex: spricht Ding 100%, Lage 100%; versteht 61% von dem, was der erste versteht

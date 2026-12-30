@@ -15,6 +15,8 @@ Er lernt sie nach und nach: für "gestorben" sagt er in einem Leben erst "war", 
 - `ohr.py`: hören, verstehen, ein Wort sagen. `welt.py`: Erlebnisse und ein Zuhörer. `messen.py`, `auswerten.py`. `zeigen.py`: ausprobieren, `python zeigen.py 1 "achtung ein creeper"`.
 - `saetze/lehrer.jsonl`: 960 Lehrersätze. Einzelne sind schief oder passen schlecht, das blieb absichtlich so.
 
+**Nachtrag, zweite Messung am selben Tag:** Nie gehörte Verbindungen versteht er jetzt zu 73 % (vorher 54, feste Muster 56 %, neue Prüfsätze). Dafür bekannte zu 76 statt 86 %. Der zweite Kortex versteht nur 61 % von dem, was der erste versteht. Einzelheiten: `HUERDEN.md`.
+
 ## Grenzen
 - Die Erlebnisse sind nachgestellt (Häufigkeit von Hunger und Feinden vom Server), nicht aus echten Tagebüchern. Es sind fünf Lagen.
 - Er sagt einzelne Wörter, keine Sätze. Wortstellung kennt er nicht.
@@ -23,6 +25,6 @@ Er lernt sie nach und nach: für "gestorben" sagt er in einem Leben erst "war", 
 
 ## Weiter
 1. Prüfen mit Sätzen von Le, die niemand vorher sieht.
-2. Neue Verbindungen: Ein Wort soll nur eins meinen (Ding oder Lage). Und der Lehrer nennt dieselben Dinge in mehreren Lagen.
+2. Weitergeben: Der Meister soll abwechslungsreicher sprechen.
 3. Stufe 3: zwei Wörter und kurze Sätze, der Lehrer wiederholt sie richtig.
 4. Echte Erlebnisse aus Server-Tagebüchern, dann der Weg in den Kern (`kortex/worte.py` lernt schon Bitten, das gehört zusammen).
