@@ -1,0 +1,15 @@
+304 Prüfsätze, 8 Leben
+lehrer      100  versteht: lage 56 % [52, 59]  ding 56 % [53, 60]  beides bekannt 37 % [34, 40]  beides neu 12 % [6, 19]  | spricht verständlich: ding 47 %  lage 21 %  beides_neu 5 %
+lehrer      300  versteht: lage 67 % [63, 71]  ding 88 % [85, 91]  beides bekannt 68 % [63, 72]  beides neu 31 % [20, 44]  | spricht verständlich: ding 91 %  lage 35 %  beides_neu 32 %
+lehrer     1000  versteht: lage 74 % [70, 78]  ding 96 % [94, 98]  beides bekannt 82 % [77, 86]  beides neu 34 % [20, 49]  | spricht verständlich: ding 100 %  lage 100 %  beides_neu 100 %
+lehrer     3000  versteht: lage 78 % [74, 82]  ding 98 % [96, 99]  beides bekannt 87 % [83, 91]  beides neu 35 % [21, 50]  | spricht verständlich: ding 100 %  lage 100 %  beides_neu 100 %
+muster     3000  versteht: lage 67 % [62, 72]  ding 91 % [87, 94]  beides bekannt 62 % [56, 69]  beides neu 61 % [45, 78]  | spricht verständlich: ding 100 %  lage 100 %  beides_neu 100 %
+zaehlen    3000  versteht: lage 76 % [71, 80]  ding 70 % [65, 75]  beides bekannt 66 % [61, 72]  beides neu 15 % [6, 25]  | spricht verständlich: ding 100 %  lage 100 %  beides_neu 100 %
+schueler2  3000  versteht: lage 61 % [57, 66]  ding 90 % [87, 93]  beides bekannt 71 % [65, 76]  beides neu 11 % [5, 19]  | spricht verständlich: ding 100 %  lage 100 %  beides_neu 100 %
+schueler3  3000  versteht: lage 61 % [56, 66]  ding 91 % [88, 94]  beides bekannt 71 % [66, 77]  beides neu 9 % [4, 17]  | spricht verständlich: ding 100 %  lage 100 %  beides_neu 100 %
+1. gehalten: Lage, Lehrer minus feste Muster 11 % [5, 17]
+2. gehalten: Lage 78 % [74, 82], Ding 98 % [96, 99]
+3. VERFEHLT: nie gehörte Verbindungen 35 % [21, 50]
+4. gehalten: spricht verständlich: Ding 100%, Lage 100%
+5. gehalten: zweiter Kortex: spricht Ding 100%, Lage 100%; versteht 78% von dem, was der erste versteht
+6. gehalten: Ding, Werben minus Mitzählen 28 % [23, 32]

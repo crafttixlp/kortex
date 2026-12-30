@@ -1,0 +1,960 @@
+{"lage": "angriff", "ding": "zombie", "satz": "pass auf der zombie kommt"}
+{"lage": "angriff", "ding": "zombie", "satz": "hinter dir steht ein zombie"}
+{"lage": "angriff", "ding": "zombie", "satz": "zombie greift dich an"}
+{"lage": "angriff", "ding": "zombie", "satz": "wehr dich gegen den zombie"}
+{"lage": "angriff", "ding": "zombie", "satz": "lauf weg von dort"}
+{"lage": "angriff", "ding": "zombie", "satz": "der zombie haut auf dich ein"}
+{"lage": "angriff", "ding": "zombie", "satz": "oh nein ein zombie"}
+{"lage": "angriff", "ding": "zombie", "satz": "zombies sind gefährlich bleib wachsam"}
+{"lage": "angriff", "ding": "zombie", "satz": "schau mal der zombie kommt näher"}
+{"lage": "angriff", "ding": "zombie", "satz": "zieh das schwert gegen den zombie"}
+{"lage": "angriff", "ding": "zombie", "satz": "bleib in deckung sonst trifft er dich"}
+{"lage": "angriff", "ding": "zombie", "satz": "da ist wieder ein zombie"}
+{"lage": "angriff", "ding": "zombie", "satz": "er schlägt zu pass auf"}
+{"lage": "angriff", "ding": "zombie", "satz": "der zombie will dir wehtun"}
+{"lage": "angriff", "ding": "zombie", "satz": "hol schnell dein schwert raus"}
+{"lage": "angriff", "ding": "zombie", "satz": "nicht stehen bleiben kämpf"}
+{"lage": "angriff", "ding": "zombie", "satz": "wenn der zombie dich trifft tut es weh"}
+{"lage": "angriff", "ding": "zombie", "satz": "das ist ein zombie das sieht man"}
+{"lage": "angriff", "ding": "zombie", "satz": "zombies lauern gern im dunkeln"}
+{"lage": "angriff", "ding": "zombie", "satz": "du wirst gerade angegriffen"}
+{"lage": "angriff", "ding": "zombie", "satz": "kämpf oder lauf"}
+{"lage": "angriff", "ding": "zombie", "satz": "der angriff geht vom zombie aus"}
+{"lage": "angriff", "ding": "zombie", "satz": "vorsicht vor dem zombie"}
+{"lage": "angriff", "ding": "zombie", "satz": "er ist ganz nah dran"}
+{"lage": "angriff", "ding": "zombie", "satz": "zombie direkt vor dir"}
+{"lage": "angriff", "ding": "zombie", "satz": "dein leben ist in gefahr"}
+{"lage": "angriff", "ding": "zombie", "satz": "wende dich dem zombie zu"}
+{"lage": "angriff", "ding": "zombie", "satz": "hau zurück mit dem schwert"}
+{"lage": "angriff", "ding": "zombie", "satz": "lauf nicht blind weg"}
+{"lage": "angriff", "ding": "zombie", "satz": "rein in den kampf"}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "ein ertrunkener kommt aus dem wasser"}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "pass auf der ertrunkener greift an"}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "ertrunkener hinter dir"}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "vorsicht ein ertrunkener"}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "lauf vom wasser weg"}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "der ertrunkener will dich packen"}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "wehr dich gegen den ertrunkenen"}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "zögere nicht und wehr dich"}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "ertrunkene sind gefährlich bleib wach"}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "er ist schon ganz nah"}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "du wirst von unten angegriffen"}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "schau nach links ein ertrunkener"}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "halt abstand zum ertrunkenen"}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "spring nicht ins wasser dort lauert er"}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "ertrunkene kommen aus dem teich"}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "kämpf gegen den ertrunkenen"}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "oh nein der ertrunkene"}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "dein gegner steht im wasser"}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "zurück ans ufer"}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "bleib auf dem trockenen"}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "er greift dich vom wasser aus an"}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "die ertrunkenen sind schnell"}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "kämpf oder flieh"}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "nimm das schwert in die hand"}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "sieh dir den ertrunkenen genau an"}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "hinter dem ertrunkenen ist noch einer"}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "das wasser ist nicht sicher"}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "ertrunkener direkt neben dir"}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "weg vom wasser sofort"}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "er will dich ins wasser ziehen"}
+{"lage": "tod", "ding": "zombie", "satz": "der zombie hat dich erwischt"}
+{"lage": "tod", "ding": "zombie", "satz": "durch den zombie bist du gestorben"}
+{"lage": "tod", "ding": "zombie", "satz": "oh nein der zombie war schneller"}
+{"lage": "tod", "ding": "zombie", "satz": "das war ein harter treffer vom zombie"}
+{"lage": "tod", "ding": "zombie", "satz": "nächstes mal besser aufpassen"}
+{"lage": "tod", "ding": "zombie", "satz": "zombies sind gefährlich das weißt du jetzt"}
+{"lage": "tod", "ding": "zombie", "satz": "ach du bist tot wegen dem zombie"}
+{"lage": "tod", "ding": "zombie", "satz": "der zombie hat dir den rest gegeben"}
+{"lage": "tod", "ding": "zombie", "satz": "schade du bist gestorben"}
+{"lage": "tod", "ding": "zombie", "satz": "hm das war der zombie"}
+{"lage": "tod", "ding": "zombie", "satz": "merk dir den zombie für später"}
+{"lage": "tod", "ding": "zombie", "satz": "das hat der zombie gemacht"}
+{"lage": "tod", "ding": "zombie", "satz": "nicht schlimm beim nächsten mal klappt es"}
+{"lage": "tod", "ding": "zombie", "satz": "ein zombie hat dich besiegt"}
+{"lage": "tod", "ding": "zombie", "satz": "zombies schlagen manchmal hart zu"}
+{"lage": "tod", "ding": "zombie", "satz": "den kampf gegen den zombie hast du verloren"}
+{"lage": "tod", "ding": "zombie", "satz": "wieder da nach dem zombie"}
+{"lage": "tod", "ding": "zombie", "satz": "zombie war das diesmal"}
+{"lage": "tod", "ding": "zombie", "satz": "hättest du dich besser gewehrt"}
+{"lage": "tod", "ding": "zombie", "satz": "nimm dir das für die zukunft"}
+{"lage": "tod", "ding": "zombie", "satz": "lerne dem zombie auszuweichen"}
+{"lage": "tod", "ding": "zombie", "satz": "der zombie war stärker heute"}
+{"lage": "tod", "ding": "zombie", "satz": "tot durch den zombie"}
+{"lage": "tod", "ding": "zombie", "satz": "das nächste mal flieh früher"}
+{"lage": "tod", "ding": "zombie", "satz": "hat dich ein zombie erwischt"}
+{"lage": "tod", "ding": "zombie", "satz": "kopf hoch der nächste versuch kommt"}
+{"lage": "tod", "ding": "zombie", "satz": "der zombie hat dir das leben genommen"}
+{"lage": "tod", "ding": "zombie", "satz": "jetzt wieder aufstehen"}
+{"lage": "tod", "ding": "ertrunkener", "satz": "der ertrunkener hat dich erwischt"}
+{"lage": "tod", "ding": "ertrunkener", "satz": "durch den ertrunkenen bist du gestorben"}
+{"lage": "tod", "ding": "ertrunkener", "satz": "oh nein der ertrunkene war zu stark"}
+{"lage": "tod", "ding": "ertrunkener", "satz": "vom ertrunkenen hast du den rest bekommen"}
+{"lage": "tod", "ding": "ertrunkener", "satz": "nächstes mal bleib weg vom wasser"}
+{"lage": "tod", "ding": "ertrunkener", "satz": "das war ein ertrunkener"}
+{"lage": "tod", "ding": "ertrunkener", "satz": "ach schade der ertrunkene war schneller"}
+{"lage": "tod", "ding": "ertrunkener", "satz": "merk dir den ertrunkenen für später"}
+{"lage": "tod", "ding": "ertrunkener", "satz": "tot durch einen ertrunkenen"}
+{"lage": "tod", "ding": "ertrunkener", "satz": "ertrunkene sind tückisch"}
+{"lage": "tod", "ding": "ertrunkener", "satz": "das wasser war gefährlich heute"}
+{"lage": "tod", "ding": "ertrunkener", "satz": "ein ertrunkener hat dich besiegt"}
+{"lage": "tod", "ding": "ertrunkener", "satz": "den kampf gegen den ertrunkenen hast du verloren"}
+{"lage": "tod", "ding": "ertrunkener", "satz": "wieder da nach dem ertrunkenen"}
+{"lage": "tod", "ding": "ertrunkener", "satz": "lerne ausweichen beim nächsten mal"}
+{"lage": "tod", "ding": "ertrunkener", "satz": "kopf hoch das nächste mal klappt es"}
+{"lage": "tod", "ding": "ertrunkener", "satz": "das war knapp mit dem ertrunkenen"}
+{"lage": "tod", "ding": "ertrunkener", "satz": "hättest du den ertrunkenen früher gesehen"}
+{"lage": "tod", "ding": "ertrunkener", "satz": "pass auf die nächsten ertrunkenen auf"}
+{"lage": "tod", "ding": "ertrunkener", "satz": "schade du bist gestorben"}
+{"lage": "tod", "ding": "ertrunkener", "satz": "der ertrunkene war zu schnell"}
+{"lage": "tod", "ding": "ertrunkener", "satz": "oh man das war ein ertrunkener"}
+{"lage": "tod", "ding": "ertrunkener", "satz": "tod durch den ertrunkenen"}
+{"lage": "tod", "ding": "ertrunkener", "satz": "ertrunkene können gefährlich werden"}
+{"lage": "tod", "ding": "ertrunkener", "satz": "jetzt bist du wieder da"}
+{"lage": "tod", "ding": "ertrunkener", "satz": "nicht schlimm das klappt beim nächsten mal"}
+{"lage": "tod", "ding": "ertrunkener", "satz": "vorsicht vor ertrunkenen beim nächsten versuch"}
+{"lage": "tod", "ding": "ertrunkener", "satz": "flieh früher vor dem ertrunkenen"}
+{"lage": "tod", "ding": "ertrunkener", "satz": "hast du den ertrunkenen gesehen"}
+{"lage": "tod", "ding": "ertrunkener", "satz": "ein schwerer tag mit dem ertrunkenen"}
+{"lage": "tod", "ding": "ertrinken", "satz": "du bist beim ertrinken gestorben"}
+{"lage": "tod", "ding": "ertrinken", "satz": "ertrinken ist gefährlich atme früher"}
+{"lage": "tod", "ding": "ertrinken", "satz": "unter wasser hast du zu lange gewartet"}
+{"lage": "tod", "ding": "ertrinken", "satz": "das ertrinken hat dich erwischt"}
+{"lage": "tod", "ding": "ertrinken", "satz": "oh nein beim ertrinken hast du verloren"}
+{"lage": "tod", "ding": "ertrinken", "satz": "luft zum atmen fehlt dir unter wasser"}
+{"lage": "tod", "ding": "ertrinken", "satz": "beim nächsten mal komm früher hoch"}
+{"lage": "tod", "ding": "ertrinken", "satz": "die luft ist unter wasser knapp"}
+{"lage": "tod", "ding": "ertrinken", "satz": "tot durch ertrinken"}
+{"lage": "tod", "ding": "ertrinken", "satz": "ach schade das ertrinken war das"}
+{"lage": "tod", "ding": "ertrinken", "satz": "nicht schlimm beim nächsten mal klappt es"}
+{"lage": "tod", "ding": "ertrinken", "satz": "du hast den tauchgang nicht geschafft"}
+{"lage": "tod", "ding": "ertrinken", "satz": "ertrinken kommt schnell bei wenig luft"}
+{"lage": "tod", "ding": "ertrinken", "satz": "zu lange unter wasser geblieben"}
+{"lage": "tod", "ding": "ertrinken", "satz": "kopf hoch steig das nächste mal rechtzeitig auf"}
+{"lage": "tod", "ding": "ertrinken", "satz": "ertrinken kann man verhindern"}
+{"lage": "tod", "ding": "ertrinken", "satz": "den letzten atemzug hast du unter wasser verloren"}
+{"lage": "tod", "ding": "ertrinken", "satz": "wieder da nach dem ertrinken"}
+{"lage": "tod", "ding": "ertrinken", "satz": "schwimm zur oberfläche sonst wird es schlimm"}
+{"lage": "tod", "ding": "ertrinken", "satz": "wasser ist tückisch bleib oben"}
+{"lage": "tod", "ding": "ertrinken", "satz": "du bist ertrunken weil die luft fehlte"}
+{"lage": "tod", "ding": "ertrinken", "satz": "das war das ertrinken"}
+{"lage": "tod", "ding": "ertrinken", "satz": "hättest du früher geatmet"}
+{"lage": "tod", "ding": "ertrinken", "satz": "ertrinken geht schnell"}
+{"lage": "tod", "ding": "ertrinken", "satz": "unter wasser ist kein platz zum atmen"}
+{"lage": "tod", "ding": "ertrinken", "satz": "ein kurzer atemzug hätte gereicht"}
+{"lage": "tod", "ding": "ertrinken", "satz": "wasser ist gefährlich merk dir das"}
+{"lage": "tod", "ding": "ertrinken", "satz": "beim nächsten mal früher auftauchen"}
+{"lage": "tod", "ding": "ertrinken", "satz": "ertrinken ist kein spaß"}
+{"lage": "tod", "ding": "ertrinken", "satz": "halt die luft länger an"}
+{"lage": "hunger", "ding": "nichts", "satz": "du hast hunger und nichts zu essen"}
+{"lage": "hunger", "ding": "nichts", "satz": "hunger und nichts dabei"}
+{"lage": "hunger", "ding": "nichts", "satz": "dein magen knurrt nichts ist da"}
+{"lage": "hunger", "ding": "nichts", "satz": "nichts zu essen dabei"}
+{"lage": "hunger", "ding": "nichts", "satz": "oh nein du hast gar nichts"}
+{"lage": "hunger", "ding": "nichts", "satz": "hast du hunger ja du hast nichts"}
+{"lage": "hunger", "ding": "nichts", "satz": "ohne essen und nichts dabei wird es hart"}
+{"lage": "hunger", "ding": "nichts", "satz": "dein bauch knurrt und du hast nichts"}
+{"lage": "hunger", "ding": "nichts", "satz": "such bald was zu essen denn nichts ist da"}
+{"lage": "hunger", "ding": "nichts", "satz": "du brauchst etwas zu essen nichts hast du"}
+{"lage": "hunger", "ding": "nichts", "satz": "nichts zu essen im rucksack"}
+{"lage": "hunger", "ding": "nichts", "satz": "der hunger wird größer und nichts hilft"}
+{"lage": "hunger", "ding": "nichts", "satz": "mit leerem magen und nichts kämpft es sich schlecht"}
+{"lage": "hunger", "ding": "nichts", "satz": "nichts zu beißen im ganzen rucksack"}
+{"lage": "hunger", "ding": "nichts", "satz": "dein rucksack ist leer nichts drin"}
+{"lage": "hunger", "ding": "nichts", "satz": "da ist nichts zum essen"}
+{"lage": "hunger", "ding": "nichts", "satz": "kein essen und nichts zum kauen"}
+{"lage": "hunger", "ding": "nichts", "satz": "leer ist dein bauch nichts da"}
+{"lage": "hunger", "ding": "nichts", "satz": "ach du hast nichts zu beißen"}
+{"lage": "hunger", "ding": "nichts", "satz": "zieh los und finde was zu essen"}
+{"lage": "hunger", "ding": "nichts", "satz": "hunger nagt an dir und nichts ist da"}
+{"lage": "hunger", "ding": "nichts", "satz": "du hast nichts dabei was du essen kannst"}
+{"lage": "hunger", "ding": "nichts", "satz": "das wird knapp mit dem hunger und nichts"}
+{"lage": "hunger", "ding": "nichts", "satz": "du bist hungrig und hast nichts"}
+{"lage": "hunger", "ding": "nichts", "satz": "ist da wirklich nichts zu essen"}
+{"lage": "hunger", "ding": "nichts", "satz": "lange ohne essen ist nichts gut"}
+{"lage": "hunger", "ding": "nichts", "satz": "nichts im rucksack das ist blöd"}
+{"lage": "hunger", "ding": "nichts", "satz": "schau ob du was findest denn nichts hast du"}
+{"lage": "hunger", "ding": "nichts", "satz": "dein hunger bleibt wenn du nichts isst"}
+{"lage": "fund", "ding": "gold", "satz": "gold da liegt gold"}
+{"lage": "fund", "ding": "gold", "satz": "schau mal das gold"}
+{"lage": "fund", "ding": "gold", "satz": "du hast gold entdeckt"}
+{"lage": "fund", "ding": "gold", "satz": "wow echtes gold"}
+{"lage": "fund", "ding": "gold", "satz": "das glänzt da ist gold"}
+{"lage": "fund", "ding": "gold", "satz": "gold direkt vor dir"}
+{"lage": "fund", "ding": "gold", "satz": "hey da unten ist gold"}
+{"lage": "fund", "ding": "gold", "satz": "goldklumpen sieht gut aus"}
+{"lage": "fund", "ding": "gold", "satz": "was für ein fund gold"}
+{"lage": "fund", "ding": "gold", "satz": "gold ist wertvoll sammel es ein"}
+{"lage": "fund", "ding": "gold", "satz": "nimm das gold mit"}
+{"lage": "fund", "ding": "gold", "satz": "die goldader wirkt groß"}
+{"lage": "fund", "ding": "gold", "satz": "du hast was gefunden das ist gold"}
+{"lage": "fund", "ding": "gold", "satz": "das sieht nach gold aus"}
+{"lage": "fund", "ding": "gold", "satz": "ein schöner fund das gold"}
+{"lage": "fund", "ding": "gold", "satz": "golden schimmert es im dunkeln"}
+{"lage": "fund", "ding": "gold", "satz": "sieh dir das gold genau an"}
+{"lage": "fund", "ding": "gold", "satz": "ist das gold echt"}
+{"lage": "fund", "ding": "gold", "satz": "wow schau das glitzert"}
+{"lage": "fund", "ding": "gold", "satz": "da steckt gold drin"}
+{"lage": "fund", "ding": "gold", "satz": "gold gefunden gut gemacht"}
+{"lage": "fund", "ding": "gold", "satz": "du hast ein goldstück gefunden"}
+{"lage": "fund", "ding": "gold", "satz": "das gold wartet auf dich"}
+{"lage": "fund", "ding": "gold", "satz": "heb das gold auf"}
+{"lage": "fund", "ding": "gold", "satz": "hier ist noch mehr gold"}
+{"lage": "fund", "ding": "gold", "satz": "ein glitzern im stein das ist gold"}
+{"lage": "fund", "ding": "gold", "satz": "da ist wieder gold"}
+{"lage": "fund", "ding": "gold", "satz": "das gold lohnt sich"}
+{"lage": "fund", "ding": "gold", "satz": "nimm es mit und behalt es"}
+{"lage": "fund", "ding": "gold", "satz": "das glänzt in der wand"}
+{"lage": "fund", "ding": "dorf", "satz": "da vorne ist ein dorf"}
+{"lage": "fund", "ding": "dorf", "satz": "ein dorf schau mal"}
+{"lage": "fund", "ding": "dorf", "satz": "du hast ein dorf entdeckt"}
+{"lage": "fund", "ding": "dorf", "satz": "oh das dorf sieht schön aus"}
+{"lage": "fund", "ding": "dorf", "satz": "vielleicht wohnen dort menschen"}
+{"lage": "fund", "ding": "dorf", "satz": "das dorf ist gar nicht weit"}
+{"lage": "fund", "ding": "dorf", "satz": "sieh dir das dorf an"}
+{"lage": "fund", "ding": "dorf", "satz": "es gibt ein dorf hier"}
+{"lage": "fund", "ding": "dorf", "satz": "wow ein richtiges dorf"}
+{"lage": "fund", "ding": "dorf", "satz": "geh mal hin ins dorf"}
+{"lage": "fund", "ding": "dorf", "satz": "kennst du das dorf schon"}
+{"lage": "fund", "ding": "dorf", "satz": "ein dorf in der nähe"}
+{"lage": "fund", "ding": "dorf", "satz": "das dorf wirkt ruhig"}
+{"lage": "fund", "ding": "dorf", "satz": "dort liegt das dorf"}
+{"lage": "fund", "ding": "dorf", "satz": "zu einem dorf ist es nicht weit"}
+{"lage": "fund", "ding": "dorf", "satz": "vielleicht findest du dort etwas"}
+{"lage": "fund", "ding": "dorf", "satz": "dörfer sind gut für einen neuen start"}
+{"lage": "fund", "ding": "dorf", "satz": "eine siedlung ein dorf"}
+{"lage": "fund", "ding": "dorf", "satz": "das dorf liegt da drüben"}
+{"lage": "fund", "ding": "dorf", "satz": "da drüben steht ein dorf"}
+{"lage": "fund", "ding": "dorf", "satz": "hast du das dorf gesehen"}
+{"lage": "fund", "ding": "dorf", "satz": "du hast das dorf gefunden gut gemacht"}
+{"lage": "fund", "ding": "dorf", "satz": "ein dorf mit häusern"}
+{"lage": "fund", "ding": "dorf", "satz": "in dem dorf gibt es vielleicht leute"}
+{"lage": "fund", "ding": "dorf", "satz": "das dorf kann man erkunden"}
+{"lage": "fund", "ding": "dorf", "satz": "schau wie viele häuser das dorf hat"}
+{"lage": "fund", "ding": "dorf", "satz": "ein dorf das sieht bewohnt aus"}
+{"lage": "fund", "ding": "dorf", "satz": "geh weiter zum dorf"}
+{"lage": "fund", "ding": "dorf", "satz": "das ist ein schönes dorf"}
+{"lage": "fund", "ding": "dorf", "satz": "zu hause fühlt man sich im dorf"}
+{"lage": "brauche", "ding": "holz", "satz": "du brauchst holz"}
+{"lage": "brauche", "ding": "holz", "satz": "holz fehlt dir"}
+{"lage": "brauche", "ding": "holz", "satz": "hol dir etwas holz"}
+{"lage": "brauche", "ding": "holz", "satz": "ohne holz geht es nicht weiter"}
+{"lage": "brauche", "ding": "holz", "satz": "du brauchst noch holz für den bau"}
+{"lage": "brauche", "ding": "holz", "satz": "für die werkbank braucht es holz"}
+{"lage": "brauche", "ding": "holz", "satz": "wo bekommst du holz her"}
+{"lage": "brauche", "ding": "holz", "satz": "ein paar holzstücke wären gut"}
+{"lage": "brauche", "ding": "holz", "satz": "holz sammeln wäre jetzt gut"}
+{"lage": "brauche", "ding": "holz", "satz": "bäume haben holz"}
+{"lage": "brauche", "ding": "holz", "satz": "fäll einen baum für holz"}
+{"lage": "brauche", "ding": "holz", "satz": "das holz ist gerade alle"}
+{"lage": "brauche", "ding": "holz", "satz": "dir fehlt holz"}
+{"lage": "brauche", "ding": "holz", "satz": "holzklötze sammeln"}
+{"lage": "brauche", "ding": "holz", "satz": "ohne holz kannst du nichts bauen"}
+{"lage": "brauche", "ding": "holz", "satz": "du hast kein holz mehr"}
+{"lage": "brauche", "ding": "holz", "satz": "brauchst du holz oder steine"}
+{"lage": "brauche", "ding": "holz", "satz": "hol holz aus dem wald"}
+{"lage": "brauche", "ding": "holz", "satz": "bau dir was aus holz"}
+{"lage": "brauche", "ding": "holz", "satz": "zu wenig holz hier"}
+{"lage": "brauche", "ding": "holz", "satz": "eine werkbank braucht holz"}
+{"lage": "brauche", "ding": "holz", "satz": "halt mal kurz holz"}
+{"lage": "brauche", "ding": "holz", "satz": "wie viel holz hast du noch"}
+{"lage": "brauche", "ding": "holz", "satz": "du hast gerade kein holz dabei"}
+{"lage": "brauche", "ding": "holz", "satz": "brauch holz los"}
+{"lage": "brauche", "ding": "holz", "satz": "such den nächsten baum nach holz"}
+{"lage": "brauche", "ding": "holz", "satz": "holz ist gerade das wichtigste"}
+{"lage": "brauche", "ding": "holz", "satz": "ohne ein bisschen holz geht nichts"}
+{"lage": "brauche", "ding": "holz", "satz": "ein stück holz fehlt dir"}
+{"lage": "brauche", "ding": "holz", "satz": "sammel holz und bau weiter"}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "du brauchst eine spitzhacke"}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "ohne spitzhacke kommst du nicht weiter"}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "eine spitzhacke wäre jetzt gut"}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "spitzhacke fehlt dir"}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "such dir eine spitzhacke"}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "mit der spitzhacke geht es schneller"}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "was willst du mit der spitzhacke abbauen"}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "brauchst du gerade eine spitzhacke"}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "spitzhacke her bitte"}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "eine hacke für den stein"}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "steine abbauen geht nur mit spitzhacke"}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "du hast keine spitzhacke dabei"}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "ohne werkzeug geht das nicht"}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "hol dir eine spitzhacke aus holz oder stein"}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "eine spitzhacke hilft dir hier"}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "dein werkzeug fehlt noch"}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "wie baust du den stein ohne spitzhacke ab"}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "eine neue spitzhacke wäre super"}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "du brauchst die spitzhacke für den berg"}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "spitzhacke zum abbauen"}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "ohne die spitzhacke bist du aufgeschmissen"}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "such nach einer spitzhacke"}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "bau dir eine spitzhacke"}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "die spitzhacke fehlt"}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "mit einer spitzhacke bist du flink"}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "fehlt dir die spitzhacke"}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "du brauchst ein werkzeug zum graben"}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "spitzhacken gibt es aus holz oder stein"}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "hol die spitzhacke raus"}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "ohne spitzhacke wird es mühsam"}
+{"lage": "brauche", "ding": "schwert", "satz": "du brauchst ein schwert"}
+{"lage": "brauche", "ding": "schwert", "satz": "ohne schwert bist du schutzlos"}
+{"lage": "brauche", "ding": "schwert", "satz": "ein schwert wäre jetzt gut"}
+{"lage": "brauche", "ding": "schwert", "satz": "such dir ein schwert"}
+{"lage": "brauche", "ding": "schwert", "satz": "schwert fehlt dir"}
+{"lage": "brauche", "ding": "schwert", "satz": "bau dir ein schwert"}
+{"lage": "brauche", "ding": "schwert", "satz": "mit dem schwert wehrst du dich besser"}
+{"lage": "brauche", "ding": "schwert", "satz": "das schwert ist gerade wichtig"}
+{"lage": "brauche", "ding": "schwert", "satz": "dir fehlt ein schwert"}
+{"lage": "brauche", "ding": "schwert", "satz": "wo ist dein schwert"}
+{"lage": "brauche", "ding": "schwert", "satz": "ein schwert hilft im kampf"}
+{"lage": "brauche", "ding": "schwert", "satz": "hol dir ein schwert bevor es losgeht"}
+{"lage": "brauche", "ding": "schwert", "satz": "ohne waffe wird es schwer"}
+{"lage": "brauche", "ding": "schwert", "satz": "du hast gerade kein schwert"}
+{"lage": "brauche", "ding": "schwert", "satz": "du hast kein schwert dabei"}
+{"lage": "brauche", "ding": "schwert", "satz": "brauchst du ein schwert gegen das wesen"}
+{"lage": "brauche", "ding": "schwert", "satz": "ein schwert aus holz oder eisen reicht"}
+{"lage": "brauche", "ding": "schwert", "satz": "gib dir ein schwert"}
+{"lage": "brauche", "ding": "schwert", "satz": "schwerter sind gut zum kämpfen"}
+{"lage": "brauche", "ding": "schwert", "satz": "dir fehlt was zum kämpfen"}
+{"lage": "brauche", "ding": "schwert", "satz": "such nach einem schwert"}
+{"lage": "brauche", "ding": "schwert", "satz": "wehr dich mit einem schwert"}
+{"lage": "brauche", "ding": "schwert", "satz": "du brauchst eine klinge"}
+{"lage": "brauche", "ding": "schwert", "satz": "eine waffe wäre jetzt nützlich"}
+{"lage": "brauche", "ding": "schwert", "satz": "bau ein schwert aus holz"}
+{"lage": "brauche", "ding": "schwert", "satz": "schwerter kann man selbst bauen"}
+{"lage": "brauche", "ding": "schwert", "satz": "klinge fehlt dir"}
+{"lage": "brauche", "ding": "schwert", "satz": "ohne schwert wirst du verlieren"}
+{"lage": "brauche", "ding": "schwert", "satz": "schwert her"}
+{"lage": "brauche", "ding": "schwert", "satz": "brauchst du schutz schwert hilft"}
+{"lage": "tod", "ding": "zombie", "satz": "da hat dich der zombie überrascht"}
+{"lage": "tod", "ding": "zombie", "satz": "der zombie hat leider gewonnen"}
+{"lage": "hunger", "ding": "nichts", "satz": "dein magen will essen und du hast nichts"}
+{"lage": "angriff", "ding": "skelett", "satz": "oh nein das skelett schießt auf dich"}
+{"lage": "angriff", "ding": "skelett", "satz": "schau dir das skelett an es zielt"}
+{"lage": "angriff", "ding": "skelett", "satz": "skelette schießen aus der ferne also weg von hier"}
+{"lage": "angriff", "ding": "skelett", "satz": "pass auf das skelett hat einen bogen"}
+{"lage": "angriff", "ding": "skelett", "satz": "geh hinter den block das skelett kann dich sonst treffen"}
+{"lage": "angriff", "ding": "skelett", "satz": "wow ein skelett greift gerade an"}
+{"lage": "angriff", "ding": "skelett", "satz": "halt dich vom skelett fern"}
+{"lage": "angriff", "ding": "skelett", "satz": "das skelett schießt pfeile lauf im zickzack"}
+{"lage": "angriff", "ding": "skelett", "satz": "hilfe ein skelett ist direkt hinter dir"}
+{"lage": "angriff", "ding": "skelett", "satz": "lauf im zickzack dann trifft dich das skelett seltener"}
+{"lage": "angriff", "ding": "skelett", "satz": "ich glaube das skelett hat mich gesehen"}
+{"lage": "angriff", "ding": "skelett", "satz": "wie viele skelette sind da oben"}
+{"lage": "angriff", "ding": "skelett", "satz": "nimm das schwert und kämpf gegen das skelett"}
+{"lage": "angriff", "ding": "skelett", "satz": "schnell in deckung vor dem skelett"}
+{"lage": "angriff", "ding": "skelett", "satz": "dieses skelett ist echt hartnäckig"}
+{"lage": "angriff", "ding": "skelett", "satz": "wieder schnell weg von der linie skelett schießt"}
+{"lage": "angriff", "ding": "skelett", "satz": "wo kommt das skelett jetzt her"}
+{"lage": "angriff", "ding": "skelett", "satz": "du hast ein skelett direkt im rücken"}
+{"lage": "angriff", "ding": "skelett", "satz": "nicht stehen bleiben das skelett trifft dich sonst"}
+{"lage": "angriff", "ding": "skelett", "satz": "gut ausgewichen das skelett hat verfehlt"}
+{"lage": "angriff", "ding": "skelett", "satz": "was machst du das skelett schießt doch"}
+{"lage": "angriff", "ding": "skelett", "satz": "vorsicht skelett in der nähe"}
+{"lage": "angriff", "ding": "skelett", "satz": "das skelett ist schneller als gedacht"}
+{"lage": "angriff", "ding": "skelett", "satz": "immer wieder zur seite springen gegen skelette"}
+{"lage": "angriff", "ding": "skelett", "satz": "ruhig bleiben es ist nur ein pfeil"}
+{"lage": "angriff", "ding": "skelett", "satz": "dreh dich um und lauf weg"}
+{"lage": "angriff", "ding": "skelett", "satz": "das sind pfeile also aufpassen"}
+{"lage": "angriff", "ding": "skelett", "satz": "hinter dem baum bist du sicher"}
+{"lage": "angriff", "ding": "skelett", "satz": "kämpf weiter du schaffst das"}
+{"lage": "angriff", "ding": "skelett", "satz": "zieh das schwert raus jetzt"}
+{"lage": "angriff", "ding": "enderman", "satz": "achtung ein enderman kommt auf dich zu"}
+{"lage": "angriff", "ding": "enderman", "satz": "schau dem enderman nicht in die augen"}
+{"lage": "angriff", "ding": "enderman", "satz": "endermen werden wütend wenn du sie ansiehst"}
+{"lage": "angriff", "ding": "enderman", "satz": "wow der enderman teleportiert sich gerade"}
+{"lage": "angriff", "ding": "enderman", "satz": "nicht hinsehen sonst greift der enderman an"}
+{"lage": "angriff", "ding": "enderman", "satz": "der enderman ist direkt hinter dir"}
+{"lage": "angriff", "ding": "enderman", "satz": "lauf weg der enderman ist schnell"}
+{"lage": "angriff", "ding": "enderman", "satz": "halt abstand zum enderman"}
+{"lage": "angriff", "ding": "enderman", "satz": "das ist ein enderman sei vorsichtig"}
+{"lage": "angriff", "ding": "enderman", "satz": "warum greift dich der enderman an"}
+{"lage": "angriff", "ding": "enderman", "satz": "zwei endermen stehen da hinten"}
+{"lage": "angriff", "ding": "enderman", "satz": "wegschauen hilft dann lässt er dich in ruhe"}
+{"lage": "angriff", "ding": "enderman", "satz": "oh nein der enderman schlägt zu"}
+{"lage": "angriff", "ding": "enderman", "satz": "geh nicht direkt auf den enderman zu"}
+{"lage": "angriff", "ding": "enderman", "satz": "kämpf gegen den enderman mit dem schwert"}
+{"lage": "angriff", "ding": "enderman", "satz": "enderman angriff nicht stehen bleiben"}
+{"lage": "angriff", "ding": "enderman", "satz": "dreh dich weg vom enderman"}
+{"lage": "angriff", "ding": "enderman", "satz": "es gibt einen enderman in der nähe"}
+{"lage": "angriff", "ding": "enderman", "satz": "endermen sind gefährlich bleib vorsichtig"}
+{"lage": "angriff", "ding": "enderman", "satz": "weg da der enderman schlägt hart"}
+{"lage": "angriff", "ding": "enderman", "satz": "wieso stehst du dem enderman gegenüber"}
+{"lage": "angriff", "ding": "enderman", "satz": "ich glaube der enderman hat mich gesehen"}
+{"lage": "angriff", "ding": "enderman", "satz": "ich hab einen enderman gesehen"}
+{"lage": "angriff", "ding": "enderman", "satz": "halt den kopf gesenkt der enderman sieht dich sonst"}
+{"lage": "angriff", "ding": "enderman", "satz": "zieh dich zurück und atme durch"}
+{"lage": "angriff", "ding": "enderman", "satz": "das ist gefährlich geh lieber weg"}
+{"lage": "angriff", "ding": "enderman", "satz": "ruhig bleiben du hast genug leben"}
+{"lage": "angriff", "ding": "enderman", "satz": "nimm das schwert und wehr dich"}
+{"lage": "angriff", "ding": "enderman", "satz": "lauf schneller da kommt gleich noch was"}
+{"lage": "angriff", "ding": "enderman", "satz": "gut gemacht bleib dran"}
+{"lage": "tod", "ding": "skelett", "satz": "das skelett hat dich erwischt"}
+{"lage": "tod", "ding": "skelett", "satz": "du bist vom skelett gestorben"}
+{"lage": "tod", "ding": "skelett", "satz": "oh nein das skelett war zu schnell"}
+{"lage": "tod", "ding": "skelett", "satz": "ein skelett hat dich getroffen"}
+{"lage": "tod", "ding": "skelett", "satz": "skelette sind echt gefährlich"}
+{"lage": "tod", "ding": "skelett", "satz": "schade das skelett hat gewonnen"}
+{"lage": "tod", "ding": "skelett", "satz": "wir müssen das skelett vorher besiegen beim nächsten mal"}
+{"lage": "tod", "ding": "skelett", "satz": "wieder vom skelett erledigt"}
+{"lage": "tod", "ding": "skelett", "satz": "pfeil vom skelett hat getroffen"}
+{"lage": "tod", "ding": "skelett", "satz": "warum hat dich das skelett getroffen"}
+{"lage": "tod", "ding": "skelett", "satz": "beim nächsten mal besser aufpassen gegen das skelett"}
+{"lage": "tod", "ding": "skelett", "satz": "hinter dir stand das skelett"}
+{"lage": "tod", "ding": "skelett", "satz": "ärgerlich das skelett hat dich erwischt"}
+{"lage": "tod", "ding": "skelett", "satz": "ein skelett hat dich erledigt"}
+{"lage": "tod", "ding": "skelett", "satz": "oje vom skelett besiegt"}
+{"lage": "tod", "ding": "skelett", "satz": "du bist im kampf gegen das skelett gestorben"}
+{"lage": "tod", "ding": "skelett", "satz": "mehr treffer hat das skelett gelandet"}
+{"lage": "tod", "ding": "skelett", "satz": "unterschätz skelette nicht"}
+{"lage": "tod", "ding": "skelett", "satz": "wieder aufstehen und mit dem skelett besser umgehen"}
+{"lage": "tod", "ding": "skelett", "satz": "wieso war das skelett so schnell"}
+{"lage": "tod", "ding": "skelett", "satz": "schau dir an wie das skelett dich traf"}
+{"lage": "tod", "ding": "skelett", "satz": "dieses skelett war ein harter gegner"}
+{"lage": "tod", "ding": "skelett", "satz": "du hast das skelett unterschätzt"}
+{"lage": "tod", "ding": "skelett", "satz": "nächstes skelett trifft dich nicht mehr so"}
+{"lage": "tod", "ding": "skelett", "satz": "ärgerlich aber du startest neu"}
+{"lage": "tod", "ding": "skelett", "satz": "kopf hoch beim nächsten versuch klappt es"}
+{"lage": "tod", "ding": "skelett", "satz": "du hast dich gut gehalten"}
+{"lage": "tod", "ding": "skelett", "satz": "ruhig bleiben nächste runde wird besser"}
+{"lage": "tod", "ding": "skelett", "satz": "das war eine lehre für dich"}
+{"lage": "tod", "ding": "skelett", "satz": "hättest du den bogen gehabt wäre es anders"}
+{"lage": "tod", "ding": "lava", "satz": "du bist in der lava verbrannt"}
+{"lage": "tod", "ding": "lava", "satz": "lava ist viel zu heiß"}
+{"lage": "tod", "ding": "lava", "satz": "oh nein du bist in die lava gefallen"}
+{"lage": "tod", "ding": "lava", "satz": "die lava hat dich erledigt"}
+{"lage": "tod", "ding": "lava", "satz": "nie wieder in die lava springen"}
+{"lage": "tod", "ding": "lava", "satz": "lava tötet dich sofort"}
+{"lage": "tod", "ding": "lava", "satz": "wieso bist du in die lava gelaufen"}
+{"lage": "tod", "ding": "lava", "satz": "das war die lava das war echt heiß"}
+{"lage": "tod", "ding": "lava", "satz": "du hast die lava unterschätzt"}
+{"lage": "tod", "ding": "lava", "satz": "lava ist gefährlich bleib davon weg"}
+{"lage": "tod", "ding": "lava", "satz": "ein schritt zu weit in die lava"}
+{"lage": "tod", "ding": "lava", "satz": "mit lava spielt man nicht"}
+{"lage": "tod", "ding": "lava", "satz": "schade die lava war schneller"}
+{"lage": "tod", "ding": "lava", "satz": "in lava geht man nicht rein"}
+{"lage": "tod", "ding": "lava", "satz": "nächstes mal erst die lava prüfen"}
+{"lage": "tod", "ding": "lava", "satz": "da war lava unter dir"}
+{"lage": "tod", "ding": "lava", "satz": "ärgerlich die lava hat dich erwischt"}
+{"lage": "tod", "ding": "lava", "satz": "warst du nicht vorsichtig mit der lava"}
+{"lage": "tod", "ding": "lava", "satz": "lavaseen sind richtig heiß"}
+{"lage": "tod", "ding": "lava", "satz": "du bist in den lavasee gefallen"}
+{"lage": "tod", "ding": "lava", "satz": "oje die lava ist echt tödlich"}
+{"lage": "tod", "ding": "lava", "satz": "hitze von der lava hat dich getötet"}
+{"lage": "tod", "ding": "lava", "satz": "such den weg um die lava herum"}
+{"lage": "tod", "ding": "lava", "satz": "vorsicht vor der lava beim nächsten mal"}
+{"lage": "tod", "ding": "lava", "satz": "ruhig weiter nächstes mal bist du schlauer"}
+{"lage": "tod", "ding": "lava", "satz": "nächstes mal schaust du genauer hin"}
+{"lage": "tod", "ding": "lava", "satz": "das war eine harte lehre"}
+{"lage": "tod", "ding": "lava", "satz": "vorsicht beim nächsten schritt"}
+{"lage": "tod", "ding": "lava", "satz": "dunkle höhle gefährlich pass auf"}
+{"lage": "tod", "ding": "lava", "satz": "hättest du langsamer geschaut wäre das nicht passiert"}
+{"lage": "hunger", "ding": "brot", "satz": "hunger ich hab brot dabei"}
+{"lage": "hunger", "ding": "brot", "satz": "ein brot hilft gegen den hunger"}
+{"lage": "hunger", "ding": "brot", "satz": "iss das brot dann geht es dir besser"}
+{"lage": "hunger", "ding": "brot", "satz": "das brot macht satt"}
+{"lage": "hunger", "ding": "brot", "satz": "oh gut brot ist im rucksack"}
+{"lage": "hunger", "ding": "brot", "satz": "brote sind ideal gegen hunger"}
+{"lage": "hunger", "ding": "brot", "satz": "hast du brot dabei"}
+{"lage": "hunger", "ding": "brot", "satz": "nimm das brot und iss es"}
+{"lage": "hunger", "ding": "brot", "satz": "wenn du brot isst wird der hunger weniger"}
+{"lage": "hunger", "ding": "brot", "satz": "brot ist unser essen heute"}
+{"lage": "hunger", "ding": "brot", "satz": "essen wir das brot jetzt"}
+{"lage": "hunger", "ding": "brot", "satz": "dein brot liegt im inventar"}
+{"lage": "hunger", "ding": "brot", "satz": "mit brot wirst du satt"}
+{"lage": "hunger", "ding": "brot", "satz": "das brot ist frisch iss es ruhig"}
+{"lage": "hunger", "ding": "brot", "satz": "jetzt wäre ein brot gut"}
+{"lage": "hunger", "ding": "brot", "satz": "gleich gibt es brot"}
+{"lage": "hunger", "ding": "brot", "satz": "brot hilft dir wieder zu kräften kommen"}
+{"lage": "hunger", "ding": "brot", "satz": "du hast brot das reicht"}
+{"lage": "hunger", "ding": "brot", "satz": "iss ein brot und gut ist"}
+{"lage": "hunger", "ding": "brot", "satz": "der hunger ist groß da hilft das brot"}
+{"lage": "hunger", "ding": "brot", "satz": "ein stück brot bringt dich weiter"}
+{"lage": "hunger", "ding": "brot", "satz": "brot in den magen dann geht es"}
+{"lage": "hunger", "ding": "brot", "satz": "gut dass du brot dabei hast"}
+{"lage": "hunger", "ding": "brot", "satz": "das brot schmeckt bestimmt super"}
+{"lage": "hunger", "ding": "brot", "satz": "mein magen knurrt ganz laut"}
+{"lage": "hunger", "ding": "brot", "satz": "mein magen knurrt schon lange"}
+{"lage": "hunger", "ding": "brot", "satz": "langsam essen hilft auch"}
+{"lage": "hunger", "ding": "brot", "satz": "wie lang halt ich noch durch"}
+{"lage": "hunger", "ding": "brot", "satz": "bald gibt es was zu essen"}
+{"lage": "hunger", "ding": "brot", "satz": "ruhig atmen und essen"}
+{"lage": "fund", "ding": "diamant", "satz": "wow ein diamant"}
+{"lage": "fund", "ding": "diamant", "satz": "schau mal ein diamant"}
+{"lage": "fund", "ding": "diamant", "satz": "ein diamant das gibt es ja nicht"}
+{"lage": "fund", "ding": "diamant", "satz": "das ist ein echter diamant"}
+{"lage": "fund", "ding": "diamant", "satz": "hey da glitzert ein diamant"}
+{"lage": "fund", "ding": "diamant", "satz": "diamanten sind selten"}
+{"lage": "fund", "ding": "diamant", "satz": "wir haben einen diamanten gefunden"}
+{"lage": "fund", "ding": "diamant", "satz": "hast du den diamanten gesehen"}
+{"lage": "fund", "ding": "diamant", "satz": "super diamant gefunden"}
+{"lage": "fund", "ding": "diamant", "satz": "ich seh einen diamanten im stein"}
+{"lage": "fund", "ding": "diamant", "satz": "diamanten bringen uns weiter"}
+{"lage": "fund", "ding": "diamant", "satz": "so ein glitzernder diamant"}
+{"lage": "fund", "ding": "diamant", "satz": "nimm den diamanten mit"}
+{"lage": "fund", "ding": "diamant", "satz": "das ist ein diamant du bist reich"}
+{"lage": "fund", "ding": "diamant", "satz": "endlich ein diamant"}
+{"lage": "fund", "ding": "diamant", "satz": "der diamant liegt da unten"}
+{"lage": "fund", "ding": "diamant", "satz": "mit diamanten kann man viel bauen"}
+{"lage": "fund", "ding": "diamant", "satz": "ich will den diamanten haben"}
+{"lage": "fund", "ding": "diamant", "satz": "der diamant ist ganz nah"}
+{"lage": "fund", "ding": "diamant", "satz": "oh ein diamant tief im erdreich"}
+{"lage": "fund", "ding": "diamant", "satz": "diamanten sind wirklich kostbar"}
+{"lage": "fund", "ding": "diamant", "satz": "gut dass du den diamanten siehst"}
+{"lage": "fund", "ding": "diamant", "satz": "dort drüben liegt ein diamant"}
+{"lage": "fund", "ding": "diamant", "satz": "den diamanten sollten wir sichern"}
+{"lage": "fund", "ding": "diamant", "satz": "da unten glitzert etwas wertvolles"}
+{"lage": "fund", "ding": "diamant", "satz": "schau dir das genau an"}
+{"lage": "fund", "ding": "diamant", "satz": "was ist das da unten"}
+{"lage": "fund", "ding": "diamant", "satz": "das muss ein tolles fundstück sein"}
+{"lage": "fund", "ding": "diamant", "satz": "toll gesucht das lohnt sich"}
+{"lage": "fund", "ding": "diamant", "satz": "du hast gut aufgepasst"}
+{"lage": "fund", "ding": "baum", "satz": "da vorne steht ein baum"}
+{"lage": "fund", "ding": "baum", "satz": "schau ein baum"}
+{"lage": "fund", "ding": "baum", "satz": "wow ein großer baum"}
+{"lage": "fund", "ding": "baum", "satz": "hier gibt es einen baum"}
+{"lage": "fund", "ding": "baum", "satz": "ein baum mit vielen blättern"}
+{"lage": "fund", "ding": "baum", "satz": "baumstämme liefern holz"}
+{"lage": "fund", "ding": "baum", "satz": "der baum ist ganz alt"}
+{"lage": "fund", "ding": "baum", "satz": "hol holz vom baum"}
+{"lage": "fund", "ding": "baum", "satz": "ich sehe einen baum"}
+{"lage": "fund", "ding": "baum", "satz": "ein baum liefert holz"}
+{"lage": "fund", "ding": "baum", "satz": "hier wächst ein baum"}
+{"lage": "fund", "ding": "baum", "satz": "apfelbaum wäre schön hier"}
+{"lage": "fund", "ding": "baum", "satz": "kannst du den baum fällen"}
+{"lage": "fund", "ding": "baum", "satz": "da drüben steht ein baum"}
+{"lage": "fund", "ding": "baum", "satz": "der baum liefert viel holz"}
+{"lage": "fund", "ding": "baum", "satz": "vom baum reicht das holz für ein haus"}
+{"lage": "fund", "ding": "baum", "satz": "wir brauchen den baum für holz"}
+{"lage": "fund", "ding": "baum", "satz": "fällt der baum dann gibt es holz"}
+{"lage": "fund", "ding": "baum", "satz": "oh schön ein baum"}
+{"lage": "fund", "ding": "baum", "satz": "der baum steht ganz allein"}
+{"lage": "fund", "ding": "baum", "satz": "so viele baumstämme hier"}
+{"lage": "fund", "ding": "baum", "satz": "baum gefunden holz ist gesichert"}
+{"lage": "fund", "ding": "baum", "satz": "schau der baum ist riesig"}
+{"lage": "fund", "ding": "baum", "satz": "baumkronen sind richtig hoch"}
+{"lage": "fund", "ding": "baum", "satz": "da vorne ist was grünes"}
+{"lage": "fund", "ding": "baum", "satz": "grün und hoch sieht gut aus"}
+{"lage": "fund", "ding": "baum", "satz": "schau mal wie viel holz das gibt"}
+{"lage": "fund", "ding": "baum", "satz": "hm was ist das da hinten"}
+{"lage": "fund", "ding": "baum", "satz": "gut gefunden du hast geholfen"}
+{"lage": "fund", "ding": "baum", "satz": "noch ein stück weiter zum holz"}
+{"lage": "fund", "ding": "truhe", "satz": "eine truhe da vorne"}
+{"lage": "fund", "ding": "truhe", "satz": "wow eine truhe"}
+{"lage": "fund", "ding": "truhe", "satz": "schau mal eine truhe"}
+{"lage": "fund", "ding": "truhe", "satz": "da ist eine truhe versteckt"}
+{"lage": "fund", "ding": "truhe", "satz": "hier steht eine alte truhe"}
+{"lage": "fund", "ding": "truhe", "satz": "truhen sind voller schätze"}
+{"lage": "fund", "ding": "truhe", "satz": "mach die truhe auf"}
+{"lage": "fund", "ding": "truhe", "satz": "was ist in der truhe"}
+{"lage": "fund", "ding": "truhe", "satz": "endlich eine truhe gefunden"}
+{"lage": "fund", "ding": "truhe", "satz": "ich sehe eine truhe im gras"}
+{"lage": "fund", "ding": "truhe", "satz": "die truhe könnte sachen enthalten"}
+{"lage": "fund", "ding": "truhe", "satz": "ob in der truhe etwas liegt"}
+{"lage": "fund", "ding": "truhe", "satz": "nimm die truhe mit"}
+{"lage": "fund", "ding": "truhe", "satz": "eine truhe in der höhle"}
+{"lage": "fund", "ding": "truhe", "satz": "diese truhe wartet auf dich"}
+{"lage": "fund", "ding": "truhe", "satz": "die truhe sieht verschlossen aus"}
+{"lage": "fund", "ding": "truhe", "satz": "wir finden noch mehr truhen"}
+{"lage": "fund", "ding": "truhe", "satz": "in der truhe ist bestimmt was gutes"}
+{"lage": "fund", "ding": "truhe", "satz": "oh eine truhe da hinten"}
+{"lage": "fund", "ding": "truhe", "satz": "schau dir die truhe an"}
+{"lage": "fund", "ding": "truhe", "satz": "truhen sind echt selten"}
+{"lage": "fund", "ding": "truhe", "satz": "gleich öffnen wir die truhe"}
+{"lage": "fund", "ding": "truhe", "satz": "da unten steht eine truhe"}
+{"lage": "fund", "ding": "truhe", "satz": "die truhe gehört jetzt dir"}
+{"lage": "fund", "ding": "truhe", "satz": "da liegt was in einer kiste"}
+{"lage": "fund", "ding": "truhe", "satz": "schau dich um gibt es noch mehr"}
+{"lage": "fund", "ding": "truhe", "satz": "jetzt wird es spannend"}
+{"lage": "fund", "ding": "truhe", "satz": "was da wohl drin ist"}
+{"lage": "fund", "ding": "truhe", "satz": "hey unten liegt ein schatz"}
+{"lage": "fund", "ding": "truhe", "satz": "toll gemacht bleib dran"}
+{"lage": "brauche", "ding": "stein", "satz": "ich brauche stein"}
+{"lage": "brauche", "ding": "stein", "satz": "wir brauchen noch steine"}
+{"lage": "brauche", "ding": "stein", "satz": "ohne stein geht es nicht weiter"}
+{"lage": "brauche", "ding": "stein", "satz": "hast du einen stein für mich"}
+{"lage": "brauche", "ding": "stein", "satz": "stein fehlt mir gerade"}
+{"lage": "brauche", "ding": "stein", "satz": "ich brauch dringend stein"}
+{"lage": "brauche", "ding": "stein", "satz": "mehr stein wäre gut"}
+{"lage": "brauche", "ding": "stein", "satz": "ein stein würde reichen"}
+{"lage": "brauche", "ding": "stein", "satz": "kannst du mir steine geben"}
+{"lage": "brauche", "ding": "stein", "satz": "du brauchst noch mehr steinblöcke"}
+{"lage": "brauche", "ding": "stein", "satz": "steinblöcke fehlen uns noch"}
+{"lage": "brauche", "ding": "stein", "satz": "schau ob du stein findest"}
+{"lage": "brauche", "ding": "stein", "satz": "wir müssen steine abbauen"}
+{"lage": "brauche", "ding": "stein", "satz": "nimm dir noch ein paar steine"}
+{"lage": "brauche", "ding": "stein", "satz": "ohne steine kein bau"}
+{"lage": "brauche", "ding": "stein", "satz": "der stein fehlt unserem bau"}
+{"lage": "brauche", "ding": "stein", "satz": "brauchst du stein für die wand"}
+{"lage": "brauche", "ding": "stein", "satz": "hol stein aus der höhle"}
+{"lage": "brauche", "ding": "stein", "satz": "mir fehlt nur noch ein stein"}
+{"lage": "brauche", "ding": "stein", "satz": "stein ist gerade alles was zählt"}
+{"lage": "brauche", "ding": "stein", "satz": "ein paar steine wären super"}
+{"lage": "brauche", "ding": "stein", "satz": "wo finde ich einen stein"}
+{"lage": "brauche", "ding": "stein", "satz": "jetzt bloß noch den stein holen"}
+{"lage": "brauche", "ding": "stein", "satz": "steine liegen hier überall"}
+{"lage": "brauche", "ding": "stein", "satz": "mir fehlt noch was zum bauen"}
+{"lage": "brauche", "ding": "stein", "satz": "dann mach doch ein haus"}
+{"lage": "brauche", "ding": "stein", "satz": "du kannst das hinkriegen"}
+{"lage": "brauche", "ding": "stein", "satz": "was brauche ich noch"}
+{"lage": "brauche", "ding": "stein", "satz": "das wird schon klappen"}
+{"lage": "brauche", "ding": "stein", "satz": "hol den rest aus der kiste"}
+{"lage": "brauche", "ding": "fackel", "satz": "ich brauche eine fackel"}
+{"lage": "brauche", "ding": "fackel", "satz": "ohne fackel sieht man nichts"}
+{"lage": "brauche", "ding": "fackel", "satz": "hast du eine fackel"}
+{"lage": "brauche", "ding": "fackel", "satz": "es ist dunkel wir brauchen fackeln"}
+{"lage": "brauche", "ding": "fackel", "satz": "eine fackel würde helfen"}
+{"lage": "brauche", "ding": "fackel", "satz": "mach dir eine fackel"}
+{"lage": "brauche", "ding": "fackel", "satz": "fackeln halten die monster fern"}
+{"lage": "brauche", "ding": "fackel", "satz": "das licht fehlt mir fackel bitte"}
+{"lage": "brauche", "ding": "fackel", "satz": "du brauchst eine fackel hier"}
+{"lage": "brauche", "ding": "fackel", "satz": "dunkel hier ohne fackel"}
+{"lage": "brauche", "ding": "fackel", "satz": "fackel fehlt mir gerade"}
+{"lage": "brauche", "ding": "fackel", "satz": "wo ist die fackel"}
+{"lage": "brauche", "ding": "fackel", "satz": "bitte eine fackel"}
+{"lage": "brauche", "ding": "fackel", "satz": "nimm eine fackel mit"}
+{"lage": "brauche", "ding": "fackel", "satz": "es wird dunkel hol eine fackel"}
+{"lage": "brauche", "ding": "fackel", "satz": "mir fehlen die fackeln"}
+{"lage": "brauche", "ding": "fackel", "satz": "ein licht durch fackeln wäre gut"}
+{"lage": "brauche", "ding": "fackel", "satz": "ich brauch schnell eine fackel"}
+{"lage": "brauche", "ding": "fackel", "satz": "eine fackel hilft beim sehen"}
+{"lage": "brauche", "ding": "fackel", "satz": "zu dunkel ohne fackel"}
+{"lage": "brauche", "ding": "fackel", "satz": "fackel fehlt uns dringend"}
+{"lage": "brauche", "ding": "fackel", "satz": "sieh zu dass du fackeln hast"}
+{"lage": "brauche", "ding": "fackel", "satz": "mit einer fackel siehst du alles"}
+{"lage": "brauche", "ding": "fackel", "satz": "ohne fackeln wird es gefährlich"}
+{"lage": "brauche", "ding": "fackel", "satz": "es wird zu dunkel hier unten"}
+{"lage": "brauche", "ding": "fackel", "satz": "hier unten kann ich nichts erkennen"}
+{"lage": "brauche", "ding": "fackel", "satz": "das licht brauch ich schnell"}
+{"lage": "brauche", "ding": "fackel", "satz": "dunkelheit ist gefährlich"}
+{"lage": "brauche", "ding": "fackel", "satz": "wir brauchen mehr licht"}
+{"lage": "brauche", "ding": "fackel", "satz": "dort drüben könnte es sicher sein"}
+{"lage": "brauche", "ding": "kohle", "satz": "ich brauche kohle"}
+{"lage": "brauche", "ding": "kohle", "satz": "hast du kohle für mich"}
+{"lage": "brauche", "ding": "kohle", "satz": "kohle fehlt uns gerade"}
+{"lage": "brauche", "ding": "kohle", "satz": "ohne kohle geht das nicht"}
+{"lage": "brauche", "ding": "kohle", "satz": "wir brauchen mehr kohle"}
+{"lage": "brauche", "ding": "kohle", "satz": "kohlen sind zum schmelzen nötig"}
+{"lage": "brauche", "ding": "kohle", "satz": "du brauchst kohle für den ofen"}
+{"lage": "brauche", "ding": "kohle", "satz": "jetzt ist kohle das wichtigste"}
+{"lage": "brauche", "ding": "kohle", "satz": "gib mir eine kohle"}
+{"lage": "brauche", "ding": "kohle", "satz": "gleich suchen wir kohle"}
+{"lage": "brauche", "ding": "kohle", "satz": "mir fehlt die kohle"}
+{"lage": "brauche", "ding": "kohle", "satz": "kohlen aus der höhle wären gut"}
+{"lage": "brauche", "ding": "kohle", "satz": "zu wenig kohle hier"}
+{"lage": "brauche", "ding": "kohle", "satz": "wo finde ich kohle"}
+{"lage": "brauche", "ding": "kohle", "satz": "hol kohle aus dem stein"}
+{"lage": "brauche", "ding": "kohle", "satz": "kohle brauchen wir für die fackel"}
+{"lage": "brauche", "ding": "kohle", "satz": "ein haufen kohle wäre super"}
+{"lage": "brauche", "ding": "kohle", "satz": "knapp ist die kohle gerade"}
+{"lage": "brauche", "ding": "kohle", "satz": "brauchst du kohle"}
+{"lage": "brauche", "ding": "kohle", "satz": "eine kohle wäre gut"}
+{"lage": "brauche", "ding": "kohle", "satz": "beim schmelzen hilft kohle"}
+{"lage": "brauche", "ding": "kohle", "satz": "ohne kohle geht der ofen nicht"}
+{"lage": "brauche", "ding": "kohle", "satz": "kohlen muss ich noch sammeln"}
+{"lage": "brauche", "ding": "kohle", "satz": "mit kohle geht es weiter"}
+{"lage": "brauche", "ding": "kohle", "satz": "ich brauch noch was zum schmelzen"}
+{"lage": "brauche", "ding": "kohle", "satz": "der ofen ist fast leer"}
+{"lage": "brauche", "ding": "kohle", "satz": "wir müssen das feuer halten"}
+{"lage": "brauche", "ding": "kohle", "satz": "dann lass uns weitermachen"}
+{"lage": "brauche", "ding": "kohle", "satz": "was fehlt uns noch"}
+{"lage": "brauche", "ding": "kohle", "satz": "mehr brennstoff brauchen wir"}
+{"lage": "angriff", "ding": "creeper", "satz": "achtung der creeper kommt"}
+{"lage": "angriff", "ding": "creeper", "satz": "weg vom creeper sofort"}
+{"lage": "angriff", "ding": "creeper", "satz": "der creeper greift dich an"}
+{"lage": "angriff", "ding": "creeper", "satz": "lauf weg das ist ein creeper"}
+{"lage": "angriff", "ding": "creeper", "satz": "wieso bleibst du bei dem creeper stehen"}
+{"lage": "angriff", "ding": "creeper", "satz": "halt abstand zu dem creeper da"}
+{"lage": "angriff", "ding": "creeper", "satz": "creeper nicht zu nah ran gehen"}
+{"lage": "angriff", "ding": "creeper", "satz": "der creeper explodiert gleich lauf"}
+{"lage": "angriff", "ding": "creeper", "satz": "spring zur seite vom creeper weg"}
+{"lage": "angriff", "ding": "creeper", "satz": "oh nein ein creeper"}
+{"lage": "angriff", "ding": "creeper", "satz": "dreh dich um da hinten steht ein creeper"}
+{"lage": "angriff", "ding": "creeper", "satz": "jetzt aufpassen der creeper ist hier"}
+{"lage": "angriff", "ding": "creeper", "satz": "stell dich nicht vor den creeper"}
+{"lage": "angriff", "ding": "creeper", "satz": "mach zwei schritte zurück vom creeper"}
+{"lage": "angriff", "ding": "creeper", "satz": "der grüne typ dort ist gefährlich"}
+{"lage": "angriff", "ding": "creeper", "satz": "abstand halten zum creeper ist jetzt wichtig"}
+{"lage": "angriff", "ding": "creeper", "satz": "ein creeper rennt auf dich zu"}
+{"lage": "angriff", "ding": "creeper", "satz": "gleich knallt es wenn der creeper zu nah kommt"}
+{"lage": "angriff", "ding": "creeper", "satz": "siehst du den creeper da vorne"}
+{"lage": "angriff", "ding": "creeper", "satz": "zieh dich zurück vom creeper und zähl bis drei"}
+{"lage": "angriff", "ding": "creeper", "satz": "nicht stehen bleiben lauf schneller"}
+{"lage": "angriff", "ding": "creeper", "satz": "wer hat hier einen creeper reingelassen"}
+{"lage": "angriff", "ding": "creeper", "satz": "gefährlich ist der creeper"}
+{"lage": "angriff", "ding": "creeper", "satz": "ich glaub das ist ein creeper"}
+{"lage": "angriff", "ding": "creeper", "satz": "bleib ruhig und geh langsam weg vom creeper"}
+{"lage": "angriff", "ding": "creeper", "satz": "das ding will dich in die luft jagen"}
+{"lage": "angriff", "ding": "creeper", "satz": "hinter dir kommt noch wer gefährliches"}
+{"lage": "angriff", "ding": "creeper", "satz": "ganz schnell von der stelle weg"}
+{"lage": "angriff", "ding": "creeper", "satz": "creeper erst weg dann weiter schauen"}
+{"lage": "angriff", "ding": "creeper", "satz": "gefahr hier lieber nicht näher ran"}
+{"lage": "angriff", "ding": "hexe", "satz": "achtung eine hexe greift an"}
+{"lage": "angriff", "ding": "hexe", "satz": "die hexe wirft tränke nach dir"}
+{"lage": "angriff", "ding": "hexe", "satz": "vorsicht die hexe ist direkt vor dir"}
+{"lage": "angriff", "ding": "hexe", "satz": "hör auf die hexe ist gefährlich"}
+{"lage": "angriff", "ding": "hexe", "satz": "wieso greift die hexe dich an"}
+{"lage": "angriff", "ding": "hexe", "satz": "weg von der hexe sofort"}
+{"lage": "angriff", "ding": "hexe", "satz": "hexe hat dich im visier"}
+{"lage": "angriff", "ding": "hexe", "satz": "lauf zur seite die hexe zielt auf dich"}
+{"lage": "angriff", "ding": "hexe", "satz": "hexen sind echt gemein hier"}
+{"lage": "angriff", "ding": "hexe", "satz": "oh nein eine hexe"}
+{"lage": "angriff", "ding": "hexe", "satz": "eine hexe kommt von links"}
+{"lage": "angriff", "ding": "hexe", "satz": "bleib in deckung und warte"}
+{"lage": "angriff", "ding": "hexe", "satz": "mach den bogen von der hexe weg"}
+{"lage": "angriff", "ding": "hexe", "satz": "hexen schmeißen tränke also weg"}
+{"lage": "angriff", "ding": "hexe", "satz": "der angriff der hexe kommt von dort oben"}
+{"lage": "angriff", "ding": "hexe", "satz": "nimm dein schwert und wehr dich gegen die hexe"}
+{"lage": "angriff", "ding": "hexe", "satz": "nicht zu nah ran das ist eine hexe"}
+{"lage": "angriff", "ding": "hexe", "satz": "die hexe trifft dich gleich"}
+{"lage": "angriff", "ding": "hexe", "satz": "siehst du die lila hexe da"}
+{"lage": "angriff", "ding": "hexe", "satz": "rück zurück in den schatten"}
+{"lage": "angriff", "ding": "hexe", "satz": "halt dir den schild vor die hexe"}
+{"lage": "angriff", "ding": "hexe", "satz": "was will die hexe von dir"}
+{"lage": "angriff", "ding": "hexe", "satz": "ganz vorsichtig um die ecke bevor die hexe guckt"}
+{"lage": "angriff", "ding": "hexe", "satz": "vor der hexe musst du dich schützen"}
+{"lage": "angriff", "ding": "hexe", "satz": "du musst dich vor der hexe wehren"}
+{"lage": "angriff", "ding": "hexe", "satz": "das ding da will dir ans leder"}
+{"lage": "angriff", "ding": "hexe", "satz": "ruhig bleiben und schnell weg"}
+{"lage": "angriff", "ding": "hexe", "satz": "gefährlicher gegner hexe das ist kein witz"}
+{"lage": "angriff", "ding": "hexe", "satz": "sie hat einen trank in der hand"}
+{"lage": "angriff", "ding": "hexe", "satz": "lauf in den wald da bist du sicherer"}
+{"lage": "tod", "ding": "spinne", "satz": "die spinne hat dich erwischt"}
+{"lage": "tod", "ding": "spinne", "satz": "du bist tot wegen der spinne"}
+{"lage": "tod", "ding": "spinne", "satz": "oh nein die spinne war zu schnell"}
+{"lage": "tod", "ding": "spinne", "satz": "eine spinne hat dir den rest gegeben"}
+{"lage": "tod", "ding": "spinne", "satz": "schade die spinne hat gewonnen"}
+{"lage": "tod", "ding": "spinne", "satz": "kurz nicht aufgepasst bei der spinne und schon tot"}
+{"lage": "tod", "ding": "spinne", "satz": "spinnen sind gefährlich nachts"}
+{"lage": "tod", "ding": "spinne", "satz": "hast du die spinne gesehen"}
+{"lage": "tod", "ding": "spinne", "satz": "das war ganz klar die spinne"}
+{"lage": "tod", "ding": "spinne", "satz": "beim nächsten mal besser aufpassen vor den spinnen"}
+{"lage": "tod", "ding": "spinne", "satz": "ein biss von der spinne reichte"}
+{"lage": "tod", "ding": "spinne", "satz": "das war leider der spinnenangriff"}
+{"lage": "tod", "ding": "spinne", "satz": "du hast verloren gegen die spinne"}
+{"lage": "tod", "ding": "spinne", "satz": "nächstes mal kämpf besser gegen die spinne"}
+{"lage": "tod", "ding": "spinne", "satz": "dir hat die spinne das leben genommen"}
+{"lage": "tod", "ding": "spinne", "satz": "wieso hast du nicht auf die spinne geachtet"}
+{"lage": "tod", "ding": "spinne", "satz": "spinnenbiss hat dich getötet"}
+{"lage": "tod", "ding": "spinne", "satz": "game over durch eine spinne"}
+{"lage": "tod", "ding": "spinne", "satz": "jetzt bist du tot von der spinne"}
+{"lage": "tod", "ding": "spinne", "satz": "hart getroffen von dieser dunklen kreatur"}
+{"lage": "tod", "ding": "spinne", "satz": "dieser kampf gegen die spinne war leider verloren"}
+{"lage": "tod", "ding": "spinne", "satz": "lass uns nochmal anfangen"}
+{"lage": "tod", "ding": "spinne", "satz": "wieder ein stück leben weniger wegen der spinne"}
+{"lage": "tod", "ding": "spinne", "satz": "einfach waren die spinnen schneller"}
+{"lage": "tod", "ding": "spinne", "satz": "bei der nächsten spinne besser ausweichen"}
+{"lage": "tod", "ding": "spinne", "satz": "nimm dich vor den krabbelviechern in acht"}
+{"lage": "tod", "ding": "spinne", "satz": "gegen diese biester hast du keine chance gehabt"}
+{"lage": "tod", "ding": "spinne", "satz": "kopf hoch beim nächsten versuch"}
+{"lage": "tod", "ding": "spinne", "satz": "du bist gestorben durch die spinne"}
+{"lage": "tod", "ding": "spinne", "satz": "das war nicht dein tag"}
+{"lage": "tod", "ding": "sturz", "satz": "der sturz war zu tief"}
+{"lage": "tod", "ding": "sturz", "satz": "runtergefallen und tot der sturz war hart"}
+{"lage": "tod", "ding": "sturz", "satz": "oh nein der sturz hat dich erwischt"}
+{"lage": "tod", "ding": "sturz", "satz": "zu hoch gesprungen und dann der sturz"}
+{"lage": "tod", "ding": "sturz", "satz": "du bist aus großer höhe gefallen"}
+{"lage": "tod", "ding": "sturz", "satz": "der sturz hat dir das leben gekostet"}
+{"lage": "tod", "ding": "sturz", "satz": "wieso bist du beim sturz nicht vorsichtiger"}
+{"lage": "tod", "ding": "sturz", "satz": "sturz war klar vorhersehbar"}
+{"lage": "tod", "ding": "sturz", "satz": "ein falscher schritt und dann der sturz"}
+{"lage": "tod", "ding": "sturz", "satz": "das war ein tödlicher sturz"}
+{"lage": "tod", "ding": "sturz", "satz": "hoch gesprungen und dann runter gekracht"}
+{"lage": "tod", "ding": "sturz", "satz": "sturz vom rand ist dir zum verhängnis geworden"}
+{"lage": "tod", "ding": "sturz", "satz": "aua der sturz tut sicher weh"}
+{"lage": "tod", "ding": "sturz", "satz": "kein sturz ist schön"}
+{"lage": "tod", "ding": "sturz", "satz": "nächstes mal langsamer damit kein sturz passiert"}
+{"lage": "tod", "ding": "sturz", "satz": "die höhe und der sturz waren zu viel für dich"}
+{"lage": "tod", "ding": "sturz", "satz": "vom sturz war nichts mehr zu retten"}
+{"lage": "tod", "ding": "sturz", "satz": "der sturz hat dich getötet"}
+{"lage": "tod", "ding": "sturz", "satz": "du bist tot durch den sturz"}
+{"lage": "tod", "ding": "sturz", "satz": "bei dem sturz hast du alles verloren"}
+{"lage": "tod", "ding": "sturz", "satz": "es war der sturz nicht der feind"}
+{"lage": "tod", "ding": "sturz", "satz": "hoch oben endete alles im sturz"}
+{"lage": "tod", "ding": "sturz", "satz": "wieder ein sturz und das war zu viel"}
+{"lage": "tod", "ding": "sturz", "satz": "sturz aus der höhe war einfach zu viel"}
+{"lage": "tod", "ding": "sturz", "satz": "kein netz unten das war gefährlich"}
+{"lage": "tod", "ding": "sturz", "satz": "das fallen war dein letzter schritt"}
+{"lage": "tod", "ding": "sturz", "satz": "kurz vor dem boden wäre es wichtig gewesen"}
+{"lage": "tod", "ding": "sturz", "satz": "mit dem sturz war nicht zu spaßen"}
+{"lage": "tod", "ding": "sturz", "satz": "bei höhe auf den sturz achten"}
+{"lage": "tod", "ding": "sturz", "satz": "beim nächsten mal weiche dem abgrund aus"}
+{"lage": "hunger", "ding": "fleisch", "satz": "du hast hunger und fleisch ist dabei"}
+{"lage": "hunger", "ding": "fleisch", "satz": "hier hast du fleisch da iss das mal"}
+{"lage": "hunger", "ding": "fleisch", "satz": "dein magen knurrt nimm mal das fleisch"}
+{"lage": "hunger", "ding": "fleisch", "satz": "das fleisch ist genau richtig jetzt"}
+{"lage": "hunger", "ding": "fleisch", "satz": "hast du hunger nimm das fleisch"}
+{"lage": "hunger", "ding": "fleisch", "satz": "mit dem fleisch füllst du dich wieder auf"}
+{"lage": "hunger", "ding": "fleisch", "satz": "wie lange ist es her seit dem letzten bissen"}
+{"lage": "hunger", "ding": "fleisch", "satz": "fleisch in der tasche hilft dir jetzt"}
+{"lage": "hunger", "ding": "fleisch", "satz": "iss das fleisch dann geht es dir besser"}
+{"lage": "hunger", "ding": "fleisch", "satz": "dein hunger ist groß aber fleisch wartet"}
+{"lage": "hunger", "ding": "fleisch", "satz": "ein stück fleisch wird dich retten"}
+{"lage": "hunger", "ding": "fleisch", "satz": "knurrender magen hol das fleisch raus"}
+{"lage": "hunger", "ding": "fleisch", "satz": "kein problem es gibt fleisch"}
+{"lage": "hunger", "ding": "fleisch", "satz": "mmm lecker fleisch"}
+{"lage": "hunger", "ding": "fleisch", "satz": "wie viel fleisch hast du noch"}
+{"lage": "hunger", "ding": "fleisch", "satz": "hunger gestillt mit dem fleisch"}
+{"lage": "hunger", "ding": "fleisch", "satz": "nicht vergessen fleisch zu essen"}
+{"lage": "hunger", "ding": "fleisch", "satz": "fleisch hält dich am leben"}
+{"lage": "hunger", "ding": "fleisch", "satz": "bring dein fleisch in den mund"}
+{"lage": "hunger", "ding": "fleisch", "satz": "es gibt nichts besseres als saftiges fleisch"}
+{"lage": "hunger", "ding": "fleisch", "satz": "ich hab auch hunger gerade"}
+{"lage": "hunger", "ding": "fleisch", "satz": "guter vorrat das fleisch"}
+{"lage": "hunger", "ding": "fleisch", "satz": "schon mal ans fleisch gedacht"}
+{"lage": "hunger", "ding": "fleisch", "satz": "magen leer wie lange noch ohne fleisch"}
+{"lage": "hunger", "ding": "fleisch", "satz": "wenn du nichts isst wird es eng"}
+{"lage": "hunger", "ding": "fleisch", "satz": "die tasche hat ja noch was zum beißen"}
+{"lage": "hunger", "ding": "fleisch", "satz": "fleisch schnell essen bevor du umfällst"}
+{"lage": "hunger", "ding": "fleisch", "satz": "fleischvorrat nicht verschwenden"}
+{"lage": "hunger", "ding": "fleisch", "satz": "bissen davon und du bist wieder fit"}
+{"lage": "hunger", "ding": "fleisch", "satz": "mach dir eine pause und iss in ruhe"}
+{"lage": "fund", "ding": "eisen", "satz": "hey da liegt eisen"}
+{"lage": "fund", "ding": "eisen", "satz": "eisen gefunden das ist gut"}
+{"lage": "fund", "ding": "eisen", "satz": "schau mal eisen hier"}
+{"lage": "fund", "ding": "eisen", "satz": "wow eisen direkt vor dir"}
+{"lage": "fund", "ding": "eisen", "satz": "ein eisenerz hast du entdeckt"}
+{"lage": "fund", "ding": "eisen", "satz": "das ist eisen fantastisch"}
+{"lage": "fund", "ding": "eisen", "satz": "endlich eisen gefunden"}
+{"lage": "fund", "ding": "eisen", "satz": "eisen versteckt im stein"}
+{"lage": "fund", "ding": "eisen", "satz": "hast du eisen gesehen"}
+{"lage": "fund", "ding": "eisen", "satz": "ein erzbrocken aus eisen liegt da"}
+{"lage": "fund", "ding": "eisen", "satz": "dort drüben ist eisen"}
+{"lage": "fund", "ding": "eisen", "satz": "mit eisen kannst du was bauen"}
+{"lage": "fund", "ding": "eisen", "satz": "was für ein fund eisen"}
+{"lage": "fund", "ding": "eisen", "satz": "da ist eisen im boden"}
+{"lage": "fund", "ding": "eisen", "satz": "eisen erz ist richtig nützlich"}
+{"lage": "fund", "ding": "eisen", "satz": "hier steckt eisen im gestein"}
+{"lage": "fund", "ding": "eisen", "satz": "ganz schön viel eisen hier"}
+{"lage": "fund", "ding": "eisen", "satz": "später wird eisen noch wichtig"}
+{"lage": "fund", "ding": "eisen", "satz": "du hast eisen gefunden super"}
+{"lage": "fund", "ding": "eisen", "satz": "deine suche hat sich gelohnt eisen"}
+{"lage": "fund", "ding": "eisen", "satz": "ein erzvorkommen ist da zum abbauen"}
+{"lage": "fund", "ding": "eisen", "satz": "im gestein steckt eisen"}
+{"lage": "fund", "ding": "eisen", "satz": "schau nach oben da glitzert was"}
+{"lage": "fund", "ding": "eisen", "satz": "ja das ist eisen"}
+{"lage": "fund", "ding": "eisen", "satz": "gut gemacht du hast was gefunden"}
+{"lage": "fund", "ding": "eisen", "satz": "jetzt kannst du abbauen"}
+{"lage": "fund", "ding": "eisen", "satz": "eisenbarren brauchst du bald"}
+{"lage": "fund", "ding": "eisen", "satz": "das muss unbedingt eingesammelt werden"}
+{"lage": "fund", "ding": "eisen", "satz": "klug ist es eisen zu sammeln"}
+{"lage": "fund", "ding": "eisen", "satz": "weiter so das sieht gut aus"}
+{"lage": "fund", "ding": "hoehle", "satz": "eine höhle hier das ist toll"}
+{"lage": "fund", "ding": "hoehle", "satz": "wow eine höhle direkt vor dir"}
+{"lage": "fund", "ding": "hoehle", "satz": "schau mal die höhle da"}
+{"lage": "fund", "ding": "hoehle", "satz": "höhle entdeckt jetzt wird es spannend"}
+{"lage": "fund", "ding": "hoehle", "satz": "hast du die höhle gefunden"}
+{"lage": "fund", "ding": "hoehle", "satz": "da hinten geht es in eine höhle"}
+{"lage": "fund", "ding": "hoehle", "satz": "nicht schlecht eine höhle"}
+{"lage": "fund", "ding": "hoehle", "satz": "höhlen sind richtig spannend"}
+{"lage": "fund", "ding": "hoehle", "satz": "hier sieht eine höhle ganz tief aus"}
+{"lage": "fund", "ding": "hoehle", "satz": "die höhle ist dunkel und still"}
+{"lage": "fund", "ding": "hoehle", "satz": "endlich eine höhle gefunden"}
+{"lage": "fund", "ding": "hoehle", "satz": "unter dem berg liegt eine höhle"}
+{"lage": "fund", "ding": "hoehle", "satz": "da bin ich sicher das ist ein ort zum verstecken"}
+{"lage": "fund", "ding": "hoehle", "satz": "höhle finden ist gut für später"}
+{"lage": "fund", "ding": "hoehle", "satz": "ich sehe eine höhle vor mir"}
+{"lage": "fund", "ding": "hoehle", "satz": "die höhlen hier sind riesig"}
+{"lage": "fund", "ding": "hoehle", "satz": "ein eingang zur höhle hier"}
+{"lage": "fund", "ding": "hoehle", "satz": "kannst du die höhle sehen"}
+{"lage": "fund", "ding": "hoehle", "satz": "ganz schön dunkel hier drin"}
+{"lage": "fund", "ding": "hoehle", "satz": "die höhle hat viele gänge"}
+{"lage": "fund", "ding": "hoehle", "satz": "gute stelle hier das muss man sehen"}
+{"lage": "fund", "ding": "hoehle", "satz": "dahinter liegt noch eine höhle"}
+{"lage": "fund", "ding": "hoehle", "satz": "das ist ein loch in den berg"}
+{"lage": "fund", "ding": "hoehle", "satz": "eine versteckte kammer ist das"}
+{"lage": "fund", "ding": "hoehle", "satz": "jetzt rein in die höhle"}
+{"lage": "fund", "ding": "hoehle", "satz": "geh vorsichtig rein"}
+{"lage": "fund", "ding": "hoehle", "satz": "du hast eine höhle gefunden"}
+{"lage": "fund", "ding": "hoehle", "satz": "schau in die höhle hinein"}
+{"lage": "fund", "ding": "hoehle", "satz": "eine höhle eröffnet neue wege"}
+{"lage": "fund", "ding": "hoehle", "satz": "gut dass du die höhle entdeckt hast"}
+{"lage": "fund", "ding": "wasser", "satz": "wasser hier das ist gut"}
+{"lage": "fund", "ding": "wasser", "satz": "wow wasser direkt vor dir"}
+{"lage": "fund", "ding": "wasser", "satz": "schau mal das wasser da"}
+{"lage": "fund", "ding": "wasser", "satz": "da ist wasser unten im tal"}
+{"lage": "fund", "ding": "wasser", "satz": "hast du das wasser gesehen"}
+{"lage": "fund", "ding": "wasser", "satz": "endlich wasser gefunden"}
+{"lage": "fund", "ding": "wasser", "satz": "frisches wasser ist da"}
+{"lage": "fund", "ding": "wasser", "satz": "wasserquelle hier entdeckt"}
+{"lage": "fund", "ding": "wasser", "satz": "hier fließt wasser entlang"}
+{"lage": "fund", "ding": "wasser", "satz": "ein wasserbecken ist da"}
+{"lage": "fund", "ding": "wasser", "satz": "da hinten glänzt wasser"}
+{"lage": "fund", "ding": "wasser", "satz": "gute sache dass wasser hier ist"}
+{"lage": "fund", "ding": "wasser", "satz": "genau das was du brauchst wasser"}
+{"lage": "fund", "ding": "wasser", "satz": "wasser ist überall hier unten"}
+{"lage": "fund", "ding": "wasser", "satz": "ich seh wasser schau mal"}
+{"lage": "fund", "ding": "wasser", "satz": "du hast wasser gefunden"}
+{"lage": "fund", "ding": "wasser", "satz": "ein kleiner teich mit wasser"}
+{"lage": "fund", "ding": "wasser", "satz": "das wasser sieht sauber aus"}
+{"lage": "fund", "ding": "wasser", "satz": "schöne stelle mit wasser"}
+{"lage": "fund", "ding": "wasser", "satz": "wasser zum trinken super"}
+{"lage": "fund", "ding": "wasser", "satz": "kühles nass vor dir"}
+{"lage": "fund", "ding": "wasser", "satz": "trink ruhig davon"}
+{"lage": "fund", "ding": "wasser", "satz": "hier gibt es klares nass"}
+{"lage": "fund", "ding": "wasser", "satz": "das wasser ist kühl und klar"}
+{"lage": "fund", "ding": "wasser", "satz": "nimm dir was zum trinken"}
+{"lage": "fund", "ding": "wasser", "satz": "hier ist ein trinkbares nass"}
+{"lage": "fund", "ding": "wasser", "satz": "jetzt kannst du wasser holen"}
+{"lage": "fund", "ding": "wasser", "satz": "eine quelle hast du gefunden"}
+{"lage": "fund", "ding": "wasser", "satz": "gut dass du wasser entdeckt hast"}
+{"lage": "fund", "ding": "wasser", "satz": "weiter gehts jetzt mit wasser"}
+{"lage": "brauche", "ding": "essen", "satz": "du brauchst jetzt essen"}
+{"lage": "brauche", "ding": "essen", "satz": "essen fehlt dir gerade"}
+{"lage": "brauche", "ding": "essen", "satz": "hunger dagegen hilft essen"}
+{"lage": "brauche", "ding": "essen", "satz": "wo finde ich nur etwas zum mampfen"}
+{"lage": "brauche", "ding": "essen", "satz": "kein essen mehr in der tasche"}
+{"lage": "brauche", "ding": "essen", "satz": "mit essen wärst du sofort wieder stark"}
+{"lage": "brauche", "ding": "essen", "satz": "ohne essen geht es nicht lange"}
+{"lage": "brauche", "ding": "essen", "satz": "hol dir essen bevor es zu spät ist"}
+{"lage": "brauche", "ding": "essen", "satz": "suchst du essen hier"}
+{"lage": "brauche", "ding": "essen", "satz": "essen wäre jetzt richtig gut"}
+{"lage": "brauche", "ding": "essen", "satz": "dein vorrat an essen ist leer"}
+{"lage": "brauche", "ding": "essen", "satz": "ich brauch dringend etwas zu futtern"}
+{"lage": "brauche", "ding": "essen", "satz": "vorrat beschaffen ist jetzt wichtig"}
+{"lage": "brauche", "ding": "essen", "satz": "nimm was zu essen mit"}
+{"lage": "brauche", "ding": "essen", "satz": "schau nach essen in der kiste"}
+{"lage": "brauche", "ding": "essen", "satz": "das essen fehlt dir hier"}
+{"lage": "brauche", "ding": "essen", "satz": "beutel mit essen das brauchst du"}
+{"lage": "brauche", "ding": "essen", "satz": "es fehlt dir an essen"}
+{"lage": "brauche", "ding": "essen", "satz": "wenn du was im magen hast geht es dir besser"}
+{"lage": "brauche", "ding": "essen", "satz": "du hast kein essen dabei"}
+{"lage": "brauche", "ding": "essen", "satz": "hungrig und ohne essen das ist blöd"}
+{"lage": "brauche", "ding": "essen", "satz": "zum mitnehmen wäre essen top"}
+{"lage": "brauche", "ding": "essen", "satz": "bring dir essen mit"}
+{"lage": "brauche", "ding": "essen", "satz": "wer hat hier essen für mich"}
+{"lage": "brauche", "ding": "essen", "satz": "gleich wird es eng ohne nahrung"}
+{"lage": "brauche", "ding": "essen", "satz": "hier gibt es nichts zum beißen"}
+{"lage": "brauche", "ding": "essen", "satz": "brauchst du was zum essen"}
+{"lage": "brauche", "ding": "essen", "satz": "du brauchst essen ganz dringend"}
+{"lage": "brauche", "ding": "essen", "satz": "hol essen sonst wirst du schwach"}
+{"lage": "brauche", "ding": "essen", "satz": "wie wärs mit ein bisschen essen"}
+{"lage": "brauche", "ding": "bett", "satz": "du brauchst ein bett"}
+{"lage": "brauche", "ding": "bett", "satz": "ein bett wär jetzt schön"}
+{"lage": "brauche", "ding": "bett", "satz": "schlafen geht nur im bett"}
+{"lage": "brauche", "ding": "bett", "satz": "wo kann ich mich nur hinlegen"}
+{"lage": "brauche", "ding": "bett", "satz": "müde bin ich bett wäre gut"}
+{"lage": "brauche", "ding": "bett", "satz": "kein bett weit und breit"}
+{"lage": "brauche", "ding": "bett", "satz": "ohne bett wird die nacht lang"}
+{"lage": "brauche", "ding": "bett", "satz": "bau dir ein bett aus holz"}
+{"lage": "brauche", "ding": "bett", "satz": "ein bett aus wolle wär toll"}
+{"lage": "brauche", "ding": "bett", "satz": "die nacht ist lang ohne bett"}
+{"lage": "brauche", "ding": "bett", "satz": "leg dich ins bett bevor es dunkel wird"}
+{"lage": "brauche", "ding": "bett", "satz": "ein bett hilft dir beim ausruhen"}
+{"lage": "brauche", "ding": "bett", "satz": "du brauchst schlaf und ein bett"}
+{"lage": "brauche", "ding": "bett", "satz": "schlaf wär gerade super"}
+{"lage": "brauche", "ding": "bett", "satz": "nimm das bett zum schlafen"}
+{"lage": "brauche", "ding": "bett", "satz": "wer hat hier noch ein bett frei"}
+{"lage": "brauche", "ding": "bett", "satz": "eine bettdecke wär auch nicht schlecht"}
+{"lage": "brauche", "ding": "bett", "satz": "hier fehlt noch ein bett"}
+{"lage": "brauche", "ding": "bett", "satz": "schlafen im freien ist unbequem"}
+{"lage": "brauche", "ding": "bett", "satz": "dein bett fehlt dir gerade"}
+{"lage": "brauche", "ding": "bett", "satz": "wie wäre ein bett für dich"}
+{"lage": "brauche", "ding": "bett", "satz": "es wäre gut ein bett zu bauen"}
+{"lage": "brauche", "ding": "bett", "satz": "unterkunft fehlt dir noch"}
+{"lage": "brauche", "ding": "bett", "satz": "müder kopf ein bett muss her"}
+{"lage": "brauche", "ding": "bett", "satz": "mit einem bett wärst du sicher"}
+{"lage": "brauche", "ding": "bett", "satz": "die betten sind nachts sehr gemütlich"}
+{"lage": "brauche", "ding": "bett", "satz": "wo schläfst du heute"}
+{"lage": "brauche", "ding": "bett", "satz": "bau dir einfach ein bett"}
+{"lage": "brauche", "ding": "bett", "satz": "das bett macht die nacht viel besser"}
+{"lage": "brauche", "ding": "bett", "satz": "zieh dich zurück und ruh dich aus"}
