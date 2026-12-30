@@ -15,3 +15,12 @@ Hauptmaß: Überraschung in Bits, kleiner ist besser. Alle Hürden mit allen Fä
 
 Folgen: Halten 1, 2 und 4, taugen selbst gefundene Regeln für die Folgen eigener Griffe auch in Minecraft. Hält 5 nicht, darf er damit noch nicht warnen. Hält 3, bleibt es für Wesen beim Netz, sonst reicht dort Zählen.
 **Was hier nicht gemessen werden kann:** fließendes Wasser, Lava und fallender Sand. Davon steht fast nichts in den Daten.
+
+## Ergebnis (30.12.2026, `ergebnisse/2026-12-30-echt.*`, 8 Kortexe, einmal gemessen)
+1. **Verfehlt:** Gegen die Tabelle aus dem Startprompt belegt besser (-0,018 [-0,032, -0,006] Bits), gegen `tabelle_nah` nicht (-0,008 [-0,021, +0,003]).
+2. Gehalten: +0,002 [-0,008, +0,010] gegen das Netz.
+3. Gehalten: Netz gegen Tabelle -0,052 [-0,067, -0,038], gegen „macht weiter“ -0,093 [-0,114, -0,071].
+4. **Verfehlt, knapp:** Wesen 0,052 (erlaubt 0,05). Griffe 0,009.
+5. **Verfehlt, deutlich:** Hochgerechnet treffen 3,5 % der Ansagen zu. In der Stichprobe sind es 55 %. Schon die Probe an Kortex4 und Kortex10 hatte 2 bis 3 % gezeigt, die Hürde blieb trotzdem stehen.
+
+**Folge, wie vorher festgelegt:** Dass selbst gefundene Regeln in Minecraft taugen, ist nicht belegt, warnen darf er damit nicht. Für Wesen bleibt es beim Netz.

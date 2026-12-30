@@ -40,3 +40,6 @@ Nichts davon ist entschieden, das macht Le.
 
 ## Gegenprobe
 `fremdwelt/`: dasselbe in Crafter-OO, einer Welt, die wir nicht gebaut haben. Die Aufteilung hält, der Vorsprung der Regeln ist dort viel kleiner.
+
+## An echten Daten
+`echt/`: Aufzeichnung vom Server. Bei Blöcken sind die Regeln nicht belegt besser als bloßes Zählen, bei Wesen ist das Netz etwas besser. Noch nicht in den Kern.
