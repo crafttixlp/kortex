@@ -1,7 +1,7 @@
 # Seite „Bei Kortex zu Hause“
-Der Mensch nimmt den Platz der simulierten Eltern ein und ist immer Mama. Kern und Welt aus `../heim/` (= `../wege/` mit Orten und Wegen, dazu `../stufe3/` mit Gefühlen). `worte`, `sagen`, `mitfuehlen` und `gespraech` sind nur hier an. Gespräche: aus `../gespraech/` (SCHNITTSTELLE.md).
+Der Mensch nimmt den Platz der simulierten Eltern ein und ist immer Mama. Kern und Welt aus `../namen/`. `worte`, `sagen`, `mitfuehlen` und `gespraech` sind nur hier an. Gespräche: aus `../gespraech/` (SCHNITTSTELLE.md).
 - `stube.py`: Brücke, wer wann dran ist. Er nimmt hier immer die wahrscheinlichste Deutung (bei den Eltern probiert er). „und dann“ zerlegt die Seite, nicht Kortex.
-- Training: `gefuehle_dazu.py 1002 12000 kortex.pkl`. Einstell-Saat 1002, aus vier ausgesucht, kein Durchschnitt. (`wege_dazu.py` und `trainiere.py` gehören zu früheren Fassungen.)
+- Training: `gefuehle_dazu.py 1002 12000 kortex.pkl`. Einstell-Saat 1002, aus vier ausgesucht, kein Durchschnitt. (`gefuehle_dazu.py`, `wege_dazu.py` und `trainiere.py` gehören zu früheren Fassungen und laufen nur mit dem Stand am Tag `vor-aufraeumen`.)
 - „Ich bin traurig“: Was dir hilft, entscheidest du mit den Knöpfen. Bei den anderen entscheidet es `familie.py`.
 - `bauen.py <npm pyodide 0.29.4> kortex.pkl <ziel>`: baut den Ordner. `pruefen.mjs`, `umzug.mjs`: Durchläufe in Chrome (Pfade anpassen).
 - Gelerntes liegt nur in der IndexedDB des Browsers, Schlüssel `zuhause-6`. Neue Fassung: Schlüssel erhöhen, `altN.b64` aus dem veröffentlichten Stand machen (Worte und Sprechen), dann rechnet `uebernimm()` Beigebrachtes zum neuen Stand dazu. Die inneren Namen der Dinge werden dabei übersetzt, das Zimmer ist danach neu. `altN.b64` macht `alt_machen.py`. Umzug von 1 bis 5 auf 6 im Browser geprüft, auch Beigebrachtes aus Gesprächen (`gespraeche()` in stube.py).

@@ -12,3 +12,6 @@ Vorgegeben sind Tonfall, Blickrichtung und dass Zusammengehöriges im Satz beiei
 
 ## Stufe 2
 Sprechen, "nicht" und freie Sätze liegen in `stufe2/` (eigene Kopie, eigene HUERDEN mit Ergebnis). Seit 28.12.2026 im Kern, ausgeschaltet (Schalter `worte` und `sagen`), auf Entscheidung des Koordinators trotz einer verfehlten Teilhürde. Einschalten erst nach Zustimmung des Nutzers.
+
+## Entfernte Zwischenstufen (30.12.2026)
+Der Python-Code in `heim/`, `garten/`, `stufe2/`, `stufe3/`, `wege/`, `zahlen/` und `frei/` ist entfernt, letzter Stand: Tag `vor-aufraeumen`. Notizen, Hürden und Ergebnisse bleiben dort. Weiter geht es in `namen/`.

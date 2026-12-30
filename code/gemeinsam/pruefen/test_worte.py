@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-WELT = Path(__file__).resolve().parents[2] / "wortwelt" / "stufe2"
+WELT = Path(__file__).resolve().parents[2] / "wortwelt" / "namen"
 sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parent), str(WELT / "pruefen"), str(WELT / "welt")]
 import kortex.gehirn  # noqa: E402  zuerst: dieser Kern, nicht die Kopie in wortwelt/
 import leben  # noqa: E402
