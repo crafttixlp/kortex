@@ -857,3 +857,14 @@ Gezählt: Dinge, die es mindestens 3 Mal nannte. Gefragt mit neuer Satzform ("si
 Vergleich (nur berichtet): raten unter den genannten Dingen.
 
 Ergebnis (211100-211123): gehalten. Richtig 75,2 %, sicher falsch 2,0 %, Gerede 0 %, raten 6 %. Vorher an Probesaaten 211080-211087 eingestellt: Satz nach jeder Handlung, VERSEHEN 0,01, SICHER 0,4, kein Deckel für häufige Dinge.
+
+# Hürde für die Übungswelt selbst: `serverwelt` (festgelegt am 30.12.2026, vor dem Bauen und Einstellen; Paket 5 des Umsetzungsplans)
+Grundlage (`pruefen/server_profil.py`): 40 neue Leben ohne Grundwissen und ohne Versuchsschalter (30 aus dem Grundwissen-Versuch, R11, 10 aus dem Regeln-Versuch, R9), je die erste Spielstunde (72.000 Ticks, je Handlung höchstens 2.400). Mit festem Zufall (Saat 20261230) nach Leben geteilt: 20 zum Einstellen, 20 zum Prüfen. Andere Versuche fehlen, weil dort alte Leben liefen und „nach einer Stunde“ bei ihnen nichts heißt.
+Ehrlich dazu: Vor dem Teilen habe ich Tode je Leben, Erfolgsquoten und Todesmeldungen über alle 40 Leben zusammen gesehen. Die Prüfhälfte ist also nicht ganz unberührt. Eingestellt wird nur an der Einstellhälfte, ihre Werte einzeln sehe ich erst bei der Prüfung an.
+Die Welt läuft mit den Schaltern, die R11 hatte. Geprüft wird einmal mit 64 frischen Leben (Saaten 53400 bis 53463), zum Einstellen Saaten ab 1000.
+
+**Streng (Plan 5.3)**, gegen die Prüfhälfte: 1. Tode je 1.000 Handlungen höchstens 25 % daneben. 2. Die drei häufigsten Todesursachen in derselben Reihenfolge. 3. Erfolgsquote der fünf häufigsten Fähigkeiten je höchstens 10 Prozentpunkte daneben. 4. Mittlere Stufen nach einer Stunde höchstens 0,5 daneben.
+**Mit Zufall**: Jeder Punkt gilt auch als erfüllt, wenn der Wert der Welt in der 95-%-Bootstrapspanne der Prüfhälfte liegt (20 Leben mit Zurücklegen, 4.000 Mal). Für Punkt 2 heißt das: Die Raten der vier häufigsten Ursachen der Prüfhälfte liegen in der Welt alle in ihrer Spanne.
+Warum zwei Fassungen: Gegen zufällig neu gezogene 20 Leben bestünde selbst eine perfekte Welt (die Einstellhälfte selbst) streng nur in 6 % der Fälle, vor allem wegen Punkt 2 (10 %): Zombie 4,2, Ertrunkener 4,1 und Skelett 3,9 Tode je 1.000 liegen fast gleichauf. Welche Fassung gilt, entscheidet Le; berichtet werden immer beide.
+
+**Rückblick (Plan 5.4):** Je Schalter Leben mit und ohne in der neuen Welt, Unterschied der Tode je 1.000 Handlungen (und je Stunde) in Prozent mit 95-%-Spanne, daneben die Spanne vom Server. Die Welt fällt durch, wenn sie für einen Schalter belegt mindestens 25 % weniger Tode vorhersagt und dieser Wert außerhalb der Spanne des Servers liegt. Saaten 53500 bis 53627.
