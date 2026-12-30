@@ -73,7 +73,7 @@ class Test(unittest.TestCase):
         self.assertLessEqual(g._bereit(1), g.VERBOTEN)
 
     def test_neustart_gleiches_selbstbild(self):
-        s = Schalter(selbstbild=True, wagemut=True, ueben=True)
+        s = Schalter(selbstbild=True, wagemut=True)
         with tempfile.TemporaryDirectory() as d:
             w = Welt(1001, unscharf=True)
             g = Gehirn(w.hallo(), FERN, 1, s, tagebuch=d + "/t.db")

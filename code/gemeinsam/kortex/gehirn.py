@@ -24,7 +24,7 @@ from .tipps import REIZ, SUCHT, Tipps
 from .strom import JE_ERLEBNIS, Gedankenstrom
 from .planung import UNENDLICH, Plan, aufschlag, entfernung, ist_fertig
 from .sicherheit import Sicherheit
-from .selbstbild import BEKANNT, NEU, Selbstbild, kenntnis
+from .selbstbild import NEU, Selbstbild, kenntnis
 from .weltmodell import Weltmodell, ursachen
 
 
@@ -76,7 +76,6 @@ class Schalter:
     hingehen: object = False    # findet es keinen Weg gegen Hunger oder Schwäche und ist es damit unter diesem Wert (etwa 0.35), plant es auch, was nur hier gerade nicht geht: erst hingehen oder besorgen. "immer": plant stets so (aus: Hürde verfehlt)
     faehrte: bool = False       # vergisst ein Tier nicht, bloß weil es ein Stück weitergelaufen ist (aus: nur zusammen mit hingehen gemessen)
     ballast: bool = True        # gibt bei fast vollem Besitz her, was am wenigsten nützt (nur wo der Körper "hilft: platz" meldet)
-    ueben: bool = False         # übt ungefährlich, was sein Ziel verlangt und noch nicht sicher klappt (aus: mehr Tode)
     muster: bool = True         # schätzt Unbekanntes nach Ähnlichem ein (nur zusammen mit begriffe belegt)
     personen: bool = True       # erkennt andere am Namen, lernt aus dem, was sie tun, und kann etwas geben (nur wo der Körper Namen meldet)
     besitz: bool = True        # lernt, wann es Ärger bringt, sich etwas zu nehmen (nur wo der Körper "nimmt_aus" meldet)
@@ -113,7 +112,6 @@ class Gehirn:
     TOD = 1.5                   # so viel mal mehr als das Leben, das es noch hatte, hat ein Tod wohl gekostet
     ERNSTHAFT = 3               # so oft probiert es Greifbares, bevor es aufgibt: Einmal kann Pech sein
     GENUG = 8                   # so oft darf eine Handlung nacheinander nichts ändern
-    UEBEN = 0.15                # Reiz des Übens, nimmt mit der Zahl der Versuche ab
     WERKZEUG = 6.0              # so viel mehr reizt, was wohl Neues möglich macht
     SAMMELN = 0.3               # Gewicht von Sammeln gegenüber Ausprobieren
 
@@ -922,15 +920,6 @@ class Gehirn:
         voraus, _, p, _ = self.modell.erwarte(h)
         return self._einschaetzen(h, voraus, p)[1]
 
-    def _uebungswert(self, h, p):
-        """Üben lohnt, wenn die Fähigkeit dem Fernziel dient, schon einmal klappte und noch unsicher ist."""
-        verb, w = h.partition(":")[0], self.modell.wissen.get(h)
-        arten = self.modell.muster_folge.get(verb, ())
-        if kenntnis(w) != BEKANNT or not any(z[0].partition(":")[0] in arten and self.lage.get(z[0], 0) < z[1]
-                                             for z in self.fernziele):
-            return 0.0
-        return self.UEBEN * Selbstbild.ungewiss(p) / (1 + w.versuche / 20)
-
     def _zweifel(self, kette):
         """Aberglaube prüfen: Geht es vielleicht auch ohne die vermutete Voraussetzung?"""
         jetzt = ursachen(self.lage)
@@ -1038,8 +1027,6 @@ class Gehirn:
             v = self.neugier.wert(h, jetzt, self.modell, fehlt)
             if nuetzlich and arg not in self.bekannt["gegenstand"] and "hat:" + arg in folgen:
                 v *= 1 + self.WERKZEUG * nuetzlich(arg)
-            if self.s.ueben and not fehlt:
-                v += self._uebungswert(h, self._einschaetzen(h, voraus, p)[0])
             w = self.modell.wissen.get(h)
             if self.s.ruhen:
                 greifbar = arg and not (w and w.gut) and self._greifbar(h)

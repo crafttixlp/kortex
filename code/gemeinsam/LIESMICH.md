@@ -31,7 +31,6 @@ Wagemut (`gehirn.py`): Angeschlagen erholt er sich zuerst. Je mehr er etwas will
 - Mit Aufmerksamkeit zusammen kam er belegt weniger weit als mit ihr allein. Standard `wagemut="allein"`: Achtet Kortex auf Signale, lernt das Selbstbild nur mit; `wagemut=True` erzwingt beides. `pruefen/zusammenspiel.py`
 - `g.selbst.fakten()`: das Selbstbild als Fakten fürs Sprechen.
 - Nicht gemessen: Wagemut ohne Selbstbild auf frischen Saaten, zusammen mit Grundwissen, und in Minecraft.
-- `ueben` ist aus: führte zu mehr Toden. In der Übungswelt wird man durch Üben auch nicht geschickter.
 - `satt_genau` behebt einen Denkfehler: Satt gescheitertes Essen erklärte er mit fehlenden Dingen und verhungerte mit Brot in der Tasche.
 - Saaten 50000-50059 und 50100-50159 sind verbraucht. Prüfen: `python pruefen/test_selbstbild.py`
 

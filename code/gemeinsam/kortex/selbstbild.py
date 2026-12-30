@@ -92,11 +92,6 @@ class Selbstbild:
         return {"art": "befinden", "leben": round(leben, 2), "verletzt": self.verletzt, "todesgefahr": round(p, 3), "erfahrung": n,
                 "urteil": "in Lebensgefahr" if p >= 0.05 else "angeschlagen" if leben < 0.7 else "gut"}
 
-    @staticmethod
-    def ungewiss(p):
-        """1 = völlig offen, ob es klappt; 0 = der Ausgang steht fest"""
-        return 4 * p * (1 - p)
-
     def fakten(self):
         """Das Selbstbild als Fakten fürs Sprechen, je Fähigkeit einer, das am besten Bekannte zuerst.
 

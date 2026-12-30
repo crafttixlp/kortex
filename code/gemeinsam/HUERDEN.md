@@ -55,6 +55,8 @@ Ergebnis (Werte in `ergebnisse/2026-12-27-selbstbild-*`):
 5 verfehlt: Üben brachte unscharf belegt mehr Tode (+0,30 [+0,09, +0,56]) und ist aus.
 Die zwei früheren, zu ängstlichen Fassungen kosteten beim Einstellen belegt Meilensteine.
 
+`ueben`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
+
 # Hürden für das Zusammenspiel mit der Aufmerksamkeit (festgelegt am 27.12.2026, vor der Messung)
 
 Unveränderter Code, Übungswelt mit plötzlichen Ereignissen (Plotzwelt), Saaten 50100 bis 50159, höchstens 5000 Handlungen.
