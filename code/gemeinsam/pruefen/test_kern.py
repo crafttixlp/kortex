@@ -135,10 +135,10 @@ class Kern(unittest.TestCase):
             threading.Thread(target=s.serve_forever, daemon=True).start()
             db, r, gespeichert, verloren = d + "/a.db", random.Random(0), 0, 0
             for runde in range(100):
-                p = subprocess.Popen([sys.executable, "-m", "kortex.steuerung", "--port", str(s.server_address[1]),
+                p = subprocess.Popen([sys.executable, "-u", "-m", "kortex.steuerung", "--port", str(s.server_address[1]),
                                       "--tagebuch", db], cwd=HIER.parent, stdout=subprocess.PIPE)
-                while b" leben " not in p.stdout.readline():
-                    pass                        # bis er lebt und handelt
+                while b" leben " not in (zeile := p.stdout.readline()):     # bis er lebt und handelt
+                    self.assertTrue(zeile, f"Runde {runde}: vor der ersten Handlung beendet")
                 time.sleep(r.uniform(0, 0.4))
                 os.kill(p.pid, signal.SIGKILL)
                 p.wait()
