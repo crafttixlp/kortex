@@ -1,0 +1,18 @@
+# Sprechen lernen, Stufe 1 und 2: zuhören und erste Wörter. Hürden (30.12.2026, vor der Messung)
+
+Auftrag von Le: Kortex soll selbst sprechen lernen wie ein Mensch, egal auf welchem Weg, und es weitergeben können.
+**Er bekommt:** was er gerade erlebt (Zeichen ohne Namen, immer mit Unwichtigem daneben) und einen Satz dazu. Spricht er selbst: ob man ihn verstand. **Er bekommt nicht:** Wortlisten, Grammatik, Etiketten, ein vortrainiertes Netz.
+**Lehrer:** 960 Sätze, einzeln geschrieben von einem Sprachmodell (Claude Haiku). Vergleich `muster`: vier feste Sätze je Lage, gleich oft gehört.
+**Prüfung:** 304 geheime Sätze von zwei anderen Schreibern (Claude Sonnet: junge Leute im Chat, mit Tippfehlern. Claude Opus: zwei Erwachsene). Niemand hat sie vor der Messung gelesen, auch ich nicht. Sechs Verbindungen, etwa "Eisen brauchen", kamen beim Lernen nie vor.
+Eingestellt an zurückgelegten Lehrersätzen, Saaten 1000 bis 1005. Gemessen einmal, 8 Leben, Saaten 242000 bis 242007, je 3000 Sätze.
+
+1. Lage (5 möglich) verstehen: Lehrer mindestens 10 Punkte besser als feste Muster, belegt.
+2. Lage mindestens 65 % richtig, genanntes Ding (von 26) mindestens 85 %.
+3. Nie gehörte Verbindungen: beides zusammen mindestens 50 % richtig.
+4. Er sagt selbst verständliche Wörter: mindestens 90 % der Dinge und der Lagen.
+5. Weitergeben: Ein zweiter Kortex, der nur den ersten hört, spricht mindestens 80 % verständlich und versteht mindestens 70 % von dem, was der erste versteht.
+6. Das Werben der Wörter um Bedeutungen ist beim Ding belegt besser als bloßes Mitzählen.
+
+Der endgültige Beweis fehlt danach noch: Sätze von echten Menschen. Prüfsätze eines Sprachmodells sind dem Lehrer ähnlicher.
+Prüfsätze SHA-256: fb95827ecb1239e9c7de01e87c19db3aede467ef1eb7ba7eccad899a7500bd7e
+Prüfsätze SHA-256: 7b420be0f30e3d716d656450fe5219c3fd9c7585cd7a02f45300d6d0838270f2
