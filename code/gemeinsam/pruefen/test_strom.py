@@ -9,7 +9,7 @@ from uebungswelt import Welt                    # noqa: E402
 
 def gedanken(g):
     s = g.strom
-    return (s.n, list(s.spur), s.faden, s.wartend, s.vermutung, s.verworfen, s.aussichtslos, s.nutzen, s.probe, s.irrtum, s.vorrat,
+    return (s.n, list(s.spur), s.faden, s.wartend, s.vermutung, s.verworfen, s.aussichtslos, s.vorrat,
             s.bestaetigt, s.widerlegt)
 
 

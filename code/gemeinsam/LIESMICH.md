@@ -16,7 +16,7 @@ Der Kern kennt keine Chat- und keine Minecraft-Begriffe; Tests prüfen das. Nur 
 Weggelassen, bis ein Nutzen gemessen ist: Gefühle, Träume, Stufen, eigene Wörter, Ziele.
 
 ## Aufmerksamkeit (eingebaut am 27.12.2026)
-`kortex/aufmerksamkeit.py`: Taucht mitten in einer Handlung etwas auf, kommen nur die drei stärksten Signale auf die Bühne; Kortex macht weiter oder weicht aus. Zu Neuem hinlaufen (`nachsehen`) ist aus: In Minecraft lief er so zu Gegnern und brach 22 von 23 Wegen ab. Er lernt je Signal, ob es gefährlich, nützlich oder egal ist, aber nicht aus dem eigenen Tod.
+`kortex/aufmerksamkeit.py`: Taucht mitten in einer Handlung etwas auf, kommen nur die drei stärksten Signale auf die Bühne; Kortex macht weiter oder weicht aus. Er lernt je Signal, ob es gefährlich, nützlich oder egal ist, aber nicht aus dem eigenen Tod.
 - An ist es von selbst, wirkt aber nur, wenn der Körper `reaktionen` meldet (`SCHNITTSTELLE-AUFMERKSAMKEIT.md`). Sonst verhält sich Kortex genau wie vorher. Aus: `--ohne-aufmerksamkeit` oder `Schalter(aufmerksamkeit=False)`.
 - Das Gelernte steht im Tagebuch und ist nach einem Neustart wieder da.
 - Messung (nur Übungswelt): 1,16 gegen 1,57 Tode je 1000 Handlungen, siehe `../aufmerksamkeit/LIESMICH.md`.
@@ -31,7 +31,6 @@ Wagemut (`gehirn.py`): Angeschlagen erholt er sich zuerst. Je mehr er etwas will
 - Mit Aufmerksamkeit zusammen kam er belegt weniger weit als mit ihr allein. Standard `wagemut="allein"`: Achtet Kortex auf Signale, lernt das Selbstbild nur mit; `wagemut=True` erzwingt beides. `pruefen/zusammenspiel.py`
 - `g.selbst.fakten()`: das Selbstbild als Fakten fürs Sprechen.
 - Nicht gemessen: Wagemut ohne Selbstbild auf frischen Saaten, zusammen mit Grundwissen, und in Minecraft.
-- `ueben` ist aus: führte zu mehr Toden. In der Übungswelt wird man durch Üben auch nicht geschickter.
 - `satt_genau` behebt einen Denkfehler: Satt gescheitertes Essen erklärte er mit fehlenden Dingen und verhungerte mit Brot in der Tasche.
 - Saaten 50000-50059 und 50100-50159 sind verbraucht. Prüfen: `python pruefen/test_selbstbild.py`
 
@@ -40,16 +39,14 @@ Wagemut (`gehirn.py`): Angeschlagen erholt er sich zuerst. Je mehr er etwas will
 - `g.selbst.todesgefahr(leben, fähigkeit)`: wie oft er in diesem Zustand starb. `g.selbst.befinden(leben)`: wie es ihm geht, als Fakt fürs Sprechen. Er handelt noch nicht danach.
 - `fakten()` hat neu `zuletzt` (Quote der letzten Zeit) und `wandel` ("besser", "schlechter"). `urteil` und `neigung` gelten für zuletzt, `klappt` weiter für alle Versuche.
 - Gemessen an 20.797 neuen Handlungen aus zehn Tagebüchern: Fehler beim Gelingen 0,128 statt 0,141, bei allen zehn kleiner. Unter 20 % Leben sagt er 9,6 % Todesgefahr je Handlung (bisher 2,8), eingetreten sind 11,5 %.
-- `heikel` (danach handeln) ist aus: Hürde in Übungswelten knapp verfehlt.
 - Prüfen: `python pruefen/nachspielen.py <tagebücher neu> <tagebücher alt>`. Hürden: `../selbstbild/HUERDEN.md`. Stand davor: `../sicherung/gemeinsam-2026-12-27-vor-verblassen/`
 
 ## Gedankenstrom (eingebaut am 27.12.2026)
 `kortex/strom.py`: Kortex denkt neben jeder Handlung weiter, erinnert sich an Ähnliches und vermutet, was fehlt. Vermutungen reizen ihn, bis er sie ausprobiert hat. Bei Hunger und Gefahr reden sie nicht mit. `gehirn.denke()` denkt ohne Handlung weiter.
 - An ist er in `Gehirn` von selbst, aus mit `Schalter(gedankenstrom="")`. In der Steuerung (Minecraft) ist er vorerst aus, an mit `--gedankenstrom`.
 - Gemessen in 60 neuen Übungswelten je Art: Er kommt früher voran, Tode gleich, mehr Meilensteine nicht belegt.
-- Das Grübeln selbst nützt, aber wenig: In je 120 neuen Übungswelten erreichte er seine Ziele belegt früher als mit dem einfachen Trick "mit neuen Dingen alles nie Gelungene nochmal probieren" (`gedankenstrom="stur"`; frueh +0,04 in beiden Welten). Mehr Meilensteine oder weniger Tode sind nicht belegt. Der Trick steckt jetzt mit im Strom.
+- Das Grübeln selbst nützt, aber wenig: In je 120 neuen Übungswelten erreichte er seine Ziele belegt früher als mit dem einfachen Trick "mit neuen Dingen alles nie Gelungene nochmal probieren" (damals als Vergleich eingebaut, inzwischen entfernt; frueh +0,04 in beiden Welten). Mehr Meilensteine oder weniger Tode sind nicht belegt. Der Trick steckt jetzt mit im Strom.
 - Gemessen wurde vor Zahlenmustern, Begriffen und Personen; mit dem heutigen Kern liefen nur die Tests.
-- Lernen, welche Gedanken sich lohnen (`LERNT_ART`, `LERNT_EINSICHT` in `strom.py`), ist aus: kein belegter Nutzen, scharf belegt mehr Tode.
 - Nicht gemessen: zusammen mit Aufmerksamkeit in der Plotzwelt, mit Grundwissen, in Minecraft.
 - Einzelheiten, Hürden und Werte: `../gedankenstrom/`. Stand davor: `../sicherung/gemeinsam-2026-12-27-vor-gedankenstrom/`, vor dem besseren Grübeln: `../sicherung/gemeinsam-2026-12-27-vor-gruebeln/`. Prüfen: `python pruefen/test_strom.py`
 
@@ -61,7 +58,6 @@ Anlass: Auf dem echten Server hackte er nie Holz und hungerte.
 - `stillstand`: Was mehrmals nacheinander nichts ändert, lässt er, bis sich etwas ändert; einen leeren Ort vergisst er.
 - `zufall_pruefen`, `pruefend`: Was bloß zufällig daneben stand, hält er nicht für nötig, und Vermutungen überprüft er auch beim Planen aus Neugier.
 - `oeffner`, `braucht`, `werkzeugsinn`: Lernt durch Zusehen aus `"geht"`, was eine Handlung möglich macht, plant mit gemeldetem Rezeptbedarf und will zuerst haben, was wohl Neues öffnet (siehe SCHNITTSTELLE-KOERPERWISSEN.md).
-- `scheu` (aus): Angeschlagen geht er nicht aus Neugier zu Wesen, die der Körper mit `"feind": true` meldet.
 - `bedrohung` (an, auf dem Server nur mit `--bedrohung`): Ist ein Angreifer nah, entscheidet er zuerst: fliehen, wehren oder weitermachen. Was weniger Leben kostet, lernt er je Angreifer (`kortex/bedrohung.py`). Wirkt nur, wenn der Körper mit `hilft: ["bedrohung"]` sagt, womit. In der Übungswelt rund ein Drittel weniger Tode, auf dem Server ungeprüft.
 - `fernschuss` (an, nur mit `bedrohung`): Nach einem Treffer zählt jeder Feind bis 16 Blöcke als Angreifer, sonst nur unter 6 Blöcken.
 - `geht_streng` (an): Was der Körper gerade ausschließt, versucht er auch bei bekanntem Rezept nicht, solange er keinen Weg zum Material weiß.
@@ -69,14 +65,11 @@ Anlass: Auf dem echten Server hackte er nie Holz und hungerte.
 - `geduld` (an): Was dreimal hintereinander scheiterte, ruht immer länger, bis das Fehlende da ist. Scheitert der Weg zu einem Ort zweimal, kommt ein anderer dran.
 - `ballast` (an): Ist der Besitz fast voll, gibt er her, was am wenigsten nützt, nie Essen und nie aus Neugier (`kortex/ballast.py`). Wirkt nur, wenn der Körper `hilft: ["platz"]` meldet. Hürde und Zahlen: `../eisen/ballast/HUERDEN.md`.
 - `hoehen` (an): Lernt aus Toden, in welcher Höhe es öfter stirbt und wohin eine Fähigkeit führt, und geht nicht aus bloßer Neugier dorthin (`kortex/gegend.py`). Welt dazu: `pruefen/tiefwelt.py`. Auf dem Server vermutlich nur wenig Wirkung, solange der Körper unten nicht hinauskommt (HUERDEN.md).
-- `hingehen` und `faehrte` (beide aus, zusammen `--hingehen`): Findet er bei starkem Hunger oder wenig Leben keinen Weg, plant er auch, was laut Körper nur hier gerade nicht geht. Ein Tier, das ein Stück weiterlief, vergisst er nicht gleich. In Übungswelten Hürde verfehlt, auf dem Server ungeprüft (HUERDEN.md). Welt: `pruefen/weidewelt.py`.
 - `erwachen` (an): Satt und gesund nach dem Tod zählt nicht als Wirkung der nächsten Handlung.
 - `heimkehr` (an, nur mit `hoehen`): Merkt sich je Höhe, wie oft es von dort lebend heimkam, und geht aus Neugier seltener dorthin, von wo es kaum heimkommt. Lernt auch aus alten Tagebüchern. In Übungswelten belegt weniger Tode, auf dem Server ungeprüft (HUERDEN.md).
-- `auftauchen` (aus, nur mit `hoehen`): Will aus einer gefährlichen Höhe wieder heraus, und ein Stück in die richtige Richtung gilt nicht als Fehlschlag. In der Übungswelt kein Nutzen, auf dem Server ungeprüft.
 - `langeweile` (an): Was er selbst für tödlich hält, kommt erst nach allem Langweiligen dran. Im echten Betrieb nur mit `--langeweile`.
 - `schmerz` (200): Schaden, der nicht tötet, zählt beim Planen und bei der Neugier wie verlorene Zeit, umso mehr, je weniger Leben da ist. In Übungswelten weniger Tode. Im echten Betrieb nur mit `--schmerz`.
-- `enge` (aus, `--enge`, `kortex/enge.py`): Spürt, wenn er feststeckt, und nimmt dann, was ihn zuletzt am weitesten in eine Richtung brachte. Vorgegeben ist nur das Gefühl. Sitzt damit belegt seltener fest, kommt in "karg" aber im Mittel etwas weniger weit. Server-Versuch 29.12.: Hürde verfehlt, kein belegter Nutzen (HUERDEN.md).
-- `muede` (aus, `--muede`): Müdigkeit, wenn der Körper `wach` meldet; dass Schlafen hilft, lernt er. Belegt weniger Tode, aber weniger weit. Messung aller vier: `pruefen/beduerfnis_messen.py`, Test: `pruefen/test_beduerfnisse.py`.
+- `muede` (aus, `--muede`): Müdigkeit, wenn der Körper `wach` meldet; dass Schlafen hilft, lernt er. Belegt weniger Tode, aber weniger weit. Messung: `pruefen/beduerfnis_messen.py`, Test: `pruefen/test_beduerfnisse.py`.
 - `sicher` (0 = aus, gemessen mit 2400, `kortex/sicherheit.py`): Lernt, bei welchen Zeichen es öfter wehtut, und will dann dorthin, wo es sicherer ist. 3. Fassung: mit Unterschlupf (`pruefen/hortwelt.py`) belegt weniger Tode, ohne Unterschlupf kein Unterschied. Hürde bestanden (HUERDEN.md). Noch aus: Der Minecraft-Körper kann sich noch nicht verschanzen. Für den Server gibt es `--sicher`. Stand davor: `../sicherung/gemeinsam-2026-12-28-vor-sicherheit3/`.
 - Körperwissen: `"geht": {fähigkeit: [argumente]}` in der Wahrnehmung sagt, was gerade sicher möglich ist (leere Liste = nichts). Nie Gelungenes außerhalb davon probiert er nicht.
 - Gemessen in kargen Übungswelten: Körperwissen bringt am meisten (7,7 statt 2,9 Meilensteine), Notsuche und Ruhen senken dazu die Tode etwa auf die Hälfte. Ohne Körperwissen ist kein Gewinn bei den Meilensteinen belegt.
@@ -87,7 +80,6 @@ Anlass: Auf dem echten Server hackte er nie Holz und hungerte.
 - An sind beide in `Gehirn` von selbst, aus mit `Schalter(muster=False, begriffe="")`. In der Steuerung (Minecraft) sind sie vorerst aus, an mit `--begriffe`.
 - Gemessen in 120 neuen Übungswelten je Art: Drache in 56 statt 44 % der Leben, 10,8 statt 10,4 von 12 Meilensteinen, Tode gleich. Zusammen mit Gedankenstrom und Notsuche (80 Welten je Art): Meilensteine 11,0 statt 10,6 belegt, Drache 64 statt 59 % nicht belegt.
 - Einzeln ist kein Nutzen belegt, nur zusammen. Kortex rechnet damit etwa anderthalbmal so lange.
-- `stufen` (grob planen, gleich genug mitnehmen) ist eingebaut, aber aus: kein belegter Nutzen.
 - Nicht gemessen: in Minecraft, mit Grundwissen, mit Aufmerksamkeit in der Plotzwelt. Saaten 80000-80079, 81000-81119 und 82000-82079 sind verbraucht.
 - Hürden und Werte: `../denken/HUERDEN-DENKEN.md`, `ergebnisse/2026-12-27-denken-*`. Stand davor: `../sicherung/gemeinsam-2026-12-27-vor-begriffen/`
 

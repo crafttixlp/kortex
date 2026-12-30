@@ -68,11 +68,10 @@ def warte_auf(l, typ):
             return m
 
 
-def reagiere(l, nr, reaktion, vorfall, ereignisse, vorher):
-    """Die Handlung ist abgebrochen: ausweichen oder nachsehen. -> (ergebnis, wahrnehmung)"""
-    art, ziel = reaktion
+def reagiere(l, nr, reaktion, vorfall, ereignisse):
+    """Die Handlung ist abgebrochen: ausweichen. -> (ergebnis, wahrnehmung)"""
     ab = len(ereignisse)
-    l.sende(typ="aktion", id=nr, faehigkeit=REAKTION[art], argumente={"signal": ziel} if ziel else {})
+    l.sende(typ="aktion", id=nr, faehigkeit=REAKTION[reaktion[0]], argumente={})
     ergebnis = None
     while True:
         m = l.lies()
@@ -81,9 +80,7 @@ def reagiere(l, nr, reaktion, vorfall, ereignisse, vorher):
         elif m["typ"] == "ergebnis" and m.get("id") == nr:
             ergebnis = m
         elif m["typ"] == "wahrnehmung" and ergebnis:
-            alt = vorher.get("inventar") or {}
             vorfall["schaden"] += schaden_in(ereignisse[ab:])
-            vorfall["fund"] = art == "hin" and any(n > alt.get(k, 0) for k, n in (m.get("inventar") or {}).items())
             return ergebnis, m
 
 
@@ -93,7 +90,7 @@ def schaden_in(ereignisse):
 
 def fuehre_aus(l, g, nr, faehigkeit, argumente, ereignisse, wach=False):
     """Eine Handlung schicken und auf Ergebnis und frische Wahrnehmung warten.
-    wach: Der Körper kann ausweichen und nachsehen, also auf plötzliche Signale achten.
+    wach: Der Körper kann ausweichen (und meldet "zuwenden"), also auf plötzliche Signale achten.
     -> (ergebnis, wahrnehmung, vorfall oder None)"""
     l.sende(typ="aktion", id=nr, faehigkeit=faehigkeit, argumente=argumente)
     ergebnis, abgebrochen, vorfall, unterbrochen, zuletzt = None, False, None, False, g.w
@@ -143,7 +140,7 @@ def fuehre_aus(l, g, nr, faehigkeit, argumente, ereignisse, wach=False):
             zuletzt = m
             if ergebnis:                        # die frische Wahrnehmung nach dem Ergebnis
                 if vorfall and vorfall["reaktion"] and not any(x["art"] == "tod" for x in ereignisse):
-                    ergebnis, m = reagiere(l, f"{nr}-r", vorfall["reaktion"], vorfall, ereignisse, m)
+                    ergebnis, m = reagiere(l, f"{nr}-r", vorfall["reaktion"], vorfall, ereignisse)
                 if unterbrochen and not ergebnis["ok"] and not (vorfall and vorfall["reaktion"]):
                     vorfall = {"buehne": [], "reaktion": ("unterbrochen", None), "schmerz": 0.0, "schaden": 0.0, "fund": False}
                 if ergebnis.get("grund") == "gestoppt" and not (vorfall and vorfall["reaktion"]):       # jemand rief "stopp": nicht gescheitert
@@ -261,15 +258,10 @@ if __name__ == "__main__":
     p.add_argument("--ohne-aufmerksamkeit", action="store_true", help="achtet nicht auf Plötzliches, wie früher")
     p.add_argument("--begriffe", action="store_true", help="eigene Begriffe und Ähnlichkeit; hier noch aus, weil nur in der Übungswelt geprüft")
     p.add_argument("--bedrohung", action="store_true", help="flieht oder wehrt sich, wenn ein Angreifer nah ist (Versuch; nur, wenn der Körper sagt, womit)")
-    p.add_argument("--hingehen", action="store_true", help="plant bei starkem Hunger oder Schwäche auch, was erst woanders geht (Versuch)")
-    p.add_argument("--auftauchen", action="store_true", help="will aus einer gefährlichen Höhe wieder heraus (Versuch)")
-    p.add_argument("--enge", action="store_true", help="spürt, wenn es feststeckt, und versucht dann, was es erfahrungsgemäß fortbringt (Versuch)")
     p.add_argument("--muede", action="store_true", help="spürt Müdigkeit, wenn der Körper wach meldet; was hilft, lernt es (Versuch)")
     p.add_argument("--sicher", action="store_true", help="spürt, wo Gefahr droht, und will dorthin, wo es sicherer ist; hier noch aus, weil nur in der Übungswelt geprüft")
-    p.add_argument("--heil", action="store_true", help="setzt fürs Erholen und Essen nicht das Leben aufs Spiel; aus, Hürde verfehlt")
     p.add_argument("--schmerz", action="store_true", help="Schaden zählt auch, wenn er nicht tötet; hier noch aus, weil nur in der Übungswelt geprüft")
     p.add_argument("--langeweile", action="store_true", help="wählt nichts Tödliches, bloß weil sonst nichts zu tun ist; hier noch aus, bis die laufenden Versuche fertig sind")
-    p.add_argument("--scheu", action="store_true", help="angeschlagen nicht aus Neugier zu Feinden (Versuch)")
     p.add_argument("--gedankenstrom", action="store_true", help="denkt immer weiter; hier noch aus, weil nur in der Übungswelt geprüft")
     p.add_argument("--regeln", action="store_true", help="findet selbst Regeln über Eigenschaften, prüft sie und benutzt sie dann; schließt --uebertragen ein (Versuch)")
     p.add_argument("--uebertragen", action="store_true", help="überträgt Gelerntes auf ähnliche, nie gesehene Dinge, wenn der Körper Eigenschaften meldet (Versuch)")
@@ -277,8 +269,10 @@ if __name__ == "__main__":
     p.add_argument("--post", help="Datei ORDNER/NAME.jsonl: schreibt dort hinein, was es erzählen möchte. Dafür denkt es still mit")
     p.add_argument("--tipps", action="store_true", help="probiert aus, was ihm jemand auf seine Post antwortet (nur mit --post)")
     p.add_argument("--spielchat", metavar="NAME", help="eigener Name im Spiel: antwortet im Chat und schreibt von sich aus (braucht --personen)")
-    a = p.parse_args()
+    a, unbekannt = p.parse_known_args()
+    if unbekannt:                               # alte Einstellungen dürfen ihn nicht umwerfen
+        print(f"Hinweis: unbekannte Schalter werden übergangen: {' '.join(unbekannt)}", flush=True)
     wissen = Grundwissen.aus_bytes(Path(a.grundwissen).read_bytes()) if a.grundwissen else None
     lebe(a.host, a.port, [(z, 1) for z in a.fernziel], a.tagebuch, schritte=a.schritte, grundwissen=wissen,
-         schalter=Schalter(tipps="an" if a.tipps and a.post else "", uebertragen="an" if a.uebertragen or a.regeln else "", regeln="bewährt" if a.regeln else "", personen=a.personen, mitgefuehl=os.environ.get("MITFUEHLEN") == "ja", rufe=os.environ.get("RUFE") == "ja", folgen=os.environ.get("FOLGEN") == "ja", benennen=os.environ.get("BENENNEN") == "ja", scheu=a.scheu, enge=a.enge, muede=a.muede, schmerz=200.0 if a.schmerz else 0.0, sicher=2400 if a.sicher else 0, langeweile=a.langeweile, heil="not" if a.heil else "", auftauchen=a.auftauchen, hingehen=0.35 if a.hingehen else False, faehrte=a.hingehen, bedrohung=a.bedrohung, aufmerksamkeit=not a.ohne_aufmerksamkeit, gedankenstrom="an" if a.gedankenstrom else "still" if a.post or a.spielchat else "",
+         schalter=Schalter(tipps="an" if a.tipps and a.post else "", uebertragen="an" if a.uebertragen or a.regeln else "", regeln="bewährt" if a.regeln else "", personen=a.personen, mitgefuehl=os.environ.get("MITFUEHLEN") == "ja", rufe=os.environ.get("RUFE") == "ja", folgen=os.environ.get("FOLGEN") == "ja", benennen=os.environ.get("BENENNEN") == "ja", muede=a.muede, schmerz=200.0 if a.schmerz else 0.0, sicher=2400 if a.sicher else 0, langeweile=a.langeweile, bedrohung=a.bedrohung, aufmerksamkeit=not a.ohne_aufmerksamkeit, gedankenstrom="an" if a.gedankenstrom else "still" if a.post or a.spielchat else "",
                           muster=a.begriffe, begriffe="und" if a.begriffe else ""), post=a.post, spielchat=a.spielchat, zwischenziele=[(z, 1) for z in a.zwischenziel])

@@ -17,16 +17,11 @@ class Aufmerksamkeit:
     REFLEX = 0.2        # erwartete Wucht nach Schmerz, bevor er es besser weiß
     GEWINN = 0.15       # so viel zählt ein Fund
 
-    def __init__(self, nachsehen=False):
-        """nachsehen: läuft auch zu Neuem und Nützlichem hin. Aus, weil er in Minecraft so zu Gegnern lief und fast
-        jeden Weg abbrach. Unbekanntes behält er trotzdem im Blick und lernt, ob es gefährlich ist."""
-        self.nachsehen = nachsehen
+    def __init__(self):
+        # nutzen füllt nur noch ein altes Tagebuch: Zu Neuem läuft er nicht mehr hin (in Minecraft lief er so zu Gegnern).
         self.gefahr, self.nutzen, self.gesehen = {}, {}, {}
         self.offen = 1.0            # Ablenkbarkeit: 1 = wie ein kleines Kind
         self.reflex = self.REFLEX
-
-    def _lockt(self, x):
-        return self.nutzen.get(x, 0.0) + self._reiz(x)
 
     def _reiz(self, x):
         return self.REIZ * self.offen / (1 + self.gesehen.get(x, 0))
@@ -39,16 +34,13 @@ class Aufmerksamkeit:
         return sorted(signale, key=lambda x: (-self._staerke(x), x))[:self.PLAETZE]
 
     def reagiere(self, buehne, schmerz, leben):
-        """-> None (weitermachen), ("weg", None) oder ("hin", signal)"""
+        """-> None (weitermachen) oder ("weg", None)"""
         furcht = sum(self.gefahr.get(x, 0.0) for x in buehne)
         if schmerz:
             furcht = max(furcht, self.reflex)
         if furcht / max(leben, 0.1) > self.DRAN:
             return "weg", None
-        if schmerz or not buehne or not self.nachsehen:
-            return None
-        x = max(buehne, key=self._lockt)
-        return ("hin", x) if self._lockt(x) > self.DRAN else None
+        return None
 
     def lerne(self, vorfall, tot):
         """vorfall: {buehne, reaktion, schmerz (vor der Reaktion), schaden, fund}

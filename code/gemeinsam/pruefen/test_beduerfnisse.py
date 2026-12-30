@@ -1,4 +1,4 @@
-"""Neue Bedürfnisse: feststecken (enge) und Müdigkeit (muede). python pruefen/test_beduerfnisse.py"""
+"""Neue Bedürfnisse: Müdigkeit (muede) und Sicherheit. python pruefen/test_beduerfnisse.py"""
 import sys
 import tempfile
 import unittest
@@ -7,7 +7,6 @@ from pathlib import Path
 sys.path[:0] = [str(Path(__file__).parent), str(Path(__file__).parent.parent)]
 from kargwelt import Kargwelt                   # noqa: E402
 from kortex import Gehirn, Schalter             # noqa: E402
-from kortex.enge import FRUEHESTENS, VOLL, Enge  # noqa: E402
 from kortex.sicherheit import Sicherheit         # noqa: E402
 from muedewelt import muede                     # noqa: E402
 
@@ -18,72 +17,10 @@ def lage(y, t=0, **inventar):
     return {"t": t, "ich": {"pos": [0, y, 0], "leben": 1, "hunger": 1, "dimension": "overworld"}, "inventar": inventar, "bloecke": [], "wesen": []}
 
 
-class Gefuehl(unittest.TestCase):
-    def test_waechst_nur_ohne_fortschritt(self):
-        e = Enge()
-        for _ in range(FRUEHESTENS):
-            e.lerne(lage(0), "zappeln", lage(0), False)
-        self.assertEqual(e.drang(), 0)
-        for _ in range(VOLL):
-            e.lerne(lage(0), "zappeln", lage(0), False)
-        self.assertEqual(e.drang(), 1)
-        e.lerne(lage(0), "zappeln", lage(0, stein=1), False)
-        self.assertEqual(e.drang(), 0)          # etwas Neues ist Fortschritt
-        for _ in range(VOLL):
-            e.lerne(lage(0, stein=1), "zappeln", lage(0, stein=2), False)
-        self.assertEqual(e.drang(), 1)          # immer mehr vom Gleichen nicht
-        e.lerne(lage(0), "hinauf", lage(20), False)
-        self.assertEqual(e.drang(), 0)
-
-    def test_hin_und_her_hilft_nicht(self):
-        e = Enge()
-        for i in range(12):
-            e.lerne(lage(0), "hinauf", lage(2), False)
-            e.lerne(lage(i % 2 * 3), "pendeln", lage((i + 1) % 2 * 3), False)
-        self.assertGreater(e.hilft("hinauf"), 2 * e.hilft("pendeln"))
-        self.assertEqual(e.hilft("nie versucht"), 1)
-
-    def test_pendeln_ueber_weite_ist_kein_fortkommen(self):
-        e = Enge()
-        for i in range(2 * VOLL):
-            e.lerne(lage(i % 2 * 20), "pendeln", lage((i + 1) % 2 * 20), False)
-        self.assertEqual(e.drang(), 1)
-        for _ in range(400):                    # auch langes Ausharren macht den alten Fleck nicht neu
-            e.lerne(lage(0), "zappeln", lage(0), False)
-            self.assertEqual(e.drang(), 1)
-
-    def test_tod_ist_ein_neubeginn(self):
-        e = Enge()
-        for _ in range(VOLL):
-            e.lerne(lage(0), "zappeln", lage(0), False)
-        e.lerne(lage(0), "hinauf", lage(9), True)
-        self.assertEqual(e.drang(), 0)
-        self.assertNotIn("hinauf", e.wege)
-
-
-def loch(an, schritte=400):
-    """Ein Schacht, 60 tief: hinauf führt 2 Blöcke höher, gilt aber als misslungen. -> Handlungen, bis er 40 höher ist"""
-    g, y = Gehirn(HALLO, saat=1, schalter=Schalter(gedankenstrom="", enge=an)), 0
-    g.wahrnehmen(lage(y))
-    for i in range(schritte):
-        h, _, _ = g.entscheide()
-        y = max(0, y + {"hinauf": 2, "hinab": -2, "zappeln": 0}[h])
-        g.erlebe(h, {"ok": h != "hinauf"}, lage(y, i + 1))
-        if y >= 40:
-            return i
-    return schritte
-
-
-class ImLoch(unittest.TestCase):
-    def test_findet_selbst_hinaus(self):
-        self.assertLess(loch(True), 300)
-        self.assertEqual(loch(False), 400)      # Gegenprobe: ohne das Gefühl bleibt er drin
-
-
 class Muede(unittest.TestCase):
     def leben(self, an, tagebuch=None, tage=5, saat=1000):
         welt = muede(Kargwelt)(saat, instinkt=True)
-        g = Gehirn(welt.hallo(), saat=saat, schalter=Schalter(gedankenstrom="", muede=an, enge=an), tagebuch=tagebuch)
+        g = Gehirn(welt.hallo(), saat=saat, schalter=Schalter(gedankenstrom="", muede=an), tagebuch=tagebuch)
         g.wahrnehmen(welt.wahrnehmung())
         gruende = set()
         while welt.t < 24000 * tage:
@@ -102,7 +39,7 @@ class Muede(unittest.TestCase):
     def test_aus_heisst_wie_bisher(self):
         g, gruende = self.leben(False, tage=2)
         self.assertNotIn("wach", g.lage)
-        self.assertFalse({b for b, _ in gruende} & {"wach", "enge"})
+        self.assertFalse({b for b, _ in gruende} & {"wach"})
 
     def test_neustart_setzt_dasselbe_leben_fort(self):
         with tempfile.TemporaryDirectory() as o:
@@ -110,10 +47,9 @@ class Muede(unittest.TestCase):
             g, _ = self.leben(True, pfad, tage=2)
             g.tagebuch.zu()
             welt = muede(Kargwelt)(1000, instinkt=True)
-            g2 = Gehirn(welt.hallo(), saat=1000, schalter=Schalter(gedankenstrom="", muede=True, enge=True), tagebuch=pfad)
+            g2 = Gehirn(welt.hallo(), saat=1000, schalter=Schalter(gedankenstrom="", muede=True), tagebuch=pfad)
             g2.wahrnehmen(g.w)
             self.assertEqual(g.entscheide(), g2.entscheide())
-            self.assertEqual(g.enge.seit, g2.enge.seit)
 
 
 def rote_beeren(schalter, saat, schritte=300):

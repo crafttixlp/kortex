@@ -1,7 +1,7 @@
 """Neue Bedürfnisse messen. python pruefen/beduerfnis_messen.py <erste saat> <anzahl> <tage> <datei.jsonl> <welt> <fassung,...>
 
-Welt: tief (Falle in der Tiefe, wenig Gefahr), tiefg (dasselbe, gefährlich), karg, werk, jagd (Angreifer verfolgen ihn), hortkarg, hortjagd, hortwerk (mit Unterschlupf). Fassungen: jetzt, enge, muede, sicher<Ticks>, langeweile, schmerz<Sekunden>, mit + verbunden.
-fest: Anteil der Handlungen, nach denen es seit 100 Handlungen im Umkreis von 12 Blöcken blieb (unabhängig vom Gefühl gemessen).
+Welt: tief (Falle in der Tiefe, wenig Gefahr), tiefg (dasselbe, gefährlich), karg, werk, jagd (Angreifer verfolgen ihn), hortkarg, hortjagd, hortwerk (mit Unterschlupf). Fassungen: jetzt, muede, sicher<Ticks>, langeweile, schmerz<Sekunden>, mit + verbunden.
+fest: Anteil der Handlungen, nach denen es seit 100 Handlungen im Umkreis von 12 Blöcken blieb (der Schalter enge ist entfernt).
 naechte: Anteil der Nächte, die es verschlief. schwach: Handlungen mit Leben unter 35 %. drin: Zeit im Unterschlupf.
 regel: Vergleich mit einer festen Regel statt Lernen: bei Nacht oder Verfolger hinein, dort schlafen oder warten.
 """
@@ -40,7 +40,7 @@ def leben(auftrag):
     art, name, saat, tage = auftrag
     welt = WELTEN[art](saat)
     g = Gehirn(welt.hallo(), FERN, saat, Schalter(gedankenstrom="", muster=False, begriffe="", personen=False,
-                                                  enge="enge" in name, muede="muede" in name, sicher=float((re.search(r"sicher(\d+)", name) or [0, 0])[1]),
+                                                  muede="muede" in name, sicher=float((re.search(r"sicher(\d+)", name) or [0, 0])[1]),
                                                   langeweile="langeweile" in name, schmerz=float((re.search(r"schmerz(\d+)", name) or [0, 0])[1])))
     g.wahrnehmen(welt.wahrnehmung())
     i = fest = gefuehl = schwach = 0
@@ -51,7 +51,7 @@ def leben(auftrag):
         if "regel" in name and (welt.nacht() or getattr(welt, "da", None) or welt.drin and welt.leben < 0.8 and welt.hunger > 0.7):
             neu = "schlafen" if welt.drin and welt.nacht() else "warten" if welt.drin else "verschanzen" if welt._geht_hinein() else None
             h, verb, a = (neu, neu, {}) if neu else (h, verb, a)
-        gefuehl += g.bisher in ("enge", "wach", "sicher")
+        gefuehl += g.bisher in ("wach", "sicher")
         tode = welt.tode
         schwach += welt.leben < 0.35
         e, er = welt.handle(verb, next(iter(a.values()), None))

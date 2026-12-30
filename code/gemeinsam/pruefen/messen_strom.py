@@ -1,5 +1,5 @@
-"""Misst den Gedankenstrom. In den Messdateien 75*.jsonl heißt "an" noch "fest" und "lernt" noch "an". python pruefen/messen_strom.py <erste saat> <anzahl> <schritte> [varianten] [datei]
-Varianten: an, lernt, zufall, stur, still, aus; mit "~" in der unscharfen Welt. Vergleich gepaart gegen "aus" derselben Welt."""
+"""Misst den Gedankenstrom. python pruefen/messen_strom.py <erste saat> <anzahl> <schritte> [varianten] [datei]
+Varianten: an, still, aus; mit "~" in der unscharfen Welt. Vergleich gepaart gegen "aus" derselben Welt."""
 import json
 import random
 import sys
@@ -7,7 +7,7 @@ from multiprocessing import Pool
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).parent), str(Path(__file__).parent.parent)]
-from kortex import Gehirn, Schalter, strom             # noqa: E402
+from kortex import Gehirn, Schalter             # noqa: E402
 from messen import FERN, MEILEN, spanne         # noqa: E402
 from uebungswelt import Welt                    # noqa: E402
 
@@ -15,8 +15,6 @@ from uebungswelt import Welt                    # noqa: E402
 def leben(auftrag):
     voll, saat, schritte = auftrag
     name = voll.removesuffix("~")
-    strom.LERNT_ART = strom.LERNT_EINSICHT = name == "lernt"    # lernt, welche Gedanken sich lohnen
-    name = "an" if name == "lernt" else name
     welt = Welt(saat, unscharf=voll.endswith("~"))
     g = Gehirn(welt.hallo(), FERN, saat, Schalter(gedankenstrom="" if name == "aus" else name))
     g.wahrnehmen(welt.wahrnehmung())

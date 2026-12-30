@@ -14,7 +14,6 @@ from .rufe import Rufe, worte as ruf_worte
 from .bedrohung import WEITER, Bedrohung
 from .beduerfnisse import NAMEN, dringlichkeit
 from .gedaechtnis import Ortsgedaechtnis, Tagebuch
-from .enge import Enge
 from .gegend import Gegend
 from .lage import aenderung, lage_aus
 from .lernen import erfuellt, lerne
@@ -24,7 +23,7 @@ from .tipps import REIZ, SUCHT, Tipps
 from .strom import JE_ERLEBNIS, Gedankenstrom
 from .planung import UNENDLICH, Plan, aufschlag, entfernung, ist_fertig
 from .sicherheit import Sicherheit
-from .selbstbild import BEKANNT, NEU, Selbstbild, kenntnis
+from .selbstbild import NEU, Selbstbild, kenntnis
 from .weltmodell import Weltmodell, ursachen
 
 
@@ -42,12 +41,10 @@ class Schalter:
     satt_genau: bool = True     # ... und auch nicht dafür, dass dabei etwas gefehlt hätte
     billig_zuerst: bool = True  # billigste Zutat zuerst holen, kein Pendeln
     aufmerksamkeit: bool = True # reagiert mitten in einer Handlung auf Plötzliches, wenn der Körper es meldet
-    nachsehen: bool = False     # bricht dafür auch ab, um zu Neuem hinzugehen
-    gedankenstrom: str = "an"   # "" aus, "still" denkt, redet aber nicht mit, Vergleich: "zufall" rät, "stur" probiert bloß alles nochmal
+    gedankenstrom: str = "an"   # "" aus, "still" denkt, redet aber nicht mit
     netze: str = "wachsend"     # "" aus, "wachsend" nur wo Regeln versagen, "immer" überall (Vergleich)
     selbstbild: bool = True     # kennt den eigenen Irrtum und berichtigt mit dem Wagemut zusammen die Schätzungen
     verblassen: float = 0.9     # so viel zählt früheres Gelingen im Selbstbild noch, wenn ein gleicher Fall dazukommt; 1 = wie bisher
-    heikel: bool = False        # meidet, woran es in diesem Zustand (wenig Leben, verletzt) öfter starb als an anderem
     wagemut: object = "allein"  # True, False oder "allein": nur, solange die Aufmerksamkeit nicht mitläuft. Leben zuerst; wie viel Gefahr es annimmt, hängt davon ab, wie sehr es etwas will
     ruhen: bool = True          # Gescheitertes ruht immer länger, Greifbares bekommt ein paar ernsthafte Versuche
     notsuche: bool = True       # weiß es gegen eine Not kein Mittel, sucht es gezielt danach (nur wo der Körper "hilft" meldet)
@@ -60,26 +57,18 @@ class Schalter:
     werkzeugsinn: bool = True   # will zuerst haben, was wohl Neues möglich macht (Ähnliches hat schon etwas geöffnet)
     bedrohung: bool = True      # ist ein Angreifer nah, zuerst: fliehen, wehren oder weitermachen (nur wo der Körper sagt, womit)
     fernschuss: bool = True     # nach einem Treffer zählt auch ein entfernter Feind als Angreifer
-    scheu: bool = False         # angeschlagen geht es nicht aus Neugier zu Feinden, wo der Körper "feind" meldet (aus: kein belegter Nutzen)
     geht_genau: bool = True     # was laut Körper jetzt nicht geht, versucht es jetzt nicht, auch wenn es schon einmal klappte
     geht_streng: bool = True    # ... auch nicht, wenn es ein Rezept kennt, aber keinen Weg zum Material
     folge_pruefen: bool = True  # was zur Art der Handlung nicht passt (Hinstellen bringt etwas ein), muss sich erst wiederholen
     geduld: bool = True         # was mehrmals hintereinander scheiterte, ruht immer länger, bis das Fehlende da ist
     hoehen: bool = True         # lernt aus Toden, welche Höhen gefährlich sind, und geht nicht aus bloßer Neugier dorthin
     heimkehr: bool = True       # merkt sich je Höhe, wie oft es von dort lebend heimkam, und geht nicht aus Neugier in eine Falle
-    auftauchen: bool = False    # ... und will aus einer gefährlichen Höhe wieder heraus (aus: in der Übungswelt kein Nutzen)
-    enge: bool = False          # spürt, wenn es feststeckt, und versucht dann, was es erfahrungsgemäß fortbringt (aus: sitzt seltener fest, kommt in der kargen Welt aber im Mittel weniger weit)
     muede: bool = False         # spürt Müdigkeit, wo der Körper "wach" meldet; was dagegen hilft, lernt es (aus: weniger Tode, aber weniger weit)
     sicher: float = 0           # spürt bis so viele Ticks voraus, woran es Gefahr merkt (gelernt), und will dann dorthin, wo es sicherer ist (0 = aus; Hürde bestanden mit 2400, noch aus)
     langeweile: bool = True     # was es selbst für tödlich hält, kommt erst nach allem Langweiligen
     schmerz: float = 200.0      # so viele Sekunden zählt Schaden, der nicht tötet, je ganzes Leben beim Planen und bei der Neugier (0 = gar nicht)
-    heil: str = ""              # setzt für die eigene Rettung nicht das Leben aufs Spiel: "" aus, "leben" wenn es sich erholen will, "not" auch beim Essenbesorgen (aus: stirbt nicht seltener, Hürde verfehlt)
     erwachen: bool = True       # rechnet das Aufwachen nach dem Tod nicht der nächsten Handlung an
-    hingehen: object = False    # findet es keinen Weg gegen Hunger oder Schwäche und ist es damit unter diesem Wert (etwa 0.35), plant es auch, was nur hier gerade nicht geht: erst hingehen oder besorgen. "immer": plant stets so (aus: Hürde verfehlt)
-    faehrte: bool = False       # vergisst ein Tier nicht, bloß weil es ein Stück weitergelaufen ist (aus: nur zusammen mit hingehen gemessen)
     ballast: bool = True        # gibt bei fast vollem Besitz her, was am wenigsten nützt (nur wo der Körper "hilft: platz" meldet)
-    ueben: bool = False         # übt ungefährlich, was sein Ziel verlangt und noch nicht sicher klappt (aus: mehr Tode)
-    stufen: bool = False        # grob planen, gleich genug mitnehmen (aus: kein belegter Nutzen)
     muster: bool = True         # schätzt Unbekanntes nach Ähnlichem ein (nur zusammen mit begriffe belegt)
     personen: bool = True       # erkennt andere am Namen, lernt aus dem, was sie tun, und kann etwas geben (nur wo der Körper Namen meldet)
     besitz: bool = True        # lernt, wann es Ärger bringt, sich etwas zu nehmen (nur wo der Körper "nimmt_aus" meldet)
@@ -92,7 +81,7 @@ class Schalter:
     worte: bool = False         # lernt Wörter durch Erleben, wenn der Körper meldet, was gesagt wird
     sagen: bool = False         # ... und sagt selbst etwas, wenn etwas nicht klappt; nur mit worte und wenn der Körper sprechen kann
     tipps: str = ""             # probiert aus, was ihm jemand rät: "" aus, "an", Vergleich: "blind" (glaubt alles, prüft nichts)
-    begriffe: str = "und"       # eigene Begriffe: "" aus, "oder", "und", "beide"
+    begriffe: str = "und"       # eigene Begriffe: "" aus, "und"
 
 
 class Gehirn:
@@ -116,9 +105,6 @@ class Gehirn:
     TOD = 1.5                   # so viel mal mehr als das Leben, das es noch hatte, hat ein Tod wohl gekostet
     ERNSTHAFT = 3               # so oft probiert es Greifbares, bevor es aufgibt: Einmal kann Pech sein
     GENUG = 8                   # so oft darf eine Handlung nacheinander nichts ändern
-    UEBEN = 0.15                # Reiz des Übens, nimmt mit der Zahl der Versuche ab
-    GEDULD = 12                 # so viele Schritte bleibt es höchstens an einem Vorhaben
-    VORRAT = 24                 # mehr nimmt es auf Vorrat nicht mit
     WERKZEUG = 6.0              # so viel mehr reizt, was wohl Neues möglich macht
     SAMMELN = 0.3               # Gewicht von Sammeln gegenüber Ausprobieren
 
@@ -142,8 +128,8 @@ class Gehirn:
         self.instinkt = {f["name"]: set(f.get("hilft") or ()) for f in hallo["faehigkeiten"]}
         self.orte, self.modell, self.neugier = Ortsgedaechtnis(), Weltmodell(satt=self.s.satt, satt_genau=self.s.satt_genau, tod_zaehlt=not self.s.ruhen, zufall_pruefen=self.s.zufall_pruefen, folge_pruefen=self.s.folge_pruefen), Neugier()
         self.selbst = Selbstbild(self.s.verblassen) if self.s.selbstbild and self.s.weltmodell else None
-        self.aufmerksamkeit = Aufmerksamkeit(self.s.nachsehen) if self.s.aufmerksamkeit else None
-        self.strom = Gedankenstrom(saat, self.s.gedankenstrom == "zufall", self.s.gedankenstrom == "stur") if self.s.gedankenstrom else None
+        self.aufmerksamkeit = Aufmerksamkeit() if self.s.aufmerksamkeit else None
+        self.strom = Gedankenstrom(saat) if self.s.gedankenstrom else None
         self.tipps = Tipps(self.s.tipps != "blind") if self.s.tipps else None
         self.gehoert = []                       # Tipps seit der letzten Handlung, kommen mit ihr ins Tagebuch
         self.gedacht = 0                        # Gedanken seit der letzten Handlung, zusätzlich zu den üblichen
@@ -159,10 +145,7 @@ class Gehirn:
             except ImportError:                 # läuft auch ohne, dann wie vor den Netzen
                 print("Hinweis: numpy fehlt, Kortex läuft ohne Netze.")
                 self.s = replace(self.s, netze="", vorsicht=False)
-        self.oder = self.und = None
-        self.vorhaben = None                    # Stufen: [grobes Ziel der Neugier, übrige Schritte, Menge davon am Anfang]
-        self.zuletzt_h = None
-        self.zuletzt = None                     # (handlung, dabei bekommene Dinge), wenn die letzte gelang
+        self.und = None
         if self.s.muster:
             from .muster import Muster
             self.neugier.muster = self.modell.muster = Muster()
@@ -177,16 +160,14 @@ class Gehirn:
                 self.uebertragen = Regeln(self.s.muster, self.s.regeln != "leichtgläubig", self.s.regeln != "ohne reiz")
             self.neugier.muster = self.modell.muster = self.uebertragen
         if self.s.begriffe:
-            from .begriffe import OderBegriffe, UndBegriffe
-            self.oder = OderBegriffe() if self.s.begriffe in ("oder", "beide") else None
-            self.und = UndBegriffe(saat) if self.s.begriffe in ("und", "beide", "und ohne hat") else None
+            from .begriffe import UndBegriffe
+            self.und = UndBegriffe(saat) if self.s.begriffe in ("und", "und ohne hat") else None
         self.platz = ballast.verb(self.instinkt)    # womit es Platz schaffen kann
         self.hergegeben = set()                 # davon sammelt es nicht gleich wieder auf Vorrat, bis es alles verliert
         self.wehr = [v for v, h in self.instinkt.items() if "bedrohung" in h]     # womit es auf Angreifer reagieren kann
         self.zuflucht = None
         self.bedrohung = Bedrohung(self.s.fernschuss) if self.s.bedrohung and self.wehr else None
         self.gegend = Gegend(self.s.heimkehr) if self.s.hoehen else None
-        self.enge = Enge() if self.s.enge else None
         self.sicherheit = Sicherheit(self.s.sicher) if self.s.sicher else None
         self.pech = {}                          # handlung -> (Fehlschläge in Folge, wann zuletzt, was da fehlte, hunger)
         self.eben_tot = False                   # war das letzte Erlebnis ein Tod?
@@ -200,7 +181,6 @@ class Gehirn:
         if self.s.worte:
             from .worte import Worte
             self.worte = Worte(self.faehig, saat, sprache=hallo.get("sprache") if self.s.sagen else None)
-        self.feinde = set()                     # Arten, die der Körper als feindlich meldet
         self.besiegt, self.bekannt = {}, {"block": set(), "wesen": set(), "gegenstand": set()}
         self.rufe = Rufe() if self.bekannte and self.s.rufe else None      # lernt aus Folgen, was ein Zuruf heißt
         self.folgen = Folgen(self.bekannte) if self.bekannte and self.s.folgen else None
@@ -239,8 +219,6 @@ class Gehirn:
         self.erreicht.update(z[0] for z in self.zwischenziele if ist_fertig(self.lage, z))
         if self.uebertragen:
             self.uebertragen.lage = self.lage
-        if self.oder:
-            self.oder.ergaenze(self.lage)
         if self.mitschrift is not None and w.get("geht"):
             self.sichten.append((w["geht"], {k: n for k, n in self.lage.items() if k.startswith(("hat:", "nahe:"))}))
         if self.modell.oeffner:
@@ -266,12 +244,11 @@ class Gehirn:
         for verb, args in (w.get("geht") or {}).items():
             if verb in self.faehig and self.faehig[verb] and self.faehig[verb]["art"] != "ort":
                 self.entdeckt.setdefault(verb, set()).update(x for x in args if x)
-        self.feinde.update(x["art"] for x in we if x.get("feind"))
         self.bekannt["gegenstand"].update(w.get("inventar") or {})
         if self.uebertragen:
             self.uebertragen.sieh(w.get("eigenschaften"))
         self.orte.sieh([(b["name"], b["pos"]) for b in bl] + [(x["art"], x["pos"]) for x in we],
-                       w["ich"]["pos"], w["ich"].get("dimension"), w["t"], self.weite, self.bekannt["wesen"] if self.s.faehrte else ())
+                       w["ich"]["pos"], w["ich"].get("dimension"), w["t"], self.weite)
 
     def erlebe(self, handlung, ergebnis, danach, ereignisse=(), vorfall=None):
         """Eine Handlung ist zu Ende: speichern, dann daraus lernen.
@@ -363,19 +340,11 @@ class Gehirn:
         if self.selbst:                         # was es vorher gesagt hätte, ohne das Selbstbild
             voraus, _, p, _ = self.modell.erwarte(h)
             gesagt = self._roh(h, voraus, p if erfuellt(voraus, vor) else 0.0)
-        naeher = 0
         if self.gegend:
-            if self.s.auftauchen and not tot:
-                naeher = self.gegend.richtung(w0["ich"]) * (e["nach"]["ich"]["pos"][1] - w0["ich"]["pos"][1])
             self.gegend.lerne(w0, h, e["nach"], tot)
-        if self.enge:
-            eng = self.enge.drang() > 0
-            self.enge.lerne(w0, h, e["nach"], tot, bool((e.get("vorfall") or {}).get("reaktion")))
-            if eng and self.enge.bewegt:        # ein Stück weitergekommen ist nicht gescheitert
-                naeher = max(naeher, 1)
         ziel = h.startswith("gehe_zu:") and self.orte.naechster(h[8:], w0["ich"].get("dimension"), w0["ich"]["pos"])
         if self.s.geduld and not (e.get("vorfall") or {}).get("reaktion"):      # abgebrochen ist nicht gescheitert
-            self._merke_pech(h, (bool(erg["ok"]) or naeher >= 1) and not tot, vor, w0, ziel)
+            self._merke_pech(h, bool(erg["ok"]) and not tot, vor, w0, ziel)
         if self.sicherheit:
             weh = sum((x.get("daten") or {}).get("menge") or 0 for x in e["ereignisse"] if x["art"] == "schaden")
             self.sicherheit.lerne(vor, w0["ich"]["pos"][1], h, max(1, e["nach"]["t"] - w0["t"]), min(1.0, weh))
@@ -396,7 +365,7 @@ class Gehirn:
         if self.s.stillstand:
             if ziel and erg["ok"] and "nahe:" + h[8:] not in self.lage:
                 self.orte.vergiss(h[8:], w0["ich"].get("dimension"), ziel)      # angekommen, aber es ist nicht da
-            if any(k not in NAMEN for k in aenderung(vor, self.lage)) or self._gebiet(e["nach"]) != self._gebiet(w0) or self.enge and eng and self.enge.bewegt:
+            if any(k not in NAMEN for k in aenderung(vor, self.lage)) or self._gebiet(e["nach"]) != self._gebiet(w0):
                 self.umsonst.clear()
             else:
                 self.umsonst[h] = self.umsonst.get(h, 0) + 1
@@ -429,7 +398,7 @@ class Gehirn:
             erklaert = self.aufmerksamkeit.lerne(vorfall, tot)
         if vorfall and vorfall["reaktion"]:     # abgebrochen ist nicht gescheitert: über die Handlung nichts lernen
             return
-        delta = {k: v for k, v in aenderung(vor, self.lage).items() if not k.startswith("begriff:")}
+        delta = dict(aenderung(vor, self.lage))
         for x in fremd:                         # Geschenktes hat er nicht mit dieser Handlung verdient
             if x["was"] == "gabe" and (k := "hat:" + x["name"]) in delta:
                 delta[k] -= x.get("anzahl", 1)
@@ -453,8 +422,6 @@ class Gehirn:
             d = entfernung(w0["ich"]["pos"], e["nach"]["ich"]["pos"])
             if d > 1:
                 self.tempo += 0.1 * (dauer / d - self.tempo)
-        self.zuletzt_h = h
-        self.zuletzt = (h, [k for k, n in delta.items() if n > 0 and k.startswith("hat:")]) if ok else None
         wo = self._gebiet(e["nach"])
         neue_gegend = wo != self._gebiet(w0)
         x = {k: v for k, v in merkmale(w0, vor, h.partition(":")[2]).items() if not k.startswith("hat:")}
@@ -473,8 +440,6 @@ class Gehirn:
             lerne(erfahrung, self.modell, self.neugier, self.netze, wo if neue_gegend else None)
             if self.sicherheit and self.bedrohung and self.faehig.get(h, 1) is None:
                 self.zuflucht = self._zuflucht()
-            if self.oder and self.oder.lerne(self.modell, h):
-                self.oder.ergaenze(self.lage)
         if self.strom:
             self.strom.erlebt(self, h, vor, ok, tot, verlust)
             for _ in range(JE_ERLEBNIS):
@@ -488,8 +453,6 @@ class Gehirn:
             p = self.selbst.sage("gelingen", h, w, p)
             if self.s.bremse and kenntnis(w) == NEU:    # Bekanntes schätzt das Weltmodell schon richtig
                 risiko = self.selbst.sage("gefahr", h, w, risiko)
-            if self.s.heikel and self.s.bremse:
-                risiko = max(risiko, self.selbst.heikel(self.lage.get("leben", 1), h.partition(":")[0]))
         return p, risiko
 
     def _roh(self, h, voraus, p, leben=None):
@@ -731,7 +694,7 @@ class Gehirn:
     def _geben(self, plan):
         """-> (handlung, fähigkeit, argumente), wenn es gerade jemandem etwas geben mag"""
         verb = next((n for n, a in self.faehig.items() if n == GEBEN and a and a["art"] == "person"), None)
-        if not self.bekannte or not verb or max(self.enge.drang() if self.enge else 0.0, *dringlichkeit(self.lage).values()) >= ziele.FERNZIEL_WERT:
+        if not self.bekannte or not verb or max(0.0, *dringlichkeit(self.lage).values()) >= ziele.FERNZIEL_WERT:
             return None
         g = self.bekannte.geschenk(self.w, lambda ding, n: max(self._wert(ding, n, weg=True), ersatz(
             n, self.lage.get("hat:" + ding, 0) - n, plan.preis.get("hat:" + ding, UNENDLICH) if plan else 0)))
@@ -789,10 +752,9 @@ class Gehirn:
                 voraus = {k: n for k, n in voraus.items() if self.lage.get(k, 0) >= n}
         return voraus, folgen, p, dauer
 
-    def _optionen(self, hingehen=False):
+    def _optionen(self):
         dim, pos = self.w["ich"].get("dimension"), self.w["ich"]["pos"]
         o, jetzt = {}, ursachen(self.lage)
-        hingehen = hingehen or self.s.hingehen == "immer"
         for h in self._moeglich():
             voraus, folgen, p, dauer = self._erwarte(h)
             w = self.modell.wissen.get(h)
@@ -812,16 +774,10 @@ class Gehirn:
             if a and a["art"] == "ort":
                 dauer = self.tempo * entfernung(pos, self.orte.naechster(arg, dim, pos))
                 voraus, folgen = {}, {"nahe:" + arg: folgen.get("nahe:" + arg, (0.9, 1))}
-            if hingehen and w and w.gut and self._gesperrt(h):     # es geht nur gerade nicht: Was war bei jedem Erfolg da, davor oder in der Hand?
-                voraus = {**voraus, **{k: 1 for k in ("nahe:" + arg, "hat:" + arg) if arg and k in w.immer and k not in self.lage}}
             if risiko > self.VERBOTEN or self.s.geht_genau and self._gesperrt(h) and all(
                     self.lage.get(k, 0) >= n for k, n in voraus.items()):
                 continue                        # zu gefährlich, oder es fehlt etwas, das nur der Körper kennt
             o[h] = (voraus, folgen, p, aufschlag(1 + dauer / 20 + self._schmerz(h), risiko) / self._schonung(h))
-        for b, teile in self.oder.teile.items() if self.oder else ():
-            for h, (voraus, folgen, p, kosten) in o.items():    # wer ein Teil besorgt, erfüllt den Begriff
-                if da := [folgen[k][0] for k in teile if k in folgen]:
-                    o[h] = voraus, {**folgen, b: (max(da), 1)}, p, kosten
         for d, x in self.orte.orte:             # Dinge in anderen Dimensionen: erst hinüber, dann hingehen
             if d != dim:
                 for verb, a in self.faehig.items():
@@ -876,22 +832,13 @@ class Gehirn:
         liste = ziele.reihenfolge(self.lage, self.fernziele + [z for z in self.zwischenziele if z[0] not in self.erreicht], self.bisher, self.s.beduerfnisse)
         fern = sorted((z for z in liste if z[1] == "fernziel"),
                       key=lambda z: plan.preis.get(z[2][0], UNENDLICH) if plan else 0)
-        weit = None
-        eng = self.enge.drang() if self.enge else 0.0
         if self.sicherheit:
             liste = sorted(((z[0] * self.sicherheit.wach, *z[1:]) if z[1] == "sicher" else z for z in liste), key=lambda z: -z[0])
             liste = [z for z in liste if z[1] != "sicher" or z[0] >= ziele.FERNZIEL_WERT]
         for wert, art, ziel in [z for z in liste if z[1] != "fernziel"] + fern:
-            if eng > wert:                      # hier weg ist dringender
-                break
             if art == "fernziel" and zufall.random() < self.ABSCHWEIFEN:
                 break
             kette = plan.schritte(ziel[0]) if plan else None
-            if not kette and plan and art != "fernziel" and self.s.hingehen and self.s.hingehen != "immer" and self.lage.get(ziel[0], 1) < self.s.hingehen:     # kein Weg von hier: auch planen, was erst woanders geht
-                weit = weit or Plan(self.lage, self._optionen(hingehen=True), self.s.billig_zuerst)
-                kette = weit.schritte(ziel[0])
-            if kette and (art == "leben" and self.s.heil or art == "hunger" and self.s.heil == "not"):
-                kette = self._heil(plan, kette, ziel[0])
             if not kette or (not self.s.planung and len(kette) > 1):
                 continue
             k = kette[-1]
@@ -901,20 +848,14 @@ class Gehirn:
                 k = self._wage(k, 1.0 if art == "fernziel" else min(1.0, 2 * wert), plan)
                 if k is None:                   # das ist es ihm nicht wert
                     continue
-            if self.s.stufen and art == "fernziel" and (mehr := self._gleich_genug(plan, {ziel[0]: ziel[1]}, ziel[0])):
-                h, self.bisher = mehr, art
-                break
             if zufall.random() < self.ZWEIFEL:
                 k = self._zweifel(kette) or k
             h, self.bisher = k, art
             self.warum = f"{art}: {ziel[0]} über " + " < ".join(kette[:6])
             break
-        if h is None and self.s.stufen:
-            h = self._bleib_dran(plan)
-            self.bisher = "neugier"
         if h is None:
             h = self._neugierig(moeglich, plan, zufall)
-            self.bisher = "enge" if self.warum.startswith("enge") else "neugier"
+            self.bisher = "neugier"
         verb, _, arg = h.partition(":")
         a = self.faehig[verb]
         if a is None:
@@ -922,16 +863,6 @@ class Gehirn:
         ich = self.w["ich"]
         wert = list(self.orte.naechster(arg, ich.get("dimension"), ich["pos"])) if a["art"] == "ort" else arg
         return h, verb, {a["name"]: wert}
-
-    def _heil(self, plan, kette, fakt):
-        """Wer sich retten will, darf dabei nicht mehr riskieren, als ihm in diesem Zustand erfahrungsgemäß ohnehin droht.
-        -> die Kette, wenn sie so sicher ist, sonst der beste Weg ohne die zu gefährlichen Schritte, oder None"""
-        grenze = max(self.VORSICHTIG, self.selbst.todesgefahr(self.lage.get("leben", 1)) if self.selbst else 0)
-        def geht(h):
-            return "@" in h or self._gefahr(h) <= grenze
-        if all(map(geht, kette)):
-            return kette
-        return Plan(self.lage, {h: x for h, x in plan.optionen.items() if geht(h)}, self.s.billig_zuerst).schritte(fakt)
 
     def _bereit(self, wunsch):
         """So viel Todesgefahr nimmt es für einen Wunsch (0..1) in Kauf."""
@@ -951,51 +882,6 @@ class Gehirn:
     def _gefahr(self, h):
         voraus, _, p, _ = self.modell.erwarte(h)
         return self._einschaetzen(h, voraus, p)[1]
-
-    def _uebungswert(self, h, p):
-        """Üben lohnt, wenn die Fähigkeit dem Fernziel dient, schon einmal klappte und noch unsicher ist."""
-        verb, w = h.partition(":")[0], self.modell.wissen.get(h)
-        arten = self.modell.muster_folge.get(verb, ())
-        if kenntnis(w) != BEKANNT or not any(z[0].partition(":")[0] in arten and self.lage.get(z[0], 0) < z[1]
-                                             for z in self.fernziele):
-            return 0.0
-        return self.UEBEN * Selbstbild.ungewiss(p) / (1 + w.versuche / 20)
-
-    def _bleib_dran(self, plan):
-        """Stufen: ein angefangenes Vorhaben der Neugier zu Ende bringen, statt bei jedem Schritt neu zu wählen."""
-        if not self.vorhaben or not plan:
-            return None
-        x, rest, menge = self.vorhaben
-        hat = x.startswith("hat:")
-        if rest <= 0 or hat and self.lage.get(x, 0) > menge or not hat and self.zuletzt_h == x or not hat and x not in plan.optionen:
-            self.vorhaben = None
-            return None
-        kette = plan.schritte(x) if hat else plan.schritte_zu(x)
-        if not kette or "@" in kette[-1] or self.s.vorsicht and not self._mut(kette[-1], *self.modell.erwarte(kette[-1])[::2]):
-            self.vorhaben = None
-            return None
-        self.vorhaben[1] -= 1
-        ziel = {x: menge + 1} if hat else plan.optionen[x][0]
-        if mehr := self._gleich_genug(plan, ziel, x):
-            return mehr
-        self.warum = f"neugier: {x} (bleibt dran) über " + " < ".join(kette[:6])
-        return kette[-1]
-
-    def _gleich_genug(self, plan, ziele, name):
-        """Stufen: Reicht das eben Geholte für das ganze Vorhaben? Sonst noch einmal, solange es hier geht."""
-        if not self.zuletzt:
-            return None
-        h, dinge = self.zuletzt
-        o = plan.optionen.get(h)
-        if not dinge or not o or not erfuellt(o[0], self.lage) or h.partition(":")[0] == "angreifen" and self.lage.get("leben", 1) < 0.7:
-            return None
-        verbraucht = {k for w in self.modell.wissen.values() for k in w.verbraucht}
-        bedarf = plan.gesamt(ziele, verbraucht)
-        for f in dinge:
-            if self.lage.get(f, 0) < min(bedarf.get(f, 0), self.VORRAT) and plan.weg.get(f) == h:
-                self.warum = f"{'fernziel' if name.startswith('besiegt:') else 'neugier'}: {name} braucht insgesamt {bedarf[f]:.0f} {f}, gleich mitnehmen"
-                return h
-        return None
 
     def _zweifel(self, kette):
         """Aberglaube prüfen: Geht es vielleicht auch ohne die vermutete Voraussetzung?"""
@@ -1075,14 +961,12 @@ class Gehirn:
             return zufall.choice(moeglich)
         jetzt = ursachen(self.lage)
         geraten = {}                            # handlung -> Wert, wenn es ein Tipp ist
-        eng, fuehrt = self.enge.drang() if self.enge else 0.0, set()     # fuehrt: was es wählt, um hier wegzukommen
         kandidaten, ziele_v = [], {}            # ziele_v: was für eine Vermutung erst besorgt wird
         ernst = max(dringlichkeit(self.lage).values()) >= ziele.FERNZIEL_WERT
         noete = [k for k, d in dringlichkeit(self.lage).items() if d >= ziele.FERNZIEL_WERT and any(
             k in v for v in self.instinkt.values()) and not (
             plan and plan.schritte(k))] if self.s.notsuche else []
         not_ = not noete and self.wagemut and ernst
-        feinde = self.feinde if self.s.scheu and self.lage.get("leben", 1) < self.AUSGERUHT else ()
         mitreden = self.strom and self.s.gedankenstrom != "still" and not ernst      # Hunger und Gefahr gehen vor
         gesucht = {k[4:] for _, b in self.tipps.versuche() for k in b if k.startswith("hat:") and not self.lage.get(k) and not (
             plan and k in plan.preis)} if self.tipps and not ernst else ()      # geraten, aber er weiß noch nicht, woher
@@ -1099,16 +983,12 @@ class Gehirn:
             if self._ruht(h):
                 zufall.random()
                 continue
-            if arg in feinde:
-                continue
             if self.tipps and self.tipps.ruht(h):
                 zufall.random()
                 continue
             v = self.neugier.wert(h, jetzt, self.modell, fehlt)
             if nuetzlich and arg not in self.bekannt["gegenstand"] and "hat:" + arg in folgen:
                 v *= 1 + self.WERKZEUG * nuetzlich(arg)
-            if self.s.ueben and not fehlt:
-                v += self._uebungswert(h, self._einschaetzen(h, voraus, p)[0])
             w = self.modell.wissen.get(h)
             if self.s.ruhen:
                 greifbar = arg and not (w and w.gut) and self._greifbar(h)
@@ -1134,7 +1014,6 @@ class Gehirn:
                 w2 = plan.kosten(noch) if noch and plan and h in plan.optionen else 0 if not noch else UNENDLICH
                 # was er sofort oder durch bloßes Hingehen prüfen kann, reizt mehr
                 reiz = self.VERMUTUNG if any(not k.startswith("nahe:") for k in noch) else self.NAHELIEGEND
-                reiz *= self.strom.lohn(h)          # so weit hat ihm diese Art Gedanke bisher geholfen
                 if w2 < UNENDLICH and reiz > v:
                     v, weg = reiz, w2
                     ziele_v[h] = noch
@@ -1146,8 +1025,6 @@ class Gehirn:
                 v *= SUCHT
             v *= self._schonung(h)
             if self.gegend:
-                if self.s.auftauchen and not fehlt:
-                    v = max(v, self.gegend.drang(self.w["ich"], h))
                 v *= self._ortslust(h)
             if self.worte and arg:
                 v *= self.worte.lust(arg)
@@ -1170,14 +1047,6 @@ class Gehirn:
                 v *= (1 - risiko) ** 2 if risiko <= self.VERBOTEN else 0
             if noete:                           # erst hier: Hoffnung macht nicht leichtsinnig
                 v *= self._hoffnung(h, noete)
-            if eng:                             # was fortführt, reizt, alles andere immer weniger
-                fort = 0.0 if fehlt or self._gesperrt(h) else eng * self.enge.hilft(h) * (self._ortslust(h) if self.gegend else 1)
-                fort *= self._mut(h, voraus, p, fort) if self.s.vorsicht and fort else 1
-                v *= 1 - eng
-                if fort > v:
-                    v, weg = fort, 0
-                    fuehrt.add(h)
-                    ziele_v.pop(h, None)
             if self.sicherheit and not weg:
                 v *= self.sicherheit.bleiben(h, self.lage, self.w["ich"]["pos"][1])
             winzig = 1e-6 * zufall.random()
@@ -1194,13 +1063,11 @@ class Gehirn:
                     ziele_v.pop(h, None)
         if plan and self.s.planung:             # oder etwas besorgen, das neue Versuche möglich macht
             gebraucht = {k for w in self.modell.wissen.values() for k in w.voraus}
-            if self.oder:
-                gebraucht |= {k for b in gebraucht & self.oder.teile.keys() for k in self.oder.teile[b]}
             for f, preis in plan.preis.items():
                 w = self.modell.wissen.get(plan.weg.get(f))
                 if f.startswith("hat:") and w and w.gut and f[4:] not in self.hergegeben:
                     v = (self.SUCHE if noete and not self.lage.get(f) and self._unerprobt(f[4:], noete) else 1) * self.SAMMELN * self.neugier.sammelwert(f, self.lage, gebraucht) / (1 + preis / 10) ** 0.5
-                    kandidaten.append(((1 - eng) * v, f, True))
+                    kandidaten.append((v, f, True))
         kandidaten.sort(reverse=True)
         geprueft = set()
         while kandidaten:
@@ -1208,7 +1075,7 @@ class Gehirn:
             if v < 0 and not mit_plan and (self.pech or any(n >= self.GENUG for n in self.umsonst.values())):
                 break                           # lieber Vergebliches noch einmal als etwas Tödliches
             if not mit_plan:
-                self.warum = f"{'tipp' if geraten.get(x) == v else 'enge' if x in fuehrt else 'vermutung' if x in ziele_v else 'neugier'}: {x} ({v:.2f})"
+                self.warum = f"{'tipp' if geraten.get(x) == v else 'vermutung' if x in ziele_v else 'neugier'}: {x} ({v:.2f})"
                 return self._wage(x, 1.0, plan) or x if self.wagemut else x
             if ziele_v.get(x):                  # erst das Vermutete besorgen
                 k = min(ziele_v[x], key=lambda k: (not k.startswith("hat:"), plan.preis.get(k, UNENDLICH), k))
@@ -1228,11 +1095,9 @@ class Gehirn:
                 if (s := self.sicherheit.bleiben(kette[-1], self.lage, self.w["ich"]["pos"][1])) < 1:
                     insort(kandidaten, (v * s, x, mit_plan), key=lambda k: (-k[0]))
                     continue
-            if kette and "@" not in kette[-1] and kette[-1].partition(":")[2] not in feinde:
+            if kette and "@" not in kette[-1]:
                 if self.s.vorsicht and not self._mut(kette[-1], *self.modell.erwarte(kette[-1])[::2], v):
                     continue
-                if self.s.stufen and len(kette) > 1:
-                    self.vorhaben = [x, self.GEDULD, self.lage.get(x, 0)]
                 self.warum = f"neugier: {x} ({v:.2f}) über " + " < ".join(kette[:6])
                 if self.s.pruefend and len(kette) > 1 and zufall.random() < self.ZWEIFEL:
                     k = self._zweifel(kette)

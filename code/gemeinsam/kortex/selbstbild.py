@@ -73,11 +73,6 @@ class Selbstbild:
             p = (tode + HALT["gefahr"] * p) / (n + HALT["gefahr"])
         return p
 
-    def heikel(self, leben, verb):
-        """Um so viel gefährlicher als sonst in diesem Zustand ist gerade diese Fähigkeit.
-        Was es in jedem Fall riskiert, zählt nicht: Sonst täte es vor lauter Angst nichts mehr."""
-        return max(0.0, self.todesgefahr(leben, verb) - self.todesgefahr(leben))
-
     def erlebt(self, leben, verb, tot, verlust):
         for k in self._zustand(leben, verb):
             z = self.zustaende.setdefault(k, [0, 0])
@@ -91,11 +86,6 @@ class Selbstbild:
         p = self.todesgefahr(leben)
         return {"art": "befinden", "leben": round(leben, 2), "verletzt": self.verletzt, "todesgefahr": round(p, 3), "erfahrung": n,
                 "urteil": "in Lebensgefahr" if p >= 0.05 else "angeschlagen" if leben < 0.7 else "gut"}
-
-    @staticmethod
-    def ungewiss(p):
-        """1 = völlig offen, ob es klappt; 0 = der Ausgang steht fest"""
-        return 4 * p * (1 - p)
 
     def fakten(self):
         """Das Selbstbild als Fakten fürs Sprechen, je Fähigkeit einer, das am besten Bekannte zuerst.

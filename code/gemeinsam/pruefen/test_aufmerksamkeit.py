@@ -119,9 +119,6 @@ class Pruefung(unittest.TestCase):
         self.assertIn("ausweichen", k.verlangt)         # nach dem Schmerz
         self.assertGreater(g.aufmerksamkeit.gefahr["boese"], 0)
         self.assertEqual(g.nr, 12)
-        k = Koerper(["ausweichen", "zuwenden"])
-        lebe(port=k.port, schritte=3, sag=lambda _: None, schalter=Schalter(nachsehen=True))
-        self.assertIn("zuwenden", k.verlangt)
 
     def test_harmloses_bricht_nichts_ab(self):
         a = Aufmerksamkeit()

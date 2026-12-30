@@ -44,32 +44,6 @@ class Plan:
                 s += self.preis.get(k, UNENDLICH) * fehlt
         return s
 
-    def gesamt(self, ziele, verbraucht):
-        """Grober Plan: Was braucht das ganze Vorhaben zusammen, über alle Zwischenschritte? -> {fakt: menge}
-
-        verbraucht: Fakten, die beim Benutzen weniger werden; alles andere (Werkzeug, Orte) reicht einmal."""
-        bedarf, habe, offen = {}, dict(self.lage), list(ziele.items())
-        for _ in range(500):
-            if not offen:
-                break
-            k, n = offen.pop(0)
-            einmal = k not in verbraucht
-            if einmal and k in bedarf:
-                continue
-            bedarf[k] = bedarf.get(k, 0) + n
-            fehlt = n - habe.get(k, 0)
-            if not einmal:
-                habe[k] = max(0, habe.get(k, 0) - n)
-            h = self.weg.get(k)
-            if fehlt <= 0 or h is None or k.startswith(("nahe:", "in:")) and k in bedarf and bedarf[k] > n:
-                continue
-            voraus, folgen, _, _ = self.optionen[h]
-            p, menge = folgen[k]
-            mal = math.ceil(fehlt / max(p * menge, 1e-3) - 1e-9)
-            habe[k] = habe.get(k, 0) + (mal * p * menge - fehlt if not einmal else fehlt)
-            offen += [(v, m * mal if v in verbraucht else m) for v, m in voraus.items()]
-        return bedarf
-
     def schritte(self, fakt):
         """Kette vom Ziel bis zur ersten ausführbaren Handlung (letzter Eintrag), oder None."""
         h = self.weg.get(fakt)

@@ -20,11 +20,6 @@ ERHOLUNG = 0.98             # so schnell verblasst, dass etwas gerade erst gedac
 GENUG = (9,)                # so viel will er von etwas Neuem haben, um damit zu probieren
 AUSDAUER = 60               # so viele Handlungen verfolgt er einen Einfall, dann lässt er ihn los
 NOCHMAL_AUCH = True         # auch dann noch alles nochmal probieren, wenn er schon bauen kann
-LERNT_EINSICHT = False      # Einsichten nur auf Probe. Gemessen ohne Nutzen, daher aus
-PROBE = 100                 # so viele Handlungen gilt die erste Einsicht, nach jeder Bestätigung doppelt so lange
-LERNT_ART = False           # folgt Gedankenarten mehr, die geholfen haben. Gemessen mehr Tode, daher aus
-VERGESSEN = 0.98            # alte Treffer zählen je Versuch etwas weniger
-VORAB = 20                  # so viele Versuche wiegt die Annahme, dass Gedanken nicht besser sind als blindes Probieren
 NOCHMAL = 3                 # so viele neue Dinge, bis er etwas nie Gelungenes ganz von vorn probiert
 DAZU = 2                    # so viele andere Dinge nimmt er dazu
 MEHR_DAVON = 0              # so viele Ideen werden auch mit größeren Mengen vermutet
@@ -41,9 +36,8 @@ def _arg(handlung):
 
 
 class Gedankenstrom:
-    def __init__(self, saat, zufaellig=False, stur=False):
-        self.stur = stur                # Vergleich: probiert nur alles nochmal, wenn er Neues hat
-        self.saat, self.zufaellig = saat, zufaellig     # zufaellig: Vergleich, rät statt nachzudenken
+    def __init__(self, saat):
+        self.saat = saat
         self.n = 0                      # Gedanken insgesamt
         self.spur = deque(maxlen=60)    # die letzten Gedanken, zum Mitlesen
         self.faden, self.wartend = [], []       # Rest des jetzigen Fadens, unterbrochene Fäden
@@ -54,9 +48,6 @@ class Gedankenstrom:
         self.dabei = set()              # was er beim letzten Rundum-Probieren schon hatte
         self.vorrat = None              # läuft gerade ein Einfall: welches Ding, wie viel, was noch zu probieren ist
         self.aussichtslos = {}          # Handlung -> bis wann er sie nach einer Einsicht nur noch selten versucht
-        self.probe, self.irrtum = {}, {}        # je Fähigkeit: wie lange Einsichten gelten; wie oft sie falsch waren
-        self.quelle = {}                # Handlung -> Art des Gedankens, aus dem die Vermutung kam
-        self.nutzen = {}                # Gedankenart -> [Versuche, erste Erfolge]
         self.stand = {}                 # handlung -> wie viele Dinge er kannte, als ihm nichts mehr einfiel
         self.ding = {}                  # Dinge, die er schon hatte -> Gedanke, bei dem er sie zuerst sah
         self.zuletzt = set()            # Namensteile des letzten Gedankens
@@ -78,8 +69,8 @@ class Gedankenstrom:
                 self.ding[k] = self.n
                 self._unterbrich([{"art": "einfall", "ding": k}])
         v = self.vermutung.get(handlung)
-        self._lerne_nutzen(g, handlung, ok, v is not None and all(vor.get(k, 0) >= n for k, n in v.items()))
-        self._pruefe_einsicht(g, handlung, ok)
+        if ok:                          # mit der Einsicht geirrt
+            self.aussichtslos.pop(handlung, None)
         if v and ok:
             del self.vermutung[handlung]
             self.bestaetigt += 1
@@ -93,37 +84,6 @@ class Gedankenstrom:
                 self._unterbrich([{"art": "widerlegt", "handlung": handlung, "braucht": v}, *self._raetsel(handlung)])
         if tot or verlust >= 0.3:
             self._unterbrich([{"art": "schreck", "handlung": handlung, "tod": tot}])
-
-    def _lerne_nutzen(self, g, handlung, ok, bedacht):
-        """Zählt je Gedankenart, wie oft etwas nie Gelungenes dadurch zum ersten Mal gelang. "blind" ist der Vergleich."""
-        w = g.modell.wissen.get(handlung)
-        if w is None or len(w.gut) > (1 if ok else 0):
-            return
-        n = self.nutzen.setdefault(self.quelle.get(handlung, "vermutung") if bedacht else "blind", [0.0, 0.0])
-        n[0], n[1] = n[0] * VERGESSEN + 1, n[1] * VERGESSEN + bool(ok)
-
-    def lohn(self, handlung):
-        """Um wie viel besser war diese Art Gedanke bisher als blindes Probieren? 1 = gleich gut"""
-        if not LERNT_ART:
-            return 1
-        bv, bt = self.nutzen.get("blind", (0, 0))
-        blind = (bt + 1) / (bv + 20)
-        v, t = self.nutzen.get(self.quelle.get(handlung, "vermutung"), (0, 0))
-        return min(3, max(0.2, (t + VORAB * blind) / (v + VORAB) / blind))
-
-    def _pruefe_einsicht(self, g, handlung, ok):
-        if handlung not in self.aussichtslos:
-            return
-        verb = handlung.partition(":")[0]
-        if ok:                                  # geirrt: Dann stimmt wohl auch das Übrige zu dieser Fähigkeit nicht
-            del self.aussichtslos[handlung]
-            if LERNT_EINSICHT:
-                self.irrtum[verb] = self.irrtum.get(verb, 0) + 1
-                self.probe[verb] = PROBE
-                self.aussichtslos = {h: b for h, b in self.aussichtslos.items() if h.partition(":")[0] != verb}
-        elif LERNT_EINSICHT and g.nr >= self.aussichtslos[handlung]:     # nachgeprüft und bestätigt
-            self.probe[verb] = 2 * self.probe.get(verb, PROBE)
-            self.aussichtslos[handlung] = g.nr + self.probe[verb]
 
     def ruht(self, handlung, jetzt):
         return self.aussichtslos.get(handlung, 0) > jetzt
@@ -194,10 +154,10 @@ class Gedankenstrom:
     def _neuer_faden(self, g, zufall):
         """Abschweifen: Was ist wichtig, frisch und liegt nahe am letzten Gedanken?"""
         liste = [(0.05 * self._frische("jetzt"), "jetzt", [{"art": "jetzt"}])]
-        for h, w in () if self.stur else g.modell.wissen.items():
+        for h, w in g.modell.wissen.items():
             if w.gut or not w.arg or h in self.vermutung or h in self.aussichtslos or self.stand.get(h) == self._kennt(g):
                 continue
-            if not self.zufaellig and h not in self.aussichtslos and self._sieht_aussichtslos_aus(g, h, w):
+            if h not in self.aussichtslos and self._sieht_aussichtslos_aus(g, h, w):
                 liste.append((self._frische("einsicht"), "einsicht", [{"art": "einsicht", "handlung": h}]))
                 continue
             versucht, gelungen = g.neugier.verben.get(h.partition(":")[0], ((), ()))
@@ -214,7 +174,7 @@ class Gedankenstrom:
     def _einfall(self, g, x, zufall):
         """Etwas Neues in der Hand: Wozu ist das gut? Vielleicht lässt sich daraus etwas machen, wenn genug da ist."""
         ding, menge = x["ding"], x.get("menge", GENUG[0])
-        if self.stur or not self._macht(g):
+        if not self._macht(g):
             return self._nochmal(g, x)
         if NOCHMAL_AUCH and "menge" not in x and not self.vorrat:
             y = self._nochmal(g, x)
@@ -230,7 +190,7 @@ class Gedankenstrom:
             max(rezept.voraus.values(), default=1) > 1 or any(teile(_arg(h))[-1] == teile(name)[-1] for h in offen))
         if fertig:                              # aufwendig gebaut oder so etwas wie das Gesuchte: wohl ein Werkzeug, eines reicht
             menge = 1
-        passt = rezept or stoff or self.zufaellig
+        passt = rezept or stoff
         if not offen or not passt:              # nichts, wobei es helfen könnte
             return {**x, "wozu": []}
         if self.vorrat and "menge" not in x:    # erst zu Ende probieren, was er gerade vorhat
@@ -243,14 +203,9 @@ class Gedankenstrom:
                     if k.startswith("hat:") and k != ding:
                         brauchte[k] = brauchte.get(k, 0) + 1
         dazu = sorted(brauchte, key=lambda k: (-brauchte[k], -self.ding.get(k, 0), k))[:DAZU]
-        if self.zufaellig:
-            alle = [k for k in self.ding if k != ding]
-            dazu = zufall.sample(alle, min(DAZU, len(alle)))
-            ding = zufall.choice(list(self.ding))
         v = {ding: menge, **{k: GENUG[0] for k in dazu if k != ding}}
         for h in offen:
             self.vermutung[h] = v
-            self.quelle[h] = "einfall"
         self.vorrat = {"ding": x["ding"], "menge": menge, "offen": set(offen), "v": v, "bis": g.nr + AUSDAUER}
         return {**x, "menge": menge, "braucht": v, "wozu": offen[:3]}
 
@@ -263,12 +218,9 @@ class Gedankenstrom:
         if self.vorrat or len(neu) < NOCHMAL or not offen:
             return {**x, "wozu": []}
         self.dabei.update(hat)
-        if self.zufaellig:
-            return {**x, "wozu": []}
         v = {k: 1 for k in neu}
         for h in offen:
             self.vermutung[h] = v
-            self.quelle[h] = "nochmal"
         self.vorrat = {"ding": x["ding"], "menge": 1, "offen": set(offen), "v": v, "bis": g.nr + AUSDAUER}
         return {**x, "menge": 1, "braucht": v, "wozu": offen[:3], "nochmal": True}
 
@@ -316,7 +268,6 @@ class Gedankenstrom:
             for v in self._mit_mengen(g, h, self._ideen(g, h, zufall)):
                 if v and frozenset(v) not in weg and not self._schon_gescheitert(g, h, v):
                     self.vermutung[h] = v
-                    self.quelle[h] = "vermutung"
                     return {**x, "braucht": v}
         self.stand[h] = self._kennt(g)
         return {"art": "ratlos", "handlung": h}
@@ -325,8 +276,6 @@ class Gedankenstrom:
         """Erst jede Idee, wie sie ist; danach die ersten noch einmal mit mehr: Vielleicht war es nur zu wenig."""
         ideen = list(ideen)
         yield from ideen
-        if self.zufaellig:
-            return
         for v in ideen[:MEHR_DAVON]:
             da = [f for f in g.modell.wissen[h].schlecht if all(f.get(k, 0) >= n for k, n in v.items())]
             hat = [k for k in v if k.startswith("hat:")]
@@ -344,10 +293,6 @@ class Gedankenstrom:
         """Vermutungen, die naheliegendste zuerst."""
         verb, _, arg = h.partition(":")
         dinge = list(self.ding)
-        if self.zufaellig:
-            for _ in range(5):
-                yield {k: 1 for k in zufall.sample(dinge, min(len(dinge), zufall.randint(1, 3)))}
-            return
         for art, vs in (("block", "nahe:"), ("wesen", "nahe:"), ("gegenstand", "hat:")):
             if arg in g.bekannt[art] and g.faehig[verb]["art"] != "ort" and not (vs == "hat:" and verb in self._macht(g)):
                 yield {vs + arg: 1}             # das Einfachste zuerst: Dafür muss es wohl da sein
@@ -391,7 +336,7 @@ class Gedankenstrom:
     def _einsicht(self, g, x, zufall):
         """Alles, was bei dieser Fähigkeit klappt, brauchte nur das Ding selbst. Dieses hatte er dabei, und es ging nicht."""
         h = x["handlung"]
-        self.aussichtslos[h] = g.nr + self.probe.get(h.partition(":")[0], PROBE) if LERNT_EINSICHT else float("inf")
+        self.aussichtslos[h] = float("inf")
         return {**x, "weil": [h2 for h2 in g.modell.wissen if h2.startswith(h.partition(":")[0] + ":") and g.modell.wissen[h2].gut][:3]}
 
     def _sieht_aussichtslos_aus(self, g, h, w):
@@ -399,7 +344,7 @@ class Gedankenstrom:
         form = None
         gut = [(a, v) for a, v in ((_arg(h2), w2.voraus) for h2, w2 in g.modell.wissen.items()
                                    if w2.gut and h2.partition(":")[0] == verb)]
-        if len(gut) < 2 or w.fehler < 2 * 2 ** self.irrtum.get(verb, 0):
+        if len(gut) < 2 or w.fehler < 2:
             return False
         for vs in ("hat:", "nahe:"):
             if all(set(v) == {vs + a} for a, v in gut):

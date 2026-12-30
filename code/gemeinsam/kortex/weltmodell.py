@@ -129,7 +129,7 @@ class Wissen:
                 if not da:
                     continue
                 g = max(da) + 1                 # bei Gleichstand gewinnt die einfachste Erklärung
-                w = (k.partition(":")[2] == self.arg, len(da), 2 * k.startswith("begriff:") + k.startswith("hat:"), -g, k)
+                w = (k.partition(":")[2] == self.arg, len(da), k.startswith("hat:"), -g, k)
                 if w > wert:
                     best, wert, menge = k, w, g
             if best is None:

@@ -55,6 +55,8 @@ Ergebnis (Werte in `ergebnisse/2026-12-27-selbstbild-*`):
 5 verfehlt: Üben brachte unscharf belegt mehr Tode (+0,30 [+0,09, +0,56]) und ist aus.
 Die zwei früheren, zu ängstlichen Fassungen kosteten beim Einstellen belegt Meilensteine.
 
+`ueben`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
+
 # Hürden für das Zusammenspiel mit der Aufmerksamkeit (festgelegt am 27.12.2026, vor der Messung)
 
 Unveränderter Code, Übungswelt mit plötzlichen Ereignissen (Plotzwelt), Saaten 50100 bis 50159, höchstens 5000 Handlungen.
@@ -101,6 +103,8 @@ Ergebnis (`ergebnisse/2026-12-27-scheu-*`): 1 bestanden: vergebliche Handlungen 
 2 verfehlt: Tode mit scheu+genau nur im Schnitt niedriger (karg -0,09 [-0,28, +0,10], unscharf -0,08 [-0,18, +0,02] je Tag), in karg belegt mehr Meilensteine (+0,70 [+0,11, +1,28]). scheu ist aus, für einen Versuch auf dem echten Server: `--scheu` in der Steuerung.
 Gemessen vor der Zusammenführung mit Mustern und Begriffen; danach nur die Tests, keine neue Messung.
 
+`scheu`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
+
 # Hürde für die Scheu auf dem echten Server (festgelegt am 27.12.2026, vor dem Versuch)
 
 Beginn erst, wenn die Fassung gegen das Hängenbleiben im Wasser läuft. Alle Kortexe mit demselben Paket, nur `--scheu` verschieden. Der alte "Kortex" läuft ohne Scheu mit und zählt nicht.
@@ -113,6 +117,8 @@ Ergebnis (27.12.2026, 19:47 bis 21:54 UTC, Daten in pterodactyl/server-stand/sch
 Tode durch Monster 63 mit und 56 ohne Scheu, je Kortex und Stunde +0,8 [-2,6, +4,6]. Durch andere Kortexe 48 und 40, sonstige 1 und 5. Stämme 284 und 427, nicht belegt anders (-16 [-58, +23] je Kortex).
 Sie tat, was sie sollte: Angeschlagen ging er mit Scheu nur in 5 von 2272 Entscheidungen zu Monstern, ohne in 378 von 3002 (311 davon aus einer Schleife von Kortex4). Weniger Tode brachte das nicht. Vermutung: Die Monster kommen zu ihm. 67 der 119 Tode durch Monster gehen auf Ertrunkene.
 Einschränkungen: Kortex2 und Kortex4 steckten mit Scheu lange in Endlosschleifen (593 und 3108 Wiederholungen). Das Protokoll von Abschnitt 2 fehlt, die Nebenwerte stammen aus den Tagebüchern.
+
+`scheu`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
 
 # Endlosschleife an einem leeren Ort (27.12.2026)
 
@@ -415,6 +421,8 @@ Ergebnis (`ergebnisse/2026-12-28-auftauchen-*`, je 96 Saaten): **verfehlt**, `au
 2. Gefahr 0z: kein Schaden (Tode +0,01 [−0,00, +0,02], Meilensteine und Eisen gleich).
 Beim Nachspielen der R5-Tagebücher hätte er tief unten in gut der Hälfte der Fälle hinaufgewollt, fast immer mit `hinaus`. Vermutung: In vier Übungstagen stirbt er zu selten in einer Höhe, um sie als gefährlich zu kennen; auf dem Server sind es viele Stunden. Das kann nur ein eigener Versuch dort zeigen. Saaten 51100–51195 sind verbraucht.
 
+`auftauchen`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
+
 # Plan und Hürde für den Server-Versuch Regeln selbst finden (festgelegt am 28.12.2026, vor dem Start)
 Le hat dem Versuch auf dem Testserver zugestimmt (28.12., 09:01 UTC). Einschalten im Kern oder auf dem ersten Server ist damit nicht entschieden.
 Testserver, die fünf vorhandenen Kortexe, neues Paket mit `REGELN`, über den ganzen Versuch unverändert. Beginn erst, wenn der laufende Versuch dort zu Ende ist.
@@ -493,6 +501,8 @@ Ergebnis der ersten Fassung (`ergebnisse/2026-12-28-hingehen-*`, je 64 Saaten): 
 2. Karg: Tode 0,70 statt 0,89 (−0,19 [−0,33, −0,05]), Meilensteine −0,27 [−0,73, +0,19].
 Danach fiel beim Prüfen auf: In der Werkwelt (Saaten 1000–1039) kam er damit belegt weniger weit (Meilensteine −0,65 [−1,25, −0,05]). Auch die Neugier plante mit, er sammelte und stellte mehr Bekanntes hin und erkundete weniger. Die Hürde hatte diese Welt nicht verlangt, das war ihr Fehler. Saaten 51200–51263 sind verbraucht.
 
+`hingehen`, `faehrte`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
+
 # Zweite Fassung und neue Hürde (festgelegt am 28.12.2026, vor der Messung)
 `hingehen` plant nur noch dann, was erst woanders geht, wenn der übliche Plan gegen Hunger oder Schwäche gar keinen Weg findet. Neugier und Fernziele bleiben unberührt. An denselben Tagebüchern: 6.615 von 15.789 hungrigen Momenten mit Plan, vorher 724.
 Gemessen mit 51300–51395, 96 Saaten, 4 Tage, beide Schalter gegen keinen, in drei Welten: weide, karg, werk. Alles nötig, sonst bleiben die Schalter aus:
@@ -505,8 +515,12 @@ Ergebnis der zweiten Fassung (`ergebnisse/2026-12-28-hingehen2-*`, je 96 Saaten)
 2. Karg: Hunger belegt weniger (−1,6 [−3,1, −0,2]), Tode und Meilensteine nicht belegt anders.
 Die Werkwelt wurde nach dem Verfehlen abgebrochen. Saaten 51300–51395 sind verbraucht.
 
+`hingehen`, `faehrte`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
+
 Danach beim Einstellen versucht (1000–1047, Weide): erst unter 35 oder 20 % planen. Alle Unterschiede nicht belegt; mit 35 % und `faehrte` Tode −0,17 [−0,35, +0,01], Hunger −1,9 [−5,3, +1,4], Meilensteine −0,04 [−0,67, +0,60]. Keine dritte Messung: So lange Schwellen zu ändern, bis eine besteht, wäre keine Prüfung mehr.
 Stand: `hingehen` und `faehrte` eingebaut, aber **aus**. `--hingehen` schaltet beide ein (Schwelle 0,35) für einen Versuch auf dem Server. Dort ist das Problem viel größer als in den Übungswelten: mit Plan 6.615 statt 724 von 15.789 hungrigen Momenten, im Nachspiel ohne Schwelle gezählt.
+
+`hingehen`, `faehrte`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
 
 # Plan und Hürde für den Server-Versuch Hingehen (festgelegt am 28.12.2026, vor dem Start; Termin legt der Server-Thread fest)
 Ein Paket mit HINGEHEN=Nummern (gibt `--hingehen` weiter), unverändert über den ganzen Versuch, erster Server, zehn Kortexe. Wer beim Start feststeckt, zählt nicht. Zwei Gruppen mit ähnlich vielen Toden und ähnlich viel Hunger in der Stunde davor, vier Abschnitte zu 60 Minuten in der Folge A, B, B, A, vor jedem Abschnitt neu starten. Kein anderer Versuch gleichzeitig.
@@ -613,6 +627,8 @@ Ergebnis `muede`: **verfehlt**, bleibt aus. Verschlafene Nächte 72 statt 49 % (
 Beides zusammen: Tode in "karg" und "werk" belegt weniger, aber in "karg" belegt weniger Meilensteine (-0,60 [-1,17, -0,02]).
 Grenze: Was "fest" misst, ist dem Gefühl ähnlich. In echten Tagebüchern schlug das Gefühl an, wo er wirklich festsaß (Kortex4 bei Höhe -41 und 2200-mal gehe_zu ohne sich zu bewegen). Ob es ihn in Minecraft herausbringt, ist ungeprüft. In zwei kurzen Tagebüchern (350 und 396 Handlungen) schlug es nie an.
 
+`enge`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
+
 # Hürden für zwei Punkte aus dem Gutachten: `langeweile` und `schmerz` (festgelegt am 28.12.2026, vor der Messung)
 `langeweile` (Punkt 6): War alles Harmlose wegen Vergeblichkeit gesperrt, wählte er etwas, das er selbst für tödlich hielt. Nachgestellt in einer Mini-Welt (`pruefen/test_beduerfnisse.py`): rund 40 Tode in 300 Schritten. Jetzt kommt Tödliches nach allem Langweiligen, und vorher wird das Gesperrte wieder zugelassen.
 `schmerz` (Punkt 7): Schaden, der nicht tötet, zählt beim Planen und bei der Neugier als verlorene Zeit: mittlerer Schaden geteilt durch das jetzige Leben, mal 200 Sekunden. Vorher zählte er gar nicht. Wie weh etwas tut, lernt er; dass Schmerz etwas kostet, ist vorgegeben. Eingestellt an 1000 bis 1011 mit 60, 200 und 500.
@@ -628,6 +644,8 @@ Zusammen mit `enge`: in "karg" belegt weniger Meilensteine (-0,98 [-1,54, -0,44]
 Frische Saaten 52000 bis 52047, 4 Tage, `enge` allein gegen jetzt. Sind Meilensteine, Stufen oder Tode belegt schlechter, bleibt `enge` trotz bestandener Hürde aus. Sind sie es nicht, bleibt es wegen des Ergebnisses zusammen mit `schmerz` trotzdem aus, wenn die Meilensteine im Mittel um mehr als 0,3 fallen.
 Ergebnis (`ergebnisse/2026-12-28-enge-karg*`): Meilensteine 5,44 statt 5,81 (-0,38 [-1,02, +0,25]), Stufen -0,31 [-0,71, +0,08], Tode gleich, fest 0,4 statt 1,8 % [-2,24, -0,68]. Nichts belegt schlechter, aber über der Grenze von 0,3: `enge` bleibt **aus**. Naheliegend, nicht geprüft: In "karg" ist langes Bleiben an einem Ort oft nützliche Arbeit, die das Gefühl abbricht.
 Standard im Kern sind damit `langeweile` und `schmerz`. In `steuerung.py` sind beide aus, bis die laufenden Server-Versuche fertig sind (`--langeweile`, `--schmerz`). Saaten 51700 bis 51747 (nicht angesehen), 51800 bis 51847, 51900 bis 51947 und 52000 bis 52047 verbraucht, frisch ab 52100.
+
+`enge`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
 
 # Plan und Hürde für den Server-Versuch „Ich stecke fest“ (festgelegt am 28.12.2026, vor dem Start; Termin legt der Server-Thread fest, nach Hunger- und Grundwissen-Versuch)
 Testserver, fünf Kortexe, ein Paket mit ENGE=Nummern (gibt `--enge` weiter), über den ganzen Versuch unverändert. Alles andere wie im Alltag und bei allen gleich, SCHMERZ und LANGEWEILE aus. Kein anderer Versuch gleichzeitig.
@@ -681,6 +699,8 @@ Tagebuch `server-stand/hingehen/h1/Kortex2.db`, Handlungen 15800 bis 34100: nie 
 Das Gefühl schlug dort durchgehend an (18542 Handlungen am Stück). Mit `enge` wählte er in 148 von 150 geprüften Lagen `hinaus`, ohne in 12 von 150.
 Befreit hätte ihn das wohl nicht: `hinaus` misslang alle 439 Male, 349-mal mit "server_lehnt_ab". Der Körper kam dort nicht hinaus. Erst wenn das behoben ist, kann `enge` an solchen Stellen helfen.
 
+`enge`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
+
 # Hürde für Sicherheit, 3. Fassung (festgelegt am 28.12.2026, vor der Messung)
 Warum die 2. Fassung in "jagd" schadete (nachgemessen an 52200 bis 52295): Als Zuflucht vor einem Verfolger erwog er, was ihn sonst am sichersten machte. Ohne Unterschlupf war das `erkunden`: 786-mal lief er vor Verfolgern bloß umher statt zu fliehen, 568 statt 469 Tode durch Verfolger. Nur diese Zuflucht abgeschaltet, war der Schaden weg (Tode +0,01 statt +0,21).
 Neu: Als Zuflucht gilt nur, wonach Angreifer nach seiner Erfahrung meistens weg waren (`haelt_fern`, mindestens 60 %, Unversuchtes bekommt einen Versuch, der eigene Tod zählt nicht). Sonst unverändert.
@@ -729,6 +749,8 @@ Hungrig hatte er mit Schalter in 57, ohne in 45 % der Momente einen Plan gegen H
 Abweichung vom Plan: Für die ersten Statistiken fehlte der Anfangsstand, darum stammen Tode, Abgebautes und Hergestelltes aus dem Protokoll (gelungene Handlungen statt Stückzahl). Der dritte Abschnitt wurde nach einem Neustart des Rechners wiederholt.
 Auffällig: Viele Pläne gegen Hunger haben unsinnige Zwischenschritte, etwa Holzstufen herstellen, um einen Zombie anzugreifen.
 
+`hingehen`, `faehrte`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
+
 heimkehr, nur Vorher-nachher und ohne Hürde (sieben Kortexe, R7-Ende bis R10-Ende gegen danach): Wege unter Höhe 50 je 1000 Handlungen oben 6,5 statt 11,4. Andere Änderungen der Fassungen R12 bis R14 stecken mit darin. Lebend kam er weiter fast nie zurück (3 von 120, vorher 1 von 56).
 
 # Ergebnis des Server-Versuchs Grundwissen (28.12.2026, 14:49 bis 29.12., 06:08 UTC, R11, zwölf Abschnitte, 30 Leben mit und 30 ohne)
@@ -748,6 +770,8 @@ Auswertung `pruefen/enge_server.py`, Werte `ergebnisse/2026-12-29-enge-server.js
 Ohne Hürde: verschiedene Orte 51,5 statt 47,0 [-3,5, +12,7]. 707 von 8670 Handlungen kamen aus `enge`, vor allem gehe_zu, hinaus und graben.
 Deutung (Vermutung): Es gab kaum etwas zu verbessern. Ohne `enge` saßen 8 von 15 Leben gar nicht fest, obwohl das Gefühl bei 6 Startleben vorher oft anschlug. `hinaus` gelang mit R15 auch ohne `enge` 269 von 367 Mal; bei Kortex2 waren es zuvor 0 von 439. Der Körper-Fix hat wohl den größeren Teil gelöst, geprüft ist das nicht, weil es andere Orte sind. "Nicht belegt" heißt hier nicht "hilft nicht".
 Festgelegt beim Auswerten, vor dem Ansehen der Zahlen: Die 100 Handlungen zählen ab Beginn des Abschnitts und nach einem Tod von vorn, wie in der Übungswelt.
+
+`enge`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
 
 # Für die Rettung nicht das Leben riskieren (Schalter `heil`, 29.12.2026, vor der Messung)
 Befund aus dem Nachspiel der Hälfte der Leben mit Grundwissen (`../wissen_versuch/nachspiel_angriffe.py`): Vor den 56 tödlichen Angriffen aus dem Drang "leben" schätzte er die Todesgefahr selbst im Mittel auf 35 %, bei Zombies und Ertrunkenen meist 35 bis 50 %. Er wusste es also. `_wage` erlaubt aber umso mehr Gefahr (bis 50 %), je stärker der Wunsch ist, und der Wunsch zu heilen ist gerade dann am stärksten, wenn er am schwächsten ist.
@@ -771,6 +795,8 @@ Ergebnis `heil`, 1. Messung (`ergebnisse/2026-12-29-heil-beute.jsonl`, 64 Saaten
 "not" gegen jetzt: Tode -0,15 [-0,29, -0,02], Meilensteine +0,58 [+0,16, +0,98]. Nach der Regel oben zählt das nicht, weil es "leben" nicht belegt schlägt. Die anderen Welten für "leben" wurden abgebrochen (52800 bis 52831 verbraucht, nur Teile von "jagd" gelaufen).
 Ausgezählt (52700 bis 52715): Fast alle Tode fallen, während ihn etwas verfolgt. Der Angriff auf Beute war oft zugleich Gegenwehr.
 
+`heil`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
+
 **2. Messung, neue Hürde, vor dem Lauf festgelegt (29.12.2026):** nur "not" gegen jetzt, frische Saaten, 8 Tage: "beute" 53000 bis 53127 (128), "jagd", "karg", "werk" je 53200 bis 53231 (32).
 Standard im Kern, wenn: 1. in "beute" belegt weniger Tode; 2. dort weder Meilensteine noch Stufen belegt weniger; 3. in keiner anderen Welt belegt mehr Tode oder belegt weniger Meilensteine. Verfehlt es das, bleibt es aus und wird nicht weiter verändert. Auf dem Server in jedem Fall aus bis zu einem eigenen Versuch.
 
@@ -780,6 +806,8 @@ Ergebnis `heil`, 2. Messung (`ergebnisse/2026-12-29-heil-beute2.jsonl`, 128 Saat
 Tode beim Retten 1,22 statt 1,90 (belegt), dafür öfter schwach (13,6 statt 7,7 %) und hungrig (6,0 statt 3,9 %). Die anderen Welten entfielen, weil 1. schon verfehlt war (von 53200 bis 53231 nur ein Teil gelaufen, verbraucht).
 Nachspiel echter Tagebücher (`../wissen_versuch/nachspiel_angriffe.py`): `heil` hätte 48 von 56 tödlichen Angriffen beim Erholen gesperrt. Ob er dann überlebt hätte, sagt das nicht: In der Übungswelt starb er statt beim Angriff beim Weitermachen, weil ihn der Verfolger weiter schlug.
 Vermutung: Es fehlt die passende Antwort auf Verfolger (`bedrohung`, auf dem Server aus). `heil` zusammen mit `bedrohung` ist nicht gemessen. Frische Saaten ab 53300.
+
+`heil`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
 
 # `heil` zusammen mit `bedrohung` (29.12.2026, vor der Messung festgelegt, vom Koordinator angestoßen, nur Übungswelt)
 `pruefen/heil_messen.py`, 8 Tage, Welten "beutek" und "beutef" (Verfolger lassen Essbares fallen, Körper kämpft oder flieht gut), Saaten je 53300 bis 53363. Fassungen: jetzt (beides aus, wie auf dem Server), wehr (nur `bedrohung`), wehr+not (beides).
@@ -805,6 +833,8 @@ Ergebnis (`ergebnisse/2026-12-29-heil-wehr.jsonl`, 128 Paare): **verfehlt**, `he
 1. Verfehlt: Tode je Tag wehr+not 1,47, wehr 1,40 (+0,07 [-0,03, +0,16]). 2. Erfüllt: Meilensteine +0,07 [-0,23, +0,37], Stufen +0,04 [-0,17, +0,24]. 3. Erfüllt: gegen jetzt 1,47 statt 3,09.
 Der Nutzen kommt ganz von `bedrohung` allein: Tode 1,40 statt 3,09 (-1,68 [-1,86, -1,52]), Meilensteine +0,80 [+0,41, +1,17], Tode beim Retten 0,51 statt 1,97. In beiden Körpern belegt weniger Tode.
 Auf dem Server verfehlte `bedrohung` allein zweimal die Hürde (Richtung beide Male weniger Tode). Die Übungswelt ist dafür gebaut, dass Fliehen oder Wehren hilft, der Nutzen dort ist also eher zu groß. "karg" und "werk" entfielen. Frische Saaten ab 53400.
+
+`heil`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
 
 # Zurufe und Bitten: selbst lernen statt fester Regel (festgelegt am 29.12.2026, vor der Messung; Wunsch von Le, nur Übungswelt)
 Proben mit den Saaten 210900 bis 210923. Gemessen wird mit 210800 bis 210847, je 48 Leben. Alle Personen sind erfunden.

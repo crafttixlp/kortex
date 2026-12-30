@@ -65,23 +65,18 @@ class Ortsgedaechtnis:
     """Merkt sich, wo etwas zuletzt gesehen wurde, auch wenn es gerade nicht zu sehen ist."""
 
     JE_NAME = 12
-    ANGEKOMMEN = 8      # erst so nah am alten Platz gilt etwas Bewegliches als verschwunden
-    GEWANDERT = 32      # so weit weg vom alten Platz ist es wohl noch dasselbe Tier
 
     def __init__(self):
         self.orte = {}                  # (dimension, name) -> {pos: zuletzt gesehen}
         self.meide, self.nr = {}, 0     # (dimension, name, pos) -> (gescheiterte Wege, bis wann ein anderer Ort drankommt)
 
-    def sieh(self, sicht, pos, dimension, t, weite, beweglich=()):
-        """sicht: [(name, pos)]. Was in Sichtweite sein müsste, aber fehlt, wird vergessen.
-        Bewegliches ist vielleicht nur ein Stück weiter: Das vergisst es erst, wenn es dort war oder es anderswo in der Nähe sieht."""
+    def sieh(self, sicht, pos, dimension, t, weite):
+        """sicht: [(name, pos)]. Was in Sichtweite sein müsste, aber fehlt, wird vergessen."""
         da = {(n, tuple(p)) for n, p in sicht}
         for (dim, name), stellen in list(self.orte.items()):
             if dim != dimension:
                 continue
-            jetzt = [q for n, q in da if n == name] if name in beweglich else ()
-            for p in [p for p in stellen if (name, p) not in da and math.dist(p, pos) <= (self.ANGEKOMMEN if name in beweglich else weite)
-                      or any(q != p and math.dist(p, q) <= self.GEWANDERT for q in jetzt)]:
+            for p in [p for p in stellen if (name, p) not in da and math.dist(p, pos) <= weite]:
                 del stellen[p]
             if not stellen:
                 del self.orte[dim, name]

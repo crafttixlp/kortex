@@ -10,5 +10,3 @@ FERNZIEL=besiegt:ender_dragon
 ANZAHL=1
 # nein = Spieler nie angreifen
 SPIELER_ANGREIFEN=ja
-# Scheu vor Monstern (Versuch): Nummern der Kortexe, z. B. 2,5,6,10. Leer = aus
-SCHEU=

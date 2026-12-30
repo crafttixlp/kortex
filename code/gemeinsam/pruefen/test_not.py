@@ -9,7 +9,6 @@ sys.path[:0] = [str(HIER), str(HIER.parent)]
 from kortex import Gehirn, Schalter                       # noqa: E402
 from kortex.gedaechtnis import Ortsgedaechtnis            # noqa: E402
 from kortex.gegend import Gegend                          # noqa: E402
-from kortex.planung import Plan                           # noqa: E402
 from kortex.weltmodell import Weltmodell                  # noqa: E402
 
 HALLO = {"welt": "probe", "sichtweite": 16, "faehigkeiten": [
@@ -69,19 +68,6 @@ class Test(unittest.TestCase):
         g = Gehirn(HALLO, saat=1)
         g.wahrnehmen(sicht(0, hunger=0.2, inventar={"brot": 1}))
         self.assertEqual(g.entscheide()[0], "iss:brot")
-
-    def test_angeschlagen_nicht_aus_neugier_zu_feinden(self):
-        hallo = {**HALLO, "faehigkeiten": [{"name": "schlage", "argumente": [{"name": "x", "art": "wesen"}]}, HALLO["faehigkeiten"][3]]}
-        for leben, darf in ((1.0, True), (0.5, False)):
-            g, taten = Gehirn(hallo, saat=1, schalter=Schalter(scheu=True)), set()
-            for i in range(20):
-                w = {**sicht(i * 100, leben=leben), "wesen": [{"id": 1, "art": "wolf", "pos": [2, 0, 0], "leben": 1, "feind": True}]}
-                if not i:
-                    g.wahrnehmen(w)
-                h = g.entscheide()[0]
-                taten.add(h)
-                g.erlebe(h, {"ok": False, "grund": "", "t": i * 100 + 100}, {**w, "t": i * 100 + 100})
-            self.assertEqual("schlage:wolf" in taten, darf)
 
     def test_geht_nicht_endlos_an_einen_leeren_ort(self):
         """Echter Server, 27.12.2026: 831-mal zum selben Ort, das Gesuchte war nie da."""
@@ -184,47 +170,6 @@ class Test(unittest.TestCase):
         self.assertEqual(g.lust(ich(60)["ich"], "warte"), 1.0)
         self.assertLess(g.lust(ich(60)["ich"], "gehe", (0, 85, 0)), 0.5)
         self.assertEqual(g.lust(ich(80)["ich"], "gehe", (0, 60, 0)), 1.0)
-        self.assertEqual((g.richtung(ich(60)["ich"]), g.richtung(ich(80)["ich"])), (0, -1))
-        for i in range(10):
-            g.lerne(ich(80), "sinke", ich(78), False)
-        self.assertGreater(g.drang(ich(80)["ich"], "sinke"), 0.2)       # auch kleine Schritte zählen
-        self.assertEqual((g.drang(ich(80)["ich"], "steige"), g.drang(ich(60)["ich"], "sinke")), (0, 0))
-
-    def test_faehrte(self):
-        """Ein Tier, das weiterlief, ist nicht weg. Ein Block schon. War es am alten Platz und nichts da, vergisst es ihn."""
-        for beweglich, bleibt in ((("kuh",), True), ((), False)):
-            o = Ortsgedaechtnis()
-            o.sieh([("kuh", (0, 0, 0))], (12, 0, 0), "d", 0, 16, beweglich)
-            o.sieh([], (12, 0, 0), "d", 1, 16, beweglich)
-            self.assertEqual(o.naechster("kuh", "d", (12, 0, 0)) is not None, bleibt)
-        o.sieh([("kuh", (0, 0, 0))], (12, 0, 0), "d", 2, 16, ("kuh",))
-        o.sieh([("kuh", (9, 0, 0))], (12, 0, 0), "d", 3, 16, ("kuh",))
-        self.assertEqual(list(o.orte["d", "kuh"]), [(9, 0, 0)])        # dieselbe Kuh, nicht zwei
-        o.sieh([], (5, 0, 0), "d", 4, 16, ("kuh",))
-        self.assertIsNone(o.naechster("kuh", "d", (5, 0, 0)))
-
-    def test_erst_hingehen(self):
-        """Der Körper meldet nur, was hier geht. Was woanders klappte, bleibt trotzdem planbar: hingehen, dann tun."""
-        hallo = {"welt": "w", "faehigkeiten": [{"name": "erkunden", "argumente": []}, {"name": "gehe_zu", "argumente": [{"name": "o", "art": "ort"}]},
-                 {"name": "jage", "argumente": [{"name": "x", "art": "wesen"}]}, {"name": "iss", "argumente": [{"name": "x", "art": "gegenstand"}], "hilft": ["hunger"]}]}
-
-        def w(t, x, kuh, inv, hunger, geht):
-            return {"t": t, "ich": {"pos": [x, 0, 0], "leben": 1, "hunger": hunger, "dimension": "d"}, "inventar": inv, "bloecke": [],
-                    "wesen": [{"id": "k", "art": "kuh", "pos": [kuh, 0, 0], "leben": 1}] if kuh is not None else [],
-                    "tageszeit": 0.2, "geht": {"jage": [], "iss": [], **geht}}
-        for an in (0.35, False):
-            g, t = Gehirn(hallo, saat=1, schalter=Schalter(gedankenstrom="", hingehen=an, faehrte=True)), 0
-            for _ in range(3):
-                g.wahrnehmen(w(t, 0, 0, {}, 0.3, {"jage": ["kuh"]}))
-                g.erlebe("jage:kuh", {"ok": True, "t": t + 50}, w(t + 50, 0, None, {"fleisch": 1}, 0.3, {"iss": ["fleisch"]}), [])
-                g.erlebe("iss:fleisch", {"ok": True, "t": t + 90}, w(t + 90, 0, None, {}, 0.6, {}), [])
-                t += 100
-            g.wahrnehmen(w(t, 100, 110, {}, 0.2, {"jage": ["kuh"]}))
-            g.wahrnehmen(w(t + 10, 60, None, {}, 0.2, {}))
-            self.assertIsNone(Plan(g.lage, g._optionen()).schritte("hunger"))
-            self.assertEqual(Plan(g.lage, g._optionen(hingehen=True)).schritte("hunger"), ["iss:fleisch", "jage:kuh", "gehe_zu:kuh"])
-            if an:
-                self.assertEqual((g.entscheide()[0], g.bisher), ("gehe_zu:kuh", "hunger"))
 
     def test_aufwachen_ist_keine_wirkung(self):
         """Nach dem Tod zeigt die Wahrnehmung manchmal noch den alten Zustand. Satt und gesund macht dann das Aufwachen."""

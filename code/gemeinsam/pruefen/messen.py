@@ -48,9 +48,9 @@ def leben(auftrag):
     s = Schalter(vorsicht=basis.endswith("+v"), netze="", selbstbild=False, wagemut=False)
     basis = basis.removesuffix("+v")
     if basis.startswith("selbst"):          # z. B. "selbst wagemut ueben" oder "standard wagemut"
-        s = Schalter(selbstbild=True, wagemut="wagemut" in basis, ueben="ueben" in basis)
+        s = Schalter(selbstbild=True, wagemut="wagemut" in basis)
     if basis.startswith("standard"):
-        s = Schalter(selbstbild=False, wagemut="wagemut" in basis, ueben="ueben" in basis)
+        s = Schalter(selbstbild=False, wagemut="wagemut" in basis)
     s.ruhen = s.notsuche = "neu" in basis   # "selbst wagemut neu": mit Ruhen und Notsuche
     s.satt_genau = "alt" not in basis       # "standard alt": vor der Korrektur
     if basis in ("wachsend", "immer"):
