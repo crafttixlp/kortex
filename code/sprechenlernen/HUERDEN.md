@@ -39,3 +39,15 @@ Die Prüfsätze liegen jetzt als `saetze/verbraucht-2026-12-30.jsonl` hier und t
 6. Weitergeben wie Hürde 5 oben: spricht mindestens 80 %, versteht mindestens 70 % vom ersten.
 Prüfsätze SHA-256: 56ea8be0bd58c174a0c42c7f8159a80e2246fdf2e67e3b390be1b3e0fc0669f6
 Prüfsätze SHA-256: e56b92b4620bf9cd253211fb0b53c775ed4fb044165628482763883757e7fe6e
+
+## Ergebnis (30.12.2026, `ergebnisse/2026-12-30-verbindungen.*`, einmal gemessen, Saaten 242100 bis 242107 verbraucht): 4 von 6 gehalten
+1. Gehalten: 73 % [68, 79].
+2. Gehalten: +20 Punkte [15, 25] gegen vorher (54 %).
+3. **Knapp verfehlt:** bekannte Verbindungen gut 10 Punkte schlechter [-14, -7], 76 statt 86 %.
+4. Gehalten: 17 Punkte besser als feste Muster [9, 26].
+5. Gehalten: Lage 77 %, Ding 97 %.
+6. **Verfehlt:** Der zweite Kortex spricht zu 100 % verständlich, versteht aber nur 61 % von dem, was der erste versteht (neue Verbindungen 20 %).
+
+**Entscheidung:** Die Änderung bleibt. Neue Verbindungen verstehen heißt Sprache verstehen; der Verlust bei bekannten kommt daher, dass er sich dort vorher auf Gewohnheit stützte ("Diamant" heißt schon "gefunden"). Im Spiel sieht er die Lage zusätzlich selbst.
+**Zu 6:** Der Schüler hört je Lage fast immer dasselbe Wort und kennt andere Ausdrücke dafür nicht. Er braucht einen Meister, der abwechslungsreicher spricht, oder zusätzlich Menschen.
+Prüfsätze jetzt in `saetze/verbraucht-2026-12-30b.jsonl`.
