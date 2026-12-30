@@ -15,10 +15,10 @@ for f in sys.argv[1:]:
 MASSE = ("meilen", "frueh", "tode", "drache")
 for w, name in (("~", "unscharf"), ("", "scharf")):
     print(f"\n{name}, {len(r['aus' + w])} Saaten")
-    for v in ("aus", "an", "zufall", "stur"):
+    for v in ("aus", "an"):
         x = r[v + w].values()
         print(f"  {v:7s}" + " | ".join(f"{k} {sum(y[k] for y in x) / len(x):.2f}" for k in MASSE))
-    for a, b in (("an", "aus"), ("an", "zufall"), ("an", "stur"), ("stur", "aus")):
+    for a, b in (("an", "aus"),):
         x, y = r[a + w], r[b + w]
         t = []
         for k in MASSE:

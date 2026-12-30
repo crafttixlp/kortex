@@ -45,9 +45,8 @@ Wagemut (`gehirn.py`): Angeschlagen erholt er sich zuerst. Je mehr er etwas will
 `kortex/strom.py`: Kortex denkt neben jeder Handlung weiter, erinnert sich an Ähnliches und vermutet, was fehlt. Vermutungen reizen ihn, bis er sie ausprobiert hat. Bei Hunger und Gefahr reden sie nicht mit. `gehirn.denke()` denkt ohne Handlung weiter.
 - An ist er in `Gehirn` von selbst, aus mit `Schalter(gedankenstrom="")`. In der Steuerung (Minecraft) ist er vorerst aus, an mit `--gedankenstrom`.
 - Gemessen in 60 neuen Übungswelten je Art: Er kommt früher voran, Tode gleich, mehr Meilensteine nicht belegt.
-- Das Grübeln selbst nützt, aber wenig: In je 120 neuen Übungswelten erreichte er seine Ziele belegt früher als mit dem einfachen Trick "mit neuen Dingen alles nie Gelungene nochmal probieren" (`gedankenstrom="stur"`; frueh +0,04 in beiden Welten). Mehr Meilensteine oder weniger Tode sind nicht belegt. Der Trick steckt jetzt mit im Strom.
+- Das Grübeln selbst nützt, aber wenig: In je 120 neuen Übungswelten erreichte er seine Ziele belegt früher als mit dem einfachen Trick "mit neuen Dingen alles nie Gelungene nochmal probieren" (damals als Vergleich eingebaut, inzwischen entfernt; frueh +0,04 in beiden Welten). Mehr Meilensteine oder weniger Tode sind nicht belegt. Der Trick steckt jetzt mit im Strom.
 - Gemessen wurde vor Zahlenmustern, Begriffen und Personen; mit dem heutigen Kern liefen nur die Tests.
-- Lernen, welche Gedanken sich lohnen (`LERNT_ART`, `LERNT_EINSICHT` in `strom.py`), ist aus: kein belegter Nutzen, scharf belegt mehr Tode.
 - Nicht gemessen: zusammen mit Aufmerksamkeit in der Plotzwelt, mit Grundwissen, in Minecraft.
 - Einzelheiten, Hürden und Werte: `../gedankenstrom/`. Stand davor: `../sicherung/gemeinsam-2026-12-27-vor-gedankenstrom/`, vor dem besseren Grübeln: `../sicherung/gemeinsam-2026-12-27-vor-gruebeln/`. Prüfen: `python pruefen/test_strom.py`
 

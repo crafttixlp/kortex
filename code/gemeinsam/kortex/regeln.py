@@ -45,7 +45,6 @@ class Regel:
         self.treffer = self.fehler = 0
         self.guete = 0.0
         self.menge = 0.0
-        self.war_geprueft = False
 
 
 def schluessel(teile, sagt):
@@ -168,7 +167,6 @@ class Regeln(Uebertragen):
             else:
                 r.fehler += 1
                 r.konto += min(-1.0, math.log2((1 - VERLASS) / (1 - p)))
-            r.war_geprueft |= r.konto >= self.PROBE
             if r.konto <= -self.PROBE:
                 del pool[s]
                 self.verworfen.setdefault(wo, {})[s] = sum(map(len, self.faelle.get(wo, {}).values()))

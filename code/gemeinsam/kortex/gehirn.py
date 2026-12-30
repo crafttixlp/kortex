@@ -41,7 +41,7 @@ class Schalter:
     satt_genau: bool = True     # ... und auch nicht dafür, dass dabei etwas gefehlt hätte
     billig_zuerst: bool = True  # billigste Zutat zuerst holen, kein Pendeln
     aufmerksamkeit: bool = True # reagiert mitten in einer Handlung auf Plötzliches, wenn der Körper es meldet
-    gedankenstrom: str = "an"   # "" aus, "still" denkt, redet aber nicht mit, Vergleich: "zufall" rät, "stur" probiert bloß alles nochmal
+    gedankenstrom: str = "an"   # "" aus, "still" denkt, redet aber nicht mit
     netze: str = "wachsend"     # "" aus, "wachsend" nur wo Regeln versagen, "immer" überall (Vergleich)
     selbstbild: bool = True     # kennt den eigenen Irrtum und berichtigt mit dem Wagemut zusammen die Schätzungen
     verblassen: float = 0.9     # so viel zählt früheres Gelingen im Selbstbild noch, wenn ein gleicher Fall dazukommt; 1 = wie bisher
@@ -81,7 +81,7 @@ class Schalter:
     worte: bool = False         # lernt Wörter durch Erleben, wenn der Körper meldet, was gesagt wird
     sagen: bool = False         # ... und sagt selbst etwas, wenn etwas nicht klappt; nur mit worte und wenn der Körper sprechen kann
     tipps: str = ""             # probiert aus, was ihm jemand rät: "" aus, "an", Vergleich: "blind" (glaubt alles, prüft nichts)
-    begriffe: str = "und"       # eigene Begriffe: "" aus, "oder", "und", "beide"
+    begriffe: str = "und"       # eigene Begriffe: "" aus, "und"
 
 
 class Gehirn:
@@ -129,7 +129,7 @@ class Gehirn:
         self.orte, self.modell, self.neugier = Ortsgedaechtnis(), Weltmodell(satt=self.s.satt, satt_genau=self.s.satt_genau, tod_zaehlt=not self.s.ruhen, zufall_pruefen=self.s.zufall_pruefen, folge_pruefen=self.s.folge_pruefen), Neugier()
         self.selbst = Selbstbild(self.s.verblassen) if self.s.selbstbild and self.s.weltmodell else None
         self.aufmerksamkeit = Aufmerksamkeit() if self.s.aufmerksamkeit else None
-        self.strom = Gedankenstrom(saat, self.s.gedankenstrom == "zufall", self.s.gedankenstrom == "stur") if self.s.gedankenstrom else None
+        self.strom = Gedankenstrom(saat) if self.s.gedankenstrom else None
         self.tipps = Tipps(self.s.tipps != "blind") if self.s.tipps else None
         self.gehoert = []                       # Tipps seit der letzten Handlung, kommen mit ihr ins Tagebuch
         self.gedacht = 0                        # Gedanken seit der letzten Handlung, zusätzlich zu den üblichen
@@ -145,7 +145,7 @@ class Gehirn:
             except ImportError:                 # läuft auch ohne, dann wie vor den Netzen
                 print("Hinweis: numpy fehlt, Kortex läuft ohne Netze.")
                 self.s = replace(self.s, netze="", vorsicht=False)
-        self.oder = self.und = None
+        self.und = None
         if self.s.muster:
             from .muster import Muster
             self.neugier.muster = self.modell.muster = Muster()
@@ -160,9 +160,8 @@ class Gehirn:
                 self.uebertragen = Regeln(self.s.muster, self.s.regeln != "leichtgläubig", self.s.regeln != "ohne reiz")
             self.neugier.muster = self.modell.muster = self.uebertragen
         if self.s.begriffe:
-            from .begriffe import OderBegriffe, UndBegriffe
-            self.oder = OderBegriffe() if self.s.begriffe in ("oder", "beide") else None
-            self.und = UndBegriffe(saat) if self.s.begriffe in ("und", "beide", "und ohne hat") else None
+            from .begriffe import UndBegriffe
+            self.und = UndBegriffe(saat) if self.s.begriffe in ("und", "und ohne hat") else None
         self.platz = ballast.verb(self.instinkt)    # womit es Platz schaffen kann
         self.hergegeben = set()                 # davon sammelt es nicht gleich wieder auf Vorrat, bis es alles verliert
         self.wehr = [v for v, h in self.instinkt.items() if "bedrohung" in h]     # womit es auf Angreifer reagieren kann
@@ -220,8 +219,6 @@ class Gehirn:
         self.erreicht.update(z[0] for z in self.zwischenziele if ist_fertig(self.lage, z))
         if self.uebertragen:
             self.uebertragen.lage = self.lage
-        if self.oder:
-            self.oder.ergaenze(self.lage)
         if self.mitschrift is not None and w.get("geht"):
             self.sichten.append((w["geht"], {k: n for k, n in self.lage.items() if k.startswith(("hat:", "nahe:"))}))
         if self.modell.oeffner:
@@ -401,7 +398,7 @@ class Gehirn:
             erklaert = self.aufmerksamkeit.lerne(vorfall, tot)
         if vorfall and vorfall["reaktion"]:     # abgebrochen ist nicht gescheitert: über die Handlung nichts lernen
             return
-        delta = {k: v for k, v in aenderung(vor, self.lage).items() if not k.startswith("begriff:")}
+        delta = dict(aenderung(vor, self.lage))
         for x in fremd:                         # Geschenktes hat er nicht mit dieser Handlung verdient
             if x["was"] == "gabe" and (k := "hat:" + x["name"]) in delta:
                 delta[k] -= x.get("anzahl", 1)
@@ -443,8 +440,6 @@ class Gehirn:
             lerne(erfahrung, self.modell, self.neugier, self.netze, wo if neue_gegend else None)
             if self.sicherheit and self.bedrohung and self.faehig.get(h, 1) is None:
                 self.zuflucht = self._zuflucht()
-            if self.oder and self.oder.lerne(self.modell, h):
-                self.oder.ergaenze(self.lage)
         if self.strom:
             self.strom.erlebt(self, h, vor, ok, tot, verlust)
             for _ in range(JE_ERLEBNIS):
@@ -783,10 +778,6 @@ class Gehirn:
                     self.lage.get(k, 0) >= n for k, n in voraus.items()):
                 continue                        # zu gefährlich, oder es fehlt etwas, das nur der Körper kennt
             o[h] = (voraus, folgen, p, aufschlag(1 + dauer / 20 + self._schmerz(h), risiko) / self._schonung(h))
-        for b, teile in self.oder.teile.items() if self.oder else ():
-            for h, (voraus, folgen, p, kosten) in o.items():    # wer ein Teil besorgt, erfüllt den Begriff
-                if da := [folgen[k][0] for k in teile if k in folgen]:
-                    o[h] = voraus, {**folgen, b: (max(da), 1)}, p, kosten
         for d, x in self.orte.orte:             # Dinge in anderen Dimensionen: erst hinüber, dann hingehen
             if d != dim:
                 for verb, a in self.faehig.items():
@@ -1023,7 +1014,6 @@ class Gehirn:
                 w2 = plan.kosten(noch) if noch and plan and h in plan.optionen else 0 if not noch else UNENDLICH
                 # was er sofort oder durch bloßes Hingehen prüfen kann, reizt mehr
                 reiz = self.VERMUTUNG if any(not k.startswith("nahe:") for k in noch) else self.NAHELIEGEND
-                reiz *= self.strom.lohn(h)          # so weit hat ihm diese Art Gedanke bisher geholfen
                 if w2 < UNENDLICH and reiz > v:
                     v, weg = reiz, w2
                     ziele_v[h] = noch
@@ -1073,8 +1063,6 @@ class Gehirn:
                     ziele_v.pop(h, None)
         if plan and self.s.planung:             # oder etwas besorgen, das neue Versuche möglich macht
             gebraucht = {k for w in self.modell.wissen.values() for k in w.voraus}
-            if self.oder:
-                gebraucht |= {k for b in gebraucht & self.oder.teile.keys() for k in self.oder.teile[b]}
             for f, preis in plan.preis.items():
                 w = self.modell.wissen.get(plan.weg.get(f))
                 if f.startswith("hat:") and w and w.gut and f[4:] not in self.hergegeben:
