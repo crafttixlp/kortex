@@ -29,28 +29,28 @@ BASEN = {"r11": R11, "heute": {}}               # wie auf dem Server geprüft / 
 STUNDEN = 3
 FASSUNGEN = {                                   # Eingriffe je Fassung
     "ohne": "", "merken": "merken", "aehnlich": "aehnlich", "mehr": "mehr", "mehr_merken": "mehr merken", "geteilt": "geteilt",
-    "alles": "alles merken", "nutzen": "nutzen", "alles_nutzen": "alles merken nutzen", "lage": "lage", "alles_lage": "alles merken lage lagewissen", "vorausschau": "vorausschau",
-    "vorausschau_ehrlich": "vorausschau ehrlich", "ziel": "ziel", "alles_ziel": "alles merken ziel"}
-VIEL = 10 ** 9
+    "alles": "alles weit", "nutzen": "nutzen", "alles_nutzen": "alles weit nutzen", "lage": "lage", "alles_lage": "alles weit lage lagewissen", "vorausschau": "vorausschau",
+    "vorausschau_ehrlich": "vorausschau ehrlich", "ziel": "ziel", "alles_ziel": "alles weit ziel"}
+VIEL, WEITER = 10 ** 9, 400                      # Fenster: ganz offen; zehnmal so weit wie üblich (ganz offen rechnet mit 144 Stunden Vorwissen zu lange)
 LEHRER = {}
 
 
 # --- (a) nichts vergessen ---
 
-def merken(an):
+def merken(fenster=0):
     """Alle Erinnerungsfenster des Kerns offen. Gilt für den ganzen Prozess, deshalb vor jedem Leben neu gesetzt."""
-    weltmodell.FENSTER = oeffner.FENSTER = VIEL if an else 40
-    netze.FENSTER = VIEL if an else 600
-    Ortsgedaechtnis.JE_NAME = VIEL if an else 12
+    weltmodell.FENSTER = oeffner.FENSTER = fenster or 40
+    netze.FENSTER = max(600, fenster)
+    Ortsgedaechtnis.JE_NAME = VIEL if fenster else 12
 
 
-def nie_vergessen(g):
+def nie_vergessen(g, fenster):
     g.modell.vergessen = False
     if g.selbst:
         g.selbst.verblassen = 1.0
     for w in g.modell.wissen.values():          # schon volle Fenster aus dem Vorwissen weiten
         for n in ("gut", "letzte", "verlust"):
-            setattr(w, n, type(w.gut)(getattr(w, n), maxlen=VIEL))
+            setattr(w, n, type(w.gut)(getattr(w, n), maxlen=fenster))
 
 
 # --- (b) Ähnliches geschenkt: was er mit einem Ding erlebt, weiß er sofort auch von allen, die in der Welt wirklich gleich sind ---
@@ -279,7 +279,8 @@ def vorausschau(welt, g, h, moeglich, zufall, ehrlich):
 
 def lebe(basis, eingriffe, saat, stunden=STUNDEN, gehirn=None, lagewissen=None, protokoll=False, mitschreiben=False):
     e = set(eingriffe.split())
-    merken("merken" in e)
+    fenster = VIEL if "merken" in e else WEITER if "weit" in e else 0
+    merken(fenster)
     s = Schalter(**BASEN[basis])
     welt = Serverwelt(saat, bedrohung=s.bedrohung)
     if gehirn:
@@ -289,8 +290,8 @@ def lebe(basis, eingriffe, saat, stunden=STUNDEN, gehirn=None, lagewissen=None, 
         g = Gehirn(welt.hallo(), FERN, saat, s, zwischenziele=ZWISCHEN, grundwissen=w and w[0], mitschreiben=mitschreiben)
         if w:
             gib_gefuehl(g, w[1])
-    if "merken" in e:
-        nie_vergessen(g)
+    if fenster:
+        nie_vergessen(g, fenster)
     if "ziel" in e:                             # kennt er einen Weg zum Ziel, geht er ihn: kein Abschweifen, kein Zweifeln, keine Angst davor
         g.ABSCHWEIFEN, g.ZWEIFEL, g.BEREIT = 0.0, 0.0, 1.0
     echt = kern.lerne
@@ -336,7 +337,7 @@ def lebe(basis, eingriffe, saat, stunden=STUNDEN, gehirn=None, lagewissen=None, 
             vor = nach
     finally:
         kern.lerne = echt
-        merken(False)
+        merken()
     z = zaehle(eintraege, welt.ursachen, STUNDE * stunden)
     m, je, t = z["summe"], [0] * math.ceil(stunden), 0
     for _, x in eintraege:                      # Tode je Spielstunde: wird er mit der Zeit besser?
@@ -369,6 +370,14 @@ def gefuehl(kortexe):
     return [(g.selbst.zustaende if g.selbst else {}, None, g.bedrohung.kosten if g.bedrohung else {}) for g in kortexe]
 
 
+def vorwissen(k):
+    """Gleich mit den Schaltern der Schüler gelernt, sonst täte das jeder Prozess noch einmal."""
+    w, m = Grundwissen.aus(k), k[0].modell.einstellungen
+    if w.modell.einstellungen != m or w.mit_oeffner != k[0].s.oeffner:
+        w._lerne(m, k[0].s.oeffner)
+    return w
+
+
 def Pool():
     return get_context("fork").Pool(int(os.environ.get("KERNE") or os.cpu_count()))      # die Lehrer werden vererbt
 
@@ -391,13 +400,13 @@ def bereite_vor(basen, fassungen, ab, ordner):
         for b in basen:
             if "geteilt" in fassungen:
                 k = [g for g, _ in alle(lehrer, [(b, ab + i, KURZ) for i in range(12)])]
-                LEHRER[b, "geteilt"] = Grundwissen.aus(k), gefuehl(k)
+                LEHRER[b, "geteilt"] = vorwissen(k), gefuehl(k)
             if any("alles" in f for f in fassungen):
                 paare = alle(lehrer, [(b, ab + 100 + i, STUNDEN) for i in range(VIELE)])
                 k = [g for g, _ in paare]
-                merken(True)
-                LEHRER[b, "alles"] = Grundwissen.aus(k), gefuehl(k)
-                merken(False)
+                merken(WEITER)
+                LEHRER[b, "alles"] = vorwissen(k), gefuehl(k)
+                merken()
                 summe = Lage()
                 for _, x in paare:
                     summe.n, summe.weiter, summe.tot = summe.n + x.n, summe.weiter + x.weiter, summe.tot + x.tot

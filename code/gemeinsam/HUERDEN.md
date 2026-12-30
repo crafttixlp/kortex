@@ -941,7 +941,7 @@ Der Code liegt nur als `ergebnisse/2026-12-30-falle.patch` (Schalter, Test, Mess
 Zwei Grundlagen: `r11` (Schalter, mit denen die Serverwelt geprüft ist; danach wird entschieden) und `heute` (Standard des Kerns, zur Bestätigung). Lehrer: Saaten 53700 bis 53947. Probiert nur mit Saaten 1200 bis 1599.
 - (a) Vergessen: `merken` (alle Fenster offen, nichts verblasst), `mehr_merken` gegen `mehr`.
 - (b) Übertragen: `aehnlich` (jedes Erlebnis gilt sofort auch für alle Dinge, die in dieser Welt wirklich gleich sind).
-- (c) Zu wenig erlebt: `mehr` (dasselbe Gehirn hat schon 12 Stunden in einer anderen Welt gelebt), `geteilt` (12 Leben je eine Stunde), `alles` (48 Leben je 3 Stunden, nichts vergessen: Obergrenze für a bis c zusammen).
+- (c) Zu wenig erlebt: `mehr` (dasselbe Gehirn hat schon 12 Stunden in einer anderen Welt gelebt), `geteilt` (12 Leben je eine Stunde), `alles` (48 Leben je 3 Stunden, Erinnerungsfenster zehnmal so weit: Obergrenze für a bis c zusammen; ganz offen rechnete es zu lange, vor dem ersten Ergebnis geändert).
 - (d) Nicht genutzt: `nutzen` (bei Gefahr tut er, was er selbst für am sichersten hält), `ziel` (kennt er einen Weg zum Ziel, geht er ihn immer), dazu beide mit `alles`.
 - (e) Falsches gelernt: `lage` (lernt aus denselben Erlebnissen, wie gefährlich eine Lage ist und wohin jede Fähigkeit führt), `alles_lage`.
 - Obergrenze fürs Entscheiden: `vorausschau_ehrlich` spielt bei Gefahr jede Möglichkeit rund 80 Sekunden weit durch, kennt die Regeln der Welt, aber nicht, wer angreifen will. `vorausschau` weiß auch das. Beide enthalten geschenktes Weltwissen, sind also nicht nur (d).
