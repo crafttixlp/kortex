@@ -869,3 +869,26 @@ Le hat am 30.12.2026, 15:57 UTC, bevor ein Ergebnis der Prüfung vorlag, „Mit 
 Warum zwei Fassungen: Gegen zufällig neu gezogene 20 Leben bestünde selbst eine perfekte Welt (die Einstellhälfte selbst) streng nur in 6 % der Fälle, vor allem wegen Punkt 2 (10 %): Zombie 4,2, Ertrunkener 4,1 und Skelett 3,9 Tode je 1.000 liegen fast gleichauf.
 
 **Rückblick (Plan 5.4):** Je Schalter Leben mit und ohne in der neuen Welt, Unterschied der Tode je 1.000 Handlungen (und je Stunde) in Prozent mit 95-%-Spanne, daneben die Spanne vom Server. Die Welt fällt durch, wenn sie für einen Schalter belegt mindestens 25 % weniger Tode vorhersagt und dieser Wert außerhalb der Spanne des Servers liegt. Saaten 53500 bis 53627.
+
+Ergebnis der Prüfung (30.12.2026, `ergebnisse/2026-12-30-serverwelt-pruefung.json`, 64 Leben, Saaten 53400 bis 53463): **mit Zufall bestanden, streng verfehlt** (Punkte 2 und 4).
+| Maß | Welt | Server, Prüfhälfte | 95-%-Spanne |
+|---|---|---|---|
+| Tode je 1.000 Handlungen | 19,4 | 20,3 | 15,6 bis 25,6 |
+| Stufen nach einer Stunde | 1,58 | 0,70 | 0,10 bis 1,60 |
+| erkunden / gehe_zu / graben gelingt, % | 81 / 21 / 79 | 80 / 19 / 85 | 75–84 / 14–25 / 80–88 |
+| benutzen / platzieren gelingt, % | 7 / 64 | 4 / 65 | 3–6 / 52–76 |
+| Tod durch Zombie / Spieler / Ertrunkenen / Skelett je 1.000 | 5,5 / 3,2 / 4,0 / 3,8 | 5,7 / 3,7 / 3,2 / 2,6 | 3,6–8,2 / 2,1–5,5 / 1,8–5,0 / 1,4–3,9 |
+Ehrlich: Bei den Stufen ist es ganz knapp (1,58 bei einer Grenze von 1,60). Er kommt in der Welt weiter als auf dem Server; die Einstellhälfte lag bei 1,60, die Prüfhälfte bei 0,70. Graben ist in der Welt ein Viertel aller Handlungen statt rund ein Zehntel. Sturz, Ertrinken und Feuer fehlen ganz.
+
+Ergebnis Rückblick (`pruefen/rueckblick.py`, `ergebnisse/2026-12-30-serverwelt-rueckblick.jsonl`, 64 Welten je Schalter, Saaten 53500 bis 53563, 3 Spielstunden, Grundwissen 1): **bestanden**. Tode je Stunde mit gegen ohne Schalter:
+| Schalter | Welt | Server |
+|---|---|---|
+| hingehen | −8 % [−13, −3] | −10 % [−32, +21] |
+| grundwissen | −4 % [−13, +6] | +29 % [−3, +74] |
+| enge | 0 % [−4, +3] | +9 % [−19, +44] |
+| schmerz | +1 % [−5, +7] | −6 % [−26, +17] |
+| bedrohung | −26 % [−31, −22] | −39 % [−81, +4] und −23 % [−58, +13] |
+Nur `bedrohung` sagt die Welt einen großen Nutzen voraus, und der liegt in beiden Spannen des Servers. Beim Grundwissen liegt die Welt knapp unter der Spanne des Servers, sie sieht den möglichen Schaden also nicht; Stufen +1,2 statt +0,5 auf dem Server.
+Je 1.000 Handlungen: hingehen 0 % [−5, +6], enge +3 % [−1, +6], schmerz +1 % [−5, +7], bedrohung −26 % [−31, −21], grundwissen −9 % [−17, −1]. Die Spannen des Servers gibt es nur je Stunde. Auf dem Server liefen meist alte Leben, hier neue.
+Zombie-Falle, nur angesehen (32 Einstell-Saaten, 1 Stunde): Bei Angriffen aus Hunger oder zum Heilen fielen mit Grundwissen 21 % der Tode (Server 31 %), ohne 3 % (Server 2 %, dort nur aus „leben“ gezählt). Die Falle gibt es also, sie ist etwas milder.
+Bis Punkt 4 mit mehr Serverleben geprüft ist, gilt: Tode vergleichen ja, Stufen nur mit Vorsicht. Frische Saaten ab 53564.
