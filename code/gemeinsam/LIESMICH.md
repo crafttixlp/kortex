@@ -18,10 +18,16 @@ Das Gehirn für Minecraft (`Gehirn`) steht seit dem 30.12.2026 in fünf Dateien,
 | Datei | Inhalt |
 |---|---|
 | kortex/gehirn.py | baut die Teile zusammen, nimmt wahr, öffentliche Schnittstelle |
-| kortex/schalter.py | `Schalter` (weiter auch über `kortex.gehirn` erreichbar, das brauchen gespeicherte Zustände) |
+| kortex/schalter.py | die einzige Liste aller Schalter, siehe unten; `Schalter` (weiter auch über `kortex.gehirn` erreichbar, das brauchen gespeicherte Zustände) |
 | kortex/erleben.py | was eine Handlung brachte, geht an alle Bereiche, die daraus lernen |
 | kortex/auswahl.py | welche Handlung als Nächstes kommt und ob sie das Risiko wert ist |
 | kortex/erkunden.py | was es aus Neugier, auf einen Tipp hin oder in der Not ausprobiert |
+
+## Schalter an einer Stelle (30.12.2026)
+`kortex/schalter.py` sagt zu jedem Schalter Standard, Bedeutung, Kommandozeile, Name in einstellungen.txt, was er braucht und was Messungen ergaben. `steuerung.py` und `pterodactyl/start.py` lesen das dort, `SCHALTER.md` wird daraus erzeugt (`python kortex/schalter.py`).
+- Neuer Schalter: ein Feld mit `_s(...)`. `befehl` und `umgebung` nur, wenn man ihn auf dem Server setzen können soll. Danach `SCHALTER.md` neu erzeugen, sonst schlägt `test_schalter.py` an.
+- Profile: `profil("versuch")` ist der Kern mit seinen Standards, `profil("server")` das Gehirn von Server 1. Neues misst man am besten als `profil("server", neu=True)` gegen `profil("server")`. Ändert sich etwas auf Server 1, dann auch `PROFILE`.
+- Das Tagebuch hält in der Tabelle `start` fest, womit er denkt: Prüfsumme des Kerns, Commit des Pakets, Welt, Saat, Ziele, wirksame Schalter, Einstellungen. Eine Zeile kommt mit dem ersten Erlebnis nach einem Start dazu, aber nur, wenn sich etwas geändert hat. Lesen: `Tagebuch(pfad).starts()`. Alte Tagebücher haben die Tabelle nicht und laden wie bisher.
 
 ## Zwischenstände (eingebaut am 30.12.2026)
 `kortex/zwischenstand.py`: Die Steuerung legt alle 500 Handlungen und beim Beenden `leben.db.<Handlungen>.zwischenstand` neben das Tagebuch, die letzten zwei bleiben. Der nächste Start lädt den neuesten und spielt nur den Rest nach.

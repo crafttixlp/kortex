@@ -5,6 +5,11 @@
    "leben": "8e9069f1c6a74c7c",
    "neustart": "109383ff02b0b36a"
   },
+  "kargwelt/server1/1000": {
+   "gleich": true,
+   "leben": "8e9069f1c6a74c7c",
+   "neustart": "109383ff02b0b36a"
+  },
   "kargwelt/standard/1000": {
    "gleich": true,
    "leben": "5537182a3ecdc776",
@@ -15,12 +20,22 @@
    "leben": "c2955e94fe5c1730",
    "neustart": "b926738eefd15270"
   },
+  "uebungswelt/server1/1000": {
+   "gleich": true,
+   "leben": "c2955e94fe5c1730",
+   "neustart": "b926738eefd15270"
+  },
   "uebungswelt/standard/1000": {
    "gleich": true,
    "leben": "71fbd8de727219ea",
    "neustart": "06a596220996c2a3"
   },
   "werkwelt/server/1000": {
+   "gleich": true,
+   "leben": "6e1245229e458ae4",
+   "neustart": "61e8c2e2d4596557"
+  },
+  "werkwelt/server1/1000": {
    "gleich": true,
    "leben": "6e1245229e458ae4",
    "neustart": "61e8c2e2d4596557"
@@ -43,6 +58,21 @@
    "neustart": "c49db9d12e3bd867"
   },
   "kargwelt/server/1002": {
+   "gleich": true,
+   "leben": "b2aad5c54c44a3db",
+   "neustart": "a4cce8beb2dbda86"
+  },
+  "kargwelt/server1/1000": {
+   "gleich": true,
+   "leben": "ed21bf29b747a91e",
+   "neustart": "a86b358d44de6305"
+  },
+  "kargwelt/server1/1001": {
+   "gleich": true,
+   "leben": "a4960604bcefded9",
+   "neustart": "c49db9d12e3bd867"
+  },
+  "kargwelt/server1/1002": {
    "gleich": true,
    "leben": "b2aad5c54c44a3db",
    "neustart": "a4cce8beb2dbda86"
@@ -77,6 +107,21 @@
    "leben": "b8e4c48f57c0aded",
    "neustart": "41f540d339e551e8"
   },
+  "uebungswelt/server1/1000": {
+   "gleich": true,
+   "leben": "af783646542ef9c1",
+   "neustart": "4ccb40455db9b1ee"
+  },
+  "uebungswelt/server1/1001": {
+   "gleich": true,
+   "leben": "92a74f8c322ca334",
+   "neustart": "dd83fc352d742a1c"
+  },
+  "uebungswelt/server1/1002": {
+   "gleich": true,
+   "leben": "b8e4c48f57c0aded",
+   "neustart": "41f540d339e551e8"
+  },
   "uebungswelt/standard/1000": {
    "gleich": true,
    "leben": "a4c0fae616102576",
@@ -103,6 +148,21 @@
    "neustart": "8e6c303ac162462f"
   },
   "werkwelt/server/1002": {
+   "gleich": true,
+   "leben": "5c268b2452d56623",
+   "neustart": "4bd781358bd9eaaa"
+  },
+  "werkwelt/server1/1000": {
+   "gleich": true,
+   "leben": "74dac47248de9c73",
+   "neustart": "a6563b383f2f02ab"
+  },
+  "werkwelt/server1/1001": {
+   "gleich": true,
+   "leben": "dfe0a7236f92d565",
+   "neustart": "8e6c303ac162462f"
+  },
+  "werkwelt/server1/1002": {
    "gleich": true,
    "leben": "5c268b2452d56623",
    "neustart": "4bd781358bd9eaaa"

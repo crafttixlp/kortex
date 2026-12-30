@@ -1,6 +1,6 @@
 """Gehirn: verbindet die Bereiche. Eingabe: Wahrnehmung und Ergebnis, Ausgabe: Handlung mit Begründung."""
 import random
-from dataclasses import replace
+from dataclasses import asdict, replace
 
 from . import ballast
 from .aufmerksamkeit import REAKTION, Aufmerksamkeit
@@ -28,7 +28,7 @@ from .weltmodell import Weltmodell, ursachen
 from .auswahl import Auswahl
 from .erkunden import Erkunden
 from .erleben import Erleben
-from .zwischenstand import Zwischenstand
+from .zwischenstand import KERN, PAKET, Zwischenstand
 from .schalter import Schalter     # auch für gespeicherte Zustände: Sie suchen ihn hier
 
 
@@ -38,8 +38,9 @@ class Gehirn(Erleben, Auswahl, Erkunden):
     GENUG = 8                   # so oft darf eine Handlung nacheinander nichts ändern
 
     def __init__(self, hallo, fernziele=(), saat=0, schalter=None, tagebuch=None, grundwissen=None,
-                 mitschreiben=False, zwischenziele=(), zwischenstand=False):
-        """zwischenstand: neben dem Tagebuch Dateien anlegen, mit denen der nächste Start schneller geht (siehe zwischenstand.py)"""
+                 mitschreiben=False, zwischenziele=(), zwischenstand=False, einstellungen=None):
+        """zwischenstand: neben dem Tagebuch Dateien anlegen, mit denen der nächste Start schneller geht (siehe zwischenstand.py)
+        einstellungen: was außerhalb der Schalter eingestellt ist, nur fürs Tagebuch"""
         self.s = schalter or Schalter()
         self.fernziele = [tuple(z) for z in fernziele]
         self.zwischenziele = [tuple(z) for z in zwischenziele]      # gelten nur, bis es sie einmal erreicht hat
@@ -67,6 +68,9 @@ class Gehirn(Erleben, Auswahl, Erkunden):
         self.zwischenstand = None
         self._erinnere(tagebuch, grundwissen, zwischenstand and {
             "hallo": hallo, "saat": saat, "fernziele": self.fernziele, "zwischenziele": self.zwischenziele, "mitschreiben": mitschreiben})
+        if self.tagebuch:
+            self.tagebuch.starte({"kern": KERN, "paket": PAKET, "welt": self.welt, "saat": saat, "fernziele": self.fernziele,
+                                  "zwischenziele": self.zwischenziele, "schalter": asdict(self.s), "einstellungen": einstellungen or {}})
 
     # --- Aufbau ----------------------------------------------------------------
 
