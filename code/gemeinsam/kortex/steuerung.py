@@ -266,7 +266,6 @@ if __name__ == "__main__":
     p.add_argument("--enge", action="store_true", help="spürt, wenn es feststeckt, und versucht dann, was es erfahrungsgemäß fortbringt (Versuch)")
     p.add_argument("--muede", action="store_true", help="spürt Müdigkeit, wenn der Körper wach meldet; was hilft, lernt es (Versuch)")
     p.add_argument("--sicher", action="store_true", help="spürt, wo Gefahr droht, und will dorthin, wo es sicherer ist; hier noch aus, weil nur in der Übungswelt geprüft")
-    p.add_argument("--heil", action="store_true", help="setzt fürs Erholen und Essen nicht das Leben aufs Spiel; aus, Hürde verfehlt")
     p.add_argument("--schmerz", action="store_true", help="Schaden zählt auch, wenn er nicht tötet; hier noch aus, weil nur in der Übungswelt geprüft")
     p.add_argument("--langeweile", action="store_true", help="wählt nichts Tödliches, bloß weil sonst nichts zu tun ist; hier noch aus, bis die laufenden Versuche fertig sind")
     p.add_argument("--scheu", action="store_true", help="angeschlagen nicht aus Neugier zu Feinden (Versuch)")
@@ -277,8 +276,10 @@ if __name__ == "__main__":
     p.add_argument("--post", help="Datei ORDNER/NAME.jsonl: schreibt dort hinein, was es erzählen möchte. Dafür denkt es still mit")
     p.add_argument("--tipps", action="store_true", help="probiert aus, was ihm jemand auf seine Post antwortet (nur mit --post)")
     p.add_argument("--spielchat", metavar="NAME", help="eigener Name im Spiel: antwortet im Chat und schreibt von sich aus (braucht --personen)")
-    a = p.parse_args()
+    a, unbekannt = p.parse_known_args()
+    if unbekannt:                               # alte Einstellungen dürfen ihn nicht umwerfen
+        print(f"Hinweis: unbekannte Schalter werden übergangen: {' '.join(unbekannt)}", flush=True)
     wissen = Grundwissen.aus_bytes(Path(a.grundwissen).read_bytes()) if a.grundwissen else None
     lebe(a.host, a.port, [(z, 1) for z in a.fernziel], a.tagebuch, schritte=a.schritte, grundwissen=wissen,
-         schalter=Schalter(tipps="an" if a.tipps and a.post else "", uebertragen="an" if a.uebertragen or a.regeln else "", regeln="bewährt" if a.regeln else "", personen=a.personen, mitgefuehl=os.environ.get("MITFUEHLEN") == "ja", rufe=os.environ.get("RUFE") == "ja", folgen=os.environ.get("FOLGEN") == "ja", benennen=os.environ.get("BENENNEN") == "ja", scheu=a.scheu, enge=a.enge, muede=a.muede, schmerz=200.0 if a.schmerz else 0.0, sicher=2400 if a.sicher else 0, langeweile=a.langeweile, heil="not" if a.heil else "", auftauchen=a.auftauchen, hingehen=0.35 if a.hingehen else False, faehrte=a.hingehen, bedrohung=a.bedrohung, aufmerksamkeit=not a.ohne_aufmerksamkeit, gedankenstrom="an" if a.gedankenstrom else "still" if a.post or a.spielchat else "",
+         schalter=Schalter(tipps="an" if a.tipps and a.post else "", uebertragen="an" if a.uebertragen or a.regeln else "", regeln="bewährt" if a.regeln else "", personen=a.personen, mitgefuehl=os.environ.get("MITFUEHLEN") == "ja", rufe=os.environ.get("RUFE") == "ja", folgen=os.environ.get("FOLGEN") == "ja", benennen=os.environ.get("BENENNEN") == "ja", scheu=a.scheu, enge=a.enge, muede=a.muede, schmerz=200.0 if a.schmerz else 0.0, sicher=2400 if a.sicher else 0, langeweile=a.langeweile, auftauchen=a.auftauchen, hingehen=0.35 if a.hingehen else False, faehrte=a.hingehen, bedrohung=a.bedrohung, aufmerksamkeit=not a.ohne_aufmerksamkeit, gedankenstrom="an" if a.gedankenstrom else "still" if a.post or a.spielchat else "",
                           muster=a.begriffe, begriffe="und" if a.begriffe else ""), post=a.post, spielchat=a.spielchat, zwischenziele=[(z, 1) for z in a.zwischenziel])

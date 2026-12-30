@@ -2,7 +2,7 @@
 
 Welt: beute (Angreifer verfolgen ihn, lassen Essbares fallen; der Körper meldet keine Bedrohung, wie auf dem Server), jagd, karg, werk.
 beutek, beutef: wie beute, der Körper meldet Bedrohung und kann gut kämpfen (k) oder gut fliehen (f).
-Fassungen: jetzt, leben, not (Schalter heil), wehr (Schalter bedrohung), wehr+not. Ohne wehr ist bedrohung aus.
+Fassungen: jetzt, wehr (Schalter bedrohung). Ohne wehr ist bedrohung aus. (Der Schalter heil ist entfernt.)
 rettung: Tode je Tag bei Handlungen gegen Hunger oder Schwäche. hungrig: Handlungen mit Hunger unter 35 %.
 """
 import json
@@ -40,7 +40,7 @@ WELTEN = {"beute": lambda s: Beutewelt(s, reagieren=False), "beutek": lambda s: 
 def leben(auftrag):
     art, name, saat, tage = auftrag
     welt = WELTEN[art](saat)
-    g = Gehirn(welt.hallo(), FERN, saat, Schalter(gedankenstrom="", muster=False, begriffe="", personen=False, heil=next((x for x in ("leben", "not") if x in name.split("+")), ""), bedrohung="wehr" in name))
+    g = Gehirn(welt.hallo(), FERN, saat, Schalter(gedankenstrom="", muster=False, begriffe="", personen=False, bedrohung="wehr" in name))
     g.wahrnehmen(welt.wahrnehmung())
     i = rettung = schwach = hungrig = 0
     while welt.t < 24000 * tage and "besiegt:ender_dragon" not in welt.erreicht:

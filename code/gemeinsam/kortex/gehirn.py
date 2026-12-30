@@ -73,7 +73,6 @@ class Schalter:
     sicher: float = 0           # spürt bis so viele Ticks voraus, woran es Gefahr merkt (gelernt), und will dann dorthin, wo es sicherer ist (0 = aus; Hürde bestanden mit 2400, noch aus)
     langeweile: bool = True     # was es selbst für tödlich hält, kommt erst nach allem Langweiligen
     schmerz: float = 200.0      # so viele Sekunden zählt Schaden, der nicht tötet, je ganzes Leben beim Planen und bei der Neugier (0 = gar nicht)
-    heil: str = ""              # setzt für die eigene Rettung nicht das Leben aufs Spiel: "" aus, "leben" wenn es sich erholen will, "not" auch beim Essenbesorgen (aus: stirbt nicht seltener, Hürde verfehlt)
     erwachen: bool = True       # rechnet das Aufwachen nach dem Tod nicht der nächsten Handlung an
     hingehen: object = False    # findet es keinen Weg gegen Hunger oder Schwäche und ist es damit unter diesem Wert (etwa 0.35), plant es auch, was nur hier gerade nicht geht: erst hingehen oder besorgen. "immer": plant stets so (aus: Hürde verfehlt)
     faehrte: bool = False       # vergisst ein Tier nicht, bloß weil es ein Stück weitergelaufen ist (aus: nur zusammen mit hingehen gemessen)
@@ -890,8 +889,6 @@ class Gehirn:
             if not kette and plan and art != "fernziel" and self.s.hingehen and self.s.hingehen != "immer" and self.lage.get(ziel[0], 1) < self.s.hingehen:     # kein Weg von hier: auch planen, was erst woanders geht
                 weit = weit or Plan(self.lage, self._optionen(hingehen=True), self.s.billig_zuerst)
                 kette = weit.schritte(ziel[0])
-            if kette and (art == "leben" and self.s.heil or art == "hunger" and self.s.heil == "not"):
-                kette = self._heil(plan, kette, ziel[0])
             if not kette or (not self.s.planung and len(kette) > 1):
                 continue
             k = kette[-1]
@@ -922,16 +919,6 @@ class Gehirn:
         ich = self.w["ich"]
         wert = list(self.orte.naechster(arg, ich.get("dimension"), ich["pos"])) if a["art"] == "ort" else arg
         return h, verb, {a["name"]: wert}
-
-    def _heil(self, plan, kette, fakt):
-        """Wer sich retten will, darf dabei nicht mehr riskieren, als ihm in diesem Zustand erfahrungsgemäß ohnehin droht.
-        -> die Kette, wenn sie so sicher ist, sonst der beste Weg ohne die zu gefährlichen Schritte, oder None"""
-        grenze = max(self.VORSICHTIG, self.selbst.todesgefahr(self.lage.get("leben", 1)) if self.selbst else 0)
-        def geht(h):
-            return "@" in h or self._gefahr(h) <= grenze
-        if all(map(geht, kette)):
-            return kette
-        return Plan(self.lage, {h: x for h, x in plan.optionen.items() if geht(h)}, self.s.billig_zuerst).schritte(fakt)
 
     def _bereit(self, wunsch):
         """So viel Todesgefahr nimmt es für einen Wunsch (0..1) in Kauf."""

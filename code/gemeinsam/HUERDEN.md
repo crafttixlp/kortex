@@ -771,6 +771,8 @@ Ergebnis `heil`, 1. Messung (`ergebnisse/2026-12-29-heil-beute.jsonl`, 64 Saaten
 "not" gegen jetzt: Tode -0,15 [-0,29, -0,02], Meilensteine +0,58 [+0,16, +0,98]. Nach der Regel oben zählt das nicht, weil es "leben" nicht belegt schlägt. Die anderen Welten für "leben" wurden abgebrochen (52800 bis 52831 verbraucht, nur Teile von "jagd" gelaufen).
 Ausgezählt (52700 bis 52715): Fast alle Tode fallen, während ihn etwas verfolgt. Der Angriff auf Beute war oft zugleich Gegenwehr.
 
+`heil`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
+
 **2. Messung, neue Hürde, vor dem Lauf festgelegt (29.12.2026):** nur "not" gegen jetzt, frische Saaten, 8 Tage: "beute" 53000 bis 53127 (128), "jagd", "karg", "werk" je 53200 bis 53231 (32).
 Standard im Kern, wenn: 1. in "beute" belegt weniger Tode; 2. dort weder Meilensteine noch Stufen belegt weniger; 3. in keiner anderen Welt belegt mehr Tode oder belegt weniger Meilensteine. Verfehlt es das, bleibt es aus und wird nicht weiter verändert. Auf dem Server in jedem Fall aus bis zu einem eigenen Versuch.
 
@@ -780,6 +782,8 @@ Ergebnis `heil`, 2. Messung (`ergebnisse/2026-12-29-heil-beute2.jsonl`, 128 Saat
 Tode beim Retten 1,22 statt 1,90 (belegt), dafür öfter schwach (13,6 statt 7,7 %) und hungrig (6,0 statt 3,9 %). Die anderen Welten entfielen, weil 1. schon verfehlt war (von 53200 bis 53231 nur ein Teil gelaufen, verbraucht).
 Nachspiel echter Tagebücher (`../wissen_versuch/nachspiel_angriffe.py`): `heil` hätte 48 von 56 tödlichen Angriffen beim Erholen gesperrt. Ob er dann überlebt hätte, sagt das nicht: In der Übungswelt starb er statt beim Angriff beim Weitermachen, weil ihn der Verfolger weiter schlug.
 Vermutung: Es fehlt die passende Antwort auf Verfolger (`bedrohung`, auf dem Server aus). `heil` zusammen mit `bedrohung` ist nicht gemessen. Frische Saaten ab 53300.
+
+`heil`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
 
 # `heil` zusammen mit `bedrohung` (29.12.2026, vor der Messung festgelegt, vom Koordinator angestoßen, nur Übungswelt)
 `pruefen/heil_messen.py`, 8 Tage, Welten "beutek" und "beutef" (Verfolger lassen Essbares fallen, Körper kämpft oder flieht gut), Saaten je 53300 bis 53363. Fassungen: jetzt (beides aus, wie auf dem Server), wehr (nur `bedrohung`), wehr+not (beides).
@@ -805,6 +809,8 @@ Ergebnis (`ergebnisse/2026-12-29-heil-wehr.jsonl`, 128 Paare): **verfehlt**, `he
 1. Verfehlt: Tode je Tag wehr+not 1,47, wehr 1,40 (+0,07 [-0,03, +0,16]). 2. Erfüllt: Meilensteine +0,07 [-0,23, +0,37], Stufen +0,04 [-0,17, +0,24]. 3. Erfüllt: gegen jetzt 1,47 statt 3,09.
 Der Nutzen kommt ganz von `bedrohung` allein: Tode 1,40 statt 3,09 (-1,68 [-1,86, -1,52]), Meilensteine +0,80 [+0,41, +1,17], Tode beim Retten 0,51 statt 1,97. In beiden Körpern belegt weniger Tode.
 Auf dem Server verfehlte `bedrohung` allein zweimal die Hürde (Richtung beide Male weniger Tode). Die Übungswelt ist dafür gebaut, dass Fliehen oder Wehren hilft, der Nutzen dort ist also eher zu groß. "karg" und "werk" entfielen. Frische Saaten ab 53400.
+
+`heil`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
 
 # Zurufe und Bitten: selbst lernen statt fester Regel (festgelegt am 29.12.2026, vor der Messung; Wunsch von Le, nur Übungswelt)
 Proben mit den Saaten 210900 bis 210923. Gemessen wird mit 210800 bis 210847, je 48 Leben. Alle Personen sind erfunden.
