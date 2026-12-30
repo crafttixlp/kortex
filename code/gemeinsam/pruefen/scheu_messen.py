@@ -1,6 +1,6 @@
-"""Angeborene Scheu und genaues Körperwissen. python pruefen/scheu_messen.py <erste saat> <anzahl> <tage> <datei.jsonl> <welt> <fassung,...>
+"""Genaues Körperwissen (der Schalter scheu ist entfernt). python pruefen/scheu_messen.py <erste saat> <anzahl> <tage> <datei.jsonl> <welt> <fassung,...>
 
-Welt: karg, unscharf oder wackel (wie karg, aber 40 % aller Versuche abzubauen scheitern grundlos, wie auf dem echten Server). Fassungen: ohne oder Teile mit + verbunden: scheu (angeschlagen nicht aus Neugier zu Feinden), genau (geht_genau), still (stillstand), pruefend, zufall (zufall_pruefen).
+Welt: karg, unscharf oder wackel (wie karg, aber 40 % aller Versuche abzubauen scheitern grundlos, wie auf dem echten Server). Fassungen: ohne oder Teile mit + verbunden: genau (geht_genau), still (stillstand), pruefend, zufall (zufall_pruefen).
 Der Körper meldet wie in Minecraft "geht", "hilft" und "feind".
 """
 import json
@@ -38,7 +38,7 @@ def leben(auftrag):
     art, name, saat, tage = auftrag
     welt = Feindwelt(saat, instinkt=True, unscharf=True, **({} if art != "unscharf" else {"hunger": 1, "karg": False}))
     welt.wackel = 0.4 if art == "wackel" else 0.0
-    g = Gehirn(welt.hallo(), FERN, saat, Schalter(gedankenstrom="", muster=False, begriffe="", scheu="scheu" in name, geht_genau="genau" in name, stillstand="still" in name, pruefend="pruefend" in name, zufall_pruefen="zufall" in name))
+    g = Gehirn(welt.hallo(), FERN, saat, Schalter(gedankenstrom="", muster=False, begriffe="", geht_genau="genau" in name, stillstand="still" in name, pruefend="pruefend" in name, zufall_pruefen="zufall" in name))
     g.wahrnehmen(welt.wahrnehmung())
     i = schwach = vergeblich = 0
     tod, glaube = Counter(), 0

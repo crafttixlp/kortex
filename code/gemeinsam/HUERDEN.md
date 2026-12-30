@@ -101,6 +101,8 @@ Ergebnis (`ergebnisse/2026-12-27-scheu-*`): 1 bestanden: vergebliche Handlungen 
 2 verfehlt: Tode mit scheu+genau nur im Schnitt niedriger (karg -0,09 [-0,28, +0,10], unscharf -0,08 [-0,18, +0,02] je Tag), in karg belegt mehr Meilensteine (+0,70 [+0,11, +1,28]). scheu ist aus, für einen Versuch auf dem echten Server: `--scheu` in der Steuerung.
 Gemessen vor der Zusammenführung mit Mustern und Begriffen; danach nur die Tests, keine neue Messung.
 
+`scheu`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
+
 # Hürde für die Scheu auf dem echten Server (festgelegt am 27.12.2026, vor dem Versuch)
 
 Beginn erst, wenn die Fassung gegen das Hängenbleiben im Wasser läuft. Alle Kortexe mit demselben Paket, nur `--scheu` verschieden. Der alte "Kortex" läuft ohne Scheu mit und zählt nicht.
@@ -113,6 +115,8 @@ Ergebnis (27.12.2026, 19:47 bis 21:54 UTC, Daten in pterodactyl/server-stand/sch
 Tode durch Monster 63 mit und 56 ohne Scheu, je Kortex und Stunde +0,8 [-2,6, +4,6]. Durch andere Kortexe 48 und 40, sonstige 1 und 5. Stämme 284 und 427, nicht belegt anders (-16 [-58, +23] je Kortex).
 Sie tat, was sie sollte: Angeschlagen ging er mit Scheu nur in 5 von 2272 Entscheidungen zu Monstern, ohne in 378 von 3002 (311 davon aus einer Schleife von Kortex4). Weniger Tode brachte das nicht. Vermutung: Die Monster kommen zu ihm. 67 der 119 Tode durch Monster gehen auf Ertrunkene.
 Einschränkungen: Kortex2 und Kortex4 steckten mit Scheu lange in Endlosschleifen (593 und 3108 Wiederholungen). Das Protokoll von Abschnitt 2 fehlt, die Nebenwerte stammen aus den Tagebüchern.
+
+`scheu`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
 
 # Endlosschleife an einem leeren Ort (27.12.2026)
 

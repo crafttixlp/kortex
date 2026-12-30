@@ -61,7 +61,6 @@ Anlass: Auf dem echten Server hackte er nie Holz und hungerte.
 - `stillstand`: Was mehrmals nacheinander nichts ändert, lässt er, bis sich etwas ändert; einen leeren Ort vergisst er.
 - `zufall_pruefen`, `pruefend`: Was bloß zufällig daneben stand, hält er nicht für nötig, und Vermutungen überprüft er auch beim Planen aus Neugier.
 - `oeffner`, `braucht`, `werkzeugsinn`: Lernt durch Zusehen aus `"geht"`, was eine Handlung möglich macht, plant mit gemeldetem Rezeptbedarf und will zuerst haben, was wohl Neues öffnet (siehe SCHNITTSTELLE-KOERPERWISSEN.md).
-- `scheu` (aus): Angeschlagen geht er nicht aus Neugier zu Wesen, die der Körper mit `"feind": true` meldet.
 - `bedrohung` (an, auf dem Server nur mit `--bedrohung`): Ist ein Angreifer nah, entscheidet er zuerst: fliehen, wehren oder weitermachen. Was weniger Leben kostet, lernt er je Angreifer (`kortex/bedrohung.py`). Wirkt nur, wenn der Körper mit `hilft: ["bedrohung"]` sagt, womit. In der Übungswelt rund ein Drittel weniger Tode, auf dem Server ungeprüft.
 - `fernschuss` (an, nur mit `bedrohung`): Nach einem Treffer zählt jeder Feind bis 16 Blöcke als Angreifer, sonst nur unter 6 Blöcken.
 - `geht_streng` (an): Was der Körper gerade ausschließt, versucht er auch bei bekanntem Rezept nicht, solange er keinen Weg zum Material weiß.

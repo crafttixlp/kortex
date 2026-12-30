@@ -70,19 +70,6 @@ class Test(unittest.TestCase):
         g.wahrnehmen(sicht(0, hunger=0.2, inventar={"brot": 1}))
         self.assertEqual(g.entscheide()[0], "iss:brot")
 
-    def test_angeschlagen_nicht_aus_neugier_zu_feinden(self):
-        hallo = {**HALLO, "faehigkeiten": [{"name": "schlage", "argumente": [{"name": "x", "art": "wesen"}]}, HALLO["faehigkeiten"][3]]}
-        for leben, darf in ((1.0, True), (0.5, False)):
-            g, taten = Gehirn(hallo, saat=1, schalter=Schalter(scheu=True)), set()
-            for i in range(20):
-                w = {**sicht(i * 100, leben=leben), "wesen": [{"id": 1, "art": "wolf", "pos": [2, 0, 0], "leben": 1, "feind": True}]}
-                if not i:
-                    g.wahrnehmen(w)
-                h = g.entscheide()[0]
-                taten.add(h)
-                g.erlebe(h, {"ok": False, "grund": "", "t": i * 100 + 100}, {**w, "t": i * 100 + 100})
-            self.assertEqual("schlage:wolf" in taten, darf)
-
     def test_geht_nicht_endlos_an_einen_leeren_ort(self):
         """Echter Server, 27.12.2026: 831-mal zum selben Ort, das Gesuchte war nie da."""
         hallo = {**HALLO, "faehigkeiten": [{"name": "gehe_zu", "argumente": [{"name": "ort", "art": "ort"}]}, HALLO["faehigkeiten"][3]]}

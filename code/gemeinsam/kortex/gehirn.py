@@ -60,7 +60,6 @@ class Schalter:
     werkzeugsinn: bool = True   # will zuerst haben, was wohl Neues möglich macht (Ähnliches hat schon etwas geöffnet)
     bedrohung: bool = True      # ist ein Angreifer nah, zuerst: fliehen, wehren oder weitermachen (nur wo der Körper sagt, womit)
     fernschuss: bool = True     # nach einem Treffer zählt auch ein entfernter Feind als Angreifer
-    scheu: bool = False         # angeschlagen geht es nicht aus Neugier zu Feinden, wo der Körper "feind" meldet (aus: kein belegter Nutzen)
     geht_genau: bool = True     # was laut Körper jetzt nicht geht, versucht es jetzt nicht, auch wenn es schon einmal klappte
     geht_streng: bool = True    # ... auch nicht, wenn es ein Rezept kennt, aber keinen Weg zum Material
     folge_pruefen: bool = True  # was zur Art der Handlung nicht passt (Hinstellen bringt etwas ein), muss sich erst wiederholen
@@ -199,7 +198,6 @@ class Gehirn:
         if self.s.worte:
             from .worte import Worte
             self.worte = Worte(self.faehig, saat, sprache=hallo.get("sprache") if self.s.sagen else None)
-        self.feinde = set()                     # Arten, die der Körper als feindlich meldet
         self.besiegt, self.bekannt = {}, {"block": set(), "wesen": set(), "gegenstand": set()}
         self.rufe = Rufe() if self.bekannte and self.s.rufe else None      # lernt aus Folgen, was ein Zuruf heißt
         self.folgen = Folgen(self.bekannte) if self.bekannte and self.s.folgen else None
@@ -265,7 +263,6 @@ class Gehirn:
         for verb, args in (w.get("geht") or {}).items():
             if verb in self.faehig and self.faehig[verb] and self.faehig[verb]["art"] != "ort":
                 self.entdeckt.setdefault(verb, set()).update(x for x in args if x)
-        self.feinde.update(x["art"] for x in we if x.get("feind"))
         self.bekannt["gegenstand"].update(w.get("inventar") or {})
         if self.uebertragen:
             self.uebertragen.sieh(w.get("eigenschaften"))
@@ -1069,7 +1066,6 @@ class Gehirn:
             k in v for v in self.instinkt.values()) and not (
             plan and plan.schritte(k))] if self.s.notsuche else []
         not_ = not noete and self.wagemut and ernst
-        feinde = self.feinde if self.s.scheu and self.lage.get("leben", 1) < self.AUSGERUHT else ()
         mitreden = self.strom and self.s.gedankenstrom != "still" and not ernst      # Hunger und Gefahr gehen vor
         gesucht = {k[4:] for _, b in self.tipps.versuche() for k in b if k.startswith("hat:") and not self.lage.get(k) and not (
             plan and k in plan.preis)} if self.tipps and not ernst else ()      # geraten, aber er weiß noch nicht, woher
@@ -1085,8 +1081,6 @@ class Gehirn:
                 continue
             if self._ruht(h):
                 zufall.random()
-                continue
-            if arg in feinde:
                 continue
             if self.tipps and self.tipps.ruht(h):
                 zufall.random()
@@ -1215,7 +1209,7 @@ class Gehirn:
                 if (s := self.sicherheit.bleiben(kette[-1], self.lage, self.w["ich"]["pos"][1])) < 1:
                     insort(kandidaten, (v * s, x, mit_plan), key=lambda k: (-k[0]))
                     continue
-            if kette and "@" not in kette[-1] and kette[-1].partition(":")[2] not in feinde:
+            if kette and "@" not in kette[-1]:
                 if self.s.vorsicht and not self._mut(kette[-1], *self.modell.erwarte(kette[-1])[::2], v):
                     continue
                 if self.s.stufen and len(kette) > 1:

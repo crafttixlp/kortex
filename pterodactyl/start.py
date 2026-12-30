@@ -229,6 +229,9 @@ def beende(p):
         p.kill()
 
 
+ENTFERNT = ("SCHEU",)      # alte Einstellungen für entfernte Schalter
+
+
 class Kortex:
     """Ein Spieler (Node) und sein Kern (Python). Nummer 1 ist das bisherige Leben in daten/leben.db."""
 
@@ -241,50 +244,49 @@ class Kortex:
         self.wissen = os.path.join(daten, "grundwissen.wissen")
         self.port = int(env.get("PORT_BASIS") or 4710) + nr    # jede Gruppe braucht eigene Ports
         self.env = dict(env, MC_NAME=self.name, GEHIRN_PORT=str(self.port))
-        # Übertragen (Versuch): UEBERTRAGEN=2,4 wie SCHEU. Nur diese Körper melden Eigenschaften.
-        # Regeln selbst finden (Versuch): REGELN=1,3,5 wie SCHEU, schließt Übertragen ein.
+        # Übertragen (Versuch): UEBERTRAGEN=2,4 wie BEDROHUNG. Nur diese Körper melden Eigenschaften.
+        # Regeln selbst finden (Versuch): REGELN=1,3,5 wie BEDROHUNG, schließt Übertragen ein.
         self.regeln = str(nr) in (env.get("REGELN") or "").replace(" ", "").split(",")
         self.uebertragen = self.regeln or str(nr) in (env.get("UEBERTRAGEN") or "").replace(" ", "").split(",")
         self.env["EIGENSCHAFTEN"] = "ja" if self.uebertragen else ""
-        # Werkzeug (Versuch): WERKZEUG=1,3 wie SCHEU. Nur diese Körper melden, welches Werkzeug ein sichtbarer Block braucht.
+        # Werkzeug (Versuch): WERKZEUG=1,3 wie BEDROHUNG. Nur diese Körper melden, welches Werkzeug ein sichtbarer Block braucht.
         # Nie zusammen mit Übertragen: Dort soll er das selbst herausfinden.
         self.env["WERKZEUG_MELDEN"] = "ja" if not self.uebertragen and str(nr) in (env.get("WERKZEUG") or "").replace(" ", "").split(",") else ""
-        # Ballast (Versuch): BALLAST=1,3 wie SCHEU. Nur diese Körper können bei fast vollem Inventar etwas wegwerfen.
+        # Ballast (Versuch): BALLAST=1,3 wie BEDROHUNG. Nur diese Körper können bei fast vollem Inventar etwas wegwerfen.
         self.env["WEGWERFEN"] = "ja" if str(nr) in (env.get("BALLAST") or "").replace(" ", "").split(",") else ""
         # Spielchat: nur zusammen mit PERSONEN=ja, dann wissen es Körper und Steuerung.
         self.spielchat = (env.get("SPIELCHAT") or "").lower() == "ja" and (env.get("PERSONEN") or "").lower() == "ja"
         self.env["SPIELCHAT"] = "ja" if self.spielchat else ""
-        # Verstehen, von wem ein Satz handelt, und nachfragen: VERSTEHEN=1,3 wie SCHEU, nur mit Spielchat.
+        # Verstehen, von wem ein Satz handelt, und nachfragen: VERSTEHEN=1,3 wie BEDROHUNG, nur mit Spielchat.
         self.env["VERSTEHEN"] = "ja" if self.spielchat and str(nr) in (env.get("VERSTEHEN") or "").replace(" ", "").split(",") else ""
         self.koerper = self.kern = None
         self.koerper_ab = self.kern_ab = 0.0
 
     def befehl(self):
         b = [sys.executable, "-m", "kortex.steuerung", "--port", str(self.port), "--tagebuch", self.tagebuch]
-        # Scheu vor Monstern, zum Vergleich: SCHEU=2,5,6,10 (Nummern der Kortexe), leer = niemand.
-        if str(self.nr) in (self.env.get("SCHEU") or "").replace(" ", "").split(","):
-            b.append("--scheu")
-            sag(f"{self.name}: mit Scheu")
+        for n in ENTFERNT:
+            if self.nr == 1 and self.env.get(n):
+                sag(f"Hinweis: {n} gibt es nicht mehr, die Einstellung wird übergangen.")
         if self.uebertragen:
             b.append("--regeln" if self.regeln else "--uebertragen")
             sag(f"{self.name}: " + ("findet selbst Regeln" if self.regeln else "mit Übertragen"))
-        # Fliehen oder wehren (Versuch): BEDROHUNG=2,4 wie SCHEU.
+        # Fliehen oder wehren (Versuch): BEDROHUNG=2,4 (Nummern der Kortexe), leer = niemand.
         if str(self.nr) in (self.env.get("BEDROHUNG") or "").replace(" ", "").split(","):
             b.append("--bedrohung")
             sag(f"{self.name}: mit Bedrohung")
-        # Aus gefährlicher Höhe heraus (Versuch): AUFTAUCHEN=2,4 wie SCHEU.
+        # Aus gefährlicher Höhe heraus (Versuch): AUFTAUCHEN=2,4 wie BEDROHUNG.
         if str(self.nr) in (self.env.get("AUFTAUCHEN") or "").replace(" ", "").split(","):
             b.append("--auftauchen")
-        # Zum Essen erst hingehen (Versuch): HINGEHEN=2,4 wie SCHEU.
+        # Zum Essen erst hingehen (Versuch): HINGEHEN=2,4 wie BEDROHUNG.
         if str(self.nr) in (self.env.get("HINGEHEN") or "").replace(" ", "").split(","):
             b.append("--hingehen")
-        # Gefahr spüren und dorthin wollen, wo es sicherer ist (Versuch): SICHER=2,4 wie SCHEU.
+        # Gefahr spüren und dorthin wollen, wo es sicherer ist (Versuch): SICHER=2,4 wie BEDROHUNG.
         if str(self.nr) in (self.env.get("SICHER") or "").replace(" ", "").split(","):
             b.append("--sicher")
-        # Spüren, dass er feststeckt (Versuch): ENGE=2,4 wie SCHEU.
+        # Spüren, dass er feststeckt (Versuch): ENGE=2,4 wie BEDROHUNG.
         if str(self.nr) in (self.env.get("ENGE") or "").replace(" ", "").split(","):
             b.append("--enge")
-        # Schaden zählt beim Planen auch, wenn er nicht tötet (Versuch): SCHMERZ=2,4 wie SCHEU.
+        # Schaden zählt beim Planen auch, wenn er nicht tötet (Versuch): SCHMERZ=2,4 wie BEDROHUNG.
         if str(self.nr) in (self.env.get("SCHMERZ") or "").replace(" ", "").split(","):
             b.append("--schmerz")
         if (self.env.get("PERSONEN") or "").lower() == "ja":
@@ -303,7 +305,7 @@ class Kortex:
         for z in filter(None, (self.env.get("ZWISCHENZIELE") or "").replace(" ", "").split(",")):
             b += ["--zwischenziel", z]
         # Grundwissen gilt nur für ein neues Leben; danach steckt es in dessen Tagebuch.
-        # GRUNDWISSEN=1,3 wie SCHEU: nur diese bekommen es (Versuch). Leer = alle.
+        # GRUNDWISSEN=1,3 wie BEDROHUNG: nur diese bekommen es (Versuch). Leer = alle.
         nur = (self.env.get("GRUNDWISSEN") or "").replace(" ", "")
         if not os.path.exists(self.tagebuch) and (not nur or str(self.nr) in nur.split(",")):
             if os.path.exists(self.wissen):
@@ -425,7 +427,7 @@ def gruppen(weitere):
     mitschreiben(daten, "gruppen.log")
     env = einstellungen()
     # Gruppe 2 bis 4 richten sich nur nach ihrer eigenen einstellungen.txt, nicht nach den Feldern im Panel.
-    eigene = {"MC_HOST", "MC_PORT", "EIGENER_SERVER", "MC_NAME", "FERNZIEL", "ANZAHL", "SPIELER_ANGREIFEN", "SCHEU", "BEDROHUNG", "AUFTAUCHEN", "HINGEHEN", "WERKZEUG",
+    eigene = {"MC_HOST", "MC_PORT", "EIGENER_SERVER", "MC_NAME", "FERNZIEL", "ANZAHL", "SPIELER_ANGREIFEN", "BEDROHUNG", "AUFTAUCHEN", "HINGEHEN", "WERKZEUG",
               "PERSONEN", "UEBERTRAGEN", "REGELN", "POST", "TIPPS", "SPIELCHAT", "BESITZ", "MITFUEHLEN", "ANSAGEN", "ZURUFE", "HILFE", "RAT", "JETZT", "VERSTEHEN", "ENGE", "SCHMERZ", "SICHER", "BALLAST", "EXTRA", "STOPP", "MITSCHREIBEN", "GRUNDWISSEN", "ZWISCHENZIELE", "AUFMERKSAMKEIT", "PANEL", "PANEL_PORT", "PANEL_PROXY"}
     env2 = {n: w for n, w in os.environ.items() if n not in eigene}
     env2["PATH"] = os.path.join(NODE_ORDNER, "bin") + os.pathsep + env2.get("PATH", "")
