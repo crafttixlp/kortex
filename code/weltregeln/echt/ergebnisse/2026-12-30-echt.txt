@@ -1,0 +1,61 @@
+
+griffe, geprüft an 8 Kortexen: bits / ehrlich / f1 / gefunden / stimmt / stimmt_hochgerechnet
+  1000 (im Mittel 1000 Fälle)
+    abstimmung   0.241 / 0.023 / 0.270 / 0.183 / 0.655 / 0.035
+    liste        0.244 / 0.022 / 0.277 / 0.246 / 0.319 / 0.015
+    netz         0.267 / 0.019 / 0.008 / 0.005 / 0.013 / 0.000
+    tabelle      0.225 / 0.017 / 0.224 / 0.171 / 0.401 / 0.011
+    tabelle_nah  0.210 / 0.014 / 0.320 / 0.246 / 0.578 / 0.037
+    nichts       0.264 / 0.016 / 0.000 / 0.000 / 0.000 / 0.000
+  3000 (im Mittel 3000 Fälle)
+    abstimmung   0.210 / 0.011 / 0.287 / 0.212 / 0.517 / 0.017
+    liste        0.225 / 0.014 / 0.334 / 0.306 / 0.421 / 0.018
+    netz         0.267 / 0.019 / 0.011 / 0.010 / 0.012 / 0.001
+    tabelle      0.216 / 0.014 / 0.291 / 0.232 / 0.433 / 0.028
+    tabelle_nah  0.198 / 0.011 / 0.380 / 0.276 / 0.670 / 0.054
+    nichts       0.263 / 0.016 / 0.000 / 0.000 / 0.000 / 0.000
+  alle (im Mittel 36514 Fälle)
+    abstimmung   0.125 / 0.009 / 0.456 / 0.406 / 0.546 / 0.035
+    liste        0.220 / 0.014 / 0.275 / 0.225 / 0.419 / 0.026
+    netz         0.123 / 0.009 / 0.550 / 0.516 / 0.619 / 0.062
+    tabelle      0.143 / 0.010 / 0.373 / 0.300 / 0.556 / 0.028
+    tabelle_nah  0.133 / 0.009 / 0.406 / 0.318 / 0.646 / 0.047
+    nichts       0.256 / 0.015 / 0.000 / 0.000 / 0.000 / 0.000
+
+wesen, geprüft an 8 Kortexen: bits / ehrlich / treffer
+  1000 (im Mittel 1000 Fälle)
+    abstimmung   1.474 / 0.065 / 0.628
+    liste        1.521 / 0.092 / 0.619
+    netz         1.465 / 0.055 / 0.628
+    tabelle      1.543 / 0.096 / 0.607
+    weiter       1.453 / 0.064 / 0.631
+    nichts       1.970 / 0.083 / 0.271
+  3000 (im Mittel 3000 Fälle)
+    abstimmung   1.403 / 0.040 / 0.640
+    liste        1.499 / 0.054 / 0.617
+    netz         1.392 / 0.044 / 0.640
+    tabelle      1.428 / 0.059 / 0.627
+    weiter       1.438 / 0.047 / 0.631
+    nichts       1.972 / 0.084 / 0.256
+  alle (im Mittel 13024 Fälle)
+    abstimmung   1.383 / 0.057 / 0.644
+    liste        1.448 / 0.050 / 0.641
+    netz         1.340 / 0.052 / 0.647
+    tabelle      1.392 / 0.061 / 0.644
+    weiter       1.432 / 0.045 / 0.631
+    nichts       1.959 / 0.051 / 0.324
+
+1. Griffe: Regeln belegt besser als beide Tabellen: VERFEHLT
+     griffe: abstimmung minus tabelle -0.018 [-0.032, -0.006]
+     griffe: abstimmung minus tabelle_nah -0.008 [-0.021, +0.003]   <- verfehlt
+2. Griffe: Regeln höchstens 0,02 Bits schlechter als das Netz: gehalten
+     abstimmung minus netz +0.002 [-0.008, +0.010]
+3. Wesen: Netz belegt besser als Tabelle und 'macht weiter': gehalten
+     wesen: netz minus tabelle -0.052 [-0.067, -0.038]
+     wesen: netz minus weiter -0.093 [-0.114, -0.071]
+4. Ehrlich: gesagte und wirkliche Sicherheit höchstens 0,05 auseinander: VERFEHLT
+     griffe abstimmung: 0.009
+     wesen netz: 0.052   <- verfehlt
+5. Griffe: von seinen Ansagen trifft, hochgerechnet auf alle sichtbaren Zellen, mindestens jede fünfte zu: VERFEHLT
+     abstimmung 0.035   <- verfehlt
+Ohne Hürde: wesen: netz minus abstimmung -0.044 [-0.055, -0.032]
