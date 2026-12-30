@@ -19,16 +19,18 @@ FERN = [("besiegt:ender_dragon", 1)]
 ZWISCHEN = [(f"hat:{d}", 1) for d in ("wooden_pickaxe", "stone_pickaxe", "furnace", "iron_ingot", "iron_pickaxe")]
 R11 = dict(personen=True, gedankenstrom="", muster=False, begriffe="", bedrohung=False, heimkehr=False, langeweile=False, schmerz=0.0, erwachen=False, folge_pruefen=False, verblassen=1.0)
 
+UNTERBROCHEN = {"buehne": [], "reaktion": ("unterbrochen", None), "schmerz": 0.0, "schaden": 0.0, "fund": False}
+
 
 def schalter(**mehr):
     """Ältere Kerne (KERN=Ordner) kennen neue Schalter nicht, dort fallen sie weg."""
     return Schalter(**{k: v for k, v in {**R11, **mehr}.items() if k in Schalter.__dataclass_fields__})
 
 
-def lebe(auftrag):
+def lebe(auftrag, mitschreiben=False):
     saat, mehr, werte, stunden, grundwissen = (*auftrag, None)[:5]
     welt = Serverwelt(saat, werte, bedrohung=mehr.get("bedrohung", False))
-    g = Gehirn(welt.hallo(), FERN, saat, schalter(**mehr), zwischenziele=ZWISCHEN, grundwissen=grundwissen)
+    g = Gehirn(welt.hallo(), FERN, saat, schalter(**mehr), zwischenziele=ZWISCHEN, grundwissen=grundwissen, mitschreiben=mitschreiben)
     vor, eintraege, ende = welt.wahrnehmung(), [], welt.t + STUNDE * stunden
     g.wahrnehmen(vor)
     while welt.t < ende:
@@ -36,10 +38,10 @@ def lebe(auftrag):
         bisher = g.bisher
         e, er = welt.handle(verb, a if len(a) > 1 else next(iter(a.values()), None))
         nach = welt.wahrnehmung()
-        g.erlebe(h, e, nach, er)
+        g.erlebe(h, e, nach, er, UNTERBROCHEN if welt.unterbrochen and not e["ok"] else None)
         eintraege.append((len(eintraege), {"vor": vor, "handlung": h, "ergebnis": e, "nach": nach, "ereignisse": er, "bisher": bisher}))
         vor = nach
-    return zaehle(eintraege, welt.ursachen, STUNDE * stunden)
+    return g if mitschreiben else zaehle(eintraege, welt.ursachen, STUNDE * stunden)
 
 
 def viele(saaten, werte=None, stunden=1, **mehr):

@@ -120,6 +120,7 @@ class Serverwelt(Werkwelt):
 
     def handle(self, faehigkeit, arg=None):
         self.ereignisse, self.fehlt, self.grund, self.modus, self.ziel, self.gewonnen = [], None, "", faehigkeit, None, False
+        self.getroffen = self.unterbrochen = False
         if self.z.random() < self.w["pech"].get(faehigkeit, 0):
             ok, dauer, self.grund = False, self.z.randint(60, 260) if faehigkeit in WEG else self.z.randint(5, 160), "haengt_fest"
         else:
@@ -258,6 +259,9 @@ class Serverwelt(Werkwelt):
                     self.ziel = None
                     self.gewonnen = True
                     break
+            if self.meldet_bedrohung and self.getroffen and self.modus not in ("fliehen", "angreifen"):
+                self.unterbrochen = True        # wie steuerung.py: angegriffen, gleich neu entscheiden
+                return lief if lief < dauer else dauer - 1
             if self.leben < 0.3 <= vorher:
                 return lief if lief < dauer else dauer - 1
         self.feinde = [f for f in self.feinde if f["ab"] <= 24]
@@ -298,7 +302,7 @@ class Serverwelt(Werkwelt):
         if self.z.random() < self.w["trifft"][f["art"]] * dt / takt:
             if f["art"] == "player":
                 schaden = self.z.choice((0.05, 0.05, 0.2))
-            self.ursache = URSACHE[f["art"]]
+            self.ursache, self.getroffen = URSACHE[f["art"]], True
             self._schaden(round(schaden * self.z.uniform(0.7, 1.3) * self._schutz(), 3))
             if f["art"] == "creeper":
                 self.feinde.remove(f)

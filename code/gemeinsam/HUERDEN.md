@@ -865,6 +865,7 @@ Die Welt läuft mit den Schaltern, die R11 hatte. Geprüft wird einmal mit 64 fr
 
 **Streng (Plan 5.3)**, gegen die Prüfhälfte: 1. Tode je 1.000 Handlungen höchstens 25 % daneben. 2. Die drei häufigsten Todesursachen in derselben Reihenfolge. 3. Erfolgsquote der fünf häufigsten Fähigkeiten je höchstens 10 Prozentpunkte daneben. 4. Mittlere Stufen nach einer Stunde höchstens 0,5 daneben.
 **Mit Zufall**: Jeder Punkt gilt auch als erfüllt, wenn der Wert der Welt in der 95-%-Bootstrapspanne der Prüfhälfte liegt (20 Leben mit Zurücklegen, 4.000 Mal). Für Punkt 2 heißt das: Die Raten der vier häufigsten Ursachen der Prüfhälfte liegen in der Welt alle in ihrer Spanne.
-Warum zwei Fassungen: Gegen zufällig neu gezogene 20 Leben bestünde selbst eine perfekte Welt (die Einstellhälfte selbst) streng nur in 6 % der Fälle, vor allem wegen Punkt 2 (10 %): Zombie 4,2, Ertrunkener 4,1 und Skelett 3,9 Tode je 1.000 liegen fast gleichauf. Welche Fassung gilt, entscheidet Le; berichtet werden immer beide.
+Le hat am 30.12.2026, 15:57 UTC, bevor ein Ergebnis der Prüfung vorlag, „Mit Zufall“ gewählt; das strenge Ergebnis steht daneben.
+Warum zwei Fassungen: Gegen zufällig neu gezogene 20 Leben bestünde selbst eine perfekte Welt (die Einstellhälfte selbst) streng nur in 6 % der Fälle, vor allem wegen Punkt 2 (10 %): Zombie 4,2, Ertrunkener 4,1 und Skelett 3,9 Tode je 1.000 liegen fast gleichauf.
 
 **Rückblick (Plan 5.4):** Je Schalter Leben mit und ohne in der neuen Welt, Unterschied der Tode je 1.000 Handlungen (und je Stunde) in Prozent mit 95-%-Spanne, daneben die Spanne vom Server. Die Welt fällt durch, wenn sie für einen Schalter belegt mindestens 25 % weniger Tode vorhersagt und dieser Wert außerhalb der Spanne des Servers liegt. Saaten 53500 bis 53627.
