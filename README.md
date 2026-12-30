@@ -11,6 +11,7 @@ Ein dauerhaft lernendes künstliches Gehirn nach dem Vorbild des Menschen. Stand
 | `code/panel/` | Webseite zum Zusehen |
 | `code/wortwelt/` | Übungswelt, in der Kortex Wörter durch Erleben lernt |
 | `code/uebersetzer/` | macht aus Fakten deutsche Sätze |
+| `code/weltregeln/` | Versuch: selbst gefundene Weltregeln gegen Netz beim Vorhersagen, nicht im Kern |
 | `code/sprachteil2/` | Sprachteil und Textnetz-Einbau von Les PC, nicht in Betrieb |
 | `code/lokal/` | Paket zum Üben auf dem eigenen Rechner |
 | übrige Ordner in `code/` | einzelne Versuche mit Hürden und Ergebnissen, oft mit eigener Kopie des Kerns |

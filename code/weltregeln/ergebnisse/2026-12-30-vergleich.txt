@@ -1,0 +1,32 @@
+
+bloecke: 8 Saaten, Mittel
+      1 regeln 0.785  netz 0.585  mischung 0.773  tabelle 0.644   Fehler nach 20 Schritten im Kopf: regeln 0.642 netz 1.068 mischung 0.662 tabelle 0.794
+      3 regeln 0.992  netz 0.869  mischung 0.983  tabelle 0.812   Fehler nach 20 Schritten im Kopf: regeln 0.029 netz 0.432 mischung 0.054 tabelle 0.683
+     10 regeln 1.000  netz 0.978  mischung 1.000  tabelle 0.856   Fehler nach 20 Schritten im Kopf: regeln 0.001 netz 0.100 mischung 0.001 tabelle 0.640
+     30 regeln 1.000  netz 0.998  mischung 1.000  tabelle 0.864   Fehler nach 20 Schritten im Kopf: regeln 0.000 netz 0.007 mischung 0.000 tabelle 0.633
+    100 regeln 1.000  netz 0.999  mischung 1.000  tabelle 0.866   Fehler nach 20 Schritten im Kopf: regeln 0.000 netz 0.004 mischung 0.000 tabelle 0.631
+    300 regeln 1.000  netz 0.999  mischung 1.000  tabelle 0.867   Fehler nach 20 Schritten im Kopf: regeln 0.000 netz 0.003 mischung 0.000 tabelle 0.629
+
+trueb: 8 Saaten, Mittel
+      1 regeln 0.754  netz 0.463  mischung 0.710  tabelle 0.590   Fehler nach 20 Schritten im Kopf: regeln 0.764 netz 1.123 mischung 0.842 tabelle 0.843
+      3 regeln 0.988  netz 0.717  mischung 0.961  tabelle 0.782   Fehler nach 20 Schritten im Kopf: regeln 0.039 netz 0.725 mischung 0.129 tabelle 0.730
+     10 regeln 0.998  netz 0.878  mischung 0.995  tabelle 0.852   Fehler nach 20 Schritten im Kopf: regeln 0.010 netz 0.423 mischung 0.020 tabelle 0.652
+     30 regeln 0.999  netz 0.960  mischung 0.999  tabelle 0.861   Fehler nach 20 Schritten im Kopf: regeln 0.001 netz 0.212 mischung 0.002 tabelle 0.646
+    100 regeln 1.000  netz 0.987  mischung 1.000  tabelle 0.864   Fehler nach 20 Schritten im Kopf: regeln 0.000 netz 0.078 mischung 0.000 tabelle 0.643
+    300 regeln 1.000  netz 0.993  mischung 1.000  tabelle 0.865   Fehler nach 20 Schritten im Kopf: regeln 0.000 netz 0.046 mischung 0.000 tabelle 0.643
+
+wesen: 8 Saaten, Mittel
+     30 regeln 0.223  netz 0.295  mischung 0.269  tabelle 0.249  steht 0.256   möglich 0.560
+    100 regeln 0.239  netz 0.350  mischung 0.336  tabelle 0.251  steht 0.256   möglich 0.560
+    300 regeln 0.327  netz 0.396  mischung 0.395  tabelle 0.256  steht 0.256   möglich 0.560
+   1000 regeln 0.393  netz 0.457  mischung 0.449  tabelle 0.273  steht 0.256   möglich 0.560
+   3000 regeln 0.458  netz 0.494  mischung 0.495  tabelle 0.276  steht 0.256   möglich 0.560
+
+1. bloecke, 10 Erlebnisse, Regeln minus Netz: F1 +0.022 [+0.016, +0.028], weniger Fehler im Kopf +0.099 [+0.071, +0.128]: gehalten
+2. trueb, 10 Erlebnisse, Regeln minus Netz: F1 +0.120 [+0.113, +0.129], weniger Fehler im Kopf +0.413 [+0.390, +0.440]: gehalten
+3. wesen, 1000 Fälle, Netz minus Regeln: +0.064 [+0.043, +0.089]: gehalten
+   Mischung bei trueb 1: -0.044 [-0.071, -0.022] gegen das jeweils Bessere
+   Mischung bei trueb 3: -0.027 [-0.047, -0.010] gegen das jeweils Bessere
+   Mischung bei wesen 30: -0.026 [-0.053, +0.000] gegen das jeweils Bessere
+4. Mischung nirgends mehr als 0,02 schlechter als das jeweils Bessere: VERFEHLT
+5. Mischung ab 10 Erlebnissen (Wesen ab 300) belegt besser als die Tabelle: gehalten
