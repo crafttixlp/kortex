@@ -935,3 +935,17 @@ Ergebnis `falle` (30.12.2026, `ergebnisse/2026-12-30-falle.jsonl`, 64 Welten, 25
 1. Verfehlt: mit Grundwissen Tode je 1.000 Handlungen −0,3 % [−2,0, +1,5]. 2. Erfüllt: Stufen gleich (3,11 und 2,31). 3. Verfehlt, aber winzig: ohne Grundwissen +0,2 %, die Spanne beginnt knapp über 0 (gerundet +0,0 bis +0,5).
 Tode bei Angriffen zur Rettung 4,75 statt 4,83 je Leben. Der Schalter griff fast nie: Bis er genug eigene Tode in genau diesem Zustand hat, sind drei Stunden meist vorbei. Lernen allein aus eigenen Toden ist für diese Falle also zu langsam.
 Der Code liegt nur als `ergebnisse/2026-12-30-falle.patch` (Schalter, Test, Messskript). Saaten 53600 bis 53663 sind verbraucht, frisch ab 53700.
+
+# Was bremst sein Lernen am meisten? (festgelegt am 30.12.2026, vor der Messung; Diagnose, kein Umbau)
+`pruefen/bremse_messen.py`, Serverwelt, je 128 frische Welten (Saaten 54000 bis 54127), 3 Spielstunden, je Welt alle Fassungen. Gerechnet auf Les PC. Der Kern bleibt unverändert, jeder Engpass wird nur im Versuch künstlich aufgehoben. Das zeigt Obergrenzen.
+Zwei Grundlagen: `r11` (Schalter, mit denen die Serverwelt geprüft ist; danach wird entschieden) und `heute` (Standard des Kerns, zur Bestätigung). Lehrer: Saaten 53700 bis 53947. Probiert nur mit Saaten 1200 bis 1599.
+- (a) Vergessen: `merken` (alle Fenster offen, nichts verblasst), `mehr_merken` gegen `mehr`.
+- (b) Übertragen: `aehnlich` (jedes Erlebnis gilt sofort auch für alle Dinge, die in dieser Welt wirklich gleich sind).
+- (c) Zu wenig erlebt: `mehr` (dasselbe Gehirn hat schon 12 Stunden in einer anderen Welt gelebt), `geteilt` (12 Leben je eine Stunde), `alles` (48 Leben je 3 Stunden, nichts vergessen: Obergrenze für a bis c zusammen).
+- (d) Nicht genutzt: `nutzen` (bei Gefahr tut er, was er selbst für am sichersten hält), `ziel` (kennt er einen Weg zum Ziel, geht er ihn immer), dazu beide mit `alles`.
+- (e) Falsches gelernt: `lage` (lernt aus denselben Erlebnissen, wie gefährlich eine Lage ist und wohin jede Fähigkeit führt), `alles_lage`.
+- Obergrenze fürs Entscheiden: `vorausschau_ehrlich` spielt bei Gefahr jede Möglichkeit rund 80 Sekunden weit durch, kennt die Regeln der Welt, aber nicht, wer angreifen will. `vorausschau` weiß auch das. Beide enthalten geschenktes Weltwissen, sind also nicht nur (d).
+
+Gemessen: Tode je Stunde (zuerst) und Stufen, gegen `ohne`, 95-%-Bootstrap über die Welten (bei `mehr` über die 16 Vorleben). Als belegt gilt ein Nutzen, wenn auch die strenge Spanne für 14 Vergleiche ganz unter bzw. über 0 liegt.
+Am meisten bremst, was die Tode am stärksten senkt. Belegt größer als das Nächste nur, wenn auch der direkte Vergleich die 0 ausschließt. Senkt keine Fassung die Tode belegt, heißt das Ergebnis „keiner dieser Engpässe“. Stufen nur mit Vorsicht (Grenze der Welt, siehe Paket 5).
+Berichtet ohne Hürde: Tode je Spielstunde im Verlauf, wie gut seine eigene Schätzung Tod von Überleben trennt, wie oft ihm die Todesursache vorher schon wehgetan hatte.
