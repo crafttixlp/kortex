@@ -1,13 +1,17 @@
 """Gedächtnis: Tagebuch (alle rohen Erlebnisse, nie gelöscht) und Ortsgedächtnis (wo war was)."""
+import hashlib
 import json
 import math
 import sqlite3
+
+from .zwischenstand import loesche_alle
 
 
 class Tagebuch:
     """SQLite-Datei. Jedes Erlebnis ist gesichert, bevor die nächste Entscheidung fällt."""
 
     def __init__(self, pfad):
+        self.pfad = str(pfad)
         self.db = sqlite3.connect(pfad)
         self.db.execute("PRAGMA journal_mode=WAL")
         self.db.execute("PRAGMA synchronous=FULL")
@@ -37,16 +41,34 @@ class Tagebuch:
         return welt, grundwissen
 
     def schreibe(self, nr, erlebnis):
-        self.db.execute("INSERT INTO erlebnis VALUES(?,?)",
-                        (nr, json.dumps(erlebnis, ensure_ascii=False, separators=(",", ":"))))
+        """-> der Text, wie er jetzt im Tagebuch steht"""
+        text = json.dumps(erlebnis, ensure_ascii=False, separators=(",", ":"))
+        self.db.execute("INSERT INTO erlebnis VALUES(?,?)", (nr, text))
         self.db.commit()
+        return text
 
-    def alle(self):
-        for (d,) in self.db.execute("SELECT daten FROM erlebnis ORDER BY nr"):
+    def alle(self, ab=0):
+        for (d,) in self.db.execute("SELECT daten FROM erlebnis WHERE nr >= ? ORDER BY nr", (ab,)):
             yield json.loads(d)
+
+    def anzahl(self):
+        return self.db.execute("SELECT coalesce(max(nr) + 1, 0) FROM erlebnis").fetchone()[0]
+
+    def summe(self, nr):
+        """Prüfsumme eines Erlebnisses, "" wenn es fehlt"""
+        z = self.db.execute("SELECT daten FROM erlebnis WHERE nr = ?", (nr,)).fetchone()
+        return hashlib.sha256(z[0].encode()).hexdigest() if z else ""
+
+    def geburt(self):
+        """Prüfsumme von Welt und Grundwissen dieses Lebens, "" wenn nichts davon festgehalten ist"""
+        if not self.db.execute("SELECT 1 FROM sqlite_master WHERE name = 'geburt'").fetchone():
+            return ""
+        z = self.db.execute("SELECT welt, grundwissen FROM geburt").fetchone()
+        return hashlib.sha256(str(z[0]).encode() + b"\0" + (z[1] or b"")).hexdigest() if z else ""
 
     def loesche(self, passt):
         """Entfernt Erlebnisse endgültig (nur auf Wunsch einer Person) und nummeriert den Rest neu."""
+        loesche_alle(self.pfad)                 # zuerst: Darin stünde das Vergessene sonst weiter
         rest = [e for e in self.alle() if not passt(e)]
         self.db.execute("PRAGMA secure_delete=ON")
         with self.db:
