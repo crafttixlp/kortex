@@ -1,4 +1,5 @@
 'use strict'
+process.exitCode = 1 // bleibt ein Versprechen ewig offen, ist das ein Fehler
 // Mineflayers echtes Inventar und Herstellen gegen einen nachgebauten Server (Klicks, stateId, volle Antwort bei veralteter stateId).
 const { EventEmitter } = require('events')
 const registry = require('prismarine-registry')('1.21.1')

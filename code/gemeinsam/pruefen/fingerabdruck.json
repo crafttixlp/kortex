@@ -1,0 +1,126 @@
+{
+ "kurz": {
+  "kargwelt/server/1000": {
+   "gleich": true,
+   "leben": "8e9069f1c6a74c7c",
+   "neustart": "109383ff02b0b36a"
+  },
+  "kargwelt/standard/1000": {
+   "gleich": true,
+   "leben": "5537182a3ecdc776",
+   "neustart": "c294c730442f1619"
+  },
+  "uebungswelt/server/1000": {
+   "gleich": true,
+   "leben": "c2955e94fe5c1730",
+   "neustart": "b926738eefd15270"
+  },
+  "uebungswelt/standard/1000": {
+   "gleich": true,
+   "leben": "71fbd8de727219ea",
+   "neustart": "06a596220996c2a3"
+  },
+  "werkwelt/server/1000": {
+   "gleich": true,
+   "leben": "6e1245229e458ae4",
+   "neustart": "61e8c2e2d4596557"
+  },
+  "werkwelt/standard/1000": {
+   "gleich": true,
+   "leben": "2b847135b8f78ca5",
+   "neustart": "e35f62798cfc38ad"
+  }
+ },
+ "voll": {
+  "kargwelt/server/1000": {
+   "gleich": true,
+   "leben": "ed21bf29b747a91e",
+   "neustart": "a86b358d44de6305"
+  },
+  "kargwelt/server/1001": {
+   "gleich": true,
+   "leben": "a4960604bcefded9",
+   "neustart": "c49db9d12e3bd867"
+  },
+  "kargwelt/server/1002": {
+   "gleich": true,
+   "leben": "b2aad5c54c44a3db",
+   "neustart": "a4cce8beb2dbda86"
+  },
+  "kargwelt/standard/1000": {
+   "gleich": true,
+   "leben": "08ce10e39cda05e1",
+   "neustart": "afae47920805e833"
+  },
+  "kargwelt/standard/1001": {
+   "gleich": true,
+   "leben": "05ae0cac8f8258be",
+   "neustart": "3c767b9eda9c465d"
+  },
+  "kargwelt/standard/1002": {
+   "gleich": true,
+   "leben": "b4172fb6c03c1e51",
+   "neustart": "e8ecb271d89e5ae9"
+  },
+  "uebungswelt/server/1000": {
+   "gleich": true,
+   "leben": "af783646542ef9c1",
+   "neustart": "4ccb40455db9b1ee"
+  },
+  "uebungswelt/server/1001": {
+   "gleich": true,
+   "leben": "92a74f8c322ca334",
+   "neustart": "dd83fc352d742a1c"
+  },
+  "uebungswelt/server/1002": {
+   "gleich": true,
+   "leben": "b8e4c48f57c0aded",
+   "neustart": "41f540d339e551e8"
+  },
+  "uebungswelt/standard/1000": {
+   "gleich": true,
+   "leben": "a4c0fae616102576",
+   "neustart": "366671487ab468c6"
+  },
+  "uebungswelt/standard/1001": {
+   "gleich": true,
+   "leben": "955a155eaaad0a26",
+   "neustart": "863446c93ff4994f"
+  },
+  "uebungswelt/standard/1002": {
+   "gleich": true,
+   "leben": "87edcd3dd7691c44",
+   "neustart": "30316084c3d1e3c4"
+  },
+  "werkwelt/server/1000": {
+   "gleich": true,
+   "leben": "74dac47248de9c73",
+   "neustart": "a6563b383f2f02ab"
+  },
+  "werkwelt/server/1001": {
+   "gleich": true,
+   "leben": "dfe0a7236f92d565",
+   "neustart": "8e6c303ac162462f"
+  },
+  "werkwelt/server/1002": {
+   "gleich": true,
+   "leben": "5c268b2452d56623",
+   "neustart": "4bd781358bd9eaaa"
+  },
+  "werkwelt/standard/1000": {
+   "gleich": true,
+   "leben": "e36e5b9661c774a3",
+   "neustart": "485343dc5838172b"
+  },
+  "werkwelt/standard/1001": {
+   "gleich": true,
+   "leben": "0185f7aa4813b144",
+   "neustart": "597349045f93d8fa"
+  },
+  "werkwelt/standard/1002": {
+   "gleich": true,
+   "leben": "65a665ae3643fd4d",
+   "neustart": "10b769ae693d146f"
+  }
+ }
+}

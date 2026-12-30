@@ -1,0 +1,37 @@
+name: pruefen
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install numpy==2.5.3
+      - run: bash code/gemeinsam/pruefen/alletests.sh code/gemeinsam
+      - run: python -m unittest pruefen.test_panel
+        working-directory: code/panel
+      - run: python pruefen/fingerabdruck.py --kurz
+        working-directory: code/gemeinsam
+      - run: python werkzeuge/geheimnisse.py
+  koerper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: code/minecraft
+      - run: npm test
+        working-directory: code/minecraft

@@ -1,4 +1,5 @@
 'use strict'
+process.exitCode = 1 // bleibt ein Versprechen ewig offen, ist das ein Fehler
 // Zusätzliche Griffe (src/haende.js) mit Attrappen. Gegen einen echten Server noch nicht geprüft.
 const assert = require('assert')
 const { Vec3 } = require('vec3')

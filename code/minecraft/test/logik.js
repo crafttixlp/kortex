@@ -1,4 +1,5 @@
 'use strict'
+process.exitCode = 1 // bleibt ein Versprechen ewig offen, ist das ein Fehler
 // essen und herstellen mit Attrappen-Spieler (flying-squid kann beides nicht).
 const assert = require('assert')
 const { FAEHIGKEITEN, kannHinaus } = require('../src/faehigkeiten')
@@ -519,4 +520,4 @@ async function neues () {
   const vb = { registry, inventory: { count: (id) => id === ids.birch_planks.id ? 1 : 0, items: () => [] }, recipesFor: () => [], recipesAll: (id) => Recipe.find(id, null), findBlock: () => null }
   await assert.rejects(FAEHIGKEITEN.herstellen[0]({ bot: vb }, { gegenstand: 'stick' }, signal), (e) => e.fehlt.birch_planks === 1 && Object.keys(e.fehlt).length === 1)
 }
-main()
+main().then(() => process.exit(0)).catch((e) => { console.error(e); process.exit(1) })

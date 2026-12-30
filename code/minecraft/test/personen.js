@@ -2,6 +2,7 @@
 // Personen: Gaben, Schläge, Chat und Geben mit Attrappen; Name und Chat zusätzlich im Nachbau.
 // Aufheben und Werfen kann flying-squid nicht, das muss ein echter Server zeigen.
 const assert = require('assert')
+process.exitCode = 1 // bleibt ein Versprechen ewig offen, ist das ein Fehler
 const EventEmitter = require('events')
 const { Vec3 } = require('vec3')
 const { horche, beobachteKisten, nimmGabe, GEBEN, gemeint, gespraeche, werfer } = require('../src/personen')
@@ -139,11 +140,11 @@ async function einzeln () {
 }
 
 async function nachbau () {
-  const { createMCServer } = require('flying-squid')
+  const { server, waechter, ende } = require('./hilfe')
+  waechter(180)
   const { starte } = require('../src/koerper')
   const { gehirn } = require('./gehirn-attrappe')
-  const serv = createMCServer({ motd: 't', port: 25597, 'max-players': 5, 'online-mode': false, logging: false, gameMode: 0, difficulty: 1, worldFolder: undefined, generation: { name: 'superflat', options: {} }, kickTimeout: 60000, plugins: {}, modpe: false, 'view-distance': 4, 'player-list-text': { header: { text: '' }, footer: { text: '' } }, 'everybody-op': true, 'max-entities': 100, version: '1.21.1' })
-  await new Promise((resolve) => serv.once('listening', resolve))
+  const { serv } = await server({ port: 25597, difficulty: 1 })
   const a = starte({ port: 25597, gehirnPort: 25697, name: 'Kortex2', personen: true, spielerAngreifen: true })
   const b = starte({ port: 25597, gehirnPort: 25696, name: 'Kortex3' })
   // Der Nachbau meldet Spieler mit einer falschen Artnummer: fürs Testen richtigstellen.
@@ -162,7 +163,6 @@ async function nachbau () {
   b.bot.chat('Danke Kortex2')
   await warte(1500)
   console.log('personen: Name und Schalter im Nachbau bestanden; Chat im Nachbau:', JSON.stringify(ga.nachrichten.filter((m) => m.art === 'von_person').map((m) => m.daten)))
-  a.stopp(); b.stopp()
-  process.exit(0)
+  await ende(0, { koerper: [a, b], gehirne: [ga, gb], serv })
 }
 einzeln().then(nachbau).catch((e) => { console.error(e); process.exit(1) })
