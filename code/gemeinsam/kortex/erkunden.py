@@ -4,6 +4,7 @@ from bisect import insort
 from . import ziele
 from .beduerfnisse import NAMEN, dringlichkeit
 from .tipps import REIZ, SUCHT
+from .haende import ziel_von
 from .planung import UNENDLICH, entfernung
 from .weltmodell import ursachen
 
@@ -35,7 +36,11 @@ class Erkunden:
             self.warum = "zufall"
             return zufall.choice(moeglich)
         u = self._umschau(plan, zufall)
-        kandidaten = [k for h in moeglich if (k := self._bewerte(h, u))]
+        if self.haende:                         # Griffe bewertet haende.reize
+            sonst = [h for h in moeglich if not self.haende.eigen(h, self.modell)]
+        kandidaten = [k for h in (sonst if self.haende else moeglich) if (k := self._bewerte(h, u))]
+        if self.haende:
+            kandidaten += self._griffe_dazu(u)
         if self.tipps and not u.ernst:          # Hunger und Gefahr gehen vor
             kandidaten += self._tipps_dazu(u)
         if plan and self.s.planung:             # oder etwas besorgen, das neue Versuche möglich macht
@@ -191,6 +196,13 @@ class Erkunden:
             v *= self.sicherheit.bleiben(h, self.lage, self.w["ich"]["pos"][1])
         k.wert = v
 
+    def _griffe_dazu(self, u):
+        o = []
+        for v, h, noch in self.haende.reize(self, u.plan, u.zufall):
+            o.append((v * (self.NOT if u.noete or u.not_ else 1), h, bool(noch)))
+            u.ziele[h] = noch
+        return o
+
     def _tipps_dazu(self, u):
         o = []
         for v, h, mit_plan, noch in self._geraten(u.plan):
@@ -226,7 +238,7 @@ class Erkunden:
                 self.warum = f"{'tipp' if tipp else 'vermutung' if x in u.ziele else 'neugier'}: {x} ({v:.2f})"
                 return self._wage(x, 1.0, plan) or x if self.wagemut else x
             if u.ziele.get(x):                  # erst das Vermutete besorgen
-                k = min(u.ziele[x], key=lambda k: (not k.startswith("hat:"), plan.preis.get(k, UNENDLICH), k))
+                k = min(u.ziele[x], key=lambda k: (k.startswith("in_hand:"), not k.startswith("hat:"), plan.preis.get(k, UNENDLICH), k))
                 kette = plan.schritte(k)
                 if kette and "@" not in kette[-1] and self._mut(kette[-1], *self.modell.erwarte(kette[-1])[::2], v):
                     self.warum = f"{'tipp' if tipp else 'vermutung'}: {x} ({v:.2f}) über " + " < ".join(kette[:6])

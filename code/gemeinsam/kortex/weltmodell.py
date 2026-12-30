@@ -17,7 +17,7 @@ SPUERBAR = 0.03         # kleinere Änderungen an Leben/Hunger sind nur vergange
 
 def ursachen(lage):
     """Nur diese Fakten kommen als Voraussetzung in Frage."""
-    return {k: v for k, v in lage.items() if k not in KOERPER and not k.startswith("besiegt:")}
+    return {k: v for k, v in lage.items() if k not in KOERPER and not k.startswith(("besiegt:", "in_hand:"))}
 
 
 class Fehlschlag(dict):
@@ -31,6 +31,7 @@ class Wissen:
 
     ZUFALL = 0.1                                # ab hier gilt ein Zusammenhang als überzeugend
 
+    haelt = ""                                  # auch für ältere gespeicherte Zustände
     SELTEN, SICHER = 0.2, 0.01                  # so selten bringt die Fähigkeit sonst etwas ein; so unwahrscheinlich muss Zufall dann sein
 
     def __init__(self, arg, satt=True, satt_genau=True, zufall_pruefen=True):
@@ -38,6 +39,7 @@ class Wissen:
         self.nebenbei = None                    # Anteil, zu dem andere Handlungen dieser Fähigkeit etwas einbringen (None = unbekannt)
         self.zufall_pruefen = zufall_pruefen
         self.gesehen = None                     # Beobachtung aus oeffner.py: wann es ging und wann nicht
+        arg, _, self.haelt = arg.partition("|")   # was er dabei in der Hand hielt, siehe haende.py
         self.arg, self.satt, self.satt_genau = arg, satt, satt and satt_genau
         self.immer = None                       # bei jedem Erfolg vorhanden (kleinste Menge)
         self.gut = deque(maxlen=FENSTER)        # (lage vorher, änderung)
@@ -138,6 +140,8 @@ class Wissen:
             offen = [f for f in offen if f.get(best, 0) >= menge]
         if self.gesehen and "hunger" not in self.folgen:      # satt geht Essen nicht: Da fehlt kein Ding
             voraus.update(self.gesehen.erklaere(voraus, "nahe:" + self.arg))
+        if self.haelt:                          # ohne beides hat er es nie versucht
+            voraus.update({k: 1 for k in ("hat:" + self.haelt, "nahe:" + self.arg) if k in self.immer and k not in voraus})
         self.voraus = voraus
         passend = [ok for u, ok, hunger in self.letzte if ok or self._sollte_gehen(u, hunger)]
         self.p_ok = (sum(passend) + 0.5) / (len(passend) + 1)
@@ -250,6 +254,13 @@ class Weltmodell:
     def erwarte(self, handlung):
         """-> (voraussetzungen, folgen {fakt: (wahrscheinlichkeit, menge)}, p_ok, dauer)"""
         verb, _, arg = handlung.partition(":")
+        arg, _, ding = arg.partition("|")
+        if ding:
+            voraus, *rest = self._erwarte(handlung, verb, arg)
+            return {**voraus, "in_hand:" + ding: 1}, *rest
+        return self._erwarte(handlung, verb, arg)
+
+    def _erwarte(self, handlung, verb, arg):
         w = self.wissen.get(handlung)
         if w and w.gut:
             return self.bedarf.get(handlung, w.voraus), w.folgen, w.p_ok, w.dauer

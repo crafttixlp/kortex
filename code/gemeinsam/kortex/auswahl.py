@@ -78,6 +78,8 @@ class Auswahl:
         if h is None:
             h = self._neugierig(moeglich, plan, zufall)
             self.bisher = "neugier"
+        if self.haende:
+            h = self.haende.ohne(h)
         verb, _, arg = h.partition(":")
         a = self.faehig[verb]
         if a is None:
@@ -193,7 +195,7 @@ class Auswahl:
         jetzt = ursachen(self.lage)
         for h in kette[:-1]:
             w = self.modell.wissen.get(h)
-            if w and w.gut and self.neugier.neues(h, jetzt, self.modell) >= 1 and all(
+            if w and w.gut and not w.haelt and self.neugier.neues(h, jetzt, self.modell) >= 1 and all(
                     self.lage.get(k, 0) >= n for k, n in w.voraus.items() if k in w.verbraucht or k == "nahe:" + w.arg):
                 return h
         return None

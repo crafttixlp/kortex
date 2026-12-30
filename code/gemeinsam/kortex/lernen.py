@@ -25,3 +25,5 @@ def lerne(erfahrung, modell, neugier, netze=None, ort=None):
         x = {**x, **{k: 1.0 for k in vor if k.startswith("hat:")}}
         netze.lerne(h, x, ok, verlust, w.p_ok, sum(w.verlust) / len(w.verlust))
     modell.lerne(h, vor, delta, ok, dauer, verlust, fehlt)
+    if "|" in h:                                # derselbe Griff, gleich was er dabei hielt, siehe haende.py
+        modell.lerne(h.partition("|")[0], vor, delta, ok, dauer, verlust, fehlt)

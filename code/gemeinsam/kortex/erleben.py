@@ -1,6 +1,7 @@
 """Erleben: Was eine Handlung brachte, geht an alle Bereiche, die daraus lernen. Teil von Gehirn (gehirn.py)."""
 from .bekannte import GEBEN, naechste
 from .beduerfnisse import NAMEN
+from .haende import ziel_von
 from .lage import aenderung
 from .lernen import erfuellt, lerne
 from .merkmale import merkmale
@@ -10,12 +11,13 @@ from .planung import entfernung
 
 class Erlebnis:
     """Eine Handlung mit dem Davor und Danach, für die Schritte von _verarbeite."""
-    __slots__ = ("e", "h", "verb", "arg", "ergebnis", "ereignisse", "w0", "vor", "nach", "tot", "ok", "dauer", "schaden", "reaktion",
+    __slots__ = ("e", "h", "hk", "verb", "arg", "ergebnis", "ereignisse", "w0", "vor", "nach", "tot", "ok", "dauer", "schaden", "reaktion",
                  "geschont", "gesagt", "ziel")
 
     def __init__(self, e, w0, vor):
         self.e, self.w0, self.vor, self.nach = e, w0, vor, e["nach"]
-        self.h, self.ergebnis, self.ereignisse = e["handlung"], e["ergebnis"], e["ereignisse"]
+        self.h = self.hk = e["handlung"]        # hk: dazu, was er dabei hielt, siehe haende.py
+        self.ergebnis, self.ereignisse = e["ergebnis"], e["ereignisse"]
         self.verb, _, self.arg = self.h.partition(":")
         self.tot = any(x["art"] == "tod" for x in self.ereignisse)
         self.ok = bool(self.ergebnis["ok"]) and not self.tot
@@ -36,6 +38,8 @@ class Erleben:
             self._weiter(e["nach"])
             return
         x = Erlebnis(e, self.w, self.lage)
+        if self.haende:
+            x.hk = self.haende.griff(x.h, x.w0)
         self._hoere_zu(x)
         if self._aufgewacht(x):
             self._weiter(x.nach)
@@ -100,14 +104,15 @@ class Erleben:
                 self.besiegt[a] = self.besiegt.get(a, 0) + 1
         self.bisher = x.e["bisher"]
         if self.selbst:                         # was es vorher gesagt hätte, ohne das Selbstbild
-            voraus, _, p, _ = self.modell.erwarte(x.h)
-            x.gesagt = self._roh(x.h, voraus, p if erfuellt(voraus, x.vor) else 0.0)
+            voraus, _, p, _ = self.modell.erwarte(x.hk)
+            x.gesagt = self._roh(x.hk, voraus, p if erfuellt(voraus, x.vor) else 0.0)
         ich = x.w0["ich"]
         if self.gegend:
             self.gegend.lerne(x.w0, x.h, x.nach, x.tot)
         x.ziel = x.verb == "gehe_zu" and self.orte.naechster(x.arg, ich.get("dimension"), ich["pos"])
         if self.s.geduld and not x.reaktion:    # abgebrochen ist nicht gescheitert
-            self._merke_pech(x.h, x.ok, x.vor, x.w0, x.ziel)
+            for h in {x.h: 1, x.hk: 1}:         # auch der Griff an sich: Sonst plant er ihn ewig weiter, egal wie oft er scheitert
+                self._merke_pech(h, x.ok, x.vor, x.w0, x.ziel)
         if self.sicherheit:
             self.sicherheit.lerne(x.vor, ich["pos"][1], x.h, x.dauer, min(1.0, x.schaden))
             x.vor = {**x.vor, "sicher": self.sicherheit.gefuehl(x.vor, ich["pos"][1])}      # was es eben lernte, ändert den Ort nicht: Nur der Ortswechsel soll zählen
@@ -128,10 +133,11 @@ class Erleben:
         if self.s.stillstand:
             if x.ziel and x.ergebnis["ok"] and "nahe:" + x.arg not in self.lage:
                 self.orte.vergiss(x.arg, x.w0["ich"].get("dimension"), x.ziel)      # angekommen, aber es ist nicht da
-            if any(k not in NAMEN for k in aenderung(x.vor, self.lage)) or self._gebiet(x.nach) != self._gebiet(x.w0):
+            if any(k not in NAMEN and not k.startswith("in_hand:") for k in aenderung(x.vor, self.lage)) or self._gebiet(x.nach) != self._gebiet(x.w0):
                 self.umsonst.clear()
             else:
-                self.umsonst[x.h] = self.umsonst.get(x.h, 0) + 1
+                for h in {x.h: 1, x.hk: 1}:
+                    self.umsonst[h] = self.umsonst.get(h, 0) + 1
         if self.selbst:                         # auch Abgebrochenes: Es geht um den Zustand, nicht um die Handlung
             self.selbst.erlebt(x.vor.get("leben", 1), x.verb, x.tot, x.schaden)
 
@@ -187,7 +193,7 @@ class Erleben:
 
     def _lerne_regeln(self, x, delta, verlust):
         """Weltmodell, Selbstbild, Begriffe und Gedankenstrom lernen über die Handlung."""
-        h, vor, ok = x.h, x.vor, x.ok
+        h, hk, vor, ok = x.h, x.hk, x.vor, x.ok
         if x.verb == "gehe_zu" and ok:
             d = entfernung(x.w0["ich"]["pos"], x.nach["ich"]["pos"])
             if d > 1:
@@ -195,16 +201,16 @@ class Erleben:
         wo = self._gebiet(x.nach)
         neue_gegend = wo != self._gebiet(x.w0)
         m = {k: v for k, v in merkmale(x.w0, vor, x.arg).items() if not k.startswith("hat:")}
-        erfahrung = h, vor, delta, ok, x.dauer, verlust, x.ergebnis.get("fehlt"), neue_gegend, m
+        erfahrung = hk, vor, delta, ok, x.dauer, verlust, x.ergebnis.get("fehlt"), neue_gegend, m
         if self.mitschrift is not None:
             self.mitschrift.append(erfahrung)
         if self.selbst:
-            self.selbst.lerne(h, self.modell.wissen.get(h), x.gesagt, ok, x.tot)
+            self.selbst.lerne(hk, self.modell.wissen.get(hk), x.gesagt, ok, x.tot)
         if self.s.weltmodell:
-            if self.und and erfuellt(self.modell.erwarte(h)[0], vor):
-                alt = self.modell.wissen.get(h)
+            if self.und and erfuellt(self.modell.erwarte(hk)[0], vor):
+                alt = self.modell.wissen.get(hk)
                 alt = alt.verlust if alt else self.modell.verluste.get(x.verb) or (0.0,)
-                self.und.lerne(h, m if "ohne" in self.s.begriffe else {**m, **{k: 1.0 for k in vor if k.startswith("hat:")}}, verlust, sum(alt) / len(alt))
+                self.und.lerne(hk, m if "ohne" in self.s.begriffe else {**m, **{k: 1.0 for k in vor if k.startswith("hat:")}}, verlust, sum(alt) / len(alt))
             if self.uebertragen and self.s.regeln:
                 self.uebertragen.erlebt(h, vor, ok, verlust)
             lerne(erfahrung, self.modell, self.neugier, self.netze, wo if neue_gegend else None)
@@ -222,7 +228,7 @@ class Erleben:
             self.orte.meide.pop(ort, None)
             return
         n = self.pech.get(h, (0,))[0] + 1
-        arg = h.partition(":")[2]
+        arg = ziel_von(h)
         noetig = {**self.modell.erwarte(h)[0], **({"nahe:" + arg: 1, "hat:" + arg: 1} if arg else {})}
         self.pech[h] = n, self.nr, {k: m for k, m in noetig.items() if vor.get(k, 0) < m}, vor.get("hunger", 1)
         if ort:
