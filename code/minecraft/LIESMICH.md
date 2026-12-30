@@ -43,6 +43,8 @@ Je Handlung eine Zeile JSON in `daten/mitschreiben-<Name>.jsonl`:
 
 - `t`: Spieltick (20 je Sekunde, Uhr des Körpers) zu Beginn der Handlung, bei jeder Änderung noch einmal.
 - `bloecke`: sichtbare Änderungen bis 8 Blöcke: `lage` zur Figur, `vor` (25 Zellen, Abstand höchstens 2, Reihenfolge `FELDER` in `src/mitschreiben.js`, y = oben), `nach`. Verdecktes ist `?`, Wasser und Lava tragen die Fließstufe (`water:3`).
+- `ziele`: Zellen, an denen er in der Handlung abbaut, setzt oder benutzt (`art`, `lage`, `name` vor der Wirkung), dazu der Ort von `gehe_zu`. Höchstens 16.
+- Die Sicht in `vor` zählt an der geänderten Stelle noch den alten Block.
 - `ruhig`: mindestens 8 (bei mehr Änderungen ebenso viele) zufällige Zellen ohne Änderung aus demselben Umkreis, mit der Umgebung zu Beginn. `aus`: Zahl der sichtbaren Zellen, aus denen gezogen wurde.
 - `ich` und `wesen`: Orte alle 0,5 s relativ zum Start der Handlung, `null` = nicht gesehen.
 
