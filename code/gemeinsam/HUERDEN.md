@@ -954,3 +954,23 @@ Berichtet ohne Hürde: Tode je Spielstunde im Verlauf, wie gut seine eigene Sch�
 - `lage_4`, `lage_12`, `lage_48`: nur das Lagewissen aus 4, 12 oder 48 Leben zu je 3 Stunden, ohne das übrige Vorwissen. Wie viel Erfahrung braucht es?
 - `weglaufen`: feste Regel, bei einem Feind näher als 9 Blöcke fliehen. Ist `lage` mehr als das?
 Das Lagewissen trägt für sich, wenn `lage_48` auf beiden Grundlagen die Tode belegt senkt (strenge Spanne unter 0). Es ist mehr als Weglaufen, wenn es auch gegen `weglaufen` die 0 ausschließt.
+
+Ergebnis (30.12.2026, `ergebnisse/2026-12-30-bremse.txt`, `-bremse.jsonl`, `-bremse-nachpruefung.jsonl`, 1.920 und 640 Leben). Tode je Stunde gegen `ohne`, in Klammern 95 %, fett = auch streng belegt:
+| Aufgehobener Engpass | r11 | heute |
+|---|---|---|
+| (a) `merken` | +2 % [−2, +7] | −4 % [−8, −1] |
+| (b) `aehnlich` | −2 % [−7, +3] | **−8 % [−13, −4]** |
+| (c) `mehr` (12 h Vorleben) | **−8 % [−13, −3]** | **−19 % [−24, −14]** |
+| (c) `geteilt` (12 x 1 h) | **−7 % [−12, −3]** | **−12 % [−16, −7]** |
+| (a bis c) `alles` (48 x 3 h) | −3 % [−8, +2] | **−10 % [−14, −6]** |
+| (d) `nutzen` | **−12 % [−17, −8]** | +1 % [−4, +7] |
+| (d) `ziel` | 0 % [−6, +5] | +3 % [−2, +8] |
+| (e) `lage`, nur eigenes Leben | +2 % [+1, +4] | +1 % [−2, +3] |
+| (e) `alles_lage` | **−50 % [−53, −46]** | **−43 % [−46, −40]** |
+| `vorausschau_ehrlich` | **−37 % [−41, −33]** | **−29 % [−33, −25]** |
+| `vorausschau` | **−44 % [−48, −40]** | **−33 % [−37, −29]** |
+Nachprüfung in frischen Welten: `lage_4` +1 / **−9 %**, `lage_12` **−8 / −30 %**, `lage_48` **−41 [−45, −37] / −39 % [−42, −35]**, `weglaufen` **−23 / −14 %**. `lage_48` gegen `weglaufen` −23 [−29, −17] und −29 % [−33, −24]. **Beide Fragen bestanden**: Es trägt für sich und ist mehr als Weglaufen.
+Lesart: Am meisten bremst, WAS er aus Erlebnissen lernt. Er merkt sich, wie viel Schaden eine Handlung machte, aber nicht, wie gefährlich eine Lage ist und was aus ihr herausführt. Mehr Erfahrung hilft mit dem heutigen Lernen wenig, mit dem Lagelernen viel. Ein einzelnes Leben von drei Stunden reicht dafür nicht, geteilte Erfahrung ist nötig. Vergessen bremst kaum. Ohne Eingriff sterben sie in der dritten Stunde so oft wie in der ersten (8,3 / 8,3 / 8,2).
+Stufen: nur auf `r11` mit `alles` belegt mehr (+1,7), auf `heute` nicht. Beim Vorankommen ist also kein Engpass bestätigt.
+Grenzen: Die Merkmale der Lage (Leben, Abstand zum Feind, Hunger, Essen dabei) habe ich gewählt, nicht er. Sturz, Ertrinken und Feuer fehlen. Er ist mit `lage` öfter hungrig, was hier nicht tötet. Die Lehrer sind je Grundlage ein einziger Satz von 48 Leben, ihre Zufälligkeit steckt nicht in den Spannen. Auf dem Server ungeprüft.
+Verbraucht: Saaten 53700 bis 53947 und 54000 bis 54163. Frisch ab 57000 (56000 bis 56295 nutzt die Gefahrenwelt).

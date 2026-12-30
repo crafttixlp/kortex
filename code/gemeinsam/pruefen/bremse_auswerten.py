@@ -58,7 +58,7 @@ for b in dict.fromkeys(k[0] for k in r):
         if (b, f, saaten[0]) in r and (b, g, saaten[0]) in r:
             t, st = vergleich(b, f, g, lambda x: x["tode"], True), vergleich(b, f, g, lambda x: x["stufen"], False)
             print(f"  {f} gegen {g}: Tode {t[0]:+.0f} % [{t[1]:+.0f}, {t[2]:+.0f}], Stufen {st[0]:+.2f} [{st[1]:+.2f}, {st[2]:+.2f}]")
-    if (b, "ohne", saaten[0]) in r:
+    if "spur" in r.get((b, "ohne", saaten[0]), ()):      # in den abgelegten Ergebnissen fehlt sie, sie ist zu groß
         spur = [y for s in saaten for y in r[b, "ohne", s]["spur"]]
         for name, i in (("eigene Schätzung", 0), ("Lage aus eigenen Erlebnissen", 2)):
             print(f"  Trennt Tod von Überleben, {name}: alle {auc([(y[i], y[3]) for y in spur]):.2f}, nur bei Gefahr {auc([(y[i], y[3]) for y in spur if y[4]]):.2f}")
