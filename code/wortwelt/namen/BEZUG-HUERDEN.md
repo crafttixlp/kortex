@@ -17,3 +17,18 @@ Geprüft ohne Rückmeldung mit Satzmustern eines anderen Verfassers, die niemand
 2. Fürwort, wenn zwei Dinge genannt sind (Geschlecht entscheidet): mindestens 60 %.
 3. Ungewohnter Satzbau (a): mindestens 75 % (so viel verlangt Stufe 1 im Kindergarten), und mindestens 5 Punkte besser als ohne Lernweg.
 4. Verlernen: Bitten, Folge, Orte (Mittel aus ort, neben usw., nur ding), Fragen, Garten, Zahlen: jede Gruppe höchstens 3 Punkte schlechter als vorher im selben Leben, im Mittel über die Leben.
+
+## Ergebnis (8 frische Leben, 30.12.2026): drei von vier Hürden gehalten, eine verfehlt
+| Prüfung | vorher | nach Unterricht ohne Lernweg | mit Lernweg | Hürde |
+|---|---|---|---|---|
+| 1. Fürwort | 24,1 | 28,4 | 75,5 | 65 und +20: gehalten |
+| 2. Fürwort bei zwei Dingen | 28,8 | 31,6 | 69,2 | 60: gehalten |
+| 3. ungewohnter Satzbau | 71,6 | 74,8 | 84,5 | 75 und +5: gehalten (9,8 Punkte, Standardfehler 1,4) |
+| 4. Bitten / Folge | 84,4 / 95,6 | 87,0 / 96,7 | 87,5 / 98,0 | gehalten |
+| 4. Fragen / Garten | 85,0 / 95,5 | 84,6 / 97,8 | 82,4 / 96,8 | gehalten |
+| 4. Orte | 69,9 | 74,0 | 65,7 | höchstens 3 schwächer: **verfehlt** (4,2) |
+| 4. Zahlen | nie gelernt | 95,8 | 95,3 | vorher nicht vergleichbar, gegen "ohne" gleich |
+
+Orte: Es liegt vor allem an "neben usw." (siehe ergebnis/bezug/auswertung.txt).
+Der ungewohnte Satzbau war in diesen Mustern leichter als in saetze_frei.json (gewöhnliche Tätigkeitsworte); mit der Kindergarten-Prüfung ist die Zahl nicht direkt vergleichbar.
+Schwach: "öffne" mit Fürwort (54 %), zwei Dinge in einem einzigen Satz (60 %).
