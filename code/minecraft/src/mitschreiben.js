@@ -3,6 +3,7 @@
 // ihrer Umgebung, ebenso viele unveränderte und die Schritte der Wesen. Eine Zeile JSON je Handlung in eine eigene
 // Datei. Nur mit Sichtlinie, sonst "?". Keine Namen von Spielern, keine Orte in der Welt.
 const fs = require('fs')
+const path = require('path')
 const { Vec3 } = require('vec3')
 const { RaycastIterator } = require('prismarine-world').iterators
 
@@ -10,7 +11,7 @@ const { RaycastIterator } = require('prismarine-world').iterators
 const FELDER = []
 for (let x = -2; x <= 2; x++) for (let y = -2; y <= 2; y++) for (let z = -2; z <= 2; z++) if (Math.abs(x) + Math.abs(y) + Math.abs(z) <= 2) FELDER.push([x, y, z])
 
-const GRENZEN = { radius: 8, ruhig: 8, ziele: 16, aenderungen: 32, wesen: 8, schritte: 10, takt: 500, bytes: 50e6 }
+const GRENZEN = { radius: 8, ruhig: 8, ziele: 16, aenderungen: 32, wesen: 8, schritte: 10, takt: 500, bytes: 50e6, nachlauf: 80, folgen: 4 }
 const runde = (v) => [v.x, v.y, v.z].map((n) => Math.round(n * 10) / 10)
 // Spieltick (20 je Sekunde) nach der Uhr des Körpers, über Handlungen und Neustarts hinweg vergleichbar.
 const tick = () => Math.floor(Date.now() / 50)
@@ -51,11 +52,51 @@ function mitschreiber (bot, datei, opt = {}) {
     return b ? kennung(b) : '?'
   }
   const umgebung = (p, mitte, davor) => FELDER.map(([x, y, z]) => (x || y || z) ? name(p.offset(x, y, z), davor) : mitte)
+  // Folgen: Was wird aus der Zelle seines Griffs und ihren sechs Nachbarn, wenn er danach nichts mehr daran tut?
+  // Steht in einer eigenen Datei (folgen-<Name>.jsonl), läuft über das Ende der Handlung hinaus und hält auch "nichts" fest.
+  const folgenDatei = path.join(path.dirname(datei), path.basename(datei).replace(/^(mitschreiben-)?/, 'folgen-'))
+  const NACHBARN = [[0, 0, 0], [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]
+  let folgenGroesse = 0
+  try { folgenGroesse = fs.statSync(folgenDatei).size } catch {}
+  const griffe = new Map() // Zelle -> {art, t} der letzten Griffe
+  const offen = new Set()
+  function folge (alt, neu) {
+    const p = neu.position
+    const jetzt = tick()
+    for (const f of offen) {
+      const c = f.zellen.find((c) => c.p.equals(p))
+      if (c && c.dann.length < 4) c.dann.push([jetzt - f.t, sichtbar(p) ? kennung(neu) : '?'])
+    }
+    const griff = griffe.get(p.toString())
+    if (!griff || jetzt - griff.t > 400) return
+    griffe.delete(p.toString())
+    if (!lauf || lauf.folgen >= g.folgen || folgenGroesse >= g.bytes || p.distanceTo(bot.entity.position) > g.radius) return
+    lauf.folgen++
+    const zellen = NACHBARN.map((o) => ({ o, p: p.offset(...o) })).filter((c) => bot.blockAt(c.p) && (c.p.equals(p) || sichtbar(c.p))) // die eigene Zelle kennt er
+      .map((c) => ({ ...c, vor: umgebung(c.p, kennung(bot.blockAt(c.p))), dann: [] }))
+    const f = { t: jetzt, art: griff.art, lage: lage(p), von: kennung(alt), nach: kennung(neu), zellen, wo: bot.entity.position.clone() }
+    offen.add(f)
+    f.uhr = setTimeout(() => {
+      offen.delete(f)
+      try {
+        if (!bot.entity || bot.entity.position.distanceTo(f.wo) > 2 * g.radius) return // versetzt oder gestorben: nicht zu Ende gesehen
+        const { wo, uhr, ...z } = f
+        const zeile = JSON.stringify({ ...z, zellen: zellen.map(({ p, ...c }) => c) }) + '\n'
+        if (folgenGroesse + Buffer.byteLength(zeile) > g.bytes) { folgenGroesse = g.bytes; return }
+        folgenGroesse += Buffer.byteLength(zeile)
+        fs.appendFileSync(folgenDatei, zeile)
+      } catch (e) { melde(e) }
+    }, g.nachlauf * 50)
+    f.uhr.unref?.()
+  }
+
   const lage = (p) => { const f = bot.entity.position.floored(); return [p.x - f.x, p.y - f.y, p.z - f.z] }
 
   function aenderung (alt, neu) {
     try {
-      if (!lauf || !alt || !neu || !bot.entity || kennung(alt) === kennung(neu)) return
+      if (!alt || !neu || !bot.entity || kennung(alt) === kennung(neu)) return
+      folge(alt, neu)
+      if (!lauf) return
       const p = neu.position
       lauf.geaendert.add(p.toString()) // auch Verdecktes und Weggelassenes gilt nicht als ruhig
       if (p.distanceTo(bot.entity.position) > g.radius) return
@@ -68,7 +109,14 @@ function mitschreiber (bot, datei, opt = {}) {
   // Woran er sich versucht: die Zelle jedes Abbauens, Setzens und Benutzens, vor der Wirkung festgehalten.
   function ziel (art, p) {
     try {
-      if (!lauf || !p || !bot.entity || lauf.ziele.length >= g.ziele) return
+      if (!lauf || !p || !bot.entity) return
+      if (art === 'abbauen' || art === 'setzen') {
+        if (griffe.size > 50) griffe.clear()
+        griffe.set(p.toString(), { art, t: tick() })
+        // Greift er selbst noch einmal hin, ist das Weitere keine Folge mehr.
+        for (const f of offen) for (const c of f.zellen) if (c.p.equals(p)) c.selbst ??= tick() - f.t
+      }
+      if (lauf.ziele.length >= g.ziele) return
       lauf.ziele.push({ t: tick(), art, lage: lage(p), name: name(p) })
     } catch (e) { melde(e) }
   }
@@ -141,7 +189,7 @@ function mitschreiber (bot, datei, opt = {}) {
     bloecke = []
     zuViel = 0
     try {
-      lauf = { t: tick(), start: bot.entity.position.clone(), ich: [], wesen: new Map(), geaendert: new Set(), ziele: [] }
+      lauf = { t: tick(), start: bot.entity.position.clone(), ich: [], wesen: new Map(), geaendert: new Set(), ziele: [], folgen: 0 }
       Object.assign(lauf, ziehe())
       // Nennt die Handlung selbst einen Ort (gehe_zu), ist auch das ein Ziel.
       const ort = Object.values(argumente ?? {}).find((x) => Array.isArray(x) && x.length === 3 && x.every((n) => typeof n === 'number'))
@@ -181,6 +229,8 @@ function mitschreiber (bot, datei, opt = {}) {
   const stopp = () => {
     clearInterval(takt)
     lauf = null
+    for (const f of offen) clearTimeout(f.uhr)
+    offen.clear()
     bot.removeListener('blockUpdate', aenderung)
     for (const [fn, orig] of Object.entries(originale)) if (orig) bot[fn] = orig
   }
