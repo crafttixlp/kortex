@@ -892,3 +892,16 @@ Nur `bedrohung` sagt die Welt einen großen Nutzen voraus, und der liegt in beid
 Je 1.000 Handlungen: hingehen 0 % [−5, +6], enge +3 % [−1, +6], schmerz +1 % [−5, +7], bedrohung −26 % [−31, −21], grundwissen −9 % [−17, −1]. Die Spannen des Servers gibt es nur je Stunde. Auf dem Server liefen meist alte Leben, hier neue.
 Zombie-Falle, nur angesehen (32 Einstell-Saaten, 1 Stunde): Bei Angriffen aus Hunger oder zum Heilen fielen mit Grundwissen 21 % der Tode (Server 31 %), ohne 3 % (Server 2 %, dort nur aus „leben“ gezählt). Die Falle gibt es also, sie ist etwas milder.
 Bis Punkt 4 mit mehr Serverleben geprüft ist, gilt: Tode vergleichen ja, Stufen nur mit Vorsicht. Frische Saaten ab 53564.
+
+# Hürde für die Zombie-Falle: Schalter `falle` (festgelegt am 30.12.2026, vor der Messung; Paket 5.5)
+Will er sich heilen oder satt werden, plant er mit Grundwissen oft den Angriff auf einen Zombie oder Ertrunkenen und stirbt dabei.
+Neu: Zählt für den Weg zur Rettung die eigene Erfahrung (`selbst.todesgefahr` je Fähigkeit und Zustand). Starb er so schwach an dieser Fähigkeit deutlich öfter als sonst in diesem Zustand (mehr als 12 Punkte darüber, bei wenig Erfahrung vorsichtig gerechnet), plant er ohne sie. Kein Minecraft-Wissen dabei.
+Unterschied zu `heil` (endgültig verworfen): `heil` verglich die allgemeine Schätzung des Weltmodells mit einer Grenze und sperrte fast alles, was etwas gefährlich schien. `falle` sperrt nur, woran er selbst nachweislich oft starb, und nur, wenn es schlimmer ist als sein übriges Tun in derselben Lage. Er muss dafür erst einige Male daran gestorben sein; ein kleiner Effekt ist also zu erwarten.
+Messung `pruefen/falle_messen.py` in der Serverwelt, 64 frische Welten (Saaten 53600 bis 53663), 3 Spielstunden, je mit und ohne `falle`, einmal mit Grundwissen (zwölf Leben, Saaten 1100 bis 1111) und einmal ohne.
+Bestanden, wenn alles zutrifft (95-%-Bootstrap über die Welten): 1. Mit Grundwissen belegt weniger Tode je 1.000 Handlungen. 2. Stufen in keiner der beiden Gruppen belegt weniger. 3. Ohne Grundwissen nicht belegt mehr Tode.
+Berichtet ohne Hürde: Tode bei Angriffen zur Rettung. Verfehlt heißt: bleibt aus und wird nicht nachgebessert. Auf dem Server bleibt es in jedem Fall aus bis zu einem eigenen Versuch.
+
+Ergebnis `falle` (30.12.2026, `ergebnisse/2026-12-30-falle.jsonl`, 64 Welten, 256 Leben): **verfehlt**, kommt nicht in den Kern.
+1. Verfehlt: mit Grundwissen Tode je 1.000 Handlungen −0,3 % [−2,0, +1,5]. 2. Erfüllt: Stufen gleich (3,11 und 2,31). 3. Verfehlt, aber winzig: ohne Grundwissen +0,2 %, die Spanne beginnt knapp über 0 (gerundet +0,0 bis +0,5).
+Tode bei Angriffen zur Rettung 4,75 statt 4,83 je Leben. Der Schalter griff fast nie: Bis er genug eigene Tode in genau diesem Zustand hat, sind drei Stunden meist vorbei. Lernen allein aus eigenen Toden ist für diese Falle also zu langsam.
+Der Code liegt nur als `ergebnisse/2026-12-30-falle.patch` (Schalter, Test, Messskript). Saaten 53600 bis 53663 sind verbraucht, frisch ab 53700.

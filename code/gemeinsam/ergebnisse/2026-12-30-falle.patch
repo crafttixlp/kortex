@@ -1,0 +1,137 @@
+diff --git a/code/gemeinsam/kortex/gehirn.py b/code/gemeinsam/kortex/gehirn.py
+index 847eb95..0994ef8 100644
+--- a/code/gemeinsam/kortex/gehirn.py
++++ b/code/gemeinsam/kortex/gehirn.py
+@@ -73,6 +73,7 @@ class Schalter:
+     sicher: float = 0           # spürt bis so viele Ticks voraus, woran es Gefahr merkt (gelernt), und will dann dorthin, wo es sicherer ist (0 = aus; Hürde bestanden mit 2400, noch aus)
+     langeweile: bool = True     # was es selbst für tödlich hält, kommt erst nach allem Langweiligen
+     schmerz: float = 200.0      # so viele Sekunden zählt Schaden, der nicht tötet, je ganzes Leben beim Planen und bei der Neugier (0 = gar nicht)
++    falle: bool = False         # was ihm so schwach schon oft das Leben kostete, nimmt es nicht als Weg zur Rettung (aus: Versuch)
+     heil: str = ""              # setzt für die eigene Rettung nicht das Leben aufs Spiel: "" aus, "leben" wenn es sich erholen will, "not" auch beim Essenbesorgen (aus: stirbt nicht seltener, Hürde verfehlt)
+     erwachen: bool = True       # rechnet das Aufwachen nach dem Tod nicht der nächsten Handlung an
+     hingehen: object = False    # findet es keinen Weg gegen Hunger oder Schwäche und ist es damit unter diesem Wert (etwa 0.35), plant es auch, was nur hier gerade nicht geht: erst hingehen oder besorgen. "immer": plant stets so (aus: Hürde verfehlt)
+@@ -892,6 +893,8 @@ class Gehirn:
+                 kette = weit.schritte(ziel[0])
+             if kette and (art == "leben" and self.s.heil or art == "hunger" and self.s.heil == "not"):
+                 kette = self._heil(plan, kette, ziel[0])
++            if kette and self.s.falle and self.selbst and art in ("leben", "hunger"):
++                kette = self._falle(plan, kette, ziel[0])
+             if not kette or (not self.s.planung and len(kette) > 1):
+                 continue
+             k = kette[-1]
+@@ -933,6 +936,15 @@ class Gehirn:
+             return kette
+         return Plan(self.lage, {h: x for h, x in plan.optionen.items() if geht(h)}, self.s.billig_zuerst).schritte(fakt)
+ 
++    def _falle(self, plan, kette, fakt):
++        """Zählt nicht die allgemeine Schätzung, sondern die eigene Erfahrung: Starb es in diesem Zustand an dieser Fähigkeit deutlich
++        öfter als sonst, taugt sie nicht als Rettung. -> die Kette, der beste Weg ohne solche Schritte oder None"""
++        leben = self.lage.get("leben", 1)
++        toedlich = {v for v in self.faehig if self.selbst.heikel(leben, v) > self.VORSICHTIG}
++        if not any(h.partition(":")[0] in toedlich for h in kette):
++            return kette
++        return Plan(self.lage, {h: x for h, x in plan.optionen.items() if h.partition(":")[0] not in toedlich}, self.s.billig_zuerst).schritte(fakt)
++
+     def _bereit(self, wunsch):
+         """So viel Todesgefahr nimmt es für einen Wunsch (0..1) in Kauf."""
+         return self.VORSICHTIG + (self.BEREIT - self.VORSICHTIG) * wunsch
+diff --git a/code/gemeinsam/pruefen/falle_messen.py b/code/gemeinsam/pruefen/falle_messen.py
+new file mode 100644
+index 0000000..723b37f
+--- /dev/null
++++ b/code/gemeinsam/pruefen/falle_messen.py
+@@ -0,0 +1,46 @@
++"""Zombie-Falle (Hürde in HUERDEN.md): python pruefen/falle_messen.py <erste saat> <anzahl> <datei.jsonl>"""
++import json
++import random
++import sys
++from multiprocessing import Pool
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).parent))
++import serverwelt_messen as m   # noqa: E402
++from kortex.grundwissen import Grundwissen      # noqa: E402
++from messen import spanne       # noqa: E402
++from rueckblick import lehrer, vergleich        # noqa: E402
++
++WISSEN = {}
++zaehle = m.zaehle
++
++
++def mit_rettung(eintraege, *a):
++    x = zaehle(eintraege, *a)
++    x["rettung"] = [sum(1 for _, e in eintraege if e["bisher"] in ("leben", "hunger") and e["handlung"].startswith("angreifen") and (not nur or any(y["art"] == "tod" for y in e["ereignisse"]))) for nur in (0, 1)]
++    return x
++
++
++def eins(auftrag):
++    saat, wissen, falle = auftrag
++    m.zaehle = mit_rettung
++    x = m.lebe((saat, {"falle": True} if falle else {}, None, 3, WISSEN["w"] if wissen else None))
++    s = x["summe"]
++    return {"saat": saat, "fassung": ("wissen" if wissen else "neu") + ("+falle" if falle else ""), "tode": s["tode"], "handlungen": s["handlungen"], "stufen": x["stufen"], "angriffe": x["rettung"][0], "angriffstode": x["rettung"][1]}
++
++
++if __name__ == "__main__":
++    ab, n, datei = int(sys.argv[1]), int(sys.argv[2]), Path(sys.argv[3])
++    with Pool() as p:
++        WISSEN["w"] = Grundwissen.aus(p.map(lehrer, range(1100, 1112), chunksize=1))
++    saaten = list(range(ab, ab + n))
++    with Pool() as p, open(datei, "a") as f:
++        for x in p.imap_unordered(eins, [(s, w, a) for s in saaten for w in (1, 0) for a in (0, 1)], chunksize=1):
++            f.write(json.dumps(x) + "\n")
++            f.flush()
++    r = {(x["fassung"], x["saat"]): x for x in map(json.loads, datei.read_text().splitlines())}
++    for v in "wissen", "neu":
++        h, je = vergleich(r, v + "+falle", v, saaten, random.Random(1))
++        print(f"{v:7s} Tode je 1.000 Handlungen %+.1f %% [%+.1f, %+.1f]  je Stunde %+.1f %% [%+.1f, %+.1f]" % (*je, *h))
++        for k in "stufen", "angriffe", "angriffstode":
++            print(f"        {k} {sum(r[v + '+falle', s][k] for s in saaten) / n:.2f} statt {sum(r[v, s][k] for s in saaten) / n:.2f}  %+.2f [%+.2f, %+.2f]" % spanne([r[v + "+falle", s][k] - r[v, s][k] for s in saaten], random.Random(1)))
+diff --git a/code/gemeinsam/pruefen/test_falle.py b/code/gemeinsam/pruefen/test_falle.py
+new file mode 100644
+index 0000000..e67b69f
+--- /dev/null
++++ b/code/gemeinsam/pruefen/test_falle.py
+@@ -0,0 +1,42 @@
++"""Woran es so schwach schon oft starb, taugt nicht als Rettung."""
++import sys
++import unittest
++from pathlib import Path
++
++sys.path.insert(0, str(Path(__file__).parent.parent))
++from kortex import Gehirn, Schalter             # noqa: E402
++from kortex.planung import Plan                 # noqa: E402
++
++HALLO = {"faehigkeiten": [{"name": n, "argumente": [{"name": "x", "art": "wesen"}] if n == "angreifen" else []} for n in ("angreifen", "warten")]}
++
++
++class Falle(unittest.TestCase):
++    def setUp(self):
++        self.g = Gehirn(HALLO, schalter=Schalter(gedankenstrom="", muster=False, begriffe="", falle=True))
++        self.g.wahrnehmen({"t": 0, "ich": {"pos": [0, 64, 0], "leben": 0.15, "hunger": 1, "dimension": "overworld"}, "inventar": {}, "bloecke": [], "wesen": []})
++
++    def erlebe(self, verb, tode, n):
++        for i in range(n):
++            self.g.selbst.erlebt(0.15, verb, i < tode, 0)
++
++    def weg(self, *was):
++        p = Plan(self.g.lage, {h: ({}, {"leben": (0.9, 0.3)}, 0.9, k) for h, k in was})
++        return self.g._falle(p, p.schritte("leben"), "leben")
++
++    def test_ohne_erfahrung_bleibt_der_weg(self):
++        self.assertEqual(self.weg(("angreifen:zombie", 1), ("warten", 50)), ["angreifen:zombie"])
++
++    def test_nach_vielen_toden_der_andere_weg(self):
++        self.erlebe("warten", 1, 60)
++        self.erlebe("angreifen", 12, 20)
++        self.assertEqual(self.weg(("angreifen:zombie", 1), ("warten", 50)), ["warten"])
++        self.assertIsNone(self.weg(("angreifen:zombie", 1)))
++
++    def test_ueberall_gleich_gefaehrlich(self):
++        self.erlebe("warten", 12, 20)
++        self.erlebe("angreifen", 12, 20)
++        self.assertEqual(self.weg(("angreifen:zombie", 1), ("warten", 50)), ["angreifen:zombie"])
++
++
++if __name__ == "__main__":
++    unittest.main()
