@@ -13,6 +13,7 @@ Ein dauerhaft lernendes künstliches Gehirn nach dem Vorbild des Menschen. Stand
 | `code/uebersetzer/` | macht aus Fakten deutsche Sätze |
 | `code/weltregeln/` | Versuch: selbst gefundene Weltregeln gegen Netz beim Vorhersagen, nicht im Kern |
 | `code/sprachteil2/` | Sprachteil und Textnetz-Einbau von Les PC, nicht in Betrieb |
+| `code/pc-rest/` | Reste von Les PC, nicht eingebaut |
 | `code/lokal/` | Paket zum Üben auf dem eigenen Rechner |
 | übrige Ordner in `code/` | einzelne Versuche mit Hürden und Ergebnissen, oft mit eigener Kopie des Kerns |
 | `pterodactyl/` | Start auf dem Server, Anleitung und Hilfsskripte |
@@ -22,6 +23,8 @@ Ein dauerhaft lernendes künstliches Gehirn nach dem Vorbild des Menschen. Stand
 | `werkzeuge/` | Server-Paket bauen, Suche nach Geheimnissen, alter Abgleich |
 
 **Tests:** `bash code/gemeinsam/pruefen/alletests.sh code/gemeinsam` (Python 3.12 oder neuer, numpy).
+
+Bei GitHub laufen bei jedem Pull Request Kern-, Panel- und Körper-Tests (`.github/workflows/pruefen.yml`). `python3 pruefen/fingerabdruck.py` in `code/gemeinsam` zeigt, ob sich das Verhalten geändert hat; nach gewollten Änderungen mit `--schreiben` und zusätzlich `--kurz --schreiben` neu festhalten.
 
 **Arbeiten am Code:** Dieses Repo ist die Quelle. Vor jeder Arbeit `git pull`. Je Thema ein Branch, kleine Commits, Pull Request; nach `main` nur mit grünen Tests. Vor jedem Commit `python3 werkzeuge/geheimnisse.py`, es muss 0 Funde melden.
 

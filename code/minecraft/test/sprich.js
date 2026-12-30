@@ -1,6 +1,7 @@
 'use strict'
 // Schreiben im Spielchat: Bereinigung, Bremse, Schweigen, wenn ein anderer schon geantwortet hat; Ankunft im Nachbau.
 const assert = require('assert')
+process.exitCode = 1 // bleibt ein Versprechen ewig offen, ist das ein Fehler
 const { sprecher, zeilen } = require('../src/sprich')
 const warte = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
@@ -50,11 +51,11 @@ async function einzeln () {
 }
 
 async function nachbau () {
-  const { createMCServer } = require('flying-squid')
+  const { server, waechter, ende } = require('./hilfe')
+  waechter(180)
   const { starte } = require('../src/koerper')
   const { gehirn } = require('./gehirn-attrappe')
-  const serv = createMCServer({ motd: 't', port: 25598, 'max-players': 5, 'online-mode': false, logging: false, gameMode: 0, difficulty: 1, worldFolder: undefined, generation: { name: 'superflat', options: {} }, kickTimeout: 60000, plugins: {}, modpe: false, 'view-distance': 4, 'player-list-text': { header: { text: '' }, footer: { text: '' } }, 'everybody-op': true, 'max-entities': 100, version: '1.21.1' })
-  await new Promise((resolve) => serv.once('listening', resolve))
+  const { serv } = await server({ port: 25598, difficulty: 1 })
   const a = starte({ port: 25598, gehirnPort: 25698, name: 'Kortex2', personen: true, spielchat: true })
   const b = starte({ port: 25598, gehirnPort: 25699, name: 'Kortex3', personen: true })
   const ga = gehirn(25698); const gb = gehirn(25699)
@@ -69,7 +70,6 @@ async function nachbau () {
   assert(!gehoert.some((t) => t.includes('von b')), 'ohne Schalter stumm')
   assert(ga.nachrichten.some((m) => m.typ === 'gesagt'))
   console.log('sprich: Nachbau bestanden')
-  a.stopp(); b.stopp()
-  process.exit(0)
+  await ende(0, { koerper: [a, b], gehirne: [ga, gb], serv })
 }
 einzeln().then(nachbau).catch((e) => { console.error(e); process.exit(1) })
