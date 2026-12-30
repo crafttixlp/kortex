@@ -9,7 +9,6 @@ sys.path[:0] = [str(HIER), str(HIER.parent)]
 from kortex import Gehirn, Schalter                       # noqa: E402
 from kortex.gedaechtnis import Ortsgedaechtnis            # noqa: E402
 from kortex.gegend import Gegend                          # noqa: E402
-from kortex.planung import Plan                           # noqa: E402
 from kortex.weltmodell import Weltmodell                  # noqa: E402
 
 HALLO = {"welt": "probe", "sichtweite": 16, "faehigkeiten": [
@@ -184,29 +183,6 @@ class Test(unittest.TestCase):
         self.assertEqual(list(o.orte["d", "kuh"]), [(9, 0, 0)])        # dieselbe Kuh, nicht zwei
         o.sieh([], (5, 0, 0), "d", 4, 16, ("kuh",))
         self.assertIsNone(o.naechster("kuh", "d", (5, 0, 0)))
-
-    def test_erst_hingehen(self):
-        """Der Körper meldet nur, was hier geht. Was woanders klappte, bleibt trotzdem planbar: hingehen, dann tun."""
-        hallo = {"welt": "w", "faehigkeiten": [{"name": "erkunden", "argumente": []}, {"name": "gehe_zu", "argumente": [{"name": "o", "art": "ort"}]},
-                 {"name": "jage", "argumente": [{"name": "x", "art": "wesen"}]}, {"name": "iss", "argumente": [{"name": "x", "art": "gegenstand"}], "hilft": ["hunger"]}]}
-
-        def w(t, x, kuh, inv, hunger, geht):
-            return {"t": t, "ich": {"pos": [x, 0, 0], "leben": 1, "hunger": hunger, "dimension": "d"}, "inventar": inv, "bloecke": [],
-                    "wesen": [{"id": "k", "art": "kuh", "pos": [kuh, 0, 0], "leben": 1}] if kuh is not None else [],
-                    "tageszeit": 0.2, "geht": {"jage": [], "iss": [], **geht}}
-        for an in (0.35, False):
-            g, t = Gehirn(hallo, saat=1, schalter=Schalter(gedankenstrom="", hingehen=an, faehrte=True)), 0
-            for _ in range(3):
-                g.wahrnehmen(w(t, 0, 0, {}, 0.3, {"jage": ["kuh"]}))
-                g.erlebe("jage:kuh", {"ok": True, "t": t + 50}, w(t + 50, 0, None, {"fleisch": 1}, 0.3, {"iss": ["fleisch"]}), [])
-                g.erlebe("iss:fleisch", {"ok": True, "t": t + 90}, w(t + 90, 0, None, {}, 0.6, {}), [])
-                t += 100
-            g.wahrnehmen(w(t, 100, 110, {}, 0.2, {"jage": ["kuh"]}))
-            g.wahrnehmen(w(t + 10, 60, None, {}, 0.2, {}))
-            self.assertIsNone(Plan(g.lage, g._optionen()).schritte("hunger"))
-            self.assertEqual(Plan(g.lage, g._optionen(hingehen=True)).schritte("hunger"), ["iss:fleisch", "jage:kuh", "gehe_zu:kuh"])
-            if an:
-                self.assertEqual((g.entscheide()[0], g.bisher), ("gehe_zu:kuh", "hunger"))
 
     def test_aufwachen_ist_keine_wirkung(self):
         """Nach dem Tod zeigt die Wahrnehmung manchmal noch den alten Zustand. Satt und gesund macht dann das Aufwachen."""

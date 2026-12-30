@@ -70,7 +70,6 @@ class Schalter:
     langeweile: bool = True     # was es selbst für tödlich hält, kommt erst nach allem Langweiligen
     schmerz: float = 200.0      # so viele Sekunden zählt Schaden, der nicht tötet, je ganzes Leben beim Planen und bei der Neugier (0 = gar nicht)
     erwachen: bool = True       # rechnet das Aufwachen nach dem Tod nicht der nächsten Handlung an
-    hingehen: object = False    # findet es keinen Weg gegen Hunger oder Schwäche und ist es damit unter diesem Wert (etwa 0.35), plant es auch, was nur hier gerade nicht geht: erst hingehen oder besorgen. "immer": plant stets so (aus: Hürde verfehlt)
     faehrte: bool = False       # vergisst ein Tier nicht, bloß weil es ein Stück weitergelaufen ist (aus: nur zusammen mit hingehen gemessen)
     ballast: bool = True        # gibt bei fast vollem Besitz her, was am wenigsten nützt (nur wo der Körper "hilft: platz" meldet)
     muster: bool = True         # schätzt Unbekanntes nach Ähnlichem ein (nur zusammen mit begriffe belegt)
@@ -768,10 +767,9 @@ class Gehirn:
                 voraus = {k: n for k, n in voraus.items() if self.lage.get(k, 0) >= n}
         return voraus, folgen, p, dauer
 
-    def _optionen(self, hingehen=False):
+    def _optionen(self):
         dim, pos = self.w["ich"].get("dimension"), self.w["ich"]["pos"]
         o, jetzt = {}, ursachen(self.lage)
-        hingehen = hingehen or self.s.hingehen == "immer"
         for h in self._moeglich():
             voraus, folgen, p, dauer = self._erwarte(h)
             w = self.modell.wissen.get(h)
@@ -791,8 +789,6 @@ class Gehirn:
             if a and a["art"] == "ort":
                 dauer = self.tempo * entfernung(pos, self.orte.naechster(arg, dim, pos))
                 voraus, folgen = {}, {"nahe:" + arg: folgen.get("nahe:" + arg, (0.9, 1))}
-            if hingehen and w and w.gut and self._gesperrt(h):     # es geht nur gerade nicht: Was war bei jedem Erfolg da, davor oder in der Hand?
-                voraus = {**voraus, **{k: 1 for k in ("nahe:" + arg, "hat:" + arg) if arg and k in w.immer and k not in self.lage}}
             if risiko > self.VERBOTEN or self.s.geht_genau and self._gesperrt(h) and all(
                     self.lage.get(k, 0) >= n for k, n in voraus.items()):
                 continue                        # zu gefährlich, oder es fehlt etwas, das nur der Körper kennt
@@ -855,7 +851,6 @@ class Gehirn:
         liste = ziele.reihenfolge(self.lage, self.fernziele + [z for z in self.zwischenziele if z[0] not in self.erreicht], self.bisher, self.s.beduerfnisse)
         fern = sorted((z for z in liste if z[1] == "fernziel"),
                       key=lambda z: plan.preis.get(z[2][0], UNENDLICH) if plan else 0)
-        weit = None
         eng = self.enge.drang() if self.enge else 0.0
         if self.sicherheit:
             liste = sorted(((z[0] * self.sicherheit.wach, *z[1:]) if z[1] == "sicher" else z for z in liste), key=lambda z: -z[0])
@@ -866,9 +861,6 @@ class Gehirn:
             if art == "fernziel" and zufall.random() < self.ABSCHWEIFEN:
                 break
             kette = plan.schritte(ziel[0]) if plan else None
-            if not kette and plan and art != "fernziel" and self.s.hingehen and self.s.hingehen != "immer" and self.lage.get(ziel[0], 1) < self.s.hingehen:     # kein Weg von hier: auch planen, was erst woanders geht
-                weit = weit or Plan(self.lage, self._optionen(hingehen=True), self.s.billig_zuerst)
-                kette = weit.schritte(ziel[0])
             if not kette or (not self.s.planung and len(kette) > 1):
                 continue
             k = kette[-1]
