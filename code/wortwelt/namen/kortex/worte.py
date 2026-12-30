@@ -85,6 +85,7 @@ class Wegsinn:
 
 class Worte:
     NAMEN = False           # Namen einzelner Wesen, Rufe (namen.py)
+    BEZUG = False           # achtet darauf, welche Worte im Satz zusammengehören (bezug.py)
     wesen = ()
     BEI, NEBENBEI = 3.0, 1.0    # so vorsichtig nimmt es Erzähltes als Hinweis darauf, was eine Bitte verlangt
     MERKT = 25              # so viele Beispiele zählen höchstens für die Frage, was ein Wort meint
@@ -162,6 +163,13 @@ class Worte:
             from .namen import Namen
             self._namen_, self.wesen = Namen(self, Wegsinn), set()
         return self._namen_
+
+    @property
+    def bezug(self):
+        if "_bezug_" not in self.__dict__:
+            from .bezug import Bezug
+            self._bezug_ = Bezug(self)
+        return self._bezug_
 
     def sieh(self, w):
         if self.NAMEN:
@@ -569,6 +577,8 @@ class Worte:
             if ok and verb in self.faehig:
                 hand = next(iter(vor.get("inventar") or {}), None)
                 tat = (verb, hand, arg) if self.faehig[verb].get("haelt") else (verb, arg, None)
+        if self.BEZUG:
+            self.bezug.zeit = nach.get("t", 0)
         falsch = None                                       # die Bitte, die es eben falsch verstand
         for d in (e["daten"] for e in ereignisse if e["art"] == "gehoert"):
             worte, wer, art = list(d["worte"]), d.get("wer"), d.get("melodie")
@@ -577,6 +587,9 @@ class Worte:
                 self.namen.hoere(worte)
             if self.sprechen:
                 self.sprechen.hoere(worte, art)
+            if self.BEZUG and art != "bitte":
+                self.bezug.hoere(worte)
+                self.bezug.merke(worte)
             if art in ("zeigen", "warnung") and d.get("blick"):
                 self.lerne(worte, None, d["blick"], None, wer, viele=d.get("viele"))
                 self.gesagt[d["blick"]] = set(worte)
@@ -592,6 +605,8 @@ class Worte:
                     self.bitte = None
                 if falsch and d.get("gesehen"):             # erst "nein", dann vorgemacht: Das war also gemeint
                     lesart = self._erklaert(falsch["werte"], tuple(t))
+                    if falsch.get("sicht"):
+                        self.bezug.lerne(falsch["sicht"], lambda m: m[:3] == tuple(t) and m[3] == lesart)
                     self._lerne_lesart(lesart, falsch["worte"], True)
                     if lesart == OHNE and t[1] in falsch["folgt"]:
                         self.verbotsort[falsch["folgt"][t[1]]] += 1
@@ -611,6 +626,10 @@ class Worte:
                 self.bitte = {"worte": worte, "wer": wer, "schritte": 0, "getan": False,
                               "meint": self.verstehe(worte, wer, nach, arten, f"{self.saat}/{nr}"), "sicher": self.sicher * getattr(self, "zahl_sicher", 1.0), "werte": self.werte, "folgt": self.folgt, "eigen": dict(self.eigen), "hier": self.hier}
                 self.bitte |= {"roh": roh, "erst": self.bitte["meint"], "noch": list(self.auch), "auch": self.auch}
+                if self.BEZUG:
+                    self.bitte["sicht"] = self.bezug.zuletzt if self.bitte["meint"] else None
+                    self.bezug.hoere(worte)
+                    self.bezug.merke(worte)
                 if self.NAMEN:
                     self.bitte["ruf"] = self.namen.zuletzt
                 self.bitte["getan"] = bool(self.bitte["meint"]) and self.bitte["meint"][3] == LASS      # nichts tun ist schnell getan
@@ -622,6 +641,11 @@ class Worte:
                     tun, lesart = erst[:3], erst[3]
                     if art == "lob" and b.get("ruf"):
                         self.namen.lerne_ruf(b["ruf"], True, .5)
+                    if b.get("sicht"):
+                        if art == "tadel":
+                            self.bezug.lerne(b["sicht"], (lambda m: m[3] != LASS) if lesart == LASS else lambda m: m != tuple(erst), .5)
+                        else:
+                            self.bezug.lerne(b["sicht"], (lambda m: m[3] == LASS) if lesart == LASS else lambda m: m == tuple(erst))
                     if art == "lob":
                         self._lerne_lesart(lesart, b["worte"], True)
                         if lesart == OHNE:
@@ -841,6 +865,9 @@ class Worte:
                         if z == wer and d in an_mir:
                             paar[d, z] = max(paar[d, z], an_mir[d])
                     o[v, d, z, TU] = tat[v] + paar[d, z] - 2 * lz + lesen[TU]
+        if self.BEZUG:
+            passt = lambda x: [a + b for a, b in zip(self._passt(x, xs, grund), self._hiess(x, alle))]
+            self.bezug.ordne(worte, o, p, nr, paar, an, ganz, passt, r)
         if getattr(self, "richtungen", None):
             self._ordne_wege(worte, o)
         if self.WERSINN and getattr(self, "wersinn", None) and wer in nr:
