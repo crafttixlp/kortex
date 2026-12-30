@@ -39,3 +39,15 @@ Bestanden, wenn alles gilt (aus Tagebuch und Protokoll):
 4. Kein Kreislauf: Ab 5 Minuten nach jedem Füllen sind höchstens 10 % der Handlungen Wegwerfen.
 5. Kein Absturz.
 Dann bleibt BALLAST überall an, als Schutz. „Hilft auf dem Weg zum Eisen“ ist damit nicht belegt. Nischen für Werkbank, Ofen und Truhe werden gezählt, ohne Hürde.
+
+## Ergebnis der Funktionsprüfung (29.12.2026, 06:11 bis 06:43 UTC, R15, Server 3): nicht bestanden, BALLAST bleibt aus
+Aus den fünf Tagebüchern und dem Protokoll in `pterodactyl/server-stand/ballast/`:
+1. **Verfehlt.** 2058-mal versucht, 1604 ok = 78 % (verlangt 90 %). Fast alle Fehlschläge bei Kortex5 (450-mal server_lehnt_ab), bei den anderen vier 376 von 379 ok.
+2. Nie das beste Werkzeug hergegeben: erfüllt. Freie Plätze nicht am Tagebuch nachgezählt, der Körper sperrt das selbst.
+3. Beute bei 190 von 243 gelungenen Abbauten = 78 %: erfüllt.
+4. **Verfehlt.** Ab 5 Minuten nach dem Füllen: Kortex5 89 %, Kortex 49 %, Kortex2 und Kortex4 je 4 %, Kortex3 nicht bestimmbar.
+5. Kein Absturz: erfüllt.
+
+Ursache: Das Weggeworfene kommt zurück. Nach 975 von 1604 gelungenen Würfen hatte er bis zu fünf Handlungen später wieder mehr davon. Kortex5 stand bei 1634 von 1679 Würfen auf demselben Block. Der Kern prüft nicht, ob das Wegwerfen etwas nützt, und wirft weiter.
+Vermutet, nicht geprüft: server_lehnt_ab entsteht, wenn er es schon vor dem Nachzählen wieder aufhebt.
+Vorschlag, nicht gebaut: (a) Kern: Kommt Weggeworfenes zurück, ruht das Wegwerfen dort immer länger. (b) Körper: in eine freie Richtung werfen und danach ein paar Blöcke weggehen. Danach dieselbe Prüfung wiederholen.

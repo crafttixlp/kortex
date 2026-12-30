@@ -1,0 +1,44 @@
+150660 vorher {"anderer gerufen": 0.025, "kortex gerufen": 0.975, "nie gehörter gerufen": 0.025, "ohne ruf": 0.975, "wer ist wer": 0.756, "wie heiße ich": 0.0, "wie heißt du": 0.0, "wie heißt sie": 0.125, "wo ist da": 0.487, "wo ist fort": 0.325, "~vertauscht wer": 0.0, "bitten": 0.925, "folge": 0.95, "weg": 1.0, "weg nie gehört": 1.0, "ort": 0.825, "neben usw.": 0.925, "nur ding": 0.55, "wohl": 0.6119, "wohl/ohne": 0.3713, "nochmal": 0.0, "fragen": {"name": 0.85, "farbe": 0.95, "größe": 0.95, "wo": 0.85, "nachfrage": 0.925, "stimmt": 1.0, "tat": 1.0, "zeit": 0.857, "wer": 0.35, "grund": 0.65, "gefühl": 1.0, "fehlt": 0.85, "wunsch": 1.0}, "garten": {"neue tätigkeit": 1.0, "echte menschen": 0.867, "komm": 0.95, "nie gehört": 1.0, "tippfehler": 0.883, "neues ding": 0.9}, "zahlen": {"gib": 1.0, "gib nie": 1.0, "laut": 0.9, "laut nie": 1.0, "mehr": 0.95, "mehr nie": 1.0, "menge": 0.95, "menge 1-5": 0.96, "menge 6-10": 1.0, "menge nie": 1.0, "minus": 0.95, "minus nie": 0.9, "plus": 1.0, "plus nie": 1.0, "weniger": 1.0, "weniger nie": 1.0}} 570s
+150660 2400 {"anderer gerufen": 0.975, "kortex gerufen": 0.95, "nie gehörter gerufen": 0.7, "ohne ruf": 0.9, "wer ist wer": 0.988, "wie heiße ich": 1.0, "wie heißt du": 1.0, "wie heißt sie": 1.0, "wo ist da": 0.863, "wo ist fort": 1.0, "~vertauscht wer": 0.0} 937s
+150660 4800 {"anderer gerufen": 0.8, "kortex gerufen": 0.95, "nie gehörter gerufen": 0.675, "ohne ruf": 0.925, "wer ist wer": 1.0, "wie heiße ich": 1.0, "wie heißt du": 1.0, "wie heißt sie": 1.0, "wo ist da": 0.85, "wo ist fort": 1.0, "~vertauscht wer": 0.0} 1399s
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    nie gehörter gerufen mach das weiße buch auf rosa
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    wo ist da marie das weiß ich nicht
+    ~vertauscht wer
+    ~vertauscht wer
+    anderer gerufen ich will dass du zu der puppe gehst erwin
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    anderer gerufen werner schmeiß den ball ja den großen
+    ohne ruf schmeiß den ball ja den großen
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    kortex gerufen kortex du sollst rosa streicheln
+    ohne ruf du sollst rosa streicheln
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    anderer gerufen komm zu mir kilian
+    nie gehörter gerufen komm zu mir anton
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    anderer gerufen die schaufel bitte in die kiste werner
+    ~vertauscht wer
+    ~vertauscht wer
+150660 nachher {"bitten": 0.925, "folge": 0.95, "weg": 1.0, "weg nie gehört": 1.0, "neben usw.": 0.975, "nur ding": 0.5, "ort": 0.725, "wohl": 0.6418, "wohl/ohne": 0.3979, "nochmal": 0.0, "fragen": {"name": 0.5, "farbe": 0.95, "nachfrage": 0.853, "größe": 0.75, "wo": 0.85, "stimmt": 0.95, "tat": 1.0, "gefühl": 0.95, "fehlt": 0.8, "zeit": 1.0, "wer": 0.3, "grund": 0.8, "wunsch": 0.7}, "garten": {"neue tätigkeit": 1.0, "echte menschen": 0.75, "komm": 1.0, "nie gehört": 0.983, "tippfehler": 0.9, "neues ding": 0.95}, "zahlen": {"gib": 1.0, "gib nie": 1.0, "laut": 0.9, "laut nie": 0.9, "mehr": 1.0, "mehr nie": 1.0, "menge": 1.0, "menge 1-5": 1.0, "menge 6-10": 1.0, "menge nie": 1.0, "minus": 0.95, "minus nie": 0.85, "plus": 1.0, "plus nie": 1.0, "weniger": 1.0, "weniger nie": 1.0}} 2028s

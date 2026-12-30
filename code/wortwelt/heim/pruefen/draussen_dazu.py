@@ -3,7 +3,10 @@ alles: nichts wird vorenthalten. alt: vorher und nachher auch alles Alte prüfen
 import copy, json, pickle, random, sys, time
 from pathlib import Path
 import hoehe_dazu as H, leben, reden
-from draussen import HOFDINGE, NEUTUN, Draussen, Hof2
+from draussen import HOFDINGE, KOMM, NEUTUN, Draussen, Hof2
+
+
+GEHEIM = json.loads((Path(__file__).parent / "saetze_echt_geheim.json").read_text())      # Satzformen echter Menschen, die im Üben nicht vorkommen
 
 
 def pruefe(g0, z0, saat, je=60):
@@ -13,9 +16,9 @@ def pruefe(g0, z0, saat, je=60):
     z.prüfung, g.worte.sucht = True, False
     e, falsch = {}, []
 
-    def frag(name, t):
+    def frag(name, t, satz=None):
         wo, ort, platz = copy.deepcopy(g.worte), dict(z.ort), copy.deepcopy(z.platz)
-        satz = z.alter_bittsatz(t)
+        satz = satz or z.alter_bittsatz(t)
         gut = leben.frage(g, z, satz, t, "")
         m = leben.TEILE.pop()[5]
         g.worte, z.ort, z.platz, z.hand = wo, ort, platz, None
@@ -30,6 +33,15 @@ def pruefe(g0, z0, saat, je=60):
             frag("neues ding", t)
         if (t := z.neutat()) and len(e.get("neue tätigkeit", ())) < je:
             frag("neue tätigkeit", t)
+        echt = [t for _ in range(12) if (t := z.ausgedacht())[0] in GEHEIM and (t[0] != "reiche" or t[2] == z.wer)]
+        if echt and len(e.get("echte menschen", ())) < je:
+            frag("echte menschen", echt[0], z.echte_bitte(GEHEIM, echt[0]))
+        if len(e.get("tippfehler", ())) < je and (t := z.ausgedacht()):
+            satz = z.alter_bittsatz(t)
+            if (tipp := z.vertippt(satz)) != satz:
+                frag("tippfehler", t, tipp)
+        if len(e.get("komm", ())) < je / 3:
+            frag("komm", ("geh_hin", z.wer, None), r.choice(KOMM))
         nie = [(v, z.regal[n, None, None], None) for v, n in sorted(z.NIE_TUN) if (n, None, None) in z.regal and z.regal[n, None, None] in z.ort]
         if nie and len(e.get("nie gehört", ())) < je:
             frag("nie gehört", r.choice(nie))
@@ -45,7 +57,8 @@ if __name__ == "__main__":
         nie, Hof2.NIE_TUN = Hof2.NIE_TUN, set()
     zeig = lambda *a: print(saat, *a, f"{time.time() - t:.0f}s", flush=True)
     if "alt" in sys.argv:
-        zeig("vorher", json.dumps(H.alt(*pickle.loads(Path(pkl).read_bytes()), saat), ensure_ascii=False))
+        if "vor" in sys.argv:
+            zeig("vorher", json.dumps(H.alt(*pickle.loads(Path(pkl).read_bytes()), saat), ensure_ascii=False))
     g, z = H.anfang(pkl, saat)
     for i in range(4):
         for _ in range(n // 4):
@@ -60,4 +73,8 @@ if __name__ == "__main__":
     for f in falsch[:30]:
         print("   ", f)
     if "alt" in sys.argv:
+        zeig("mit Garten", json.dumps(H.alt(g, z, saat), ensure_ascii=False))
+        z.GARTEN = 0
+        z.neue_szene()
+        g.wahrnehmen(z.wahrnehmung())
         zeig("nachher", json.dumps(H.alt(g, z, saat), ensure_ascii=False))

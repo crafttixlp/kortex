@@ -1,4 +1,0 @@
-421752 Wörter in 4 s: 68 eingeordnet, 2407 mit Geschlecht, 8975 im Wortschatz
-Fakten-F1 0.667 -> 0.667  +0.000 [+0.000, +0.000]
-mit falschem Fakt 0.240 -> 0.240  +0.000 [+0.000, +0.000]
-598 Wörter erraten: richtig 0.336 -> 0.405 +0.069 [+0.047, +0.090], falsch 0.139 -> 0.135 -0.003 [-0.015, +0.008]

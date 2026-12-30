@@ -1,3 +1,96 @@
 {"situation": "nach oben bauen", "satz": "bau dich nach oben", "von": "Le", "am": "2026-12-28"}
 {"situation": "stein abbauen", "satz": "bau denn stein ab", "von": "Le", "am": "2026-12-28"}
 {"situation": "herkommen", "satz": "komm zu mir", "von": "Le", "am": "2026-12-28"}
+{"situation": "Du findest Kortex nicht.", "satz": "hallo", "von": "Le", "am": "2026-12-28", "thema": "minecraft", "id": "my7ogo2u3ja3h"}
+{"situation": "Kortex baut etwas ab. Du willst wissen, womit.", "satz": "was baust du gerade ab?", "von": "Le", "am": "2026-12-28", "thema": "minecraft", "id": "my7ogycjnrwqq"}
+{"situation": "Du willst ihm etwas schenken.", "satz": "hier hab ich für dich ein geschenk", "von": "Le", "am": "2026-12-28", "thema": "minecraft", "id": "my7ohey77xlfi"}
+{"situation": "Du willst wissen, was er als Nächstes vorhat.", "satz": "was ist dein nächstes ziel", "von": "Le", "am": "2026-12-28", "thema": "minecraft", "id": "my7ohljah8ive"}
+{"situation": "Kortex steht am Rand von Lava.", "satz": "achtung da ist lava. schau das du nicht rein fällst", "von": "Le", "am": "2026-12-28", "thema": "minecraft", "id": "my7oita7fe4s4"}
+{"situation": "Du willst wissen, wie es ihm geht.", "satz": "wie geht es dir", "von": "Le", "am": "2026-12-28", "thema": "minecraft", "id": "my7oixhh1eu62"}
+{"situation": "Ihr wollt zusammen etwas bauen.", "satz": "komm lass etwas bauen", "von": "Le", "am": "2026-12-28", "thema": "minecraft", "id": "my7oj9pfqejs8"}
+{"situation": "Kortex hat Hunger. Gib ihm einen Rat.", "satz": "holl dir essen. schlachte eine kuh oder friss brot", "von": "Le", "am": "2026-12-28", "thema": "minecraft", "id": "my7ojnuuj28nb"}
+{"situation": "Du brauchst Holz, und Kortex hat welches.", "satz": "kortex kannst du mir das holz geben was du hast ich brauch es umbedingt", "von": "Le", "am": "2026-12-28", "thema": "minecraft", "id": "my7okd14j0dfd"}
+{"situation": "Du bist gerade online gekommen und siehst ihn.", "satz": "hallo kortex wie geht es dir", "von": "Le", "am": "2026-12-28", "thema": "minecraft", "id": "my7okk9p9f3mw"}
+{"situation": "Jemand aus deiner Familie hat ein Tier. Erzähl davon.", "satz": "meine tante hat ein schewin das hat gestern richtig laut geschriehen", "von": "Le", "am": "2026-12-28", "thema": "familie", "id": "my7om8bv64ex4"}
+{"situation": "Jemand hat bald Geburtstag.", "satz": "hast du gewusst jemand hat bald geburtstag", "von": "Le", "am": "2026-12-28", "thema": "familie", "id": "my7omr5wq3izx"}
+{"situation": "Wer kann etwas besonders gut?", "satz": "deine mutter crafttixlp kann sehr gut minecraft spielen", "von": "Le", "am": "2026-12-28", "thema": "familie", "id": "my7onylu2i975"}
+{"situation": "Ein Freund von einem Freund: Erzähl etwas über diese Person.", "satz": "gestern hat mir ein kollege vom dem der kollege erzählt das minecraft gestern sehr viele spieler hatte", "von": "Le", "am": "2026-12-28", "thema": "familie", "id": "my7op1idn34sy"}
+{"situation": "Wer kocht bei euch, und was?", "satz": "meine mutter kocht sehr oft suppe mit buchstaben suppe", "von": "Le", "am": "2026-12-28", "thema": "familie", "id": "my7oqw8mwu00c"}
+{"situation": "Was für ein Auto oder Rad hat jemand?", "satz": "ich fahre ein fahrrad mein vater fährt einen weißen tesler", "von": "Le", "am": "2026-12-28", "thema": "familie", "id": "my7orgbkvan39"}
+{"situation": "Kortex verwechselt zwei Leute. Sag ihm, wie es richtig ist.", "satz": "kortex du hast gerade zwei laute verwechselt.", "von": "Le", "am": "2026-12-28", "thema": "familie", "id": "my7osvuiagw6p"}
+{"situation": "Kortex glaubt, dass jemand in Wien wohnt. Das stimmt nicht.", "satz": "kortex die person wohnnt nicht in wien", "von": "Le", "am": "2026-12-28", "thema": "familie", "id": "my7ot7q23ux0i"}
+{"situation": "Was isst ein Freund von dir gern?", "satz": "der Alexander isst sehr gerne Spagetthi", "von": "Le", "am": "2026-12-28", "thema": "familie", "id": "my7otz336wf1z"}
+{"situation": "Welche Spiele spielt ein Freund von dir?", "satz": "mein freund spielt minecraft, gta 5, hearts of iron 4", "von": "Le", "am": "2026-12-28", "thema": "familie", "id": "my7oueueahm0o"}
+{"situation": "Wer in deiner Familie ist älter oder jünger als du?", "satz": "mein vater ist elter als meine mutter. meine mutter ist jünger als mein vater. ich bin der jüngste von allen", "von": "Le", "am": "2026-12-28", "thema": "familie", "id": "my7ovj3fmzj0m"}
+{"situation": "Jemand aus deiner Familie hat Angst vor etwas.", "satz": "mein onkel hanes hat angst vor spinnen", "von": "Le", "am": "2026-12-28", "thema": "familie", "id": "my7ovu9qsvj82"}
+{"situation": "Jemand ist heute krank oder müde.", "satz": "meine arbeits kollegin die sarah ist krank geworden", "von": "Le", "am": "2026-12-28", "thema": "familie", "id": "my7owhcozwpf8"}
+{"situation": "Jemand ist umgezogen. Erzähl, wohin.", "satz": "mene tochter ist gestern  von graz nach wien gezogen", "von": "Le", "am": "2026-12-28", "thema": "familie", "id": "my7ox2pm67lxx"}
+{"situation": "Jemand mochte etwas früher, jetzt nicht mehr.", "satz": "mein kollege mochte früher minecraft jetzt mag er City Skylines", "von": "Le", "am": "2026-12-28", "thema": "familie", "id": "my7oxznu8bxqr"}
+{"situation": "Erzähl, was jemand gestern gemacht hat.", "satz": "der jürgen hat gestern eine grill party geschmissen", "von": "Le", "am": "2026-12-28", "thema": "familie", "id": "my7oycfppf30b"}
+{"situation": "Frag Kortex, was jemand gern mag.", "satz": "kortex was mag kortex2 gerne zum frühstück", "von": "Le", "am": "2026-12-28", "thema": "familie", "id": "my7oz61o9aki3"}
+{"situation": "Welche Farbe mag jemand aus deiner Familie?", "satz": "meine tante mag gerne die farbe rosa", "von": "Le", "am": "2026-12-28", "thema": "familie", "id": "my7ozhd08c15u"}
+{"situation": "Ein Freund hat etwas nicht, das du hast.", "satz": "mein kollege hat einen schnelleren computer als ich.", "von": "Le", "am": "2026-12-28", "thema": "familie", "id": "my7p0d5pvl1kj"}
+{"situation": "Frag Kortex, was jemand gern mag.", "satz": "was mag dein kollege gerne", "von": "Le", "am": "2026-12-28", "thema": "familie", "id": "my7p0jh0n0bno"}
+{"situation": "Er soll mitkommen.", "satz": "folg mir", "von": "Le", "am": "2026-12-28", "thema": "minecraft", "id": "my7p15vdto1sk"}
+{"situation": "Du schaffst etwas nicht allein.", "satz": "kannst du mir helfen", "von": "Le", "am": "2026-12-28", "thema": "minecraft", "id": "my7p1bjf4u4so"}
+{"situation": "Er hat etwas richtig gut gemacht.", "satz": "das hast du richtig super gemacht", "von": "Le", "am": "2026-12-28", "thema": "minecraft", "id": "my7p1ru1e9v4n"}
+{"situation": "Du willst wissen, was er heute gemacht hat.", "satz": "was hast du heute gemacht", "von": "Le", "am": "2026-12-28", "thema": "minecraft", "id": "my7p1x8bvmo51"}
+{"situation": "Er will Eisen, hat aber das falsche Werkzeug.", "satz": "nimm eine stein spitz hacke und dann bau es ab", "von": "Le", "am": "2026-12-28", "thema": "minecraft", "id": "my7p2iq2o70ho"}
+{"situation": "Ein anderer Spieler war gemein zu ihm.", "satz": "sag dem anderen spieler fick dich", "von": "Le", "am": "2026-12-28", "thema": "minecraft", "id": "my7p2qbuqpmck"}
+{"situation": "Ein Block ist im Weg. Kortex soll sich darum kümmern.", "satz": "kannst du denn block abbauen", "von": "Le", "am": "2026-12-28", "thema": "minecraft", "id": "my7p36f28nqw7"}
+{"situation": "Er ist in ein Loch gefallen und kommt nicht heraus.", "satz": "grab dich doch einfach nach oben?", "von": "Le", "am": "2026-12-28", "thema": "minecraft", "id": "my7p3mfonfky6"}
+{"situation": "Du siehst nicht, was Kortex gerade hält. Frag ihn.", "satz": "was hältst du gerade in der hand", "von": "Le", "am": "2026-12-28", "thema": "minecraft", "id": "my7p45wlurxrb"}
+{"situation": "Er hat etwas falsch verstanden.", "satz": "das hast du aber falsch verstanden", "von": "Le", "am": "2026-12-28", "thema": "minecraft", "id": "my7p4enuo572d"}
+{"situation": "Du willst wissen, welche Spieler er gut findet.", "satz": "welchen spieler findest du am besten", "von": "Le", "am": "2026-12-28", "thema": "minecraft", "id": "my7p4z30rgks2"}
+{"situation": "Er soll an einem Platz bleiben.", "satz": "bleib dort", "von": "Le", "am": "2026-12-28", "thema": "minecraft", "id": "my7p54x1tpsyi"}
+{"situation": "Hinter ihm steht ein Creeper.", "satz": "achtung hinter dir ist ein creeper", "von": "Le", "am": "2026-12-28", "thema": "minecraft", "id": "my7p5h2svxmcg"}
+{"situation": "Du willst wissen, welche Spieler er gut findet.", "satz": "welchen spieler findest du am symphatischten", "von": "Le", "am": "2026-12-28", "thema": "minecraft", "id": "my7p68vqq477j"}
+{"situation": "Du willst wissen, was er heute gemacht hat.", "satz": "was hast du heute gemacht", "von": "Le", "am": "2026-12-28", "thema": "minecraft", "id": "my7p6eg8j47pt"}
+{"situation": "Du gehst jetzt offline.", "satz": "ciao ich bin jetzt off", "von": "Le", "am": "2026-12-28", "thema": "minecraft", "id": "my7p6rfozo22n"}
+{"situation": "Du siehst nicht, was Kortex gerade hält. Frag ihn.", "satz": "kortex was hälst du in deiner hand", "von": "Le", "am": "2026-12-28", "thema": "minecraft", "id": "my7p71vrg6z8n"}
+{"situation": "Du schaffst etwas nicht allein.", "satz": "ich schaffe das nicht kannst du mir bitte helfen", "von": "Le", "am": "2026-12-28", "thema": "minecraft", "id": "my7p7gr1v7f69"}
+{"situation": "Kortex baut etwas ab. Du willst wissen, womit.", "satz": "mit was baust du das ab", "von": "Le", "am": "2026-12-28", "thema": "minecraft", "id": "my7p7n9gj579l"}
+{"situation": "Er hat dir geholfen.", "satz": "danke für deine hilfe", "von": "Le", "am": "2026-12-28", "thema": "zuhause", "id": "my7p80cnbsw58"}
+{"situation": "Es gibt zwei Bälle, und du willst einen bestimmten.", "satz": "kannst du mir genau denn ball geben", "von": "Le", "am": "2026-12-28", "thema": "zuhause", "id": "my7p88ipjnpxj"}
+{"situation": "Er soll leiser sein.", "satz": "sei leise. halt die fresse", "von": "Le", "am": "2026-12-28", "thema": "zuhause", "id": "my7p8w2iu1j9d"}
+{"situation": "Seine Hände sind schmutzig.", "satz": "deine hände sind schmutzig. wasch sie", "von": "Le", "am": "2026-12-28", "thema": "zuhause", "id": "my7p96kfk00sg"}
+{"situation": "Es ist Zeit zum Essen.", "satz": "kommst du bitte essen", "von": "Le", "am": "2026-12-28", "thema": "zuhause", "id": "my7p9npnqgpwh"}
+{"situation": "Er ist traurig.", "satz": "was ist denn passiert. warum bist du traurig", "von": "Le", "am": "2026-12-28", "thema": "zuhause", "id": "my7p9wst5x5bt"}
+{"situation": "Kortex soll etwas in die Kiste tun.", "satz": "pack das am besten in die kiste", "von": "Le", "am": "2026-12-28", "thema": "zuhause", "id": "my7pajwxkayqj"}
+{"situation": "Frag ihn, wie viele Dinge da liegen.", "satz": "wie viele sachen liegen da", "von": "Le", "am": "2026-12-28", "thema": "zuhause", "id": "my7paqt3qlgkm"}
+{"situation": "Du hast Durst.", "satz": "ich hab durst. kannst du mir was zum trinken hollen", "von": "Le", "am": "2026-12-28", "thema": "zuhause", "id": "my7pb7vrjoq9z"}
+{"situation": "Es ist Zeit zum Schlafen.", "satz": "es ist zeit zum schlafen gehen", "von": "Le", "am": "2026-12-28", "thema": "zuhause", "id": "my7pbey46uah0"}
+{"situation": "Etwas liegt unter dem Bett.", "satz": "das ding liegt unter dem bett", "von": "Le", "am": "2026-12-28", "thema": "zuhause", "id": "my7pc4n45qm7q"}
+{"situation": "Frag ihn, welche Farbe etwas hat.", "satz": "welche farbe ist das hier", "von": "Le", "am": "2026-12-28", "thema": "zuhause", "id": "my7pcc9vsrq6n"}
+{"situation": "Im Garten sind die Blumen trocken.", "satz": "im garten sind die blumen vertrocknet", "von": "Le", "am": "2026-12-28", "thema": "zuhause", "id": "my7pcrsufxc6v"}
+{"situation": "Du suchst etwas und weißt nicht, wo es ist.", "satz": "weißt du wo das ist?", "von": "Le", "am": "2026-12-28", "thema": "zuhause", "id": "my7pcycpeoy4r"}
+{"situation": "Zeig ihm ein Ding und sag, was es ist.", "satz": "das ist ein ball. mit dem ball kann man spielen", "von": "Le", "am": "2026-12-28", "thema": "zuhause", "id": "my7pdhlykktp5"}
+{"situation": "Er will etwas nehmen, das er nicht nehmen darf.", "satz": "nein lass das liegen", "von": "Le", "am": "2026-12-28", "thema": "zuhause", "id": "my7pdo7uuoqlw"}
+{"situation": "Im Zimmer ist es dunkel.", "satz": "das zimmer ist dunkel", "von": "Le", "am": "2026-12-28", "thema": "zuhause", "id": "my7pe4lfl1izv"}
+{"situation": "Es regnet, und er will hinaus.", "satz": "es regnet und du willst raus?", "von": "Le", "am": "2026-12-28", "thema": "zuhause", "id": "my7ped2aalz98"}
+{"situation": "Du bist traurig.", "satz": "ich bin traurig", "von": "Le", "am": "2026-12-28", "thema": "zuhause", "id": "my7pese65sjsh"}
+{"situation": "Du suchst etwas und weißt nicht, wo es ist.", "satz": "ich such gerade mein handy und ich weiß nicht wo es ist", "von": "Le", "am": "2026-12-28", "thema": "zuhause", "id": "my7pf6mzw4ud1"}
+{"situation": "Es gibt zwei Bälle, und du willst einen bestimmten.", "satz": "kannst du mir denn blauen ball von dir geben", "von": "Le", "am": "2026-12-28", "thema": "zuhause", "id": "my7pfm93gnmm3"}
+{"situation": "Schreib, was du willst.", "satz": "Warum bist du so spät er gekommen.", "von": "Le", "am": "2026-12-28", "thema": "frei", "id": "my7pg226g9k1g"}
+{"situation": "Schreib, was du willst.", "satz": "warum bist du zu spät", "von": "Le", "am": "2026-12-28", "thema": "frei", "id": "my7pg817tz5a1"}
+{"situation": "Schreib, was du willst.", "satz": "geh heute früher schlaffen", "von": "Le", "am": "2026-12-28", "thema": "frei", "id": "my7pggufy7tx8"}
+{"situation": "Schreib, was du willst.", "satz": "heute wird es in der nacht sehr kalt", "von": "Le", "am": "2026-12-28", "thema": "frei", "id": "my7pgnh100njm"}
+{"situation": "Schreib, was du willst.", "satz": "in der dunkel heit muss man aufpassen", "von": "Le", "am": "2026-12-28", "thema": "frei", "id": "my7pgyp20xona"}
+{"situation": "Schreib, was du willst.", "satz": "pass auf draußen regnet es", "von": "Le", "am": "2026-12-28", "thema": "frei", "id": "my7ph4hd9yvfm"}
+{"situation": "Schreib, was du willst.", "satz": "ich bin am wochen ende zuhause", "von": "Le", "am": "2026-12-28", "thema": "frei", "id": "my7phfhmleasa"}
+{"situation": "Schreib, was du willst.", "satz": "wo bist du morgen", "von": "Le", "am": "2026-12-28", "thema": "frei", "id": "my7phhzn066dw"}
+{"situation": "Schreib, was du willst.", "satz": "wo ist dein deine jacke", "von": "Le", "am": "2026-12-28", "thema": "frei", "id": "my7pho6dosstt"}
+{"situation": "Schreib, was du willst.", "satz": "warum warst du gestern nicht da", "von": "Le", "am": "2026-12-28", "thema": "frei", "id": "my7phtot0dgdh"}
+{"situation": "Schreib, was du willst.", "satz": "warum ist der himmel blau", "von": "Le", "am": "2026-12-28", "thema": "frei", "id": "my7pi6pxf4ymn"}
+{"situation": "Schreib, was du willst.", "satz": "was ist deine lieblings farbe", "von": "Le", "am": "2026-12-28", "thema": "frei", "id": "my7picf4k9ve9"}
+{"situation": "Schreib, was du willst.", "satz": "bau dich doch einfach raus", "von": "Le", "am": "2026-12-28", "thema": "frei", "id": "my7pipk8zw16y"}
+{"situation": "Schreib, was du willst.", "satz": "ich gehe morgen in die schule lernen", "von": "Le", "am": "2026-12-28", "thema": "frei", "id": "my7piv6jkgm2j"}
+{"situation": "Schreib, was du willst.", "satz": "ich mag kaltes wasser", "von": "Le", "am": "2026-12-28", "thema": "frei", "id": "my7pj66f3o185"}
+{"situation": "Schreib, was du willst.", "satz": "ich trinke kein wasser", "von": "Le", "am": "2026-12-28", "thema": "frei", "id": "my7pj9vrvqt91"}
+{"situation": "Schreib, was du willst.", "satz": "ich bin mir nicht sicher bei dem", "von": "Le", "am": "2026-12-28", "thema": "frei", "id": "my7pjhpd5kn8r"}
+{"situation": "Schreib, was du willst.", "satz": "mach doch was wass dir spaß macht", "von": "Le", "am": "2026-12-28", "thema": "frei", "id": "my7pjof0p6orb"}
+{"situation": "Schreib, was du willst.", "satz": "musst du das auch noch machen", "von": "Le", "am": "2026-12-28", "thema": "frei", "id": "my7pjx99spncc"}
+{"situation": "Schreib, was du willst.", "satz": "der baum ist gefallen", "von": "Le", "am": "2026-12-28", "thema": "frei", "id": "my7pk113j33sr"}
+{"situation": "Schreib, was du willst.", "satz": "warum ist wasser so gesundf", "von": "Le", "am": "2026-12-28", "thema": "frei", "id": "my7pkga2n0jy9"}
+{"situation": "Schreib, was du willst.", "satz": "wo hin gehst du nacher", "von": "Le", "am": "2026-12-28", "thema": "frei", "id": "my7pksl3t4k58"}
+{"situation": "Schreib, was du willst.", "satz": "was ist dein lieblings essen", "von": "Le", "am": "2026-12-28", "thema": "frei", "id": "my7pl43tpvw8j"}

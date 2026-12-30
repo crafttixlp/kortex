@@ -2,7 +2,10 @@
 
 Die Wörter gibt es fast alle auch in Minecraft. Mal ist er drinnen, mal draußen; ein paar der neuen Dinge liegen auch im Zimmer.
 """
-import wege
+import json
+import re
+from pathlib import Path
+
 from daheim import Daheim
 from hoehe import Hoehe
 from plaudern import PERFEKT, Plaudern
@@ -27,16 +30,21 @@ HOFDINGE = {**KLEIN, **GROSS, **VIEH}
 ESSBAR |= {"brot", "karotte", "kuchen"}
 NEUTUN = {"wirf": ("werfen", "werfe", "wirfst", "wirft", "wirf", ""), "pflanze": ("pflanzen", "pflanze", "pflanzt", "pflanzt", "pflanz", ""),
           "hack": ("hacken", "hacke", "hackst", "hackt", "hack", ""), "schiebe": ("schieben", "schiebe", "schiebst", "schiebt", "schieb", ""),
-          "trink": ("austrinken", "trinke", "trinkst", "trinkt", "trink", "aus")}
+          "trink": ("austrinken", "trinke", "trinkst", "trinkt", "trink", "aus"), "bau_ab": ("abbauen", "baue", "baust", "baut", "bau", "ab")}
 VERB.update(NEUTUN)
-PERFEKT.update(wirf="geworfen", pflanze="gepflanzt", hack="gehackt", schiebe="geschoben", trink="ausgetrunken")
-PFLANZLICH, HACKBAR, SCHIEBBAR, TRINKBAR = {"blume", "karotte"}, {"baum", "busch"}, {"kiste", "tisch", "korb", "bett", "boot", "leiter"}, {"tasse", "eimer"}
+PERFEKT.update(wirf="geworfen", pflanze="gepflanzt", hack="gehackt", schiebe="geschoben", trink="ausgetrunken", bau_ab="abgebaut")
+PFLANZLICH, HACKBAR, SCHIEBBAR, TRINKBAR, ABBAUBAR = {"blume", "karotte"}, {"baum", "busch"}, {"kiste", "tisch", "korb", "bett", "boot", "leiter"}, {"tasse", "eimer"}, {"stein", "zaun", "turm", "haus", "leiter"}
+ECHT = json.loads((Path(__file__).parent / "saetze_echt.json").read_text())      # wie Menschen bitten, mit Häufigkeit; aus Tatoeba (CC BY 2.0 FR)
+KOMM = ["komm zu mir", "komm zu mir", "komm her", "komm mal her", "komm bitte zu mir", "komm mal zu mir", "kannst du zu mir kommen"]
 
 
 class Draussen(Hoehe):
+    ECHT = .3               # so oft bitten die Eltern so, wie echte Menschen es schrieben
+    TIPP = .15              # so oft steckt in einer Bitte ein Tippfehler
+    HER = .2                # so oft rufen sie ihn zu sich
     GARTEN = .5             # so oft ist er draußen
     NEUES_TUN = .5          # so oft geht es dann um eine der neuen Tätigkeiten: Neues übt man öfter
-    NIE_TUN = {("wirf", "stein"), ("schiebe", "boot"), ("streichle", "schaf"), ("nimm", "eimer"), ("iss", "karotte"), ("geh_hin", "brunnen")}     # sagt im Training nie jemand
+    NIE_TUN = {("wirf", "stein"), ("schiebe", "boot"), ("streichle", "schaf"), ("nimm", "eimer"), ("iss", "karotte"), ("geh_hin", "brunnen"), ("bau_ab", "zaun")}     # sagt im Training nie jemand
 
     @classmethod
     def aus(cls, z, von=None):
@@ -92,18 +100,27 @@ class Draussen(Hoehe):
         if v == "schiebe":
             if d.name not in SCHIEBBAR:
                 return False, "geht nicht"
-            x, tief, y = self.platz[z]
+            x, tief, y = self.platz.get(z) or [0, .2, 0]
             neu = x + (-.25 if x > 0 else .25)
             for k, p in self.platz.items():             # was darauf oder darin liegt, kommt mit
                 if k != z and .1 < p[2] < .9 and abs(p[0] - x) < .15 and abs(p[1] - tief) < .15:
                     p[0] += neu - x
             self.platz[z] = [neu, tief, y]
             return True, None
+        if v == "bau_ab":
+            if d.name not in ABBAUBAR:
+                return False, "geht nicht"
+            if z != self.hand:
+                del self.ort[z]
+                self.platz.pop(z, None)
+                if d.name == "stein" and not self.hand:         # den hat er dann, der Rest zerfällt
+                    self.hand = z
+            return True, None
         if v == "hack":
             if d.name not in HACKBAR:
                 return False, "geht nicht"
             holz = self.regal["holz", None, None]
-            wo = self.platz.pop(z)
+            wo = self.platz.pop(z, None) or [0, .2, 0]
             del self.ort[z]
             if holz not in self.ort and holz != self.hand:
                 self.ort[holz] = [1, 0, 1]
@@ -126,7 +143,33 @@ class Draussen(Hoehe):
         return self.nenne(tat[1], "akk") if tat[0] in NEUTUN else super().satzteile(tat)
 
     def bittsatz(self, tat, formen=None):
-        return self.alter_bittsatz(tat) if tat[0] in NEUTUN else super().bittsatz(tat, formen)
+        v, x, y = tat
+        if v == "geh_hin" and x == self.wer and self.r.random() < .7:
+            return self.r.choice(KOMM)
+        if v in ECHT and (v != "reiche" or y == self.wer) and self.r.random() < self.ECHT:
+            return self.echte_bitte(ECHT, tat)
+        return self.alter_bittsatz(tat) if v in NEUTUN else super().bittsatz(tat, formen)
+
+    def echte_bitte(self, formen, tat):
+        f = formen[tat[0]]
+        return self.fuelle(self.r.choices(list(f), [n ** .5 for n in f.values()])[0], tat)
+
+    def sage(self, satz, melodie, **mehr):
+        if melodie == "bitte" and not self.prüfung and self.r.random() < self.TIPP:
+            satz = self.vertippt(satz)
+        super().sage(satz, melodie, **mehr)
+
+    def vertippt(self, satz):
+        """Ein Fehler, wie er beim schnellen Schreiben passiert"""
+        r, w = self.r, satz.split()
+        if r.random() < .5 and {"den", "dem", "das", "nach"} & set(w):
+            return re.sub(r"\bnach (?=oben|unten|links|rechts|vorne|hinten)", "nach", satz) if "nach" in w and r.random() < .5 else " ".join({"den": "denn", "dem": "den", "das": "dass"}.get(x, x) for x in w)
+        i = r.randrange(len(w))
+        x = w[i]
+        if len(x) > 3:
+            j = r.randrange(1, len(x) - 1)
+            w[i] = r.choice([x[:j] + x[j + 1:], x[:j] + x[j] + x[j:], x[:j] + x[j + 1] + x[j] + x[j + 2:]])
+        return " ".join(w)
 
     def _nie(self, t):
         return (t[0], self.dinge[t[1]].name) in self.NIE_TUN
@@ -134,11 +177,13 @@ class Draussen(Hoehe):
     def neutat(self, nie=False):
         r = self.r
         da = {"wirf": lambda d: d.art == "spielzeug", "pflanze": lambda d: d.name in PFLANZLICH, "hack": lambda d: d.name in HACKBAR,
-              "schiebe": lambda d: d.name in SCHIEBBAR, "trink": lambda d: d.name in TRINKBAR}
+              "schiebe": lambda d: d.name in SCHIEBBAR, "trink": lambda d: d.name in TRINKBAR, "bau_ab": lambda d: d.name in ABBAUBAR}
         alle = [(v, k, None) for v, p in da.items() for k in self.ort if p(self.dinge[k]) and k not in self.hoch and self._nie((v, k)) == nie]
         return (v := r.choice(sorted({t[0] for t in alle}))) and r.choice([t for t in alle if t[0] == v]) if alle else None
 
     def ausgedacht(self):
+        if self.NEUES_TUN and self.r.random() < self.HER:
+            return "geh_hin", self.wer, None
         if self.r.random() < self.NEUES_TUN and (t := self.neutat()):
             return t
         while self._nie(t := super().ausgedacht()):

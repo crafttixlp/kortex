@@ -70,7 +70,7 @@ class Panel(ThreadingHTTPServer):
         self.plaetze = threading.BoundedSemaphore(GLEICHZEITIG)
         self.schloss = threading.Lock()
         self.fertig, self.fremde = {}, set()
-        self.gefragt = 0.0                      # wann zuletzt jemand zugesehen hat
+        self.gefragt = {}                       # Gruppe -> wann ihr zuletzt jemand zugesehen hat
         self.seite = {}
         for weg, (datei, art) in SEITE.items():
             with open(os.path.join(HIER, "web", datei), "rb") as f:
@@ -111,16 +111,16 @@ class Panel(ThreadingHTTPServer):
         if not isinstance(fehler, OSError):     # abgerissene Verbindungen sind normal
             sag(f"Fehler bei einer Anfrage: {type(fehler).__name__}: {fehler}")
 
-    def zweite_gruppe(self, ordner, merkdatei):
-        """Liegt im Ordner gruppe2 ein zweites Paket, zeigt das Panel es mit. Darf auch später dazukommen."""
+    def weitere_gruppe(self, nr, ordner, merkdatei):
+        """Liegt im Ordner gruppe2 bis gruppe4 ein weiteres Paket, zeigt das Panel es mit. Darf auch später dazukommen."""
         daten = os.path.join(ordner, "daten")
         if not os.path.isdir(daten):
             return
-        if 2 not in self.gruppen:
+        if nr not in self.gruppen:
             sammler = Sammler(daten, merkdatei)
-            self.gruppen[2] = (sammler, Post(daten, sammler))
+            self.gruppen[nr] = (sammler, Post(daten, sammler))
         e = einstellungen(os.path.join(ordner, "einstellungen.txt"))
-        sammler = self.gruppen[2][0]
+        sammler = self.gruppen[nr][0]
         sammler.grund, sammler.anzahl = e.get("MC_NAME") or "Kortex", zahl_bis_10(e.get("ANZAHL"))
 
     def stand(self, g):
@@ -207,13 +207,13 @@ class Anfrage(BaseHTTPRequestHandler):
             return self.melde(404, fehler="gibt es nicht")
         if not s.zugang.gueltig(self.sitzung()):
             return self.melde(401, status="anmelden" if s.zugang.eingerichtet() else "einrichten")
-        s.gefragt = time.monotonic()
         f = {k: v[0] for k, v in parse_qs(u.query).items()}
         nr = int(f["nr"]) if re.fullmatch(r"\d{1,2}", f.get("nr", "")) else None
         ab = int(f["ab"]) if re.fullmatch(r"\d{1,12}", f.get("ab", "")) else 0
-        g = int(f["g"]) if f.get("g") in ("1", "2") else 1
+        g = int(f["g"]) if re.fullmatch(r"[1-9]", f.get("g", "")) else 1
         if g not in s.gruppen:
             return self.melde(404, fehler="Diese Gruppe gibt es nicht.")
+        s.gefragt[g] = time.monotonic()
         sammler, post = s.gruppen[g]
         if u.path == "/api/stand":
             return self.schicke(s.antwort(f"stand{g}", lambda: s.stand(g)), gepackt=True)
@@ -327,8 +327,8 @@ class Fassung:
         return da is not None and da != self.jetzt and da == vorher
 
 
-def sammle(server, zweite=None):
-    """Liest alle 2 Sekunden; wenn niemand zusieht, nur alle 15."""
+def sammle(server, weitere=()):
+    """Liest die Gruppe, der jemand zusieht, alle 2 Sekunden, die anderen nur alle 15."""
     letzter_fehler = {}
 
     def versuche(was, tu):                      # Lesen darf die Seite nie beenden, und keine Gruppe die andere stören
@@ -339,22 +339,23 @@ def sammle(server, zweite=None):
                 letzter_fehler[was] = repr(e)
                 sag(f"Lesefehler ({was}): {type(e).__name__}: {e}")
 
-    fassung = Fassung()
+    fassung, dran = Fassung(), {}
     while True:
         if fassung.neu():                       # beenden, start.py startet das Panel dann neu
             sag("Neue Fassung gefunden, das Panel startet neu.")
             return server.shutdown()
+        for nr, ordner, merkdatei in weitere:
+            versuche(f"Suche nach Gruppe {nr}", lambda: server.weitere_gruppe(nr, ordner, merkdatei))
         rueckstand = False
-        if zweite:
-            versuche("Suche nach Gruppe 2", lambda: server.zweite_gruppe(*zweite))
         for g, (sammler, post) in list(server.gruppen.items()):
-            rueckstand |= bool(versuche(f"Gruppe {g}", sammler.runde))
+            jetzt = time.monotonic()
+            if jetzt < dran.get(g, 0) and jetzt - server.gefragt.get(g, -99) > 20:
+                continue
+            mehr = bool(versuche(f"Gruppe {g}", sammler.runde))
             versuche(f"Post {g}", post.runde)
-        bis = time.monotonic() + (0.2 if rueckstand else 15)
-        while time.monotonic() < bis:
-            time.sleep(0.2 if rueckstand else 2)
-            if time.monotonic() - server.gefragt < 20:
-                break
+            dran[g] = 0 if mehr else time.monotonic() + 15
+            rueckstand |= mehr
+        time.sleep(0.2 if rueckstand else 2)
 
 
 def main():
@@ -374,10 +375,11 @@ def main():
     vertraut = {"127.0.0.1", gateway(), env.get("SERVER_IP"), *re.split(r"[ ,]+", env.get("PANEL_PROXY") or "")} - {None, "", "0.0.0.0"}
     port = int(env.get("PANEL_PORT") or 14684)
     server = Panel(("0.0.0.0", port), sammler, zugang, vertraut, env.get("PANEL_OHNE_HTTPS") == "ja")
-    zweite = (os.path.join(os.path.dirname(os.path.abspath(daten)), "gruppe2"), os.path.join(privat, "stand2.json"))
+    wurzel = os.path.dirname(os.path.abspath(daten))
+    weitere = [(nr, os.path.join(wurzel, f"gruppe{nr}"), os.path.join(privat, f"stand{nr}.json")) for nr in (2, 3, 4)]
     signal.signal(signal.SIGTERM, lambda *_: threading.Thread(target=server.shutdown, daemon=True).start())
     signal.signal(signal.SIGINT, signal.SIG_IGN)
-    threading.Thread(target=sammle, args=(server, zweite), daemon=True).start()
+    threading.Thread(target=sammle, args=(server, weitere), daemon=True).start()
     sag(f"Live-Panel läuft auf Port {port}.")
     if not zugang.eingerichtet():
         sag("Noch kein Passwort gesetzt. Der Code dafür steht in .panel/EINRICHTUNGSCODE.txt.")

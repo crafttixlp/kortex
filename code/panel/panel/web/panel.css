@@ -80,7 +80,8 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.2rem;
 .stufen li.da { color: var(--tinte); font-weight: 650; }
 .stufen li::before { content: "○ "; } .stufen li.da::before { content: "✓ "; color: var(--gut); }
 .dinge { columns: 2; margin: 0; padding: 0; list-style: none; }
-.dinge b { display: inline-block; min-width: 2.4rem; text-align: right; margin-right: .5rem; font-variant-numeric: tabular-nums; }
+.dinge li { display: flex; break-inside: avoid; }
+.dinge b { flex: none; display: inline-block; min-width: 2.4rem; text-align: right; margin-right: .5rem; font-variant-numeric: tabular-nums; }
 .tode { margin: 0; padding: 0; list-style: none; max-height: 16rem; overflow: auto; }
 .tode li { padding: .25rem 0; border-top: 1px solid var(--linie); }
 .tode li:first-child { border: 0; }
@@ -95,6 +96,25 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.2rem;
 .schluessel { display: flex; flex-wrap: wrap; gap: 0 1.1rem; color: var(--leise); font-size: .88rem; }
 .schluessel svg { width: 22px; height: 8px; vertical-align: middle; margin-right: .35rem; }
 #ablesen { font-size: .88rem; min-height: 1.3em; }
+
+summary { cursor: pointer; padding: .45rem 0; font-weight: 600; }
+.zeilen, .andere { list-style: none; margin: 0; padding: 0; }
+.zeilen li { padding: .4rem 0; border-top: 1px solid var(--linie); overflow-wrap: anywhere; }
+.zeilen li:first-child { border-top: 0; }
+.satz { font-weight: 650; }
+.satz small { font-weight: 500; }
+.ja { color: var(--gut); } .neinwort { color: var(--warn); }
+b.leise { font-weight: 500; }
+.klein { margin-top: .6rem; font-weight: 600; }
+.plan { margin: .4rem 0; padding-left: 1.5rem; }
+.plan .dran { font-weight: 700; } .plan .dran .leise { font-weight: 500; }
+.waage { display: block; width: min(100%, 18rem); height: auto; margin: .35rem 0; }
+.waage path { stroke-width: 4; fill: none; stroke-linecap: round; }
+.waage .skala { stroke: var(--linie); stroke-width: 2; }
+.waage .lieb { stroke: var(--gut); } .waage .mies { stroke: var(--warn); }
+.waage circle.lieb { fill: var(--gut); } .waage circle.mies { fill: var(--warn); }
+.andere li { display: grid; grid-template-columns: 5.5rem minmax(0, 12rem) 2.6rem; gap: .7rem; align-items: center; }
+.andere li > :last-child { text-align: right; font-variant-numeric: tabular-nums; }
 
 #briefe { margin: .6rem 0 0; padding: 0; list-style: none; }
 #briefe > li { border-top: 1px solid var(--linie); padding: .7rem 0 .8rem; }
@@ -114,7 +134,9 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.2rem;
 @media (max-width: 860px) {
   header { padding: .5rem .9rem .7rem; }
   #lage, #alt, #gruppen { order: 1; flex-basis: 100%; }
-  #gruppen button { flex: 1; }
+  #gruppen { gap: .3rem; }
+  #gruppen button { flex: 1; padding: .3rem .2rem; font-size: .92rem; }
+  #gruppen small { display: block; margin: 0; }
   #flaeche { display: flex; flex-direction: column; align-items: stretch; padding: 0 .9rem 1.5rem; }
   #karte { height: 46vh; }
   #einzeln { order: -1; margin-bottom: 1rem; }

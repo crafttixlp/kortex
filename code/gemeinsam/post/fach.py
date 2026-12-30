@@ -111,7 +111,7 @@ class Fach:
             return self._aus(e)
 
     def _nach(self, handlung, ok, ereignisse):
-        t = self.uhr()
+        t = round(self.uhr(), 1)                # so steht es in der Datei, und nach einem Neustart gilt dasselbe
         gedanken = self.b.nach(handlung, ok, ereignisse)
         if self.leser:
             self._tipps(t)

@@ -1,0 +1,116 @@
+--- a/gemeinsam/sprechen/plaudern.py
++++ b/gemeinsam/sprechen/plaudern.py
+@@ -23,7 +23,7 @@
+ from .regelfinder import vorsilbe
+ from .regeln import GELEHRT, NUR_JETZT, Regeln, satz, stuecke
+ from .verstehen import ARTEN, UNGLUECK, Versteher
+-from .wer import SPRECHER
++from .wer import SPRECHER, Wer
+ from .wer import stuecke as stuecke_wer
+ from .woerter import THEMA, Woerter
+ 
+@@ -43,11 +43,9 @@
+         """gehirn: das Leben im Spiel, von dem er erzählen kann (wird nur gelesen). ansagen, zurufe, hilfe: siehe ansage.py und zuruf.py, Hürden zum Teil verfehlt, daher aus.
+         rat(wer, tipp) -> bool: gibt einen verstandenen Rat zum Ausprobieren weiter, siehe rat.py. Ohne: Rat wird nicht erkannt.
+         jetzt: Fragen nach dem Jetzt, krumme Schreibweisen, Antworten auf seine Fragen, siehe jetzt.py
+-        wer: ein Wer aus wer.py, dann lernt er auch, was über andere gesagt wird. Ohne: jeder Fakt gilt dem Sprecher.
++        wer: ein Wer aus wer.py oder True (lädt es selbst), dann lernt er auch, was über andere gesagt wird. Ohne: jeder Fakt gilt dem Sprecher.
+         rueck: ist er mit wer nicht sicher, fragt er einmal nach und lernt aus der Antwort, siehe rueckfrage.py"""
+-        self.k, self.uhr, self.wer_netz = kortex, uhr, wer
+-        self.antwort_netz = rueckfrage.Antwort.lade(wer) if rueck else None
+-        self.rueck = wer if self.antwort_netz else None
++        self.k, self.uhr = kortex, uhr
+         self.nachgehakt = set()                     # was er schon gefragt hat, fragt er nicht noch einmal
+         self.von_wem = {}                           # wer -> der Satz, in dem zuletzt jemand vorkam, für "er" und "sie"
+         self.v = versteher or Versteher(netz=Netz.lade(), finder=Finder.lade())
+@@ -56,6 +54,9 @@
+             from .selbst import Selbst
+             self.selbst = Selbst(gehirn)
+         self.w = self.v.w
++        self.wer_netz = Wer.lade(self.w) if wer is True else wer
++        self.antwort_netz = rueckfrage.Antwort.lade(self.wer_netz) if rueck else None
++        self.rueck = self.wer_netz if self.antwort_netz else None
+         self.formen = Formen(self.w) if formen else None
+         self.regeln = Regeln.lade() if regeln else None
+         self.ansagen = Ansagen(self.w, self.selbst and (lambda x: self.selbst.ding(x))) if ansagen else None
+--- a/gemeinsam/sprechen/rueckfrage.py
++++ b/gemeinsam/sprechen/rueckfrage.py
+@@ -76,10 +76,10 @@
+ 
+     @classmethod
+     def lade(cls, wer, pfad=None):
+-        import numpy as np
+         p = Path(pfad or Path(__file__).with_name("rueckfrage.npz"))
+         if not wer or not p.exists():
+             return None
++        import numpy as np
+         with np.load(p) as z:
+             return cls(wer, {k: z[k] for k in z.files})
+ 
+--- a/gemeinsam/spielchat/__init__.py
++++ b/gemeinsam/spielchat/__init__.py
+@@ -152,9 +152,10 @@
+             from sprechen.plaudern import Plauderer
+             if self.pfad:
+                 self.pfad.parent.mkdir(parents=True, exist_ok=True)
++            verstehen = os.environ.get("VERSTEHEN") == "ja"
+             self.plauderer = Plauderer(Umgang(stile.hallo(), tagebuch=self.pfad and str(self.pfad)), gehirn=self.g, ansagen=os.environ.get("ANSAGEN") == "ja",
+                                        zurufe=os.environ.get("ZURUFE") == "ja", hilfe=os.environ.get("HILFE") == "ja", jetzt=os.environ.get("JETZT") == "ja",
+-                                       rat=self._rate if os.environ.get("RAT") == "ja" else None)
++                                       wer=verstehen or None, rueck=verstehen, rat=self._rate if os.environ.get("RAT") == "ja" else None)
+             self.plauderer.selbst.zusammen = True
+         return self.plauderer
+ 
+--- a/gemeinsam/spielchat/LIESMICH.md
++++ b/gemeinsam/spielchat/LIESMICH.md
+@@ -28,3 +28,5 @@
+ RAT=ja (Umgebungsvariable, sonst aus; nur mit --tipps): Rat und Zielvorschläge aus dem Chat gehen als Vermutung an kortex/tipps.py (sprechen/rat.py). Er probiert sie aus und behält sie nur, wenn sie helfen. Von anderen Kortexen nimmt er keinen an.
+ 
+ JETZT=ja (Umgebungsvariable, sonst aus): Er versteht Fragen nach dem Augenblick wie „was hast du in der hand“ und „wer ist bei dir“ (sprechen/jetzt.py).
++
++VERSTEHEN=ja (Umgebungsvariable, sonst aus): Er versteht, von wem ein Satz handelt („mein bruder wohnt in graz“), und fragt einmal nach, wenn er unsicher ist (sprechen/wer.py, sprechen/rueckfrage.py). Braucht numpy, sonst bleibt es still aus. Etwa 30 MB mehr je Kortex.
+--- a/gemeinsam/pruefen/test_spielchat.py
++++ b/gemeinsam/pruefen/test_spielchat.py
+@@ -1,7 +1,9 @@
+ """Spielchat: wann er antwortet, wann nicht, und dass Kortexe sich nicht endlos unterhalten. python pruefen/test_spielchat.py"""
++import os
+ import sys
+ import unittest
+ from pathlib import Path
++from unittest import mock
+ 
+ HIER = Path(__file__).parent
+ sys.path[:0] = [str(HIER), str(HIER.parent)]
+@@ -121,6 +123,32 @@
+         self.assertEqual((o, len(sagt)), ([], 1))
+ 
+ 
++class Verstehen(unittest.TestCase):
++    def reden(self, an, *saetze):
++        o = []
++        with mock.patch.dict(os.environ, {"VERSTEHEN": "ja" if an else ""}):
++            c = Spielchat(welt_und_gehirn(3)[1], "Kortex2", lambda **m: o.append(m), sag=self.fail)
++            for s in saetze:
++                c.hoere({"typ": "ereignis", "art": "von_person", "daten": {"wer": LE, "was": "text", "text": s, "gemeint": "ich"}})
++        self.assertEqual(len(o), len(saetze))
++        return c.plauderer, [m["text"] for m in o]
++
++    def test_an_und_aus(self):
++        p, _ = self.reden(True, "mein bruder wohnt in graz")
++        if p.wer_netz:                          # ohne numpy bleibt es still aus
++            self.assertEqual([f[:3] for f in p.ueber_andere(LE)], [("bruder", "wohnt", "graz")])
++            self.assertTrue(p.rueck)
++        p, _ = self.reden(False, "mein bruder wohnt in graz")
++        self.assertIsNone(p.wer_netz)
++        self.assertIsNone(p.rueck)
++
++    def test_ohne_numpy(self):
++        with mock.patch.dict(sys.modules, {"numpy": None}):
++            p, o = self.reden(True, "mein bruder wohnt in graz")
++        self.assertIsNone(p.rueck)
++        self.assertTrue(o[0])
++
++
+ class UnterSich(Fall):
+     def test_kein_endloses_gespraech(self):
+         """Schlimmster Fall: Jede Antwort redet den anderen wieder mit Namen an."""

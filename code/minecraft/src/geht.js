@@ -1,6 +1,6 @@
 'use strict'
 // "geht" in der Wahrnehmung: nur, was der Körper sicher weiß. Leere Liste = gerade unmöglich.
-const { FEINDE, FAEHIGKEITEN, SCHMELZEN, schmelzplan, gesperrtBei, kannGraben, kannHinaus, werkbank } = require('./faehigkeiten')
+const { FEINDE, FAEHIGKEITEN, SCHMELZEN, schmelzplan, gesperrtBei, kannGraben, kannHinaus, werkbank, entbehrlich, HAENDE } = require('./faehigkeiten')
 const { imWasser } = require('./befreien')
 
 // Alles, was sich mit dem Besitz gerade herstellen lässt, aus den Rezepten der Server-Version.
@@ -43,6 +43,7 @@ function geht (k, inventar, wesen, bloecke) {
     herstellen: [...new Set([...herstellbar(k, inventar, tisch), ...schmelzbar])],
     essen: bot.food < 20 ? namen.filter((n) => reg.foodsByName[n]) : [],
     platzieren: namen.filter((n) => reg.blocksByName[n]),
+    ...(k.opt?.wegwerfen ? { wegwerfen: entbehrlich(bot) } : {}),
     ausruesten: namen.filter((n) => /_(sword|pickaxe|axe|shovel|hoe|helmet|chestplate|leggings|boots)$|^(bow|shield|torch)$/.test(n) && bot.heldItem?.name !== n),
     angreifen: [...new Set(wesen.map((w) => w.art))],
     // Frei liegende Blöcke, die mit dem vorhandenen Werkzeug (oder der Hand) etwas fallen lassen.
@@ -57,6 +58,20 @@ function geht (k, inventar, wesen, bloecke) {
   // Im Abenteuermodus lässt der Server kein Abbauen zu: gar nicht erst versuchen, sonst hält er es für sein Unvermögen.
   if (bot.game?.gameMode === 'adventure') { g.abbauen = []; g.graben = [] }
   if (bot.blockAt) g.hinaus = !imWasser(bot) && !gesperrtBei(k, bot.entity.position) && kannHinaus(k) ? [null] : []
+  const x = k.opt?.extra
+  if (x?.has('truhe_einzeln')) {
+    g.truhe_nehmen = truheDa ? [...(k.kistenInhalt ?? [])] : []
+    g.truhe_legen = truheDa ? namen : []
+  }
+  if (x?.has('nutzen')) {
+    g.ausruesten = namen.filter((n) => bot.heldItem?.name !== n)
+    g.nutzen = namen.filter((n) => HAENDE.NUTZBAR.test(n))
+    g.nutzen_auf = [...new Set(wesen.map((w) => w.art))]
+    g.absteigen = bot.vehicle ? [null] : []
+  }
+  if (x?.has('handeln')) g.handeln = wesen.some((w) => /^(villager|wandering_trader)$/.test(w.art)) ? [...(k.handel ?? [])] : []
+  if (x?.has('leiter') && !namen.includes('ladder')) g.platzieren = g.platzieren.filter((n) => n !== 'ladder')
+  if (x?.has('verschanzen')) g.verschanzen = HAENDE.kannVerschanzen(k) ? [null] : []
   const bedroht = wesen.some((w) => FEINDE.has(w.art)) || (k.angreifer && Date.now() - k.angreifer.t < 10000 && bot.entities?.[k.angreifer.id])
   g.fliehen = bedroht ? [null] : []
   if (!k.dorf) { g.dorf_pluendern = []; g.dorf_angreifen = [] }

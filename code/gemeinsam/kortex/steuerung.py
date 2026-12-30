@@ -12,6 +12,7 @@ from pathlib import Path
 from .aufmerksamkeit import REAKTION
 from .gehirn import Gehirn, Schalter
 from .grundwissen import Grundwissen
+from .rufe import INNEHALTEN, WEITER, Rufe
 from .umgang import Umgang
 
 try:
@@ -29,7 +30,8 @@ def bewerte(m):
     d = m.get("daten") or {}
     if m["art"] == "von_person" and d.get("was") == "text":
         gilt_mir = d.get("gemeint") == "ich" or d.get("gemeint") == "offen" and d.get("nah")
-        d["wert"] = ton(d.get("text")) if gilt_mir else 0.0
+        d["wert"] = (d["klang"] if d.get("klang") else ton(d.get("text"))) if gilt_mir else 0.0     # klang: Es hat nachgefragt, wie es gemeint war
+        d["mir"] = bool(gilt_mir)
     return {"art": m["art"], "daten": m.get("daten")}
 
 
@@ -96,6 +98,7 @@ def fuehre_aus(l, g, nr, faehigkeit, argumente, ereignisse, wach=False):
     l.sende(typ="aktion", id=nr, faehigkeit=faehigkeit, argumente=argumente)
     ergebnis, abgebrochen, vorfall, unterbrochen, zuletzt = None, False, None, False, g.w
     leben_jetzt = g.lage.get("leben", 1)
+    handlung = g.laeuft
     while True:
         m = l.lies()
         if m["typ"] == "ereignis":
@@ -107,6 +110,16 @@ def fuehre_aus(l, g, nr, faehigkeit, argumente, ereignisse, wach=False):
                            "schmerz": 0.0, "schaden": 0.0, "fund": False}
             else:
                 ereignisse.append(bewerte(m))
+                if (g.kommt or g.auftrag) and daten.get("folgt") and not str(daten.get("will")).startswith("lass") and not abgebrochen and not ergebnis:
+                    l.sende(typ="abbruch", id=nr)       # es will jetzt lieber tun, worum es jemand bat
+                    abgebrochen = unterbrochen = True
+                if (g.bitten and daten.get("bitte") and daten.get("folgt") is not False and not abgebrochen and not ergebnis
+                        and g.bitten.betrifft(daten["bitte"], handlung)):
+                    l.sende(typ="abbruch", id=nr)       # darum gebeten: gleich lassen
+                    abgebrochen = unterbrochen = True
+                if m["art"] == "von_person" and (tat := g.hoere(daten, m.get("t", zuletzt["t"]), handlung)) not in (None, WEITER) and not abgebrochen and not ergebnis:
+                    l.sende(typ="abbruch", id=nr)       # das Wort hieß für ihn bisher: aufhören
+                    abgebrochen = unterbrochen = True
                 if m["art"] != "schaden":
                     continue
                 schmerz = daten.get("menge") or 0
@@ -133,6 +146,8 @@ def fuehre_aus(l, g, nr, faehigkeit, argumente, ereignisse, wach=False):
                     ergebnis, m = reagiere(l, f"{nr}-r", vorfall["reaktion"], vorfall, ereignisse, m)
                 if unterbrochen and not ergebnis["ok"] and not (vorfall and vorfall["reaktion"]):
                     vorfall = {"buehne": [], "reaktion": ("unterbrochen", None), "schmerz": 0.0, "schaden": 0.0, "fund": False}
+                if ergebnis.get("grund") == "gestoppt" and not (vorfall and vorfall["reaktion"]):       # jemand rief "stopp": nicht gescheitert
+                    vorfall = {"buehne": [], "reaktion": ("gestoppt", None), "schmerz": 0.0, "schaden": 0.0, "fund": False}
                 return ergebnis, m, vorfall
             leben = m["ich"].get("leben")
             leben_jetzt = leben_jetzt if leben is None else leben
@@ -140,6 +155,22 @@ def fuehre_aus(l, g, nr, faehigkeit, argumente, ereignisse, wach=False):
                     and leben < NOTFALL and leben < g.lage.get("leben", 1)):
                 l.sende(typ="abbruch", id=nr)
                 abgebrochen = True
+
+
+def halte_inne(l, g, m, ereignisse, handlung):
+    """Er bleibt stehen, bis die Person etwas tut oder ein paar Sekunden um sind. -> die letzte Wahrnehmung"""
+    bis = m["t"] + Rufe.PAUSE
+    while m["t"] < bis and not any(x["art"] == "tod" for x in ereignisse):
+        n = l.lies()
+        if n["typ"] == "wahrnehmung":
+            m = n
+        elif n["typ"] == "ereignis" and n["art"] != "signal":
+            ereignisse.append(bewerte(n))
+            if n["art"] == "von_person":
+                g.hoere(n["daten"], n.get("t", m["t"]), handlung)
+            if n["art"] == "schaden" or n["art"] == "von_person" and n["daten"].get("wert"):
+                bis = 0
+    return m
 
 
 def begleite(l, u, schritte, sag):
@@ -202,6 +233,12 @@ def lebe(host="127.0.0.1", port=4711, fernziele=(), tagebuch=None, saat=0, schri
             if (vorfall and vorfall["reaktion"] or not (ergebnis.get("grund") or "").startswith("noch_nicht") or (leben is not None and leben < NOTFALL)
                     or any(x["art"] == "tod" for x in ereignisse)):
                 break                           # fertig, sonst geht dieselbe Handlung weiter
+        if g.folgen and g.warum.startswith("bitte: ") and ergebnis["ok"]:
+            m = halte_inne(l, g, m, ereignisse, handlung)       # getan: erst einmal sehen, was die Person dazu sagt
+        if g.rufe and any(x["daten"].get("zuruf") == INNEHALTEN for x in ereignisse if x["art"] == "von_person") and not ergebnis["ok"]:
+            m = halte_inne(l, g, m, ereignisse, handlung)
+        if chat:
+            ereignisse += chat.eltern(handlung, bool(ergebnis["ok"]) and not any(x["art"] == "tod" for x in ereignisse), m)
         g.erlebe(handlung, ergebnis, m, ereignisse, vorfall)
         if fach and (text := fach.nach(handlung, bool(ergebnis["ok"]) and not any(x["art"] == "tod" for x in ereignisse), ereignisse)):
             sag(f"       schreibt: {text}")
@@ -226,6 +263,12 @@ if __name__ == "__main__":
     p.add_argument("--bedrohung", action="store_true", help="flieht oder wehrt sich, wenn ein Angreifer nah ist (Versuch; nur, wenn der Körper sagt, womit)")
     p.add_argument("--hingehen", action="store_true", help="plant bei starkem Hunger oder Schwäche auch, was erst woanders geht (Versuch)")
     p.add_argument("--auftauchen", action="store_true", help="will aus einer gefährlichen Höhe wieder heraus (Versuch)")
+    p.add_argument("--enge", action="store_true", help="spürt, wenn es feststeckt, und versucht dann, was es erfahrungsgemäß fortbringt (Versuch)")
+    p.add_argument("--muede", action="store_true", help="spürt Müdigkeit, wenn der Körper wach meldet; was hilft, lernt es (Versuch)")
+    p.add_argument("--sicher", action="store_true", help="spürt, wo Gefahr droht, und will dorthin, wo es sicherer ist; hier noch aus, weil nur in der Übungswelt geprüft")
+    p.add_argument("--heil", action="store_true", help="setzt fürs Erholen und Essen nicht das Leben aufs Spiel; aus, Hürde verfehlt")
+    p.add_argument("--schmerz", action="store_true", help="Schaden zählt auch, wenn er nicht tötet; hier noch aus, weil nur in der Übungswelt geprüft")
+    p.add_argument("--langeweile", action="store_true", help="wählt nichts Tödliches, bloß weil sonst nichts zu tun ist; hier noch aus, bis die laufenden Versuche fertig sind")
     p.add_argument("--scheu", action="store_true", help="angeschlagen nicht aus Neugier zu Feinden (Versuch)")
     p.add_argument("--gedankenstrom", action="store_true", help="denkt immer weiter; hier noch aus, weil nur in der Übungswelt geprüft")
     p.add_argument("--regeln", action="store_true", help="findet selbst Regeln über Eigenschaften, prüft sie und benutzt sie dann; schließt --uebertragen ein (Versuch)")
@@ -237,5 +280,5 @@ if __name__ == "__main__":
     a = p.parse_args()
     wissen = Grundwissen.aus_bytes(Path(a.grundwissen).read_bytes()) if a.grundwissen else None
     lebe(a.host, a.port, [(z, 1) for z in a.fernziel], a.tagebuch, schritte=a.schritte, grundwissen=wissen,
-         schalter=Schalter(tipps="an" if a.tipps and a.post else "", uebertragen="an" if a.uebertragen or a.regeln else "", regeln="bewährt" if a.regeln else "", personen=a.personen, mitgefuehl=os.environ.get("MITFUEHLEN") == "ja", scheu=a.scheu, auftauchen=a.auftauchen, hingehen=0.35 if a.hingehen else False, faehrte=a.hingehen, bedrohung=a.bedrohung, aufmerksamkeit=not a.ohne_aufmerksamkeit, gedankenstrom="an" if a.gedankenstrom else "still" if a.post or a.spielchat else "",
+         schalter=Schalter(tipps="an" if a.tipps and a.post else "", uebertragen="an" if a.uebertragen or a.regeln else "", regeln="bewährt" if a.regeln else "", personen=a.personen, mitgefuehl=os.environ.get("MITFUEHLEN") == "ja", rufe=os.environ.get("RUFE") == "ja", folgen=os.environ.get("FOLGEN") == "ja", benennen=os.environ.get("BENENNEN") == "ja", scheu=a.scheu, enge=a.enge, muede=a.muede, schmerz=200.0 if a.schmerz else 0.0, sicher=2400 if a.sicher else 0, langeweile=a.langeweile, heil="not" if a.heil else "", auftauchen=a.auftauchen, hingehen=0.35 if a.hingehen else False, faehrte=a.hingehen, bedrohung=a.bedrohung, aufmerksamkeit=not a.ohne_aufmerksamkeit, gedankenstrom="an" if a.gedankenstrom else "still" if a.post or a.spielchat else "",
                           muster=a.begriffe, begriffe="und" if a.begriffe else ""), post=a.post, spielchat=a.spielchat, zwischenziele=[(z, 1) for z in a.zwischenziel])

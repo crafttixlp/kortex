@@ -38,3 +38,5 @@ Das Tagebuch gehört auf die eigene Festplatte, nicht auf ein Netzlaufwerk.
     python pruefen/geteilt.py 100 20 5 "korrigiert~,,wissen~" werte.jsonl && python pruefen/auswerten.py werte.jsonl "wissen~=korrigiert~"
     python pruefen/test_kern.py
     python pruefen/messen.py 5000 20 5000                # etwa 20 Minuten auf 4 Kernen
+
+**Seit 29.12.2026 liegt der Code gepackt in `kortex/archiv/versuche-code.tar.xz`** (Anleitung: `kortex/archiv/LIESMICH.md`). Hier stehen nur noch Texte und Ergebnisse.

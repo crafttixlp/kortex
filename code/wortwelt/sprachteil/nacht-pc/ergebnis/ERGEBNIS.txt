@@ -1,0 +1,12 @@
+72 vollständige Leben
+C heute, bisher        n 11517 sagt 8282 richtig von allen 25.9% von gesagten 36.0% falsch erzählt 8.68% neu 163/1193 13.7% (alte Zählung 176/1459) Worte 5.38 Fragen 86.0%
+A Sprachteil 14000     n 11529 sagt 9291 richtig von allen 71.7% von gesagten 88.9% falsch erzählt 1.14% neu 715/1114 64.2% (alte Zählung 741/1410) Worte 6.64 Fragen 87.8%
+B Sprachteil 28000     n 11548 sagt 9598 richtig von allen 73.2% von gesagten 88.1% falsch erzählt 1.23% neu 431/844 51.1% (alte Zählung 436/972) Worte 6.64 Fragen 87.0%
+A Zähler               n 11529 sagt 5098 richtig von allen 16.7% von gesagten 37.7% falsch erzählt 0.77% neu 64/1114 5.7% (alte Zählung 65/1410) Worte 5.09 Fragen 0.0%
+B Zähler               n 11548 sagt 5799 richtig von allen 20.1% von gesagten 40.1% falsch erzählt 0.76% neu 32/844 3.8% (alte Zählung 32/972) Worte 5.27 Fragen 0.0%
+A heute, farbig        n 11529 sagt 8196 richtig von allen 18.9% von gesagten 26.6% falsch erzählt 21.56% neu 87/1114 7.8% (alte Zählung 106/1410) Worte 5.47 Fragen 87.4%
+B heute, farbig        n 11548 sagt 9419 richtig von allen 23.0% von gesagten 28.2% falsch erzählt 15.57% neu 64/844 7.6% (alte Zählung 72/972) Worte 5.41 Fragen 86.7%
+C Sprachteil, bisher   n 11517 sagt 8968 richtig von allen 70.4% von gesagten 90.4% falsch erzählt 1.31% neu 743/1193 62.3% (alte Zählung 769/1459) Worte 5.80 Fragen 86.2%
+A {'1 Fragen': 'gehalten', '2 Länge (63 von 72 Leben)': 'gehalten', '3 richtig': 'gehalten', '4 neu': 'VERFEHLT', '5 falsch erzählt': 'gehalten', '6 besser als Zählen': 'gehalten'}
+B {'1 Fragen': 'gehalten', '2 Länge (60 von 72 Leben)': 'gehalten', '3 richtig': 'gehalten', '4 neu': 'VERFEHLT', '5 falsch erzählt': 'gehalten', '6 besser als Zählen': 'gehalten'}
+Längeres Zuhören bei neuen Verbindungen: -13.1 Punkte, verlangt +3: VERFEHLT

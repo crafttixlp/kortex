@@ -1,0 +1,59 @@
+150652 vorher {"anderer gerufen": 0.1, "kortex gerufen": 0.925, "nie gehörter gerufen": 0.075, "ohne ruf": 0.925, "wer ist wer": 0.781, "wie heiße ich": 0.0, "wie heißt du": 0.0, "wie heißt sie": 0.1, "wo ist da": 0.613, "wo ist fort": 0.3, "~vertauscht wer": 0.0, "bitten": 0.775, "folge": 1.0, "weg": 1.0, "weg nie gehört": 1.0, "ort": 0.75, "neben usw.": 0.85, "nur ding": 0.375, "wohl": 0.4466, "wohl/ohne": 0.3385, "nochmal": 0.0, "fragen": {"name": 1.0, "farbe": 1.0, "nachfrage": 0.9, "größe": 0.95, "wo": 0.95, "stimmt": 0.95, "tat": 0.8, "zeit": 0.889, "grund": 0.85, "gefühl": 0.9, "wunsch": 0.909, "fehlt": 0.85, "wer": 0.7}, "garten": {"neue tätigkeit": 1.0, "tippfehler": 0.85, "komm": 1.0, "nie gehört": 1.0, "echte menschen": 0.833, "neues ding": 0.95}, "zahlen": {"gib": 1.0, "gib nie": 1.0, "laut": 1.0, "laut nie": 1.0, "mehr": 1.0, "mehr nie": 1.0, "menge": 1.0, "menge 1-5": 1.0, "menge 6-10": 1.0, "menge nie": 1.0, "minus": 0.95, "minus nie": 0.9, "plus": 1.0, "plus nie": 1.0, "weniger": 0.95, "weniger nie": 1.0}} 603s
+150652 2400 {"anderer gerufen": 0.725, "kortex gerufen": 0.925, "nie gehörter gerufen": 0.875, "ohne ruf": 0.9, "wer ist wer": 0.75, "wie heiße ich": 1.0, "wie heißt du": 1.0, "wie heißt sie": 1.0, "wo ist da": 0.938, "wo ist fort": 1.0, "~vertauscht wer": 0.0} 913s
+150652 4800 {"anderer gerufen": 0.9, "kortex gerufen": 0.925, "nie gehörter gerufen": 0.85, "ohne ruf": 0.875, "wer ist wer": 1.0, "wie heiße ich": 1.0, "wie heißt du": 1.0, "wie heißt sie": 1.0, "wo ist da": 0.938, "wo ist fort": 1.0, "~vertauscht wer": 0.0} 1271s
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    nie gehörter gerufen dem balu sollst du jetzt bitte mal den kleinen gelben klotz bringen helga
+    ohne ruf dem balu sollst du jetzt bitte mal den kleinen gelben klotz bringen
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    kortex gerufen kortex du sollst mama streicheln
+    ohne ruf du sollst mama streicheln
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    wo ist da pablo das weiß ich nicht
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    nie gehörter gerufen rosa tu mir den gefallen und mach die kiste auf
+    ~vertauscht wer
+    ~vertauscht wer
+Traceback (most recent call last):
+  File "/root/heim5/pruefen/namen_dazu.py", line 130, in <module>
+    zeig("nachher", json.dumps(altes(g, z), ensure_ascii=False))
+                               ~~~~~^^^^^^
+  File "/root/heim5/pruefen/namen_dazu.py", line 109, in altes
+    garten = D.pruefe(g, z, saat)[0]
+             ~~~~~~~~^^^^^^^^^^^^
+  File "/root/heim5/pruefen/draussen_dazu.py", line 44, in pruefe
+    frag("komm", ("geh_hin", z.wer, None), r.choice(KOMM))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/heim5/pruefen/draussen_dazu.py", line 22, in frag
+    gut = leben.frage(g, z, satz, t, "")
+  File "/root/heim5/pruefen/leben.py", line 91, in frage
+    m = g.worte.bitte["meint"] or (None,) * 4
+        ~~~~~~~~~~~~~^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable

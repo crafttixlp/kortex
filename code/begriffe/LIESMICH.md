@@ -6,3 +6,5 @@ Kopie des Kerns aus `../gehirn` (27.12.2026) plus `kortex/begriffe.py`. Schalter
     python pruefen/begriffe_auswerten.py werte.jsonl "und~:standard~"
 
 Ergebnis in STAND.md, Hürden in HUERDEN.md.
+
+**Seit 29.12.2026 liegt der Code gepackt in `kortex/archiv/versuche-code.tar.xz`** (Anleitung: `kortex/archiv/LIESMICH.md`). Hier stehen nur noch Texte und Ergebnisse.

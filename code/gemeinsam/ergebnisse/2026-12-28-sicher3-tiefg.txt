@@ -1,0 +1,4 @@
+tiefg, Saaten 52400-52591, 4 Tage. tode je Tag, alles Übrige außer meilen und stufen in %
+schmerz200  meilen 4.13  stufen 5.55  tode 2.27  fest 1.28  naechte 61.95  unten 31.42  gefuehl 0.00  schwach 5.44  drin 0.00
+schmerz200+sicher2400meilen 4.29  stufen 5.71  tode 2.26  fest 1.31  naechte 55.70  unten 31.11  gefuehl 1.65  schwach 5.84  drin 0.00
+schmerz200+sicher2400 minus schmerz200: meilen +0.16 [-0.07, +0.40] | stufen +0.16 [-0.02, +0.34] | tode -0.00 [-0.13, +0.13] | fest +0.03 [-0.10, +0.15] | naechte -6.25 [-11.33, -1.43] | unten -0.31 [-2.26, +1.69] | gefuehl +1.65 [+1.45, +1.86] | schwach +0.40 [-0.56, +1.37] | drin +0.00 [+0.00, +0.00]

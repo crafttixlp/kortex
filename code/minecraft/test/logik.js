@@ -404,6 +404,28 @@ async function neues () {
   await assert.rejects(FAEHIGKEITEN.hinaus[0](gruft, {}, signal), /noch_nicht_draussen/)
   assert.strictEqual(gruft.bot.entity.position.y, 46)
 
+  // Eine schnelle Stufe, danach Tiefenschiefer: mit leerer Hand geht es trotzdem weiter.
+  const schacht = grab((x, y, z) => y >= 64 ? 'air' : x === 0 && z === 0 && (y === 45 || y === 46) ? 'air' : y <= 46 ? 'stone' : 'deepslate', { hacke: false })
+  schacht.bot.entity.position = new Vec3(0.5, 45, 0.5)
+  for (let i = 0; i < 2; i++) await assert.rejects(FAEHIGKEITEN.hinaus[0](schacht, {}, signal), /noch_nicht_draussen/)
+  assert(schacht.bot.entity.position.y >= 47, String(schacht.bot.entity.position.y))
+
+  // Zwischen eigenen Stufen und Fackeln: nach drei Ablehnungen räumt er sie weg.
+  const zaun = grab((x, y, z) => y >= 64 ? 'air' : x === 1 && z === 0 && y === 61 ? 'cobblestone_slab' : x === 0 && z === 0 && (y === 61 || y === 62) ? 'air' : 'stone', { hacke: false })
+  zaun.bot.entity.position = new Vec3(0.5, 61, 0.5)
+  zaun.hinaufFehl = 3
+  await FAEHIGKEITEN.hinaus[0](zaun, {}, signal).catch(() => {})
+  assert(zaun.gegraben.some((p) => p.x === 1 && p.y === 61 && p.z === 0))
+
+  // Säule wird an einem Fleck immer abgelehnt (Kortex2): nach dreimal geht er zur Seite, statt ewig zu springen.
+  const fest = grab((x, y, z) => y >= 64 ? 'air' : (y === 61 || y === 62 || y === 63) && Math.abs(x) <= 0 && z === 0 ? 'air' : y === 61 || y === 62 ? (x === 1 && z === 0 ? 'air' : 'deepslate') : 'stone', { hacke: false })
+  fest.bot.entity.position = new Vec3(0.5, 61, 0.5)
+  fest.saeuleFehl = { fleck: '0,0', n: 3 }
+  const sprung = []
+  fest.bot.setControlState = (n) => sprung.push(n)
+  await FAEHIGKEITEN.hinaus[0](fest, {}, signal).catch(() => {})
+  assert.strictEqual(sprung.length, 0)
+
   let k = grab(fels)
   assert.strictEqual(await dig(k), 'stufen: 6')
   assert.strictEqual(Math.floor(k.bot.entity.position.y), 58)

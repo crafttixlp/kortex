@@ -40,17 +40,18 @@ form input{flex:1;min-height:44px;border:1.5px solid var(--ink);border-radius:10
 @media(min-width:820px){#haus{flex-direction:row}#zimmer{flex:1 1 60%;min-height:0}#rede{flex:0 0 380px;padding-top:12px}#leiste,#tasten{flex-wrap:wrap}#zimmer h1{font-size:30px;left:24px;top:18px}}
 @media(max-height:520px) and (max-width:819px){#zimmer h1,#tasten{display:none}}
 @media(prefers-reduced-motion:reduce){.ding{transition:none}}
+#zimmer.garten{--wand:light-dark(#a9dcf5,#22405c);--boden:light-dark(#9ed081,#4b7050);--brett:#a9713f}#pfosten{display:none}.garten #pfosten{display:block}.garten #haken{display:none}
 .wolke{display:none}.traurig .wolke{display:block}
 </style></head><body>
-<div id="laden"><h1>Bei Kortex zu Hause</h1><p id="ladetext" role="status">Kortex kommt an</p><i><b id="balken"></b></i><p class="tat">Beim ersten Mal lädt die Seite gut 25 MB.</p></div>
+<div id="laden"><h1>Bei Kortex zu Hause</h1><p id="ladetext" role="status">Kortex kommt an</p><i><b id="balken"></b></i><p class="tat">Beim ersten Mal lädt die Seite rund 30 MB.</p><p class="tat">Ein Teil der Übungssätze stammt von <a href="https://tatoeba.org" style="color:inherit">Tatoeba</a> (CC BY 2.0 FR).</p></div>
 <div id="haus" hidden>
-<div id="zimmer"><h1>Bei Kortex zu Hause</h1><svg id="bild" viewBox="0 0 440 410" role="group" aria-label="Zimmer mit Kortex, Möbeln, Tieren und Spielzeug"><rect x="-1500" y="-1000" width="3440" height="1205" style="fill:var(--wand)"/><rect x="-1500" y="205" width="3440" height="1400" style="fill:var(--boden)"/><rect x="60" y="82" width="320" height="9" rx="2" class="s" style="fill:var(--brett)"/><path d="M90 91v16M350 91v16" class="s"/><g id="dinge"></g><g id="blase" hidden></g></svg></div>
+<div id="zimmer"><h1>Bei Kortex zu Hause</h1><svg id="bild" viewBox="0 0 440 410" role="group" aria-label="Zimmer mit Kortex, Möbeln, Tieren und Spielzeug"><rect x="-1500" y="-1000" width="3440" height="1205" style="fill:var(--wand)"/><rect x="-1500" y="205" width="3440" height="1400" style="fill:var(--boden)"/><rect x="60" y="82" width="320" height="9" rx="2" class="s" style="fill:var(--brett)"/><path id="haken" d="M90 91v16M350 91v16" class="s"/><path id="pfosten" d="M84 92V226H94V92ZM346 92V226H356V92Z" class="s" style="fill:var(--brett)"/><g id="dinge"></g><g id="blase" hidden></g></svg></div>
 <div id="rede">
 <div id="verlauf" aria-live="polite"></div>
 <p id="frage" hidden></p>
 <div id="leiste"></div>
 <form id="form"><input id="text" autocomplete="off" enterkeyhint="send" aria-label="Was sagst du zu Kortex?" placeholder="Frag oder bitte Kortex"><button class="voll" id="senden">Sagen</button></form>
-<div id="tasten"><button type="button" id="mache">Lass ihn machen</button><button type="button" id="traurig">Ich bin traurig</button><button type="button" id="bringe">Unbekanntes Ding bringen</button><button type="button" id="szene">Neuer Tag</button><button type="button" id="weg">Von vorn anfangen</button></div>
+<div id="tasten"><button type="button" id="mache">Lass ihn machen</button><button type="button" id="raus">Nach draußen</button><button type="button" id="zaehlen">Zählen</button><button type="button" id="traurig">Ich bin traurig</button><button type="button" id="bringe">Unbekanntes Ding bringen</button><button type="button" id="szene">Neuer Tag</button><button type="button" id="weg">Von vorn anfangen</button></div>
 </div></div>
 <script src="pyodide.js"></script><script src="python.js"></script><script src="bilder.js"></script><script src="seite.js"></script>
 </body></html>

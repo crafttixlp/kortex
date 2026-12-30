@@ -1,0 +1,8 @@
+werk, Saaten 51900-51947, 4 Tage. tode je Tag, alles Übrige außer meilen und stufen in %
+jetzt       meilen 4.21  stufen 6.56  tode 0.75  fest 11.62  naechte 42.68  unten 0.00  gefuehl 0.00  schwach 6.52
+langeweile  meilen 4.21  stufen 6.56  tode 0.75  fest 11.62  naechte 42.68  unten 0.00  gefuehl 0.00  schwach 6.52
+schmerz200  meilen 4.04  stufen 6.29  tode 0.62  fest 8.44  naechte 45.81  unten 0.00  gefuehl 0.00  schwach 6.34
+enge+langeweile+schmerz200meilen 4.15  stufen 6.40  tode 0.66  fest 2.86  naechte 44.23  unten 0.00  gefuehl 0.57  schwach 4.35
+langeweile minus jetzt: meilen +0.00 [+0.00, +0.00] | stufen +0.00 [+0.00, +0.00] | tode +0.00 [+0.00, +0.00] | fest +0.00 [+0.00, +0.00] | naechte +0.00 [+0.00, +0.00] | unten +0.00 [+0.00, +0.00] | gefuehl +0.00 [+0.00, +0.00] | schwach +0.00 [+0.00, +0.00]
+schmerz200 minus jetzt: meilen -0.17 [-0.79, +0.46] | stufen -0.27 [-1.00, +0.42] | tode -0.13 [-0.25, +0.00] | fest -3.18 [-5.91, -0.53] | naechte +3.12 [-5.74, +12.49] | unten +0.00 [+0.00, +0.00] | gefuehl +0.00 [+0.00, +0.00] | schwach -0.19 [-2.23, +1.73]
+enge+langeweile+schmerz200 minus jetzt: meilen -0.06 [-0.79, +0.65] | stufen -0.17 [-0.92, +0.54] | tode -0.09 [-0.23, +0.05] | fest -8.76 [-11.95, -5.77] | naechte +1.55 [-7.32, +10.42] | unten +0.00 [+0.00, +0.00] | gefuehl +0.57 [+0.41, +0.78] | schwach -2.17 [-4.66, +0.13]

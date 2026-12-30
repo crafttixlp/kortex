@@ -14,3 +14,6 @@ Plan, Hürde und Messungen: Ende von `../gemeinsam/HUERDEN.md`. Vom Nutzer erlau
 
 Tagebücher je Abschnitt als Kortex.db bis Kortex5.db nach `pterodactyl/server-stand/wissen/a01` bis `a12`.
 Auswerten: in `../gemeinsam`: `python pruefen/wissen_server.py <ordner>/a01=1,3,5 <ordner>/a02=2,4 ...`
+
+## Ergebnis (29.12.2026): Hürde verfehlt
+Stufen 1,33 statt 0,87 (p = 0,36), Tode 8,77 statt 6,80 (p = 0,059). Einzelheiten am Ende von `../gemeinsam/HUERDEN.md`. `ursachen.py` und `tode.py` sind die nachträglichen Auszählungen (erwarten Kopien der Tagebücher in /tmp/wv/a01 bis a12).

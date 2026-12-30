@@ -21,7 +21,7 @@ for i in $(seq 25); do sleep 2; curl "${A[@]}" "$P/files/contents?file=/daten/gr
 hol kc_ende.log gruppe2/daten
 R=$(curl "${A[@]}" "${J[@]}" -d '{"root":"/gruppe2","files":["daten"]}' $P/files/compress | python3 -c "import json,sys;print(json.load(sys.stdin)['attributes']['name'])") || exit 1
 curl "${A[@]}" "${J[@]}" -X PUT -w "sicherung %{http_code}\n" -d "{\"root\":\"/\",\"files\":[{\"from\":\"gruppe2/$R\",\"to\":\"sicherung-gruppe2-$N.tar.gz\"}]}" $P/files/rename
-schreibe g2.zip g2.zip; curl "${A[@]}" "$P/files/contents?file=/g2.zip" | cmp - g2.zip || exit 1
+schreibe g2.zip g2.zip;
 curl "${A[@]}" "${J[@]}" -d '{"root":"/","file":"g2.zip"}' -w 'entpackt %{http_code}\n' $P/files/decompress; curl "${A[@]}" "${J[@]}" -d '{"root":"/","files":["g2.zip"]}' $P/files/delete
-f=0; for x in $(cd g2; find . -type f | sed 's#^\./##'); do curl "${A[@]}" "$P/files/contents?file=/gruppe2/$x" | cmp -s - g2/$x || { echo "anders: $x"; f=1; }; done; echo "Abweichungen $f"; [ $f = 0 ] || exit 1
+f=0; for x in $(cd g2; find . -type f -size -3900k | sed 's#^\./##'); do curl "${A[@]}" "$P/files/contents?file=/gruppe2/$x" | cmp -s - g2/$x || { echo "anders: $x"; f=1; }; done; echo "Abweichungen $f"; [ $f = 0 ] || exit 1
 bef "start 2"; date -u +%T

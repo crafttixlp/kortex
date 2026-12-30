@@ -1,0 +1,8 @@
+werk, Saaten 51800-51847, 4 Tage. tode je Tag, alles Übrige außer meilen und stufen in %
+jetzt       meilen 4.04  stufen 6.02  tode 0.77  fest 8.36  naechte 47.36  unten 0.00  gefuehl 0.00
+enge        meilen 4.40  stufen 6.27  tode 0.63  fest 2.36  naechte 49.98  unten 0.00  gefuehl 0.55
+muede       meilen 3.42  stufen 5.60  tode 0.60  fest 8.57  naechte 74.99  unten 0.00  gefuehl 0.33
+enge+muede  meilen 3.98  stufen 6.19  tode 0.44  fest 3.14  naechte 78.12  unten 0.00  gefuehl 1.17
+enge minus jetzt: meilen +0.35 [-0.27, +1.00] | stufen +0.25 [-0.42, +0.92] | tode -0.14 [-0.28, +0.01] | fest -6.01 [-8.35, -3.99] | naechte +2.61 [-7.81, +13.04] | unten +0.00 [+0.00, +0.00] | gefuehl +0.55 [+0.39, +0.73]
+muede minus jetzt: meilen -0.62 [-1.08, -0.21] | stufen -0.42 [-0.96, +0.12] | tode -0.17 [-0.31, -0.04] | fest +0.20 [-1.75, +2.04] | naechte +27.63 [+17.73, +37.51] | unten +0.00 [+0.00, +0.00] | gefuehl +0.33 [+0.23, +0.47]
+enge+muede minus jetzt: meilen -0.06 [-0.58, +0.46] | stufen +0.17 [-0.42, +0.75] | tode -0.33 [-0.46, -0.18] | fest -5.23 [-7.61, -3.02] | naechte +30.75 [+20.34, +40.64] | unten +0.00 [+0.00, +0.00] | gefuehl +1.17 [+0.83, +1.55]

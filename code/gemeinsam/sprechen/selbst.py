@@ -197,6 +197,26 @@ class Selbst:
         if self.tode and len(self.lauf) - self.tode[-1]["nr"] < 60:
             yield "vor Kurzem bin ich allerdings gestorben"
 
+    def braucht(self, nur_hunger=False):
+        """Braucht er Hilfe? -> ("Ja" oder "Nein", Grund) aus Leben und Hunger, None wenn er beides nicht kennt"""
+        self.lies()
+        l = self.g.lage or {}
+        leben, hunger = l.get("leben"), l.get("hunger")
+        if hunger is None and (leben is None or nur_hunger):
+            return None
+        verletzt = leben is not None and leben <= 0.6 and not nur_hunger
+        prozent = f"ich habe nur noch {round(100 * leben)} Prozent Leben" if verletzt else ""
+        if hunger is not None and hunger <= 0.4:
+            essen = [k[4:] for k in l if k.startswith("hat:") and l[k] and self.geklappt["essen:" + k[4:]]]
+            if nur_hunger:
+                return "Ja", "ich habe großen Hunger" + (f", aber {self.wen(essen[0])} habe ich noch" if essen else " und nichts zu essen dabei")
+            return "Ja", ("ich brauche etwas zu essen, ich habe großen Hunger" if not essen else f"ich habe großen Hunger, zum Essen habe ich nur noch {self.wen(essen[0])}") + (f" und {prozent}" if prozent else "")
+        if verletzt:
+            return "Ja", prozent
+        if nur_hunger:
+            return "Nein", "ich bin satt" if hunger > 0.8 else "ich habe nur ein bisschen Hunger"
+        return "Nein", "danke, im Moment komme ich allein zurecht"
+
     def _plan(self):
         """Was er gerade vorhat -> (Ziel als Grundform, nächster Schritt) oder None"""
         from uebersetzer import Mitleser

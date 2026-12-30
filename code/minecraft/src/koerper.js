@@ -3,7 +3,7 @@
 const net = require('net')
 const mineflayer = require('mineflayer')
 const { pathfinder, Movements } = require('mineflayer-pathfinder')
-const { FAEHIGKEITEN, Fehlschlag, liegtFrei, freierStein, KEIN_ZIEL, FEINDE } = require('./faehigkeiten')
+const { FAEHIGKEITEN, Fehlschlag, liegtFrei, freierStein, KEIN_ZIEL, FEINDE, HAENDE } = require('./faehigkeiten')
 const { braucht, merke } = require('./braucht')
 const { geht } = require('./geht')
 const live = require('./live')
@@ -12,6 +12,7 @@ const { befreien, lage, imWasser, luftZiel } = require('./befreien')
 const { sinne, REAKTIONEN } = require('./aufmerksamkeit')
 const { horche, beobachteKisten, nimmGabe, nameVon, GEBEN } = require('./personen')
 const { sprecher } = require('./sprich')
+const { halt } = require('./stopp')
 const { repariere, mitschneiden } = require('./protokoll-fix')
 
 const WICHTIG = /_log$|_ore$|^ancient_debris$|chest$|^barrel$|^crafting_table$|furnace$|_bed$|^bell$|^water$|^lava$|^wheat$|^carrots$|^potatoes$|_portal/
@@ -19,7 +20,7 @@ const WICHTIG = /_log$|_ore$|^ancient_debris$|chest$|^barrel$|^crafting_table$|f
 const rund = (v) => [v.x, v.y, v.z].map((n) => Math.round(n * 10) / 10)
 
 // Was man sieht und gebrauchen kann: höchstens 3 je Name, 60 insgesamt.
-function bloecke (bot) {
+function bloecke (bot, schaltbares) {
   const idsVon = (passt) => Object.values(bot.registry.blocksByName).filter((b) => passt(b.name)).map((b) => b.id)
   const jeName = {}
   const liste = []
@@ -36,6 +37,12 @@ function bloecke (bot) {
       if (genug(block.name)) continue
       if (!liegtFrei(bot, p) || (!stamm && !bot.canSeeBlock(block))) continue // nur was man sieht
       nimm(block.name, p)
+    }
+  }
+  if (schaltbares) { // Türen, Hebel, Knöpfe (EXTRA=tueren)
+    for (const p of bot.findBlocks({ matching: idsVon((n) => HAENDE.SCHALTBAR.test(n)), maxDistance: 16, count: 32 })) {
+      const block = bot.blockAt(p)
+      if (!genug(block.name) && bot.canSeeBlock(block)) nimm(block.name, p)
     }
   }
   // Stein zuletzt und getrennt, damit er nichts verdrängt. Höchstens 300 Sichtprüfungen (Rechenzeit).
@@ -62,7 +69,7 @@ function lavaNah (bot, p) {
 function starte (opt = {}) {
   const o = {
     host: 'localhost', port: 25565, name: 'Kortex', version: '1.21.1', auth: 'offline',
-    gehirnPort: 4711, takt: 1000, spielerAngreifen: false, personen: false, spielchat: false, besitz: false, ...opt
+    gehirnPort: 4711, takt: 1000, spielerAngreifen: false, personen: false, spielchat: false, besitz: false, stopp: false, ...opt
   }
   const k = { opt: o, bot: null, gehirn: null, aktiv: null, erkundet: 0, sinne: sinne(), letztesSignal: null, dorf: null, bereit: false, ende: false }
   const t0 = Date.now()
@@ -90,7 +97,13 @@ function starte (opt = {}) {
     warte()
   }
 
-  const koennen = o.personen ? { ...FAEHIGKEITEN, ...GEBEN } : FAEHIGKEITEN
+  const koennen = o.personen ? { ...FAEHIGKEITEN, ...GEBEN } : { ...FAEHIGKEITEN }
+  const extra = (o.extra = new Set(o.extra ?? []))
+  if (extra.has('wegwerfen')) o.wegwerfen = true
+  if (!o.wegwerfen) delete koennen.wegwerfen // Versuch, siehe start.js
+  for (const [schalter, namen] of Object.entries(HAENDE.SCHALTER)) {
+    if (schalter !== 'wegwerfen' && !extra.has(schalter)) for (const n of namen) delete koennen[n]
+  }
   const hallo = () => {
     sende({
       typ: 'hallo',
@@ -98,7 +111,7 @@ function starte (opt = {}) {
       welt: 'minecraft-' + k.bot.version,
       sichtweite: 32,
       reaktionen: o.aufmerksamkeit ? Object.keys(REAKTIONEN) : [], // vorerst aus
-      faehigkeiten: Object.entries(koennen).map(([name, f]) => ({ name, argumente: f[1], ...(o.personen && o.besitz && ['truhe_leeren', 'abbauen'].includes(name) ? { nimmt_aus: ['chest', 'trapped_chest', 'barrel'] } : {}), ...(name === 'essen' ? { hilft: ['hunger'] } : {}), ...(name === 'fliehen' || name === 'angreifen' ? { hilft: ['bedrohung'] } : {}) }))
+      faehigkeiten: Object.entries(koennen).map(([name, f]) => ({ name, argumente: f[1], ...(o.personen && o.besitz && ['truhe_leeren', 'abbauen'].includes(name) ? { nimmt_aus: ['chest', 'trapped_chest', 'barrel'] } : {}), ...(name === 'essen' ? { hilft: ['hunger'] } : {}), ...(name === 'wegwerfen' ? { hilft: ['platz'] } : {}), ...(name === 'fliehen' || name === 'angreifen' ? { hilft: ['bedrohung'] } : {}) }))
     })
     k.meldeOnline?.()
     frisch()
@@ -111,7 +124,7 @@ function starte (opt = {}) {
     const inv = JSON.stringify(inventar)
     const s = k.sicht
     if (!s || Date.now() - s.t > (o.sichtAlt ?? 4000) || s.inv !== inv || p.distanceTo(s.p) >= 2) {
-      k.sicht = { t: Date.now(), p: p.clone(), inv, bloecke: bloecke(k.bot), nahe: new Map() }
+      k.sicht = { t: Date.now(), p: p.clone(), inv, bloecke: bloecke(k.bot, o.extra.has('tueren')), nahe: new Map() }
     }
     return k.sicht
   }
@@ -122,7 +135,9 @@ function starte (opt = {}) {
     const inventar = {}
     for (const i of bot.inventory.items()) inventar[i.name] = (inventar[i.name] || 0) + i.count
     merke(k, inventar)
-    const wesen = Object.values(bot.entities)
+    // Im eigenen dichten Unterschlupf sieht er nur Wände, keine Wesen (wie in der Übungswelt).
+    const drin = !!k.hort && HAENDE.drinnen(k)
+    const wesen = (drin ? [] : Object.values(bot.entities))
       .filter((e) => e !== bot.entity && e.position.distanceTo(ich) <= 24 && Math.abs(e.position.y - ich.y) <= 6 && e.name && !KEIN_ZIEL.test(e.name) && (o.spielerAngreifen || o.personen || e.name !== 'player'))
       .sort((a, b) => a.position.distanceTo(ich) - b.position.distanceTo(ich))
       .slice(0, 32)
@@ -133,7 +148,7 @@ function starte (opt = {}) {
         const wer = o.personen && art === 'player' ? nameVon(e) : null
         return { id: e.id, art, ...(wer ? { wer } : {}), pos: rund(e.position), ...(FEINDE.has(art) ? { feind: true } : {}), leben: typeof leben === 'number' ? Math.min(1, leben / (e.name === 'player' ? 20 : bot.registry.entitiesByName[art]?.maxHealth || 20)) : null }
       })
-    const gesehen = umschau(inventar).bloecke
+    const gesehen = drin ? [{ name: 'wand', pos: rund(ich) }] : umschau(inventar).bloecke
     return {
       typ: 'wahrnehmung',
       t: zeit(),
@@ -142,7 +157,8 @@ function starte (opt = {}) {
         leben: bot.health === undefined ? null : bot.health / 20,
         hunger: bot.food === undefined ? null : bot.food / 20,
         dimension: bot.game.dimension ?? null,
-        bewaffnet: Object.keys(inventar).some((n) => /_(sword|axe)$/.test(n))
+        bewaffnet: Object.keys(inventar).some((n) => /_(sword|axe)$/.test(n)),
+        hand: bot.heldItem?.name ?? ''
       },
       inventar,
       bloecke: gesehen,
@@ -164,6 +180,7 @@ function starte (opt = {}) {
   }
 
   function brich (grund) { k.aktiv?.abbruch.abort(grund) }
+  if (o.personen && o.stopp) k.halt = halt(k, brich, stoppeKoerper, o.stoppPause ? { pause: o.stoppPause } : {})
 
   async function fuehreAus ({ id, faehigkeit, argumente }) {
     const alle = { ...koennen, ...REAKTIONEN }
@@ -173,8 +190,13 @@ function starte (opt = {}) {
     if (k.aktiv) return ergebnis(id, false, 'beschaeftigt')
     const abbruch = new AbortController()
     const { signal } = abbruch
-    const lauf = { id, abbruch, faehigkeit }
+    const lauf = { id, abbruch, faehigkeit, argumente }
     k.aktiv = lauf
+    if (k.halt?.ruht()) { // eben kam ein Stopp: erst stehen bleiben, danach neu entscheiden
+      await k.halt.pause(lauf)
+      k.aktiv = null
+      return ergebnis(id, false, k.tot ? 'tod' : 'gestoppt')
+    }
     const uhr = setTimeout(() => abbruch.abort('zeitlimit'), (o.zeitlimit ?? f[2]) * 1000)
     const gestoppt = new Promise((resolve, reject) => signal.addEventListener('abort', () => {
       stoppeKoerper()
@@ -186,14 +208,17 @@ function starte (opt = {}) {
     let fehlt
     const hoehe = /^(hinaus|graben)$/.test(faehigkeit) && k.bot.entity ? Math.round(k.bot.entity.position.y) : null
     try {
-      grund = (await Promise.race([f[0](k, argumente || {}, signal), gestoppt])) ?? null
+      grund = (await Promise.race([(async () => {
+        if (k.hort && !HAENDE.DRINNEN.test(faehigkeit)) await HAENDE.oeffneUnterschlupf(k, signal)
+        return f[0](k, argumente || {}, signal)
+      })(), gestoppt])) ?? null
     } catch (e) {
       ok = false
       fehlt = e.fehlt
       grund = signal.aborted ? signal.reason : e instanceof Fehlschlag ? e.message : 'fehler: ' + e.message
     }
     clearTimeout(uhr)
-    if (/^(abbauen|graben|hinaus|platzieren|benutzen|herstellen|schlafen|truhe_|dorf_)/.test(faehigkeit)) k.sicht = null
+    if (/^(abbauen|graben|hinaus|platzieren|benutzen|herstellen|schlafen|truhe_|dorf_|nutzen|handeln|verschanzen)/.test(faehigkeit)) k.sicht = null
     // Festgefahren: erst freikommen, sonst scheitert auch jede weitere Handlung.
     if ((grund === 'haengt_fest' || grund === 'zeitlimit' || grund === 'kein_weg') && k.bot.entity) {
       wo = ' ' + lage(k.bot)
@@ -202,10 +227,13 @@ function starte (opt = {}) {
     if (ok && faehigkeit === 'gehe_zu' && k.bot.entity) wo = ' ' + lage(k.bot)
     // Ob hinaus wirklich höher bringt, sieht man sonst nirgends.
     if (hoehe !== null && k.bot.entity) wo += ` Höhe ${hoehe}->${Math.round(k.bot.entity.position.y)}`
-    if (o.personen && grund !== 'tod' && k.bereit) await nimmGabe(k).catch(() => {})
+    if (grund === 'gestoppt') {
+      await k.halt.pause(lauf)
+      if (k.tot) grund = 'tod'
+    } else if (o.personen && grund !== 'tod' && k.bereit) await nimmGabe(k).catch(() => {})
     k.aktiv = null
     // Für daten/konsole.log: jedes Häppchen und jeder Grund.
-    console.log(`       ${faehigkeit}${Object.values(argumente || {}).length ? ' ' + Object.values(argumente).join(' ') : ''}: ${ok ? 'ok' : 'nein'}${grund ? ' (' + grund + ')' : ''}${wo}`)
+    console.log(`       ${faehigkeit}${Object.values(argumente || {}).length ? ' ' + Object.values(argumente).filter((x) => !Array.isArray(x) || x.every((y) => typeof y === 'number')).join(' ') : ''}: ${ok ? 'ok' : 'nein'}${grund ? ' (' + grund + ')' : ''}${wo}`)
     ergebnis(id, ok, grund, fehlt)
   }
 
@@ -261,11 +289,13 @@ function starte (opt = {}) {
       // Beim Laufen darf nur Laub und Geranke weg; alles andere entscheidet das Gehirn selbst.
       wege.canDig = true
       for (const b of Object.values(bot.registry.blocks)) if (!/_leaves$|^vine$|^cobweb$/.test(b.name)) wege.blocksCantBreak.add(b.id)
+      if (o.extra.has('leiter') && bot.registry.blocksByName.vine) wege.climbables.add(bot.registry.blocksByName.vine.id)
       wege.allow1by1towers = false
       wege.scafoldingBlocks = [] // beim Laufen keine Erde aus dem Inventar verbauen
       wege.exclusionAreasStep = [(b) => lavaNah(bot, b.position) ? 40 : 0] // ein Schubser genügt sonst
       bot.pathfinder.setMovements(wege)
       bot.pathfinder.thinkTimeout = 2000 // ms; aussichtslose Wege früh aufgeben
+      bot.pathfinder.searchRadius = 96 // höchstens so weite Umwege, damit die Suche nicht ohne Grenze wächst
       bot.pathfinder.tickTimeout = 10
       k.bereit = true
       hallo()
@@ -287,7 +317,7 @@ function starte (opt = {}) {
           if (ziel) bot.lookAt(ziel.offset(0.5, 1.6, 0.5), true)
           bot.setControlState('forward', !!ziel)
         } else if (taucht && bot.oxygenLevel >= 18) { taucht = false; bot.setControlState('jump', false); bot.setControlState('forward', false) }
-        if (!k.aktiv && !taucht) bot.setControlState('jump', imWasser(bot)) // Wasser treten
+        if ((!k.aktiv || k.aktiv.haelt) && !taucht) bot.setControlState('jump', imWasser(bot)) // Wasser treten
       }, 200)
       takt = setInterval(() => {
         if (!bot.entity || !(bot.health > 0)) return
@@ -323,7 +353,11 @@ function starte (opt = {}) {
       if (Date.now() - gestorben < 3000) return
       gestorben = Date.now()
       k.tot = true
-      bot.once('spawn', () => { k.tot = false })
+      // Erst weiter, wenn die Umgebung da ist: Ein Weg vor geladenen Chunks ist Kandidat für den vollen Speicher.
+      bot.once('spawn', () => {
+        const frei = () => { k.tot = false }
+        Promise.race([bot.waitForChunksToLoad?.(), new Promise((resolve) => setTimeout(resolve, 5000).unref())]).then(frei, frei)
+      })
       console.log(`       gestorben ${lage(bot)}`)
       brich('tod')
       k.ereignis('tod', { pos: rund(bot.entity.position) })

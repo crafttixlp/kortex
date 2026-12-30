@@ -34,3 +34,5 @@ Nether (Portal bauen, Lohenruten) und Enderdrache.
 ## Spielchat
 
 `SPIELCHAT=ja` (nur mit `PERSONEN=ja`, Standard aus): schreibt im Spielchat, was das Gehirn mit `sagen` schickt. Bremse und Bereinigung in `src/sprich.js`, Test `node test/sprich.js`. Alles Weitere in gemeinsam/spielchat/LIESMICH.md.
+
+`STOPP=ja` (nur mit `PERSONEN=ja`, Standard aus): Sagt ein Mensch ihm im Spielchat "stopp", "hör auf", "lass das", "bleib stehen" oder Ähnliches, bricht der Körper sofort ab und bleibt 10 s stehen. In Lava, unter Wasser und bei Angriff rettet er sich trotzdem. Ohne Namen gilt es für alle im Umkreis von 24 Blöcken, außer er redet gerade mit einem bestimmten Kortex: dann nur für diesen. Kortexe halten einander nicht an. Code `src/stopp.js`, Test `node test/stopp.js`. Gehört zusammen mit gemeinsam/kortex/steuerung.py ab 28.12.2026.

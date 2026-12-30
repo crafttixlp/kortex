@@ -140,6 +140,12 @@ function freierStein (bot, namen = STEIN, weite = 32) {
   return treffer.sort((a, b) => a.d - b.d).map((t) => t.p)
 }
 
+// Orte, aus denen er nichts nehmen soll, weil ihn jemand darum bat (gemeinsam/kortex/bitten.py)
+const verboten = (a) => {
+  const orte = new Set((a?.nicht_orte ?? []).map((o) => o.join()))
+  return (p) => orte.has([p.x, p.y, p.z].join())
+}
+
 async function abbauen (k, a, signal) {
   const { bot } = k
   const id = bot.registry.blocksByName[a.block]?.id ?? nein('unbekannter_name: ' + a.block)
@@ -147,6 +153,8 @@ async function abbauen (k, a, signal) {
   k.gesperrt ??= []
   let gefunden = STEIN.includes(a.block) && bot.world.getColumn ? freierStein(bot, [a.block]) : []
   if (!gefunden.length) gefunden = bot.findBlocks({ matching: id, maxDistance: 32, count: 64 })
+  const lassen = verboten(a)
+  gefunden = gefunden.filter((p) => !lassen(p))
   if (!gefunden.length) nein('kein_block')
   const frei = gefunden.filter((p) => liegtFrei(bot, p))
   if (!frei.length) nein('kein_freiliegender_block')
@@ -165,6 +173,7 @@ async function abbauen (k, a, signal) {
     const werkzeug = bot.pathfinder.bestHarvestTool(block)
     if (werkzeug) await bot.equip(werkzeug, 'hand')
     if (!block.canHarvest(bot.heldItem ? bot.heldItem.type : null)) nein('falsches_werkzeug')
+    if (k.opt?.wegwerfen && !platzFuer(bot, block)) nein('inventar_voll')
     try {
       await laufe(k, new goals.GoalLookAtBlock(p, bot.world, { reach: 4 }), signal)
     } catch (e) {
@@ -196,7 +205,7 @@ async function abbauen (k, a, signal) {
     }
     // Beute einsammeln; klappt das nicht, gilt der Abbau trotzdem.
     // Das Ding fällt oft tiefer oder rollt weg: dorthin, wo es wirklich liegt.
-    const beute = bot.nearestEntity?.((e) => e.name === 'item' && e.position.distanceTo(p) < 8)
+    const beute = bot.nearestEntity?.((e) => e.name === 'item' && !k.weggeworfen?.has(e.id) && e.position.distanceTo(p) < 8)
     const ziel = beute ? beute.position : p
     try { await laufe(k, new goals.GoalNear(ziel.x, ziel.y, ziel.z, 0), signal) } catch (e) {
       pruefen(signal)
@@ -216,10 +225,10 @@ const STUFEN = 6
 const nass = (b) => !!b && (FLUESSIG.test(b.name) || !!b.getProperties?.().waterlogged)
 
 // Eine Treppenstufe: was muss weg, um von fuss aus eins vor und eins tiefer (hoch: höher) zu stehen?
-// Eingemauert: Nur dann darf die Hand auch an Tiefenschiefer (etwa 15 s je Block).
+// Hinauf darf die Hand auch an Tiefenschiefer (etwa 15 s je Block): Sonst kommt er ohne Werkzeug nie aus der Tiefe.
 const NOT_MS = 20000
 
-function stufe (k, fuss, d, hoch = false, eben = false, grenze = 8000) {
+function stufe (k, fuss, d, hoch = false, eben = false) {
   const { bot } = k
   const neu = fuss.plus(d).offset(0, eben ? 0 : hoch ? 1 : -1, 0)
   if (neu.y < -50 && !hoch) return { grund: 'zu_tief' }
@@ -237,7 +246,7 @@ function stufe (k, fuss, d, hoch = false, eben = false, grenze = 8000) {
     if (!hoch && b.harvestTools && !bot.inventory?.items().some((i) => b.harvestTools[i.type])) return { grund: 'falsches_werkzeug' }
     if (gesperrtBei(k, p)) return { grund: 'geschuetzt' }
     const t = b.digTime?.(bot.pathfinder.bestHarvestTool(b)?.type ?? null, false, false, false) ?? 0
-    if (t > grenze) return { grund: 'falsches_werkzeug' }
+    if (t > (hoch ? NOT_MS : 8000)) return { grund: 'falsches_werkzeug' }
     zeit += t
     weg.push(p)
   }
@@ -252,6 +261,9 @@ const baustoff = (k) => k.bot.inventory?.items().find((i) => BAUSTOFF.test(i.nam
 // Was verhindert den nächsten Block der Säule? -> Grund oder null
 function saeulenGrund (k, fuss) {
   const { bot } = k
+  // Auf einer Stufe steht er auf halber Höhe: So hoch kommt er beim Sprung nicht über den neuen Block.
+  const rest = bot.entity.position.y % 1
+  if (Math.abs(Math.abs(rest) - 0.5) < 0.1) return 'auf_halbem_block'
   if (bot.blockAt(fuss.offset(0, -1, 0))?.boundingBox !== 'block') return 'kein_boden'
   const p = fuss.offset(0, 2, 0)
   const b = bot.blockAt(p)
@@ -310,6 +322,10 @@ async function saeule (k, signal, ende) {
     if (standort().y <= fuss.y) { grund = 'nicht_angekommen'; break }
     n++
   }
+  // Lehnt der Server hier immer wieder ab, taugt die Säule an diesem Fleck nicht: merken (siehe graben).
+  const fleck = `${standort().x},${standort().z}`
+  if (!n && /server_lehnt_ab|nicht_angekommen/.test(grund)) k.saeuleFehl = { fleck, n: (k.saeuleFehl?.fleck === fleck ? k.saeuleFehl.n : 0) + 1 }
+  else if (n) k.saeuleFehl = null
   if (!n) nein(grund)
   return `saeule: ${n}${grund ? ` (${grund})` : ''}`
 }
@@ -330,8 +346,8 @@ function himmel (bot, p) {
   return true
 }
 
-// Oben und nicht mehr in einer Grube: in wenigstens einer Richtung 4 Blöcke weit keine Wand in Kopfhöhe.
-const draussen = (bot, p) => himmel(bot, p) && WAAGRECHT.some((d) => [1, 2, 3, 4].every((n) => {
+// Oben und nicht mehr in einer Grube: in wenigstens einer Richtung 12 Blöcke weit keine Wand in Kopfhöhe.
+const draussen = (bot, p) => himmel(bot, p) && WAAGRECHT.some((d) => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].every((n) => {
   const b = bot.blockAt(p.plus(d.scaled(n)).offset(0, 1, 0))
   return b?.boundingBox !== 'block' || /_leaves$|_log$/.test(b.name)
 }))
@@ -340,8 +356,7 @@ function kannHinaus (k) {
   const fuss = k.bot.entity.position.offset(0, 0.2, 0).floored()
   // hinauf oder, im Hohlraum ohne Stufe, wenigstens waagrecht (wie in graben)
   return !draussen(k.bot, fuss) && (WAAGRECHT.some((d) => !stufe(k, fuss, d, true).grund || !stufe(k, fuss, d, true, true).grund) ||
-    Boolean(baustoff(k)) && !saeulenGrund(k, fuss) ||
-    WAAGRECHT.some((d) => !stufe(k, fuss, d, true, false, NOT_MS).grund || !stufe(k, fuss, d, true, true, NOT_MS).grund))
+    Boolean(baustoff(k)) && !saeulenGrund(k, fuss))
 }
 
 // Erst fertig, wenn er draußen ist; "noch_nicht" lässt den Kern dieselbe Handlung fortsetzen.
@@ -383,17 +398,39 @@ async function grabeWeg (k, p, signal) {
   }
 }
 
+// Auf einer Stufe steht er einen halben Block höher: Dann zählt der Block darüber als Fußfeld.
+function fussfeld (bot) {
+  const p = bot.entity.position
+  const f = p.offset(0, 0.2, 0).floored()
+  return /_slab$/.test(bot.blockAt?.(f)?.name) && p.y - f.y >= 0.4 ? f.offset(0, 1, 0) : f
+}
+
+// Halbes Zeug, an dem er hängen bleibt. Erst wenn das Hinauf mehrmals scheiterte, kommt es weg.
+const SPERRIG = /_slab$|^(wall_)?torch$|_fence$|_wall$|_trapdoor$/
+async function raeume (k, signal) {
+  const { bot } = k
+  const f = bot.entity.position.offset(0, 0.2, 0).floored()
+  for (let x = -1; x <= 1; x++) for (let z = -1; z <= 1; z++) for (let y = 0; y <= 2; y++) {
+    const p = f.offset(x, y, z)
+    const b = bot.blockAt(p)
+    if (!b || !SPERRIG.test(b.name) || !bot.canDigBlock(b)) continue
+    pruefen(signal)
+    try { await bot.dig(b, true) } catch (e) { pruefen(signal) }
+  }
+}
+
 async function graben (k, a, signal, hoch = false, beginn = Date.now()) {
   const { bot } = k
-  const standort = () => bot.entity.position.offset(0, 0.2, 0).floored()
+  if (hoch && k.hinaufFehl >= 3) { k.hinaufFehl = 0; await raeume(k, signal) }
+  const standort = () => fussfeld(bot)
   const start = standort()
   if (gesperrtBei(k, start)) nein('geschuetzt')
   if (hoch && draussen(bot, start)) nein('schon_draussen')
   // Die Richtung mit den meisten möglichen Stufen, bei Gleichstand die schnellste.
-  const planen = (eben, grenze) => WAAGRECHT.map((d) => {
+  const planen = (eben) => WAAGRECHT.map((d) => {
     let fuss = start; let stufen = 0; let zeit = 0; let grund
     for (; stufen < (eben ? 3 : STUFEN); stufen++) {
-      const s = stufe(k, fuss, d, hoch, eben, grenze)
+      const s = stufe(k, fuss, d, hoch, eben)
       if (s.grund) { grund = s.grund; break }
       fuss = s.neu; zeit += s.zeit
     }
@@ -402,7 +439,9 @@ async function graben (k, a, signal, hoch = false, beginn = Date.now()) {
   const bester = (plaene) => plaene.sort((x, y) => y.stufen - x.stufen || x.zeit - y.zeit)[0]
   let plan = bester(planen(false)); let eben = false
   // Im Hohlraum fehlt oft der Boden für eine Stufe: dann mit einer Säule hinauf, ohne Baustoff waagrecht weiter.
-  if (hoch && !plan.stufen && baustoff(k) && !saeulenGrund(k, start)) return saeule(k, signal, beginn + (k.opt?.haeppchen ?? 30000))
+  const saeuleTabu = k.saeuleFehl?.n >= 3 && k.saeuleFehl.fleck === `${start.x},${start.z}`
+  if (saeuleTabu && !plan.stufen) await raeume(k, signal) // vielleicht hängt er an eigenen Stufen oder Fackeln
+  if (hoch && !plan.stufen && !saeuleTabu && baustoff(k) && !saeulenGrund(k, start)) return saeule(k, signal, beginn + (k.opt?.haeppchen ?? 30000))
   if (hoch && !plan.stufen) {
     // Nicht gleich wieder zurück, sonst pendelt er in der Höhle hin und her, ohne höher zu kommen.
     const alle = planen(true).filter((p) => p.stufen)
@@ -410,22 +449,14 @@ async function graben (k, a, signal, hoch = false, beginn = Date.now()) {
     const flach = bester(alle.some((p) => !zurueck(p)) ? alle.filter((p) => !zurueck(p)) : alle)
     if (flach) { plan = flach; eben = true; k.flachZuletzt = flach.d }
   }
-  // Gar kein Weg: langsam mit der Hand, erst als Stufe, sonst waagrecht.
-  let grenze
-  if (hoch && !plan.stufen) {
-    for (const flach of [false, true]) {
-      const not = bester(planen(flach, NOT_MS))
-      if (not.stufen) { plan = not; eben = flach; grenze = NOT_MS; break }
-    }
-  }
   const { d, stufen: moeglich, grund: hindernis } = plan
   if (!moeglich) nein(hindernis)
   const ende = beginn + (k.opt?.haeppchen ?? 30000)
   let n = 0; let grund = null
-  while (n < (grenze ? 1 : eben ? 3 : STUFEN) && !grund && Date.now() < ende) {
+  while (n < (eben ? 3 : STUFEN) && !grund && Date.now() < ende) {
     pruefen(signal)
     if (hoch && draussen(bot, standort())) break
-    const s = stufe(k, standort(), d, hoch, eben, grenze)
+    const s = stufe(k, standort(), d, hoch, eben)
     if (s.grund) { grund = s.grund; break }
     if (n && Date.now() + s.zeit >= ende) break // sonst zählt am Ende nur "zeitlimit"
     for (const p of s.weg) if ((grund = await grabeWeg(k, p, signal))) break
@@ -436,6 +467,8 @@ async function graben (k, a, signal, hoch = false, beginn = Date.now()) {
     if (!standort().equals(s.neu)) { grund = 'nicht_angekommen'; break }
     n++
   }
+  if (hoch && !n && /server_lehnt_ab|nicht_angekommen/.test(grund)) k.hinaufFehl = (k.hinaufFehl ?? 0) + 1
+  if (n) k.hinaufFehl = 0
   if (!n) nein(grund)
   // Wieder am selben Fleck (hinabgerutscht)? Dann war es kein Erfolg, sonst wiederholt er es endlos.
   await warten(k.opt?.pruefpause ?? 600, signal)
@@ -463,12 +496,41 @@ function freierPlatz (bot, meiden) {
   return null
 }
 
+// Im engen Stollen: für etwas, das man zum Arbeiten hinstellt, eine Nische schlagen. Nur Natürliches, nie Gebautes.
+const ZUM_ARBEITEN = /^(crafting_table|furnace|smoker|blast_furnace|chest|barrel)$/
+const NATUR = /^(stone|deepslate|andesite|diorite|granite|tuff|calcite|dripstone_block|dirt|grass_block|coarse_dirt|rooted_dirt|mud|clay|sandstone|red_sandstone|netherrack|basalt|blackstone)$/
+
+async function schlageNische (k, signal) {
+  const { bot } = k
+  const fuss = bot.entity.position.offset(0, 0.2, 0).floored()
+  let beste = null
+  for (const d of WAAGRECHT) {
+    for (const y of [0, 1]) {
+      const p = fuss.plus(d).offset(0, y, 0)
+      const b = bot.blockAt(p)
+      if (!b || !NATUR.test(b.name) || gesperrtBei(k, p) || k.schlechtePlaetze.get(String(p)) > Date.now()) continue
+      if (NACHBARN.some((n) => nass(bot.blockAt(p.plus(n)))) || FAELLT.test(bot.blockAt(p.offset(0, 1, 0))?.name ?? '')) continue
+      if (b.harvestTools && !bot.inventory.items().some((i) => b.harvestTools[i.type])) continue
+      const zeit = b.digTime(bot.pathfinder.bestHarvestTool(b)?.type ?? null, false, false, false)
+      if (zeit <= 8000 && (!beste || zeit < beste.zeit)) beste = { p, zeit }
+    }
+  }
+  if (!beste || await grabeWeg(k, beste.p, signal)) return null
+  return freierPlatz(bot, k.schlechtePlaetze)
+}
+
 async function platzieren (k, a, signal) {
   const { bot } = k
-  const item = imInventar(k, a.gegenstand)
+  let item = imInventar(k, a.gegenstand)
   if (!bot.registry.blocksByName[item.name]) nein('nicht_platzierbar')
+  if (item.name === 'ladder' && k.opt?.extra?.has('leiter')) return setzeLeiter(k, item, signal)
   k.schlechtePlaetze ??= new Map()
-  const platz = freierPlatz(bot, k.schlechtePlaetze) || nein('kein_freier_platz')
+  let platz = freierPlatz(bot, k.schlechtePlaetze)
+  if (!platz && ZUM_ARBEITEN.test(item.name)) {
+    platz = await schlageNische(k, signal)
+    item = imInventar(k, a.gegenstand) // das Werkzeug kann den Platz getauscht haben
+  }
+  if (!platz) nein('kein_freier_platz')
   await bot.equip(item, 'hand')
   pruefen(signal)
   try {
@@ -480,6 +542,59 @@ async function platzieren (k, a, signal) {
   }
 }
 
+// Was sich entbehren lässt, wenn höchstens zwei Plätze frei sind. Das beste Werkzeug je Art, Waffen und Rüstung bietet er nicht an.
+const STOFFE = ['wooden', 'golden', 'stone', 'iron', 'diamond', 'netherite']
+const BEHALTEN = /^(bow|crossbow|arrow|shield|trident)$|_(helmet|chestplate|leggings|boots)$/
+
+function entbehrlich (bot) {
+  if (!(bot.inventory?.emptySlotCount?.() <= 2)) return []
+  const dinge = bot.inventory.items()
+  const beste = {}
+  for (const { name } of dinge) {
+    const [, stoff, art] = /^(\w+?)_(pickaxe|axe|shovel|sword)$/.exec(name) ?? []
+    if (art && !(STOFFE.indexOf(beste[art]?.stoff) >= STOFFE.indexOf(stoff))) beste[art] = { stoff, name }
+  }
+  const einzig = (name) => dinge.filter((i) => i.name === name).length === 1
+  return [...new Set(dinge.map((i) => i.name))].filter((n) => !BEHALTEN.test(n) && !(einzig(n) && Object.values(beste).some((b) => b.name === n)))
+}
+
+// Einen Stapel wegwerfen: den kleinsten, denn jeder macht gleich viel Platz.
+async function wegwerfen (k, a, signal) {
+  const { bot } = k
+  imInventar(k, a.gegenstand)
+  if (!entbehrlich(bot).includes(a.gegenstand)) nein('wird_gebraucht_oder_genug_platz')
+  const item = bot.inventory.items().filter((i) => i.name === a.gegenstand).sort((x, y) => x.count - y.count)[0]
+  const anzahl = item.count
+  const zahl = () => bot.inventory.count(item.type, null)
+  const vorher = zahl()
+  // Nicht jemandem vor die Füße: Das sähe wie ein Geschenk aus.
+  const ich = bot.entity.position
+  const naechster = Object.values(bot.entities ?? {}).filter((e) => e !== bot.entity && e.type === 'player' && e.position.distanceTo(ich) < 12)
+    .sort((x, y) => x.position.distanceTo(ich) - y.position.distanceTo(ich))[0]
+  if (naechster) {
+    await bot.lookAt(ich.scaled(2).minus(naechster.position).offset(0, 1.6, 0), true)
+    await warten(150, signal)
+    pruefen(signal)
+  }
+  // Eigenes Weggeworfenes gilt danach nicht als Beute (siehe abbauen).
+  k.weggeworfen ??= new Set()
+  const merke = (e) => { if (e.name === 'item' && e.position.distanceTo(ich) < 3) k.weggeworfen.add(e.id) }
+  bot.on('entitySpawn', merke)
+  try {
+    await bot.tossStack(item)
+    await ruhe(bot)
+  } finally { bot.removeListener('entitySpawn', merke) }
+  if (zahl() > vorher - anzahl) nein('server_lehnt_ab')
+  return `${anzahl} ${a.gegenstand}`
+}
+
+// Hat das, was der Block fallen lässt, noch Platz?
+function platzFuer (bot, block) {
+  if (!(bot.inventory?.emptySlotCount?.() === 0) || !block.drops?.length) return true
+  const ids = block.drops.map((d) => typeof d === 'object' ? d.drop?.id ?? d.drop : d)
+  return bot.inventory.items().some((i) => ids.includes(i.type) && i.count < i.stackSize)
+}
+
 async function essen (k, a, signal) {
   const { bot } = k
   if (bot.food >= 20) nein('satt')
@@ -489,7 +604,11 @@ async function essen (k, a, signal) {
   if (!bot.registry.foodsByName[item.name]) nein('nicht_essbar')
   await bot.equip(item, 'hand')
   pruefen(signal)
+  const zahl = () => bot.inventory.items().reduce((n, i) => i.name === item.name ? n + i.count : n, 0)
+  const hunger = bot.food; const vorher = zahl()
   await bot.consume()
+  // Der Server liefert Hunger und Inventar nach: erst dann "ok", sonst wirkt es erst bei der nächsten Handlung.
+  for (const ende = Date.now() + 2000; bot.food === hunger && zahl() >= vorher && Date.now() < ende;) { await bot.waitForTicks(2); pruefen(signal) }
   return item.name
 }
 
@@ -658,7 +777,8 @@ async function ausruesten (k, a) {
   const ort = RUESTUNG.find(([muster]) => muster.test(a.gegenstand))?.[1] ?? 'hand'
   const item = imInventar(k, a.gegenstand)
   // Nur was beim Ausrüsten etwas bewirkt, sonst gelingt es endlos ohne Nutzen.
-  if (ort === 'hand' && !/_(sword|pickaxe|axe|shovel|hoe)$|^(bow|crossbow|trident|shears|flint_and_steel|fishing_rod|bucket|water_bucket|torch)$/.test(item.name)) nein('nicht_ausruestbar')
+  // Mit EXTRA=nutzen darf alles in die Hand: erst so wirken Knochenmehl, Samen oder Schere auf Blöcke und Wesen.
+  if (ort === 'hand' && !k.opt?.extra?.has('nutzen') && !/_(sword|pickaxe|axe|shovel|hoe)$|^(bow|crossbow|trident|shears|flint_and_steel|fishing_rod|bucket|water_bucket|torch)$/.test(item.name)) nein('nicht_ausruestbar')
   if (ort === 'hand' && k.bot.heldItem?.name === item.name) nein('schon_in_der_hand')
   await k.bot.equip(item, ort)
 }
@@ -667,8 +787,11 @@ const WAFFEN = ['netherite_sword', 'diamond_sword', 'iron_sword', 'stone_sword',
 
 async function angreifen (k, a, signal) {
   const { bot } = k
-  let ziel = a.id !== undefined ? bot.entities[a.id] : bot.nearestEntity((e) => e.name === a.wesen)
-  if (!ziel || ziel === bot.entity) nein('ziel_nicht_da')
+  // Wer darum bat, nicht angegriffen zu werden, den nimmt er auch unterwegs nicht zum Ziel. '*' = niemanden.
+  const nicht = Array.isArray(a.nicht) ? a.nicht : []
+  const verschont = (e) => e.type === 'player' && (nicht.includes('*') || nicht.includes(e.username))
+  let ziel = a.id !== undefined ? bot.entities[a.id] : bot.nearestEntity((e) => e.name === a.wesen && !verschont(e))
+  if (!ziel || ziel === bot.entity || verschont(ziel)) nein('ziel_nicht_da')
   if (KEIN_ZIEL.test(ziel.name ?? '')) nein('kein_gegner')
   if (ziel.type === 'player' && !k.opt.spielerAngreifen) nein('spieler_sind_tabu')
   const waffe = WAFFEN.map((n) => bot.inventory.items().find((i) => i.name === n)).find(Boolean)
@@ -683,7 +806,7 @@ async function angreifen (k, a, signal) {
       pruefen(signal)
       if (bot.entities[ziel.id] !== ziel) {
         // Aus den Augen verloren: nimm das nächste derselben Art, falls nah.
-        const naechstes = bot.nearestEntity?.((e) => e.name === a.wesen && e !== ziel && e.position.distanceTo(bot.entity.position) < 16)
+        const naechstes = bot.nearestEntity?.((e) => e.name === a.wesen && e !== ziel && !verschont(e) && e.position.distanceTo(bot.entity.position) < 16)
         if (!naechstes) break
         ziel = naechstes
         bot.pathfinder.setGoal(new goals.GoalFollow(ziel, 1), true)
@@ -802,7 +925,10 @@ async function erkunden (k, a, signal) {
   // goto endet manchmal ohne Fehler am selben Fleck.
   if (!grund && k.bot.entity.position.distanceTo(p) < 4) grund = 'nicht_angekommen'
   if (!grund) return richtung
-  return await sonstHinaus(k, beginn, signal) ?? nein(grund)
+  // Nur eine Stufe höher ist noch kein Erkunden: Sonst lohnt es sich scheinbar, und er pendelt unten.
+  const y = k.bot.entity.position.y
+  const hinauf = await sonstHinaus(k, beginn, signal)
+  return hinauf && k.bot.entity.position.y - y >= 2 ? hinauf : nein(grund)
 }
 
 // Für das Gehirn: was er wo hineinlegte oder herausnahm (nur mit BESITZ=ja)
@@ -850,6 +976,7 @@ async function truheOeffnenUndLeeren (k, block, signal) {
       try { await truhe.withdraw(i.type, null, i.count); genommen += i.count } catch (e) { voll = true }
     }
     gesehen = true
+    HAENDE.merkeInhalt(k, { containerItems: () => Object.keys(dinge).map((name) => ({ name })) })
   } finally {
     truhe.close()
     if (gesehen) meldeKiste(k, 'entnommen', p, dinge)
@@ -860,11 +987,11 @@ async function truheOeffnenUndLeeren (k, block, signal) {
 const TRUHEN = ['chest', 'trapped_chest', 'barrel']
 
 // Die nächste Truhe, die sich erreichen und öffnen lässt. Eine, bei der das scheitert, wird 5 Minuten gemieden.
-async function anEinerTruhe (k, signal, tun) {
+async function anEinerTruhe (k, signal, tun, lassen = () => false) {
   const { bot } = k
   const ids = TRUHEN.map((n) => bot.registry.blocksByName[n]?.id).filter((i) => i !== undefined)
   const schlecht = (p) => k.schlechteTruhen?.get(String(p)) > Date.now()
-  const da = bot.findBlocks({ matching: ids, maxDistance: 32, count: 8 }).filter((p) => !schlecht(p) && !verbaut(bot, p)).slice(0, 3)
+  const da = bot.findBlocks({ matching: ids, maxDistance: 32, count: 8 }).filter((p) => !lassen(p) && !schlecht(p) && !verbaut(bot, p)).slice(0, 3)
   if (!da.length) nein('keine_truhe')
   let grund
   for (const p of da) {
@@ -884,7 +1011,7 @@ async function anEinerTruhe (k, signal, tun) {
 }
 
 async function truheLeeren (k, a, signal) {
-  const { genommen, voll } = await anEinerTruhe(k, signal, (block) => truheOeffnenUndLeeren(k, block, signal))
+  const { genommen, voll } = await anEinerTruhe(k, signal, (block) => truheOeffnenUndLeeren(k, block, signal), verboten(a))
   if (voll) nein(`inventar_voll (genommen: ${genommen})`)
   if (!genommen) nein('truhe_leer')
   return `genommen: ${genommen}`
@@ -921,10 +1048,19 @@ async function schlafen (k, a, signal) {
   while (bot.isSleeping) { await warten(500, signal); pruefen(signal) }
 }
 
+// Unterwegs nimmt die Wegsuche manchmal ein Werkzeug: Beim Griff soll wieder das Gewählte in der Hand sein.
+async function wiederInDieHand (bot, name) {
+  if (!name || bot.heldItem?.name === name) return
+  const item = bot.inventory.items().find((i) => i.name === name)
+  if (item) await bot.equip(item, 'hand')
+}
+
 async function benutzen (k, a, signal) {
   const { bot } = k
   const block = blockNahe(k, [a.block]) || nein('kein_block')
+  const hand = bot.heldItem?.name
   await laufe(k, new goals.GoalLookAtBlock(block.position, bot.world, { reach: 4 }), signal)
+  await wiederInDieHand(bot, hand)
   // ok nur, wenn sich etwas tut: sonst "benutzt" er Stein oder Erz tausendfach und hält es für Erfolg.
   const stand = () => JSON.stringify([
     bot.blockAt(block.position)?.stateId, bot.blockAt(block.position.offset(0, 1, 0))?.stateId,
@@ -1080,6 +1216,7 @@ const FAEHIGKEITEN = {
   graben: [graben, [], 60],
   hinaus: [hinaus, [], 60],
   platzieren: [platzieren, [gegenstand], 30],
+  wegwerfen: [wegwerfen, [gegenstand], 15],
   essen: [essen, [gegenstand], 10],
   herstellen: [herstellen, [{ ...gegenstand, werte: HERSTELLBAR }], 60],
   ausruesten: [ausruesten, [gegenstand], 10],
@@ -1095,4 +1232,26 @@ const FAEHIGKEITEN = {
   dorf_angreifen: [dorfAngreifen, [], 60]
 }
 
-module.exports = { FAEHIGKEITEN, Fehlschlag, FEINDE, KEIN_ZIEL, laufe, nein, liegtFrei, freierStein, gesperrtBei, STEIN, werkbank, kannGraben, kannHinaus, SCHMELZEN, BRENNSTOFF, schmelzplan }
+// Zusätzliche Griffe (haende.js), alle aus, bis ein Schalter sie freigibt.
+const HAENDE = require('./haende')({ nein, pruefen, warten, laufe, imInventar, anEinerTruhe, oeffne, meldeKiste, wiederInDieHand, mitte, grabeWeg })
+Object.assign(FAEHIGKEITEN, HAENDE.FAEHIGKEITEN)
+
+// Eine Leiter hängt an einer Wand: neben Füßen oder Kopf eine suchen.
+async function setzeLeiter (k, item, signal) {
+  const { bot } = k
+  const fuss = bot.entity.position.offset(0, 0.2, 0).floored()
+  for (const y of [0, 1]) {
+    for (const d of WAAGRECHT) {
+      const platz = fuss.offset(0, y, 0)
+      const wand = bot.blockAt(platz.plus(d))
+      if (bot.blockAt(platz)?.name !== 'air' || wand?.boundingBox !== 'block') continue
+      await bot.equip(item, 'hand')
+      pruefen(signal)
+      try { await bot.placeBlock(wand, d.scaled(-1)) } catch (e) { nein('platzieren_fehlgeschlagen') }
+      return
+    }
+  }
+  nein('keine_wand')
+}
+
+module.exports = { HAENDE, FAEHIGKEITEN, Fehlschlag, FEINDE, KEIN_ZIEL, laufe, nein, liegtFrei, freierStein, gesperrtBei, STEIN, werkbank, kannGraben, kannHinaus, SCHMELZEN, BRENNSTOFF, schmelzplan, entbehrlich }

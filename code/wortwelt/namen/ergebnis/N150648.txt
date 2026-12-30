@@ -1,0 +1,59 @@
+150648 vorher {"anderer gerufen": 0.0, "kortex gerufen": 1.0, "nie gehörter gerufen": 0.0, "ohne ruf": 1.0, "wer ist wer": 0.775, "wie heiße ich": 0.0, "wie heißt du": 0.0, "wie heißt sie": 0.037, "wo ist da": 0.588, "wo ist fort": 0.35, "~vertauscht wer": 0.0, "bitten": 0.85, "folge": 1.0, "weg": 1.0, "weg nie gehört": 1.0, "neben usw.": 0.95, "nur ding": 0.45, "ort": 0.725, "wohl": 0.4725, "wohl/ohne": 0.4131, "nochmal": 0.0, "fragen": {"name": 0.85, "farbe": 1.0, "nachfrage": 0.925, "größe": 0.9, "wo": 0.95, "stimmt": 1.0, "tat": 1.0, "wer": 0.6, "grund": 0.9, "gefühl": 1.0, "fehlt": 0.95, "zeit": 0.8, "wunsch": 0.917}, "garten": {"neue tätigkeit": 1.0, "echte menschen": 0.917, "tippfehler": 0.95, "komm": 0.85, "nie gehört": 1.0, "neues ding": 0.95}, "zahlen": {"gib": 1.0, "gib nie": 1.0, "laut": 0.85, "laut nie": 1.0, "mehr": 1.0, "mehr nie": 1.0, "menge": 0.95, "menge 1-5": 0.963, "menge 6-10": 1.0, "menge nie": 1.0, "minus": 0.95, "minus nie": 0.85, "plus": 1.0, "plus nie": 1.0, "weniger": 1.0, "weniger nie": 1.0}} 607s
+150648 2400 {"anderer gerufen": 0.925, "kortex gerufen": 0.975, "nie gehörter gerufen": 0.275, "ohne ruf": 0.825, "wer ist wer": 0.5, "wie heiße ich": 1.0, "wie heißt du": 1.0, "wie heißt sie": 1.0, "wo ist da": 0.85, "wo ist fort": 1.0, "~vertauscht wer": 0.0} 984s
+150648 4800 {"anderer gerufen": 0.9, "kortex gerufen": 0.925, "nie gehörter gerufen": 0.85, "ohne ruf": 0.825, "wer ist wer": 0.5, "wie heiße ich": 1.0, "wie heißt du": 1.0, "wie heißt sie": 1.0, "wo ist da": 0.825, "wo ist fort": 1.0, "~vertauscht wer": 0.0} 1340s
+    wer ist wer geh zu balu []
+    ~vertauscht wer
+    ~vertauscht wer
+    wer ist wer geh zu wuschel []
+    ~vertauscht wer
+    ~vertauscht wer
+    wer ist wer geh zu fritz []
+    ~vertauscht wer
+    ~vertauscht wer
+    wer ist wer geh zu marie []
+    ~vertauscht wer
+    ~vertauscht wer
+    anderer gerufen mia magst du die rote mütze nicht in die kiste stecken
+    nie gehörter gerufen rosa magst du die rote mütze nicht in die kiste stecken
+    ohne ruf magst du die rote mütze nicht in die kiste stecken
+    wer ist wer geh zu marie []
+    ~vertauscht wer
+    ~vertauscht wer
+    wer ist wer geh zu theresa []
+    ~vertauscht wer
+    ~vertauscht wer
+    wer ist wer geh zu fritz []
+    ~vertauscht wer
+    ~vertauscht wer
+    wo ist da fritz das weiß ich nicht
+    wer ist wer geh zu theresa []
+    ~vertauscht wer
+    ~vertauscht wer
+    wer ist wer geh zu marie []
+    ~vertauscht wer
+    ~vertauscht wer
+    wer ist wer geh zu johanna []
+    ~vertauscht wer
+    ~vertauscht wer
+    wer ist wer geh zu johanna []
+    ~vertauscht wer
+    ~vertauscht wer
+    wer ist wer geh zu paula []
+    ~vertauscht wer
+    ~vertauscht wer
+Traceback (most recent call last):
+  File "/root/heim5/pruefen/namen_dazu.py", line 130, in <module>
+    zeig("nachher", json.dumps(altes(g, z), ensure_ascii=False))
+                               ~~~~~^^^^^^
+  File "/root/heim5/pruefen/namen_dazu.py", line 109, in altes
+    garten = D.pruefe(g, z, saat)[0]
+             ~~~~~~~~^^^^^^^^^^^^
+  File "/root/heim5/pruefen/draussen_dazu.py", line 47, in pruefe
+    frag("nie gehört", r.choice(nie))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/heim5/pruefen/draussen_dazu.py", line 22, in frag
+    gut = leben.frage(g, z, satz, t, "")
+  File "/root/heim5/pruefen/leben.py", line 91, in frage
+    m = g.worte.bitte["meint"] or (None,) * 4
+        ~~~~~~~~~~~~~^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable

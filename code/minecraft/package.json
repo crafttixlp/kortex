@@ -5,7 +5,7 @@
   "main": "start.js",
   "scripts": {
     "start": "node start.js",
-    "test": "node test/logik.js && node test/personen.js && node test/sprich.js && node test/stein.js && node test/test.js"
+    "test": "node test/logik.js && node test/personen.js && node test/sprich.js && node test/stopp.js && node test/stein.js && node test/test.js"
   },
   "keywords": [],
   "author": "",

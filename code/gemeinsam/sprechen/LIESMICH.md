@@ -14,3 +14,7 @@ Satzregeln: `regelfinder.py` findet aus Paaren (vorher, nachher) selbst, was sic
 Ansagen: `ansage.py` versteht "das ist meine truhe", "wem gehört ...?" und "geh weg von ..." (nur Satzbau, keine Bedeutung). Standard aus, an mit `Plauderer(..., ansagen=True)`. Messen: `pruefen/ansage_messen.py`, Zahlen: `ANSAGE-HUERDEN.md`.
 
 Zurufe: `zuruf.py` erkennt "und du?", Bemerkungen ("das ist interessant") und Aufforderungen ("bau dich nach oben"), führt aber nichts aus. Standard aus, an mit `Plauderer(..., zurufe=True)`. Schreibt er von sich aus, `plauderer.sagte[wer] = satz` setzen, dann erkennt er Bemerkungen dazu. Messen: `pruefen/zuruf_messen.py`, Zahlen: `ZURUF-HUERDEN.md`.
+
+Hilfe: `Plauderer(..., hilfe=True)` beantwortet "brauchst du hilfe?" mit Ja oder Nein aus Leben und Hunger und bezieht "ja oder nein?" auf die vorige Frage. Standard aus, Zahlen in `ZURUF-HUERDEN.md`, Messen: `pruefen/hilfe_messen.py`.
+
+Rat: `Plauderer(..., rat=funktion)` macht aus "du brauchst aber eine" oder "dein neues ziel ist gold" eine Vermutung für `kortex/tipps.py` (`rat.py`, Netz `rat.json`). Standard aus, im Spielchat RAT=ja, wirkt nur mit TIPPS=ja. Zahlen in `RAT-HUERDEN.md`, Messen: `pruefen/rat_messen.py`.

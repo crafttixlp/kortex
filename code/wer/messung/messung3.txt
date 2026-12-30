@@ -1,0 +1,19 @@
+andere ohne Rückfragen Sätze  110 erkannt 0.557 (73/131)  falsch gemerkt 0.087 (7/80)  verwechselt 0.000 (0)  verneint als ja 0.043 (2/47)
+andere mit Rückfragen  Sätze  110 erkannt 0.710 (93/131)  falsch gemerkt 0.070 (7/100)  verwechselt 0.000 (0)  verneint als ja 0.043 (2/47)
+                       Fragen 21/110 (0.191), unnötig 1, Vermutung stimmte 15
+gemischt ohne Rückfragen Sätze   50 erkannt 0.647 (66/102)  falsch gemerkt 0.096 (7/73)  verwechselt 0.020 (1)  verneint als ja 0.065 (2/31)
+gemischt mit Rückfragen Sätze   50 erkannt 0.765 (78/102)  falsch gemerkt 0.081 (7/86)  verwechselt 0.020 (1)  verneint als ja 0.065 (2/31)
+                       Fragen 14/50 (0.280), unnötig 1, Vermutung stimmte 10
+ich ohne Rückfragen    Sätze   30 erkannt 0.667 (20/30)  falsch gemerkt 0.160 (4/25)  verwechselt 0.000 (0)  verneint als ja 0.077 (1/13)
+ich mit Rückfragen     Sätze   30 erkannt 0.767 (23/30)  falsch gemerkt 0.143 (4/28)  verwechselt 0.000 (0)  verneint als ja 0.077 (1/13)
+                       Fragen 4/30 (0.133), unnötig 1, Vermutung stimmte 3
+keine ohne Rückfragen  Sätze   50 erkannt 0.000 (0/0)  falsch gemerkt 0.000 (0/0)  verwechselt 0.000 (0)  verneint als ja 0.000 (0/0)
+keine mit Rückfragen   Sätze   50 erkannt 0.000 (0/0)  falsch gemerkt 0.000 (0/0)  verwechselt 0.000 (0)  verneint als ja 0.000 (0/0)
+                       Fragen 0/50 (0.000), unnötig 0, Vermutung stimmte 0
+alle ohne Rückfragen   Sätze  240 erkannt 0.605 (159/263)  falsch gemerkt 0.101 (18/178)  verwechselt 0.004 (1)  verneint als ja 0.055 (5/91)
+alle mit Rückfragen    Sätze  240 erkannt 0.738 (194/263)  falsch gemerkt 0.084 (18/214)  verwechselt 0.004 (1)  verneint als ja 0.055 (5/91)
+                       Fragen 39/240 (0.163), unnötig 3, Vermutung stimmte 28
+Antworten verstanden {'ja': '29/40', 'berichtigt': '13/50', 'nein': '15/15', 'anderes': '15/15'} alle 72 falscher Fakt gemerkt 1
+vor dem Lernen         Sätze  240 erkannt 0.605 (159/263)  falsch gemerkt 0.101 (18/178)  verwechselt 0.004 (1)  verneint als ja 0.055 (5/91)
+nach dem Lernen        Sätze  240 erkannt 0.624 (164/263)  falsch gemerkt 0.098 (18/184)  verwechselt 0.004 (1)  verneint als ja 0.044 (4/91)
+gelernt aus Antworten: [49, 50]

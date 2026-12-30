@@ -74,6 +74,9 @@ class Besitz:
                     nahm = ort
         if not any(x["art"] == "entnommen" for x in ereignisse) and ok and self.woraus(handlung):
             nahm = self.ziel(w, handlung)           # der Körper sagt es nicht: wohl aus dem nächsten
+        if not nahm and not ok and self.woraus(handlung) and any(
+                x["art"] == "von_person" and x["daten"]["was"] == "schaden" for x in ereignisse):
+            nahm = self.ziel(w, handlung)           # mitten im Griff gestört: Auch der Versuch brachte Ärger
         if ort := nahm:
             if not self.offen or self.offen[1] != ort:
                 self._schliesse()

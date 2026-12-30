@@ -12,7 +12,7 @@ def _r(s):
 MUSTER = [
     ("lieb", _r(r"\b(danke\w*|dank dir|thx|merci|hab dich lieb|mag dich|liebe dich|gut gemacht|stolz auf dich|vermiss\w* dich|"
                 r"bist (so |echt |voll )*(lieb|toll|super|cool|lustig|s[uü](ß|ss)))\b|❤️|😘")),
-    ("spott", _r(r"\b(nervst|halt (die klappe|den mund)|bist (so )?(dumm|bl[oö]d|peinlich|l[aä]stig)|idiot\w*|lass mich in ruhe)\b")),
+    ("spott", _r(r"\b(nervst|halt (die klappe|den mund)|bist (so |echt |voll |zu )*(dumm|bl[oö]d|peinlich|l[aä]stig)|(?<!wenn )du (so |echt |voll |zu )*(dumm|bl[oö]d|peinlich|l[aä]stig) bist|idiot\w*|lass mich in ruhe)\b")),
     ("klage", _r(r"\b(mir geht'?s? (es )?(nicht|schlecht|mies)|bin (so |voll |echt )*(traurig|fertig|m[uü]de|krank|gestresst|einsam)|"
                  r"kann nicht mehr)\b")),
     ("jubel", _r(r"\b(geschafft|bestanden|gewonnen|endlich|juhu+)\b")),
@@ -49,6 +49,20 @@ def ton(text):
     if zuspruch(text):
         return 0.3
     return {"lieb": 0.4, "spott": -0.5}.get(lage(text), 0.0)
+
+
+NETTFRAGE = "War das nett gemeint oder nicht?"
+_FUELL = r"(es |das |der satz |ich )?(war |hab |habe |ist |sollte )?(das |es |ein )?(schon |eh |doch |wirklich |echt |natürlich |leider |nur |auch |ganz |sehr |gar |eher |bloß )*"
+NETT = _r(rf"^\W*(ja|jo|doch|klar)?\W*({_FUELL}((nett|lieb|freundlich|gut|(ein )?(spa(ß|ss)|witz|scherz))|nicht (so|b[oö]se|schlimm|schlecht|gemein))\W*(gemeint|gewesen|gemacht)?)?\W*$")
+NICHT_NETT = _r(rf"^\W*(nein|ne|nö|nee|nope)?\W*({_FUELL}(nicht( (sehr |besonders |so )?(nett|lieb|freundlich|gut))?|b[oö]se|gemein|unfreundlich|ernst|eine beleidigung)\W*(gemeint|gewesen)?)?\W*$")
+
+
+def nett_gemeint(text):
+    """Antwort auf NETTFRAGE -> 0.4 (nett), -0.5 (nicht nett) oder None (sagt es nicht)"""
+    t = re.sub(r"^\W*(nett|b[oö]se) gemeint war (es|das)( nicht)?\W*$", r"war\3 \1 gemeint", (text or "").strip(), flags=re.I)
+    if not re.search(r"\w", t) or "?" in t:
+        return None
+    return -0.5 if NICHT_NETT.match(t) else 0.4 if NETT.match(t) else None
 
 
 def rueckmeldung(text, minuten, stil=""):

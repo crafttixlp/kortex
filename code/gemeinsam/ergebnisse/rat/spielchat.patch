@@ -1,0 +1,56 @@
+--- a/spielchat/__init__.py
++++ b/spielchat/__init__.py
+@@ -32,6 +32,7 @@
+         self.plauderer = None                   # lädt erst, wenn ihn jemand anspricht: kostet rund 65 MB
+         self.gespraech = {}                     # wer -> wann er ihm zuletzt antwortete
+         self.nur_gedacht = set()                # mit wem das Gespräch nur durch einen eigenen Gedanken offen ist
++        self.geraten = {}                       # Kennung eines Rats -> von wem, bis er ihn geprüft hat
+         self.unter_sich = {}                    # anderer Kortex -> Zeiten seiner Antworten
+         self.gedanke = None                     # (Art, wann) seines letzten eigenen Gedankens im Chat
+         self.text = None                        # sein Wortlaut
+@@ -123,6 +124,26 @@
+         n = re.sub(r"^[kK]", "[kc]", re.escape(stamm)) + (rf"[\s_-]?{nr}" if nr else "")
+         return re.sub(rf"^\W*{n}\b[\s,:!]*|[\s,]*\b{n}(?=\W*$)", "", text, flags=re.I).strip() or "hallo"
+ 
++    def _rate(self, wer, tipp):
++        """Ein Rat aus dem Chat ist eine Vermutung für kortex/tipps.py, kein Befehl. Von anderen Kortexen nimmt er so keinen an."""
++        if self._einer_von_uns(wer) or not getattr(self.g, "tipps", None):
++            return False
++        nr = f"chat:{wer}:{self.uhr():.1f}"
++        if not self.g.rate({**tipp, "nr": nr}):
++            return False
++        self.geraten[nr] = wer
++        return True
++
++    def _rat_geprueft(self):
++        """Wer ihm etwas riet, erfährt, was daraus wurde."""
++        for nr, wer in list(self.geraten.items()):
++            x = self.g.tipps.alle.get(nr)
++            if x and x["stand"] == "offen":
++                continue
++            del self.geraten[nr]
++            if x and x["stand"] in ("geholfen", "widerlegt") and wer in self.online:
++                self.sende(typ="sagen", art="antwort", an=wer, text=self.plauderer.rat.leser.sage(x, x["stand"]))
++
+     def _plauderer(self):
+         if not self.plauderer:
+             from chat import stile
+@@ -131,7 +152,8 @@
+             if self.pfad:
+                 self.pfad.parent.mkdir(parents=True, exist_ok=True)
+             self.plauderer = Plauderer(Umgang(stile.hallo(), tagebuch=self.pfad and str(self.pfad)), gehirn=self.g, ansagen=os.environ.get("ANSAGEN") == "ja",
+-                                       zurufe=os.environ.get("ZURUFE") == "ja", hilfe=os.environ.get("HILFE") == "ja")
++                                       zurufe=os.environ.get("ZURUFE") == "ja", hilfe=os.environ.get("HILFE") == "ja",
++                                       rat=self._rate if os.environ.get("RAT") == "ja" else None)
+             self.plauderer.selbst.zusammen = True
+         return self.plauderer
+ 
+@@ -149,6 +171,8 @@
+         if not self.an:
+             return
+         try:
++            if self.geraten:
++                self._rat_geprueft()
+             gedanken = self.beobachter.nach(handlung, ok, ereignisse)
+             leute = self._leute()
+             t = self.uhr()

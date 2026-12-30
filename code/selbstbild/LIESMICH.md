@@ -8,3 +8,5 @@ Eingebaut in `../gemeinsam` (dort gilt die aktuelle Fassung), hier Hürden und E
 
     python pruefen/nachspielen.py <ordner neu> <ordner alt>
     python pruefen/selbst_messen.py 141000 60 karg datei.jsonl
+
+**Seit 29.12.2026 liegt der Code gepackt in `kortex/archiv/versuche-code.tar.xz`** (Anleitung: `kortex/archiv/LIESMICH.md`). Hier stehen nur noch Texte und Ergebnisse.
