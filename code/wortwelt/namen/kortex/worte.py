@@ -839,7 +839,11 @@ class Worte:
                         s += math.log(self.verbotsort[folgt] / sum(self.verbotsort))
                         if s > ohne.get(i, -math.inf):
                             ohne[i], self.folgt[alle[i]] = s, folgt
-        paar = {}
+        paar, an_zu = {}, {}
+        if self.BEZUG and an:                       # "gib Oma die Banane im Korb"
+            for y in {z for v, zs in ziele.items() if self.faehig[v].get("haelt") for z in zs} - set(dinge):
+                if max(q[nr[y]] for q in p) > self.GENANNT:
+                    an_zu[y] = {d: a[0] for d, a in self._anhalt(worte, dinge, alle_i, p_i, nr_i, wer, y).items()}
         for v, zs in ziele.items():
             if not self.faehig[v].get("haelt"):
                 for z in zs:
@@ -862,12 +866,12 @@ class Worte:
                                              for k in range(1, n)) - math.log(n)
                         else:
                             paar[d, z] = ganz[i] + ganz[j]
-                        if z == wer and d in an_mir:
+                        if z == wer and d in an_mir and not self.BEZUG:
                             paar[d, z] = max(paar[d, z], an_mir[d])
                     o[v, d, z, TU] = tat[v] + paar[d, z] - 2 * lz + lesen[TU]
         if self.BEZUG:
             passt = lambda x: [a + b for a, b in zip(self._passt(x, xs, grund), self._hiess(x, alle))]
-            self.bezug.ordne(worte, o, p, nr, paar, an, ganz, passt, r)
+            self.bezug.ordne(worte, o, p, nr, paar, an, an_zu, ganz, passt, r)
         if getattr(self, "richtungen", None):
             self._ordne_wege(worte, o)
         if self.WERSINN and getattr(self, "wersinn", None) and wer in nr:

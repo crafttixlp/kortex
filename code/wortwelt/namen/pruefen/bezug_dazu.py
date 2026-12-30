@@ -83,7 +83,8 @@ if __name__ == "__main__":
     alt = {k: getattr(Hof7, k) for k in ("NIE_SO", "NIE", "NIE_TUN")}
     Hof7.REDEN, Hof7.HOCH, Hof7.NIE_SO, Hof7.NIE, Hof7.NIE_TUN, Hof7.MEHR = float(os.environ.get("REDEN", .25)), .1, set(), set(), set(), ("tat", "gefühl", "gefühl", "wer", "name")
     Hof7.ZAEHL, Hof7.VIELE, Hof7.UNGEWOHNT = .1, .3, float(os.environ.get("UNGEWOHNT", .5))
-    Hof7.BITTEN = float(os.environ.get("BITTEN", .8))
+    Hof7.BITTEN = float(os.environ.get("BITTEN", .5))
+    Hof7.WO = float(os.environ.get("WO", .8))
     Hof7.NIE_MEHR, Hof7.NIE_GEZAEHLT, Hof7.NIE_SUMME = set(), set(), set()
     Hof7.PROBE = not geheim
     if geheim:

@@ -32,3 +32,9 @@ Geprüft ohne Rückmeldung mit Satzmustern eines anderen Verfassers, die niemand
 Orte: Es liegt vor allem an "neben usw." (siehe ergebnis/bezug/auswertung.txt).
 Der ungewohnte Satzbau war in diesen Mustern leichter als in saetze_frei.json (gewöhnliche Tätigkeitsworte); mit der Kindergarten-Prüfung ist die Zahl nicht direkt vergleichbar.
 Schwach: "öffne" mit Fürwort (54 %), zwei Dinge in einem einzigen Satz (60 %).
+
+## Zweite Messung, festgelegt am 30.12.2026 vor dem Lauf
+Geändert seit der ersten: Steht ein zweites Ding im Satz, wägt er ab, ob es nur sagt, wo das erste liegt ("die Banane neben dem Ball"), auch danach, ob es davor oder dahinter
+genannt ist. Im Unterricht kommen Ortssätze öfter vor (WO .8 statt .5) und die Hälfte statt vier Fünftel der übrigen Bitten sind Fürwort-Bitten (BITTEN .5).
+An vier Übungsleben (150670, 150671, 150673, 150677, je 240 Fragen): Orte 72,2 statt vorher 71,7 %, Fürwort 77 %.
+Hürden 1 bis 4 unverändert. Neue frische Leben 150678-150685, neue geheime Muster (wieder je 132, anderer Verfasser, vorher von niemandem gelesen), sonst gleicher Ablauf.

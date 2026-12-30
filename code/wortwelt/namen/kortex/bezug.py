@@ -105,8 +105,8 @@ class Bezug:
         return {"orte": orte, "neu": len(st), "rest": tuple(dict.fromkeys(rest)), "frei": frei, "worte": worte}
 
     def _merkmale(self, s, schluessel):
-        """Alles, was für diese Deutung zählt. schluessel: (fähigkeit, lesart, zwei Dinge?, stelle des Dings, stelle des Ziels)"""
-        v, l, zwei, *wo = schluessel
+        """Alles, was für diese Deutung zählt. schluessel: (fähigkeit, lesart, zwei Dinge?, zeigt der Rest, wo es liegt?, stelle des Dings, stelle des Ziels)"""
+        v, l, zwei, anhalt, *wo = schluessel
         aus = [("v", v, r) for r in s["rest"]] + [("l", l, r) for r in s["rest"]]
         aus += [("n", v, min(2, s["neu"])), ("n2", zwei, min(2, s["neu"]))]
         for rolle, i in zip(("ziel1",) if not zwei else ("ding", "ziel"), wo):
@@ -124,7 +124,9 @@ class Bezug:
                     aus += [("sorte", x, s["worte"][q]) for q in s["frei"] if q >= o["bis"]]
         for i, o in enumerate(s["orte"]):
             if i not in wo and not o["alt"]:
-                aus += [("übrig", zwei), ("übrig vor", o["davor"]), ("übrig nach", o["danach"])]
+                seite = "nur" if wo[0] is None or s["orte"][wo[0]]["alt"] else "vorn" if i < wo[0] else "hinten"      # vor oder nach dem Ding?
+                art = "anhalt" if anhalt else "übrig"
+                aus += [(art, zwei), (art, seite), (art + " vor", o["davor"]), (art + " vor", seite, o["davor"]), (art + " nach", o["danach"])]
         return aus
 
     def _wert(self, s, schluessel):
@@ -136,9 +138,9 @@ class Bezug:
 
     # --- Deuten ---------------------------------------------------------------------
 
-    def ordne(self, worte, o, p, nr, paar, an, ganz, passt, folge):
+    def ordne(self, worte, o, p, nr, paar, an, an_zu, ganz, passt, folge):
         """Rechnet in o (deutung -> wert) ein, was wozu gehört. p: je Wort, wie es auf jedes Ding passt.
-        folge: wie sehr diese Worte sonst danach klingen, dass zuerst das Ding (0) oder zuerst das Ziel (1) kommt"""
+        an, an_zu: Werte, wenn ein Teil des Satzes nur sagt, wo das Ding liegt ("die Banane im Korb"); an_zu je Empfänger. folge: wie sehr diese Worte sonst danach klingen, dass zuerst das Ding (0) oder zuerst das Ziel (1) kommt"""
         s = self._sicht(worte)
         orte, n = s["orte"], len(nr)
         for ort in orte:
@@ -168,19 +170,28 @@ class Bezug:
                     b = None
                 else:
                     a = None
-            k = wahl[m] = (v, l, bool(y), a) if not y else (v, l, True, a, b)
-            if orte and l == TU:
-                if not y:
-                    if len(neu) > 1 or a is not None and orte[a]["alt"]:
-                        e = summe[i] + (orte[a]["p"][i] if a is not None else sum(orte[q]["p"][i] for q in neu))
-                        o[m] += max(e, an.get(x, -math.inf)) - max(ganz[i], an.get(x, -math.inf))
-                elif (x, y) in paar:
-                    e = sum(max(z[i], z[j]) for z in sonst) + (orte[a]["p"][i] if a is not None else 0.0) + (orte[b]["p"][j] if b is not None else 0.0)
+            stelle = (a, b) if y else (a,)
+            k, liegt = (v, l, bool(y), False, *stelle), (v, l, bool(y), True, *stelle)
+            wahl[m] = k
+            if not orte or l != TU:
+                o[m] += self._wert(s, k)
+                continue
+            if not y:
+                e, war, da = ganz[i], max(ganz[i], an.get(x, -math.inf)), an.get(x, -math.inf)
+                if len(neu) > 1 or a is not None and orte[a]["alt"]:
+                    e = summe[i] + (orte[a]["p"][i] if a is not None else sum(orte[q]["p"][i] for q in neu))
+            else:
+                e, da = paar[x, y], an_zu.get(y, {}).get(x, -math.inf)
+                war = e
+                if a is not None and b is not None:
+                    e = sum(max(z[i], z[j]) for z in sonst) + orte[a]["p"][i] + orte[b]["p"][j] - 1.0
                     e += sum(min(0.0, max(orte[q]["p"][i], orte[q]["p"][j])) for q in neu if q not in (a, b))
-                    if a is not None and b is not None and not orte[a]["alt"] and not orte[b]["alt"]:
+                    if not orte[a]["alt"] and not orte[b]["alt"]:
                         e += folge[a > b]
-                    o[m] += max(e - 1.0, paar[x, y] if a is None or b is None else -math.inf) - paar[x, y]
-            o[m] += self._wert(s, k)
+            e += self._wert(s, k)
+            if da > -math.inf and da + self._wert(s, liegt) > e:      # beides ist möglich, das Wahrscheinlichere zählt
+                e, wahl[m] = da + self._wert(s, liegt), liegt
+            o[m] += e - war
         s.pop("werte", None)
         for ort in orte:
             del ort["p"], ort["name"]
