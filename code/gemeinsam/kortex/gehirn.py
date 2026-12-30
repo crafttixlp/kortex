@@ -70,7 +70,6 @@ class Schalter:
     langeweile: bool = True     # was es selbst für tödlich hält, kommt erst nach allem Langweiligen
     schmerz: float = 200.0      # so viele Sekunden zählt Schaden, der nicht tötet, je ganzes Leben beim Planen und bei der Neugier (0 = gar nicht)
     erwachen: bool = True       # rechnet das Aufwachen nach dem Tod nicht der nächsten Handlung an
-    faehrte: bool = False       # vergisst ein Tier nicht, bloß weil es ein Stück weitergelaufen ist (aus: nur zusammen mit hingehen gemessen)
     ballast: bool = True        # gibt bei fast vollem Besitz her, was am wenigsten nützt (nur wo der Körper "hilft: platz" meldet)
     muster: bool = True         # schätzt Unbekanntes nach Ähnlichem ein (nur zusammen mit begriffe belegt)
     personen: bool = True       # erkennt andere am Namen, lernt aus dem, was sie tun, und kann etwas geben (nur wo der Körper Namen meldet)
@@ -255,7 +254,7 @@ class Gehirn:
         if self.uebertragen:
             self.uebertragen.sieh(w.get("eigenschaften"))
         self.orte.sieh([(b["name"], b["pos"]) for b in bl] + [(x["art"], x["pos"]) for x in we],
-                       w["ich"]["pos"], w["ich"].get("dimension"), w["t"], self.weite, self.bekannt["wesen"] if self.s.faehrte else ())
+                       w["ich"]["pos"], w["ich"].get("dimension"), w["t"], self.weite)
 
     def erlebe(self, handlung, ergebnis, danach, ereignisse=(), vorfall=None):
         """Eine Handlung ist zu Ende: speichern, dann daraus lernen.

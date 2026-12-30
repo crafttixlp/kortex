@@ -171,19 +171,6 @@ class Test(unittest.TestCase):
         self.assertLess(g.lust(ich(60)["ich"], "gehe", (0, 85, 0)), 0.5)
         self.assertEqual(g.lust(ich(80)["ich"], "gehe", (0, 60, 0)), 1.0)
 
-    def test_faehrte(self):
-        """Ein Tier, das weiterlief, ist nicht weg. Ein Block schon. War es am alten Platz und nichts da, vergisst es ihn."""
-        for beweglich, bleibt in ((("kuh",), True), ((), False)):
-            o = Ortsgedaechtnis()
-            o.sieh([("kuh", (0, 0, 0))], (12, 0, 0), "d", 0, 16, beweglich)
-            o.sieh([], (12, 0, 0), "d", 1, 16, beweglich)
-            self.assertEqual(o.naechster("kuh", "d", (12, 0, 0)) is not None, bleibt)
-        o.sieh([("kuh", (0, 0, 0))], (12, 0, 0), "d", 2, 16, ("kuh",))
-        o.sieh([("kuh", (9, 0, 0))], (12, 0, 0), "d", 3, 16, ("kuh",))
-        self.assertEqual(list(o.orte["d", "kuh"]), [(9, 0, 0)])        # dieselbe Kuh, nicht zwei
-        o.sieh([], (5, 0, 0), "d", 4, 16, ("kuh",))
-        self.assertIsNone(o.naechster("kuh", "d", (5, 0, 0)))
-
     def test_aufwachen_ist_keine_wirkung(self):
         """Nach dem Tod zeigt die Wahrnehmung manchmal noch den alten Zustand. Satt und gesund macht dann das Aufwachen."""
         for an in (True, False):

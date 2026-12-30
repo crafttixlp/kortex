@@ -501,7 +501,7 @@ Ergebnis der ersten Fassung (`ergebnisse/2026-12-28-hingehen-*`, je 64 Saaten): 
 2. Karg: Tode 0,70 statt 0,89 (−0,19 [−0,33, −0,05]), Meilensteine −0,27 [−0,73, +0,19].
 Danach fiel beim Prüfen auf: In der Werkwelt (Saaten 1000–1039) kam er damit belegt weniger weit (Meilensteine −0,65 [−1,25, −0,05]). Auch die Neugier plante mit, er sammelte und stellte mehr Bekanntes hin und erkundete weniger. Die Hürde hatte diese Welt nicht verlangt, das war ihr Fehler. Saaten 51200–51263 sind verbraucht.
 
-`hingehen`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
+`hingehen`, `faehrte`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
 
 # Zweite Fassung und neue Hürde (festgelegt am 28.12.2026, vor der Messung)
 `hingehen` plant nur noch dann, was erst woanders geht, wenn der übliche Plan gegen Hunger oder Schwäche gar keinen Weg findet. Neugier und Fernziele bleiben unberührt. An denselben Tagebüchern: 6.615 von 15.789 hungrigen Momenten mit Plan, vorher 724.
@@ -515,12 +515,12 @@ Ergebnis der zweiten Fassung (`ergebnisse/2026-12-28-hingehen2-*`, je 96 Saaten)
 2. Karg: Hunger belegt weniger (−1,6 [−3,1, −0,2]), Tode und Meilensteine nicht belegt anders.
 Die Werkwelt wurde nach dem Verfehlen abgebrochen. Saaten 51300–51395 sind verbraucht.
 
-`hingehen`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
+`hingehen`, `faehrte`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
 
 Danach beim Einstellen versucht (1000–1047, Weide): erst unter 35 oder 20 % planen. Alle Unterschiede nicht belegt; mit 35 % und `faehrte` Tode −0,17 [−0,35, +0,01], Hunger −1,9 [−5,3, +1,4], Meilensteine −0,04 [−0,67, +0,60]. Keine dritte Messung: So lange Schwellen zu ändern, bis eine besteht, wäre keine Prüfung mehr.
 Stand: `hingehen` und `faehrte` eingebaut, aber **aus**. `--hingehen` schaltet beide ein (Schwelle 0,35) für einen Versuch auf dem Server. Dort ist das Problem viel größer als in den Übungswelten: mit Plan 6.615 statt 724 von 15.789 hungrigen Momenten, im Nachspiel ohne Schwelle gezählt.
 
-`hingehen`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
+`hingehen`, `faehrte`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
 
 # Plan und Hürde für den Server-Versuch Hingehen (festgelegt am 28.12.2026, vor dem Start; Termin legt der Server-Thread fest)
 Ein Paket mit HINGEHEN=Nummern (gibt `--hingehen` weiter), unverändert über den ganzen Versuch, erster Server, zehn Kortexe. Wer beim Start feststeckt, zählt nicht. Zwei Gruppen mit ähnlich vielen Toden und ähnlich viel Hunger in der Stunde davor, vier Abschnitte zu 60 Minuten in der Folge A, B, B, A, vor jedem Abschnitt neu starten. Kein anderer Versuch gleichzeitig.
@@ -743,7 +743,7 @@ Hungrig hatte er mit Schalter in 57, ohne in 45 % der Momente einen Plan gegen H
 Abweichung vom Plan: Für die ersten Statistiken fehlte der Anfangsstand, darum stammen Tode, Abgebautes und Hergestelltes aus dem Protokoll (gelungene Handlungen statt Stückzahl). Der dritte Abschnitt wurde nach einem Neustart des Rechners wiederholt.
 Auffällig: Viele Pläne gegen Hunger haben unsinnige Zwischenschritte, etwa Holzstufen herstellen, um einen Zombie anzugreifen.
 
-`hingehen`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
+`hingehen`, `faehrte`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
 
 heimkehr, nur Vorher-nachher und ohne Hürde (sieben Kortexe, R7-Ende bis R10-Ende gegen danach): Wege unter Höhe 50 je 1000 Handlungen oben 6,5 statt 11,4. Andere Änderungen der Fassungen R12 bis R14 stecken mit darin. Lebend kam er weiter fast nie zurück (3 von 120, vorher 1 von 56).
 
