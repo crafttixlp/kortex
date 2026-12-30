@@ -627,6 +627,8 @@ Ergebnis `muede`: **verfehlt**, bleibt aus. Verschlafene Nächte 72 statt 49 % (
 Beides zusammen: Tode in "karg" und "werk" belegt weniger, aber in "karg" belegt weniger Meilensteine (-0,60 [-1,17, -0,02]).
 Grenze: Was "fest" misst, ist dem Gefühl ähnlich. In echten Tagebüchern schlug das Gefühl an, wo er wirklich festsaß (Kortex4 bei Höhe -41 und 2200-mal gehe_zu ohne sich zu bewegen). Ob es ihn in Minecraft herausbringt, ist ungeprüft. In zwei kurzen Tagebüchern (350 und 396 Handlungen) schlug es nie an.
 
+`enge`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
+
 # Hürden für zwei Punkte aus dem Gutachten: `langeweile` und `schmerz` (festgelegt am 28.12.2026, vor der Messung)
 `langeweile` (Punkt 6): War alles Harmlose wegen Vergeblichkeit gesperrt, wählte er etwas, das er selbst für tödlich hielt. Nachgestellt in einer Mini-Welt (`pruefen/test_beduerfnisse.py`): rund 40 Tode in 300 Schritten. Jetzt kommt Tödliches nach allem Langweiligen, und vorher wird das Gesperrte wieder zugelassen.
 `schmerz` (Punkt 7): Schaden, der nicht tötet, zählt beim Planen und bei der Neugier als verlorene Zeit: mittlerer Schaden geteilt durch das jetzige Leben, mal 200 Sekunden. Vorher zählte er gar nicht. Wie weh etwas tut, lernt er; dass Schmerz etwas kostet, ist vorgegeben. Eingestellt an 1000 bis 1011 mit 60, 200 und 500.
@@ -642,6 +644,8 @@ Zusammen mit `enge`: in "karg" belegt weniger Meilensteine (-0,98 [-1,54, -0,44]
 Frische Saaten 52000 bis 52047, 4 Tage, `enge` allein gegen jetzt. Sind Meilensteine, Stufen oder Tode belegt schlechter, bleibt `enge` trotz bestandener Hürde aus. Sind sie es nicht, bleibt es wegen des Ergebnisses zusammen mit `schmerz` trotzdem aus, wenn die Meilensteine im Mittel um mehr als 0,3 fallen.
 Ergebnis (`ergebnisse/2026-12-28-enge-karg*`): Meilensteine 5,44 statt 5,81 (-0,38 [-1,02, +0,25]), Stufen -0,31 [-0,71, +0,08], Tode gleich, fest 0,4 statt 1,8 % [-2,24, -0,68]. Nichts belegt schlechter, aber über der Grenze von 0,3: `enge` bleibt **aus**. Naheliegend, nicht geprüft: In "karg" ist langes Bleiben an einem Ort oft nützliche Arbeit, die das Gefühl abbricht.
 Standard im Kern sind damit `langeweile` und `schmerz`. In `steuerung.py` sind beide aus, bis die laufenden Server-Versuche fertig sind (`--langeweile`, `--schmerz`). Saaten 51700 bis 51747 (nicht angesehen), 51800 bis 51847, 51900 bis 51947 und 52000 bis 52047 verbraucht, frisch ab 52100.
+
+`enge`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
 
 # Plan und Hürde für den Server-Versuch „Ich stecke fest“ (festgelegt am 28.12.2026, vor dem Start; Termin legt der Server-Thread fest, nach Hunger- und Grundwissen-Versuch)
 Testserver, fünf Kortexe, ein Paket mit ENGE=Nummern (gibt `--enge` weiter), über den ganzen Versuch unverändert. Alles andere wie im Alltag und bei allen gleich, SCHMERZ und LANGEWEILE aus. Kein anderer Versuch gleichzeitig.
@@ -694,6 +698,8 @@ Selbst gelernt: dass Verschanzen schützt und wann. Vorgegeben: das Gefühl und 
 Tagebuch `server-stand/hingehen/h1/Kortex2.db`, Handlungen 15800 bis 34100: nie weiter als 1,4 Blöcke von -217/62/-129 weg. 12740-mal `gehe_zu`, nur 439-mal `hinaus`.
 Das Gefühl schlug dort durchgehend an (18542 Handlungen am Stück). Mit `enge` wählte er in 148 von 150 geprüften Lagen `hinaus`, ohne in 12 von 150.
 Befreit hätte ihn das wohl nicht: `hinaus` misslang alle 439 Male, 349-mal mit "server_lehnt_ab". Der Körper kam dort nicht hinaus. Erst wenn das behoben ist, kann `enge` an solchen Stellen helfen.
+
+`enge`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
 
 # Hürde für Sicherheit, 3. Fassung (festgelegt am 28.12.2026, vor der Messung)
 Warum die 2. Fassung in "jagd" schadete (nachgemessen an 52200 bis 52295): Als Zuflucht vor einem Verfolger erwog er, was ihn sonst am sichersten machte. Ohne Unterschlupf war das `erkunden`: 786-mal lief er vor Verfolgern bloß umher statt zu fliehen, 568 statt 469 Tode durch Verfolger. Nur diese Zuflucht abgeschaltet, war der Schaden weg (Tode +0,01 statt +0,21).
@@ -764,6 +770,8 @@ Auswertung `pruefen/enge_server.py`, Werte `ergebnisse/2026-12-29-enge-server.js
 Ohne Hürde: verschiedene Orte 51,5 statt 47,0 [-3,5, +12,7]. 707 von 8670 Handlungen kamen aus `enge`, vor allem gehe_zu, hinaus und graben.
 Deutung (Vermutung): Es gab kaum etwas zu verbessern. Ohne `enge` saßen 8 von 15 Leben gar nicht fest, obwohl das Gefühl bei 6 Startleben vorher oft anschlug. `hinaus` gelang mit R15 auch ohne `enge` 269 von 367 Mal; bei Kortex2 waren es zuvor 0 von 439. Der Körper-Fix hat wohl den größeren Teil gelöst, geprüft ist das nicht, weil es andere Orte sind. "Nicht belegt" heißt hier nicht "hilft nicht".
 Festgelegt beim Auswerten, vor dem Ansehen der Zahlen: Die 100 Handlungen zählen ab Beginn des Abschnitts und nach einem Tod von vorn, wie in der Übungswelt.
+
+`enge`: Code entfernt am 30.12.2026, letzter Stand: Tag vor-aufraeumen
 
 # Für die Rettung nicht das Leben riskieren (Schalter `heil`, 29.12.2026, vor der Messung)
 Befund aus dem Nachspiel der Hälfte der Leben mit Grundwissen (`../wissen_versuch/nachspiel_angriffe.py`): Vor den 56 tödlichen Angriffen aus dem Drang "leben" schätzte er die Todesgefahr selbst im Mittel auf 35 %, bei Zombies und Ertrunkenen meist 35 bis 50 %. Er wusste es also. `_wage` erlaubt aber umso mehr Gefahr (bis 50 %), je stärker der Wunsch ist, und der Wunsch zu heilen ist gerade dann am stärksten, wenn er am schwächsten ist.
