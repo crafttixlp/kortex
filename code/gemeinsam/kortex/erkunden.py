@@ -8,6 +8,16 @@ from .planung import UNENDLICH, entfernung
 from .weltmodell import ursachen
 
 
+class Umschau:
+    """Was für alle Kandidaten einer Umschau der Neugier gleich ist."""
+    __slots__ = ("plan", "zufall", "jetzt", "ernst", "noete", "not_", "mitreden", "gesucht", "nuetzlich", "ziele", "geraten")
+
+
+class Kandidat:
+    """Eine Handlung, die es ausprobieren könnte: wert ist ihr Reiz, weg der Preis, erst Fehlendes zu besorgen."""
+    __slots__ = ("h", "arg", "voraus", "folgen", "p", "dauer", "fehlt", "oeffnet", "wissen", "wert", "weg")
+
+
 class Erkunden:
     OHNE_VERMUTETES = 1.0       # so viel vom Reiz bleibt, solange das Vermutete noch fehlt
     AUSSICHTSLOS = 0.1          # so viel vom Reiz bleibt, wenn eine Einsicht dagegen spricht
@@ -24,156 +34,230 @@ class Erkunden:
         if not self.s.neugier:
             self.warum = "zufall"
             return zufall.choice(moeglich)
-        jetzt = ursachen(self.lage)
-        geraten = {}                            # handlung -> Wert, wenn es ein Tipp ist
-        kandidaten, ziele_v = [], {}            # ziele_v: was für eine Vermutung erst besorgt wird
-        ernst = max(dringlichkeit(self.lage).values()) >= ziele.FERNZIEL_WERT
-        noete = [k for k, d in dringlichkeit(self.lage).items() if d >= ziele.FERNZIEL_WERT and any(
-            k in v for v in self.instinkt.values()) and not (
-            plan and plan.schritte(k))] if self.s.notsuche else []
-        not_ = not noete and self.wagemut and ernst
-        mitreden = self.strom and self.s.gedankenstrom != "still" and not ernst      # Hunger und Gefahr gehen vor
-        gesucht = {k[4:] for _, b in self.tipps.versuche() for k in b if k.startswith("hat:") and not self.lage.get(k) and not (
-            plan and k in plan.preis)} if self.tipps and not ernst else ()      # geraten, aber er weiß noch nicht, woher
-        nuetzlich = self.modell.oeffner.nuetzlich(self.modell, self.bekannt["gegenstand"]) if self.s.werkzeugsinn and self.modell.oeffner and self.w.get("geht") else None
-        for h in moeglich:
-            verb, _, arg = h.partition(":")
-            voraus, folgen, p, dauer = self._erwarte(h)
-            fehlt = {k: n for k, n in voraus.items() if self.lage.get(k, 0) < n}
-            # Was gerade nicht geht, aber nach einer geprüften Regel mit etwas Besorgbarem ginge, ist einen Plan wert
-            oeffnet = self.uebertragen.oeffnet(h, self.modell.wissen) if self.uebertragen and self.s.regeln and not ernst and self.s.planung and not (
-                (w := self.modell.wissen.get(h)) and w.gut) else None
-            if self.umsonst.get(h, 0) >= self.GENUG or self._gesperrt(h) and not oeffnet and not (((w := self.modell.wissen.get(h)) and w.gut or h in self.modell.bedarf) and (fehlt or not self.s.geht_genau)):
-                continue
-            if self._ruht(h):
-                zufall.random()
-                continue
-            if self.tipps and self.tipps.ruht(h):
-                zufall.random()
-                continue
-            v = self.neugier.wert(h, jetzt, self.modell, fehlt)
-            if nuetzlich and arg not in self.bekannt["gegenstand"] and "hat:" + arg in folgen:
-                v *= 1 + self.WERKZEUG * nuetzlich(arg)
-            w = self.modell.wissen.get(h)
-            if self.s.ruhen:
-                greifbar = arg and not (w and w.gut) and self._greifbar(h)
-                n = w.ernsthaft if w else 0
-                wach = 1.0 if greifbar and n < self.ERNSTHAFT else self.neugier.ausgeruht(h, jetzt, self.modell, fehlt)
-                if greifbar and wach == 1.0:    # Greifbares verdient ein paar Versuche, auch wenn Ähnliches nie gelang
-                    versuch = self.NEUER_VERSUCH / (1 + n) / (1 + self._abstand(arg) / 10)
-                    if self.uebertragen:        # Ahnung ordnet die Reihenfolge, verbietet aber nichts
-                        versuch *= self.uebertragen.zutrauen(h, self.neugier, self.modell.wissen)
-                    v = max(v, versuch)
-                v *= wach
-            if not_ and folgen and not any(k in folgen for k in NAMEN):
-                v *= self.NOT                   # Bekanntes hilft hier nicht: Not macht erfinderisch
-            weg = 0
-            if fehlt:                           # erst Voraussetzungen schaffen, dann ausprobieren
-                weg = plan.kosten(fehlt) if plan and self.s.planung and h in plan.optionen else UNENDLICH
-                if weg == UNENDLICH:
-                    if self.s.geht_streng and self._gesperrt(h):
-                        zufall.random()         # sonst verschiebt der Schalter alle späteren Zufallszahlen und Vergleiche trügen
-                        continue                # kein Weg dorthin, und der Körper sagt, dass es so nicht geht
-                    v, weg = 0.02 * v, 0
-            if mitreden and (noch := self.strom.fehlt(h, self.lage)) is not None:      # eigene Vermutung prüfen
-                w2 = plan.kosten(noch) if noch and plan and h in plan.optionen else 0 if not noch else UNENDLICH
-                # was er sofort oder durch bloßes Hingehen prüfen kann, reizt mehr
-                reiz = self.VERMUTUNG if any(not k.startswith("nahe:") for k in noch) else self.NAHELIEGEND
-                if w2 < UNENDLICH and reiz > v:
-                    v, weg = reiz, w2
-                    ziele_v[h] = noch
-                elif noch and not fehlt:        # er vermutet, was noch fehlt: so wie jetzt lohnt es kaum
-                    v *= self.OHNE_VERMUTETES
-            elif mitreden and self.strom.ruht(h, self.nr):
-                v *= self.AUSSICHTSLOS
-            if arg in gesucht:
-                v *= SUCHT
-            v *= self._schonung(h)
-            if self.gegend:
-                v *= self._ortslust(h)
-            if self.worte and arg:
-                v *= self.worte.lust(arg)
-            if self.uebertragen and self.s.regeln and not ernst and not fehlt and not (w and w.versuche):
-                v *= self.uebertragen.pruefreiz(h)
-            if self.uebertragen and not ernst and plan and self.s.planung and (b := oeffnet or self.uebertragen.braucht(h, self.modell.wissen)):
-                noch = {**fehlt, **b[0]}        # bei Ähnlichem ging es damit: erst das besorgen
-                w2 = plan.kosten(noch)
-                if w2 < UNENDLICH and b[1] / (1 + w2 / 10) ** 0.5 > v / (1 + weg / 10) ** 0.5:
-                    v, weg = b[1], w2
-                    ziele_v[h] = noch
-            if oeffnet and h not in ziele_v and self._gesperrt(h):
-                continue                        # ohne das Fehlende geht es nicht
-            if self.uebertragen and not (w and w.gut):
-                v *= self.uebertragen.lust(h, self.modell.wissen, self.lage.get("leben", 1))
-            v /= (1 + (dauer / 20 + self._schmerz(h) + weg) / 10) ** 0.5
-            if self.s.vorsicht:
-                v *= v and self._mut(h, voraus, p, v)
-            elif risiko := self._einschaetzen(h, voraus, p)[1]:
-                v *= (1 - risiko) ** 2 if risiko <= self.VERBOTEN else 0
-            if noete:                           # erst hier: Hoffnung macht nicht leichtsinnig
-                v *= self._hoffnung(h, noete)
-            if self.sicherheit and not weg:
-                v *= self.sicherheit.bleiben(h, self.lage, self.w["ich"]["pos"][1])
-            winzig = 1e-6 * zufall.random()
-            if self.s.langeweile and not v and self._einschaetzen(h, voraus, p)[1] > self.VERBOTEN:
-                winzig -= 1
-            kandidaten.append((v + winzig, h, bool(weg)))
-        if self.tipps and not ernst:            # Hunger und Gefahr gehen vor
-            for v, h, mit_plan, noch in self._geraten(plan):
-                kandidaten.append((v, h, mit_plan))
-                geraten[h] = v
-                if noch:
-                    ziele_v[h] = noch
-                else:
-                    ziele_v.pop(h, None)
+        u = self._umschau(plan, zufall)
+        kandidaten = [k for h in moeglich if (k := self._bewerte(h, u))]
+        if self.tipps and not u.ernst:          # Hunger und Gefahr gehen vor
+            kandidaten += self._tipps_dazu(u)
         if plan and self.s.planung:             # oder etwas besorgen, das neue Versuche möglich macht
-            gebraucht = {k for w in self.modell.wissen.values() for k in w.voraus}
-            for f, preis in plan.preis.items():
-                w = self.modell.wissen.get(plan.weg.get(f))
-                if f.startswith("hat:") and w and w.gut and f[4:] not in self.hergegeben:
-                    v = (self.SUCHE if noete and not self.lage.get(f) and self._unerprobt(f[4:], noete) else 1) * self.SAMMELN * self.neugier.sammelwert(f, self.lage, gebraucht) / (1 + preis / 10) ** 0.5
-                    kandidaten.append((v, f, True))
+            kandidaten += self._sammeln(u)
         kandidaten.sort(reverse=True)
-        geprueft = set()
-        while kandidaten:
-            v, x, mit_plan = kandidaten.pop(0)
-            if v < 0 and not mit_plan and (self.pech or any(n >= self.GENUG for n in self.umsonst.values())):
-                break                           # lieber Vergebliches noch einmal als etwas Tödliches
-            if not mit_plan:
-                self.warum = f"{'tipp' if geraten.get(x) == v else 'vermutung' if x in ziele_v else 'neugier'}: {x} ({v:.2f})"
-                return self._wage(x, 1.0, plan) or x if self.wagemut else x
-            if ziele_v.get(x):                  # erst das Vermutete besorgen
-                k = min(ziele_v[x], key=lambda k: (not k.startswith("hat:"), plan.preis.get(k, UNENDLICH), k))
-                kette = plan.schritte(k)
-                if kette and "@" not in kette[-1] and self._mut(kette[-1], *self.modell.erwarte(kette[-1])[::2], v):
-                    self.warum = f"{'tipp' if geraten.get(x) == v else 'vermutung'}: {x} ({v:.2f}) über " + " < ".join(kette[:6])
-                    return kette[-1]
-                continue
-            kette = plan.schritte(x) if x.startswith("hat:") else plan.schritte_zu(x)
-            if kette and self.besitz and x.startswith("hat:") and x not in geprueft:       # was unterwegs Ärger bringt, verleidet das Ganze
-                geprueft.add(x)
-                if (s := min((self._schonung(h) for h in kette if self.besitz.woraus(h)), default=1.0)) < 1:
-                    insort(kandidaten, (v * s, x, mit_plan), key=lambda k: (-k[0]))
-                    continue
-            if kette and self.sicherheit and (x, "bleiben") not in geprueft:       # der erste Schritt dahin führt vielleicht aus dem Schutz
-                geprueft.add((x, "bleiben"))
-                if (s := self.sicherheit.bleiben(kette[-1], self.lage, self.w["ich"]["pos"][1])) < 1:
-                    insort(kandidaten, (v * s, x, mit_plan), key=lambda k: (-k[0]))
-                    continue
-            if kette and "@" not in kette[-1]:
-                if self.s.vorsicht and not self._mut(kette[-1], *self.modell.erwarte(kette[-1])[::2], v):
-                    continue
-                self.warum = f"neugier: {x} ({v:.2f}) über " + " < ".join(kette[:6])
-                if self.s.pruefend and len(kette) > 1 and zufall.random() < self.ZWEIFEL:
-                    k = self._zweifel(kette)
-                    if k and not self._gesperrt(k) and self._mut(k, *self.modell.erwarte(k)[::2], v):
-                        return k
-                return kette[-1]
+        if h := self._waehle(kandidaten, u):
+            return h
         if self.pech or any(n >= self.GENUG for n in self.umsonst.values()):     # nichts anderes übrig: alles wieder zulassen
             self.umsonst.clear()
             self.pech.clear()
             return self._neugierig(moeglich, plan, zufall)
         return moeglich[0]
+
+    def _umschau(self, plan, zufall):
+        u = Umschau()
+        u.plan, u.zufall, u.jetzt = plan, zufall, ursachen(self.lage)
+        u.geraten = {}                          # handlung -> Wert, wenn es ein Tipp ist
+        u.ziele = {}                            # handlung -> was für eine Vermutung erst besorgt wird
+        u.ernst = max(dringlichkeit(self.lage).values()) >= ziele.FERNZIEL_WERT
+        u.noete = [k for k, d in dringlichkeit(self.lage).items() if d >= ziele.FERNZIEL_WERT and any(
+            k in v for v in self.instinkt.values()) and not (
+            plan and plan.schritte(k))] if self.s.notsuche else []
+        u.not_ = not u.noete and self.wagemut and u.ernst
+        u.mitreden = self.strom and self.s.gedankenstrom != "still" and not u.ernst      # Hunger und Gefahr gehen vor
+        u.gesucht = {k[4:] for _, b in self.tipps.versuche() for k in b if k.startswith("hat:") and not self.lage.get(k) and not (
+            plan and k in plan.preis)} if self.tipps and not u.ernst else ()      # geraten, aber er weiß noch nicht, woher
+        u.nuetzlich = self.modell.oeffner.nuetzlich(self.modell, self.bekannt["gegenstand"]) if self.s.werkzeugsinn and self.modell.oeffner and self.w.get("geht") else None
+        return u
+
+    # --- Bewerten: jeder Schritt ändert Wert und Weg des Kandidaten, die Reihenfolge zählt ---
+
+    def _bewerte(self, h, u):
+        """-> (wert, handlung, muss erst etwas besorgen) oder None, wenn sie jetzt nicht in Frage kommt.
+        Wer ausscheidet, zieht trotzdem eine Zufallszahl, wo das hier steht: Sonst verschöben sich alle späteren, und Vergleiche trügen."""
+        k = self._kandidat(h, u)
+        if not k:
+            return None
+        if self._ruht(h) or self.tipps and self.tipps.ruht(h):
+            u.zufall.random()
+            return None
+        self._grundreiz(k, u)
+        if k.fehlt and not self._weg_zum_fehlenden(k, u):
+            u.zufall.random()
+            return None                         # kein Weg dorthin, und der Körper sagt, dass es so nicht geht
+        self._eigene_vermutung(k, u)
+        self._vorlieben(k, u)
+        self._von_aehnlichem(k, u)
+        if k.oeffnet and h not in u.ziele and self._gesperrt(h):
+            return None                         # ohne das Fehlende geht es nicht
+        self._aufwand_und_gefahr(k, u)
+        winzig = 1e-6 * u.zufall.random()
+        if self.s.langeweile and not k.wert and self._einschaetzen(h, k.voraus, k.p)[1] > self.VERBOTEN:
+            winzig -= 1
+        return k.wert + winzig, h, bool(k.weg)
+
+    def _kandidat(self, h, u):
+        """-> der Kandidat oder None, wenn die Handlung gesperrt ist und auch ein Plan nichts daran ändert"""
+        k = Kandidat()
+        k.h, k.arg, k.weg = h, h.partition(":")[2], 0
+        k.voraus, k.folgen, k.p, k.dauer = self._erwarte(h)
+        k.fehlt = {x: n for x, n in k.voraus.items() if self.lage.get(x, 0) < n}
+        w = k.wissen = self.modell.wissen.get(h)
+        # Was gerade nicht geht, aber nach einer geprüften Regel mit etwas Besorgbarem ginge, ist einen Plan wert
+        k.oeffnet = self.uebertragen.oeffnet(h, self.modell.wissen) if self.uebertragen and self.s.regeln and not u.ernst and self.s.planung and not (
+            w and w.gut) else None
+        if self.umsonst.get(h, 0) >= self.GENUG:
+            return None
+        if self._gesperrt(h) and not k.oeffnet and not ((w and w.gut or h in self.modell.bedarf) and (k.fehlt or not self.s.geht_genau)):
+            return None
+        return k
+
+    def _grundreiz(self, k, u):
+        """Wie neu ist es, und verdient es noch ernsthafte Versuche?"""
+        h, arg, w = k.h, k.arg, k.wissen
+        v = self.neugier.wert(h, u.jetzt, self.modell, k.fehlt)
+        if u.nuetzlich and arg not in self.bekannt["gegenstand"] and "hat:" + arg in k.folgen:
+            v *= 1 + self.WERKZEUG * u.nuetzlich(arg)
+        if self.s.ruhen:
+            greifbar = arg and not (w and w.gut) and self._greifbar(h)
+            n = w.ernsthaft if w else 0
+            wach = 1.0 if greifbar and n < self.ERNSTHAFT else self.neugier.ausgeruht(h, u.jetzt, self.modell, k.fehlt)
+            if greifbar and wach == 1.0:        # Greifbares verdient ein paar Versuche, auch wenn Ähnliches nie gelang
+                versuch = self.NEUER_VERSUCH / (1 + n) / (1 + self._abstand(arg) / 10)
+                if self.uebertragen:            # Ahnung ordnet die Reihenfolge, verbietet aber nichts
+                    versuch *= self.uebertragen.zutrauen(h, self.neugier, self.modell.wissen)
+                v = max(v, versuch)
+            v *= wach
+        if u.not_ and k.folgen and not any(x in k.folgen for x in NAMEN):
+            v *= self.NOT                       # Bekanntes hilft hier nicht: Not macht erfinderisch
+        k.wert = v
+
+    def _weg_zum_fehlenden(self, k, u):
+        """Erst Voraussetzungen schaffen, dann ausprobieren. -> False, wenn es keinen Weg gibt und es ohne nicht geht"""
+        k.weg = u.plan.kosten(k.fehlt) if u.plan and self.s.planung and k.h in u.plan.optionen else UNENDLICH
+        if k.weg == UNENDLICH:
+            if self.s.geht_streng and self._gesperrt(k.h):
+                return False
+            k.wert, k.weg = 0.02 * k.wert, 0
+        return True
+
+    def _eigene_vermutung(self, k, u):
+        """Was der Gedankenstrom über diese Handlung vermutet."""
+        if not u.mitreden:
+            return
+        noch = self.strom.fehlt(k.h, self.lage)
+        if noch is None:
+            if self.strom.ruht(k.h, self.nr):
+                k.wert *= self.AUSSICHTSLOS
+            return
+        weg = u.plan.kosten(noch) if noch and u.plan and k.h in u.plan.optionen else 0 if not noch else UNENDLICH
+        # was er sofort oder durch bloßes Hingehen prüfen kann, reizt mehr
+        reiz = self.VERMUTUNG if any(not x.startswith("nahe:") for x in noch) else self.NAHELIEGEND
+        if weg < UNENDLICH and reiz > k.wert:
+            k.wert, k.weg = reiz, weg
+            u.ziele[k.h] = noch
+        elif noch and not k.fehlt:              # er vermutet, was noch fehlt: so wie jetzt lohnt es kaum
+            k.wert *= self.OHNE_VERMUTETES
+
+    def _vorlieben(self, k, u):
+        """Tipps, Personen und Besitz, gefährliche Höhen, Worte, eigene Regeln."""
+        h, w = k.h, k.wissen
+        if k.arg in u.gesucht:
+            k.wert *= SUCHT
+        k.wert *= self._schonung(h)
+        if self.gegend:
+            k.wert *= self._ortslust(h)
+        if self.worte and k.arg:
+            k.wert *= self.worte.lust(k.arg)
+        if self.uebertragen and self.s.regeln and not u.ernst and not k.fehlt and not (w and w.versuche):
+            k.wert *= self.uebertragen.pruefreiz(h)
+
+    def _von_aehnlichem(self, k, u):
+        """Bei Ähnlichem ging es mit etwas Bestimmtem: erst das besorgen."""
+        if self.uebertragen and not u.ernst and u.plan and self.s.planung and (b := k.oeffnet or self.uebertragen.braucht(k.h, self.modell.wissen)):
+            noch = {**k.fehlt, **b[0]}
+            weg = u.plan.kosten(noch)
+            if weg < UNENDLICH and b[1] / (1 + weg / 10) ** 0.5 > k.wert / (1 + k.weg / 10) ** 0.5:
+                k.wert, k.weg = b[1], weg
+                u.ziele[k.h] = noch
+
+    def _aufwand_und_gefahr(self, k, u):
+        h, w, v = k.h, k.wissen, k.wert
+        if self.uebertragen and not (w and w.gut):
+            v *= self.uebertragen.lust(h, self.modell.wissen, self.lage.get("leben", 1))
+        v /= (1 + (k.dauer / 20 + self._schmerz(h) + k.weg) / 10) ** 0.5
+        if self.s.vorsicht:
+            v *= v and self._mut(h, k.voraus, k.p, v)
+        elif risiko := self._einschaetzen(h, k.voraus, k.p)[1]:
+            v *= (1 - risiko) ** 2 if risiko <= self.VERBOTEN else 0
+        if u.noete:                             # erst hier: Hoffnung macht nicht leichtsinnig
+            v *= self._hoffnung(h, u.noete)
+        if self.sicherheit and not k.weg:
+            v *= self.sicherheit.bleiben(h, self.lage, self.w["ich"]["pos"][1])
+        k.wert = v
+
+    def _tipps_dazu(self, u):
+        o = []
+        for v, h, mit_plan, noch in self._geraten(u.plan):
+            o.append((v, h, mit_plan))
+            u.geraten[h] = v
+            if noch:
+                u.ziele[h] = noch
+            else:
+                u.ziele.pop(h, None)
+        return o
+
+    def _sammeln(self, u):
+        """-> Dinge, die es auf Vorrat besorgen könnte"""
+        o, gebraucht = [], {k for w in self.modell.wissen.values() for k in w.voraus}
+        for f, preis in u.plan.preis.items():
+            w = self.modell.wissen.get(u.plan.weg.get(f))
+            if f.startswith("hat:") and w and w.gut and f[4:] not in self.hergegeben:
+                v = (self.SUCHE if u.noete and not self.lage.get(f) and self._unerprobt(f[4:], u.noete) else 1) * self.SAMMELN * self.neugier.sammelwert(f, self.lage, gebraucht) / (1 + preis / 10) ** 0.5
+                o.append((v, f, True))
+        return o
+
+    # --- Wählen ---
+
+    def _waehle(self, kandidaten, u):
+        """Der reizvollste Kandidat, zu dem es einen Weg gibt, der es nicht umbringt. -> Handlung oder None"""
+        plan, geprueft = u.plan, set()
+        while kandidaten:
+            v, x, mit_plan = kandidaten.pop(0)
+            if v < 0 and not mit_plan and (self.pech or any(n >= self.GENUG for n in self.umsonst.values())):
+                return None                     # lieber Vergebliches noch einmal als etwas Tödliches
+            tipp = u.geraten.get(x) == v
+            if not mit_plan:
+                self.warum = f"{'tipp' if tipp else 'vermutung' if x in u.ziele else 'neugier'}: {x} ({v:.2f})"
+                return self._wage(x, 1.0, plan) or x if self.wagemut else x
+            if u.ziele.get(x):                  # erst das Vermutete besorgen
+                k = min(u.ziele[x], key=lambda k: (not k.startswith("hat:"), plan.preis.get(k, UNENDLICH), k))
+                kette = plan.schritte(k)
+                if kette and "@" not in kette[-1] and self._mut(kette[-1], *self.modell.erwarte(kette[-1])[::2], v):
+                    self.warum = f"{'tipp' if tipp else 'vermutung'}: {x} ({v:.2f}) über " + " < ".join(kette[:6])
+                    return kette[-1]
+                continue
+            kette = plan.schritte(x) if x.startswith("hat:") else plan.schritte_zu(x)
+            if not kette:
+                continue
+            if (s := self._verleidet(x, kette, geprueft)) < 1:
+                insort(kandidaten, (v * s, x, mit_plan), key=lambda k: (-k[0]))
+                continue
+            if "@" in kette[-1] or self.s.vorsicht and not self._mut(kette[-1], *self.modell.erwarte(kette[-1])[::2], v):
+                continue
+            self.warum = f"neugier: {x} ({v:.2f}) über " + " < ".join(kette[:6])
+            if self.s.pruefend and len(kette) > 1 and u.zufall.random() < self.ZWEIFEL:
+                k = self._zweifel(kette)
+                if k and not self._gesperrt(k) and self._mut(k, *self.modell.erwarte(k)[::2], v):
+                    return k
+            return kette[-1]
+        return None
+
+    def _verleidet(self, x, kette, geprueft):
+        """Was unterwegs Ärger bringt oder aus dem Schutz führt, verleidet das Ganze, jedes nur einmal. -> Faktor, 1 = gar nicht"""
+        if self.besitz and x.startswith("hat:") and x not in geprueft:
+            geprueft.add(x)
+            if (s := min((self._schonung(h) for h in kette if self.besitz.woraus(h)), default=1.0)) < 1:
+                return s
+        if self.sicherheit and (x, "bleiben") not in geprueft:       # der erste Schritt dahin führt vielleicht aus dem Schutz
+            geprueft.add((x, "bleiben"))
+            return self.sicherheit.bleiben(kette[-1], self.lage, self.w["ich"]["pos"][1])
+        return 1
 
     def _geraten(self, plan):
         """Kandidaten der Neugier aus Tipps -> [(wert, handlung, muss erst etwas besorgen, was)]"""
