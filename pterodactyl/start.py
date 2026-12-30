@@ -284,6 +284,9 @@ class Kortex:
         # Spüren, dass er feststeckt (Versuch): ENGE=2,4 wie SCHEU.
         if str(self.nr) in (self.env.get("ENGE") or "").replace(" ", "").split(","):
             b.append("--enge")
+        # Schaden zählt beim Planen auch, wenn er nicht tötet (Versuch): SCHMERZ=2,4 wie SCHEU.
+        if str(self.nr) in (self.env.get("SCHMERZ") or "").replace(" ", "").split(","):
+            b.append("--schmerz")
         if (self.env.get("PERSONEN") or "").lower() == "ja":
             b.append("--personen")
         if self.spielchat:
@@ -423,7 +426,7 @@ def gruppen(weitere):
     env = einstellungen()
     # Gruppe 2 bis 4 richten sich nur nach ihrer eigenen einstellungen.txt, nicht nach den Feldern im Panel.
     eigene = {"MC_HOST", "MC_PORT", "EIGENER_SERVER", "MC_NAME", "FERNZIEL", "ANZAHL", "SPIELER_ANGREIFEN", "SCHEU", "BEDROHUNG", "AUFTAUCHEN", "HINGEHEN", "WERKZEUG",
-              "PERSONEN", "UEBERTRAGEN", "REGELN", "POST", "TIPPS", "SPIELCHAT", "BESITZ", "MITFUEHLEN", "ANSAGEN", "ZURUFE", "HILFE", "RAT", "JETZT", "VERSTEHEN", "ENGE", "SICHER", "BALLAST", "EXTRA", "STOPP", "GRUNDWISSEN", "ZWISCHENZIELE", "AUFMERKSAMKEIT", "PANEL", "PANEL_PORT", "PANEL_PROXY"}
+              "PERSONEN", "UEBERTRAGEN", "REGELN", "POST", "TIPPS", "SPIELCHAT", "BESITZ", "MITFUEHLEN", "ANSAGEN", "ZURUFE", "HILFE", "RAT", "JETZT", "VERSTEHEN", "ENGE", "SCHMERZ", "SICHER", "BALLAST", "EXTRA", "STOPP", "GRUNDWISSEN", "ZWISCHENZIELE", "AUFMERKSAMKEIT", "PANEL", "PANEL_PORT", "PANEL_PROXY"}
     env2 = {n: w for n, w in os.environ.items() if n not in eigene}
     env2["PATH"] = os.path.join(NODE_ORDNER, "bin") + os.pathsep + env2.get("PATH", "")
     alle = {1: Gruppe(1, HIER, dict(os.environ, GRUPPE="1", PANEL="nein"), aus)}

@@ -5,7 +5,9 @@ Er liest das Gehirn nur. Nichts aus dem Chat wird direkt zu einer Handlung;
 ein Rat (nur mit RAT=ja) ist eine Vermutung für kortex/tipps.py, die er selbst prüft. Ein Fehler hier schaltet nur den Chat ab.
 Wie oft etwas wirklich im Chat landet, begrenzt zusätzlich der Körper (minecraft/src/sprich.js).
 """
+import math
 import os
+import random
 import re
 import sys
 import time
@@ -51,7 +53,7 @@ class Spielchat:
         from post import Drang
         from post.gedanken import Beobachter
         self.drang, self.beobachter, self.satz = Drang(), Beobachter(gehirn), None
-        self.elternteil = None
+        self.elternteil, self.zuletzt = None, None
 
     def _aus(self, e):
         self.an = False
@@ -109,6 +111,8 @@ class Spielchat:
         gilt_mir = d.get("gemeint") == "ich" or d.get("gemeint") == "offen" and d.get("nah") and not self._einer_von_uns(d["wer"])
         if not gilt_mir:
             return None
+        if antwort := self._siehst(text):
+            return antwort
         if getattr(g, "folgen", None):
             b = d.get("bitte") or {}
             will = "lass:" + b["lass"] if b.get("lass") else "komm" if KOMM.search(text) else None
@@ -130,6 +134,39 @@ class Spielchat:
             self.gefragt[d["wer"]] = t
             return "Was das heißt, weiß ich noch nicht. Zeig es mir."
         return None
+
+    def _siehst(self, text):
+        """"siehst du ein Schaf?": Welches Ding das Wort meint, hat er selbst gelernt (kortex/sehen.py). Die Satzformen sind vorgegeben.
+        -> Antwort oder None"""
+        sicht = getattr(getattr(self.g, "benennen", None), "sicht", None)
+        if not sicht or not self.g.w or not re.search(r"\bsiehst du\b", text, re.I):
+            return None
+        selbst, x = self._plauderer().selbst, sicht.welches(text)
+        if not x:                               # nie gelernt: zugeben statt raten, außer die alte Antwort kennt das Ding
+            if re.search(r"\bsiehst du (?:hier |da |gerade )?(?:ein|eine|einen) \w+\W*$", text, re.I) and not selbst.ding(text, False):
+                return self._eines("Hm, ich weiß nicht, was das ist.", "Das Wort kenne ich noch nicht. Zeig es mir mal.", "Weiß ich nicht. Was ist das?")
+            return None
+        ding, w = x[0], self.g.w
+        wesen = [e for e in w.get("wesen") or () if not e.get("wer")]
+        da = {b["name"] for b in w.get("bloecke") or ()} | {e["art"] for e in wesen}
+        name = selbst.wen(ding)
+        if ding in da:
+            wo = [b["pos"] for b in w.get("bloecke") or () if b["name"] == ding and b.get("pos")] + [e["pos"] for e in wesen if e["art"] == ding and e.get("pos")]
+            ich = (w.get("ich") or {}).get("pos")
+            nah = min((math.dist(ich, p) for p in wo), default=None) if ich else None
+            ort = "" if nah is None else ", direkt neben mir" if nah <= 3 else ", ganz in der Nähe" if nah <= 10 else ", ein Stück weg"
+            return self._eines(f"Ja, ich sehe {name}{ort}.", f"Ja, da ist {selbst.wb.wort(ding).sag(0, 1)}{ort}.", f"Klar, ich sehe {name}{ort}.")
+        andere = [selbst.wen(d) for d in sorted(da - {ding}) if selbst.wb.wort(d).artikel][:2]
+        o = [f"Nein, {name} sehe ich gerade nicht.", "Nein, gerade nicht."]
+        if andere:
+            o.append(f"Nein, ich sehe nur {' und '.join(andere)}.")
+        return self._eines(*o)
+
+    def _eines(self, *saetze):
+        """Nicht zweimal hintereinander derselbe Satz"""
+        s = random.choice([x for x in saetze if x != self.zuletzt])
+        self.zuletzt = s
+        return s
 
     def _tat(self, h, wer):
         """"hinaus" -> "mich nach oben arbeiten" """

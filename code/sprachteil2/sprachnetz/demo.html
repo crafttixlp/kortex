@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kortex Textnetz</title>
+<style>
+body{font:17px/1.5 system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;color:#222;background:#fafaf7}
+h1{font-size:24px;margin:0 0 4px}p.k{color:#666;margin:0 0 24px}
+input{width:100%;font-size:20px;padding:10px 12px;border:1px solid #bbb;border-radius:8px;box-sizing:border-box}
+.box{background:#fff;border:1px solid #e2e2dc;border-radius:10px;padding:14px 16px;margin-top:16px}
+.w{display:inline-block;margin:4px 6px 4px 0;padding:4px 10px;border-radius:14px;background:#eef3ff;cursor:pointer}
+.w small{color:#667}.s{margin:6px 0}.klang{font-size:15px;color:#444}.u{color:#b45309}
+button{font-size:15px;padding:6px 12px;border-radius:8px;border:1px solid #bbb;background:#fff;cursor:pointer;margin-top:8px}
+</style></head><body>
+<h1>Kortex Textnetz</h1><p class="k">Das kleine Sprachnetz, gelernt aus 33 Mio. Wörtern (Tatoeba, Common Voice, Klexikon, CHILDES). Es kennt nur Satzbau, nicht was Kortex meint.</p>
+<input id="t" placeholder="Fang einen Satz an, z. B. „die mama gibt mir“" autofocus>
+<div class="box"><b>Nächstes Wort</b> <span class="klang">(anklicken zum Anhängen)</span><div id="n"></div></div>
+<div class="box"><b>So würde es weitererzählen</b><div id="s"></div><button onclick="los()">Noch mal</button></div>
+<div class="box klang" id="k">Schreib einen Satz, dann siehst du, wie gut er klingt.</div>
+<script>
+const t=document.getElementById('t');let z;
+async function los(){const r=await (await fetch('/api?t='+encodeURIComponent(t.value))).json();
+document.getElementById('n').innerHTML=r.naechste.map(([w,p])=>`<span class="w" data-w="${w}">${w} <small>${p} %</small></span>`).join('');
+document.getElementById('s').innerHTML=r.weiter.map(x=>`<div class="s">${x}</div>`).join('');
+let k=r.klang===undefined?'Schreib einen Satz, dann siehst du, wie gut er klingt.':`Klang des ganzen Satzes: <b>${r.klang}</b> (näher an 0 ist besser; gute Sätze etwa −3 bis −4, verdrehte −5 und schlechter)`;
+if(r.unbekannt.length)k+=`<br><span class="u">Unbekannte Wörter: ${r.unbekannt.join(', ')}</span>`;document.getElementById('k').innerHTML=k;
+document.querySelectorAll('.w').forEach(e=>e.onclick=()=>{if(e.dataset.w!='(Satzende)'){t.value=(t.value.trim()+' '+e.dataset.w).trim()+' ';los();t.focus()}});}
+t.oninput=()=>{clearTimeout(z);z=setTimeout(los,250)};los();
+</script></body></html>

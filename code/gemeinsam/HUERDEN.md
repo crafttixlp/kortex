@@ -855,3 +855,5 @@ Gezählt: Dinge, die es mindestens 3 Mal nannte. Gefragt mit neuer Satzform ("si
 2. Sicher, aber falsch: höchstens 10 %.
 3. Gerede ohne Dingwort führt in höchstens 5 % zu einem Ding.
 Vergleich (nur berichtet): raten unter den genannten Dingen.
+
+Ergebnis (211100-211123): gehalten. Richtig 75,2 %, sicher falsch 2,0 %, Gerede 0 %, raten 6 %. Vorher an Probesaaten 211080-211087 eingestellt: Satz nach jeder Handlung, VERSEHEN 0,01, SICHER 0,4, kein Deckel für häufige Dinge.

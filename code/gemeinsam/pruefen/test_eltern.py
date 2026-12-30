@@ -36,6 +36,24 @@ class Test(unittest.TestCase):
         self.g.benennen.erlebe("warten", "", er, 0)
         self.assertEqual(1, self.g.benennen.sicht.mal)
 
+    def test_antwort(self):
+        welt = Kistenwelt(3, instinkt=True, unscharf=True, hunger=1, karg=False)
+        g, o = self.g, []
+        g.wahrnehmen(welt.wahrnehmung())
+        g.benennen.erlebe("warten", "", [{"art": "eltern_sicht", "daten": {"text": "Da ist ein Schaf.", "da": ["sheep"]}}] * 3 +
+                          [{"art": "eltern_sicht", "daten": {"text": "Da ist eine Kuh.", "da": ["cow"]}}] * 3, 0)
+        c = Spielchat(g, "Kortex4", lambda **m: o.append(m))
+        c.hoere({"typ": "ereignis", "art": "von_person", "daten": {"was": "text", "wer": "crafttixLP", "text": "Kortex4, siehst du ein Schaf?", "gemeint": "ich", "mir": True}})
+        print(o)
+        self.assertTrue(o[0]["text"].startswith("Nein"), o)
+        g.w = {**g.w, "wesen": [{"art": "sheep", "pos": g.w["ich"]["pos"]}]}
+        for frage in ["siehst du ein Schaf?"] * 4 + ["siehst du einen Plimo?"]:
+            c.hoere({"typ": "ereignis", "art": "von_person", "daten": {"was": "text", "wer": "crafttixLP", "text": "Kortex4, " + frage, "gemeint": "ich", "mir": True}})
+        texte = [x["text"] for x in o[1:]]
+        print(texte)
+        self.assertTrue(all("Schaf" in t and "direkt neben mir" in t for t in texte[:4]), texte)
+        self.assertNotIn("Schaf", texte[4])
+
     def test_aus(self):
         os.environ["ELTERN"] = "nein"
         try:
