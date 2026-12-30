@@ -937,7 +937,7 @@ Tode bei Angriffen zur Rettung 4,75 statt 4,83 je Leben. Der Schalter griff fast
 Der Code liegt nur als `ergebnisse/2026-12-30-falle.patch` (Schalter, Test, Messskript). Saaten 53600 bis 53663 sind verbraucht, frisch ab 53700.
 
 # Was bremst sein Lernen am meisten? (festgelegt am 30.12.2026, vor der Messung; Diagnose, kein Umbau)
-`pruefen/bremse_messen.py`, Serverwelt, je 128 frische Welten (Saaten 54000 bis 54127), 3 Spielstunden, je Welt alle Fassungen. Der Kern bleibt unverändert, jeder Engpass wird nur im Versuch künstlich aufgehoben. Das zeigt Obergrenzen.
+`pruefen/bremse_messen.py`, Serverwelt, je 64 frische Welten (Saaten 54000 bis 54063), 3 Spielstunden, je Welt alle Fassungen. Der Kern bleibt unverändert, jeder Engpass wird nur im Versuch künstlich aufgehoben. Das zeigt Obergrenzen.
 Zwei Grundlagen: `r11` (Schalter, mit denen die Serverwelt geprüft ist; danach wird entschieden) und `heute` (Standard des Kerns, zur Bestätigung). Lehrer: Saaten 53700 bis 53947. Probiert nur mit Saaten 1200 bis 1599.
 - (a) Vergessen: `merken` (alle Fenster offen, nichts verblasst), `mehr_merken` gegen `mehr`.
 - (b) Übertragen: `aehnlich` (jedes Erlebnis gilt sofort auch für alle Dinge, die in dieser Welt wirklich gleich sind).
