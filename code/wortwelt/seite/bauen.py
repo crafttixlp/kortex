@@ -2,7 +2,7 @@
 import base64, json, os, shutil, sys, zipfile
 from pathlib import Path
 quelle, pkl, ziel, hier = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), Path(__file__).resolve().parent
-stand = hier.parent / os.environ.get("HEIM", "heim")
+stand = hier.parent / os.environ.get("HEIM", "namen")
 ziel.mkdir(parents=True, exist_ok=True)
 for n in ("pyodide.js", "pyodide.asm.js", "pyodide.asm.wasm", "pyodide-lock.json"):
     shutil.copyfile(quelle / n, ziel / n)
