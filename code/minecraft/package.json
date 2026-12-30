@@ -5,7 +5,7 @@
   "main": "start.js",
   "scripts": {
     "start": "node start.js",
-    "test": "node test/logik.js && node test/haende.js && node test/herstellen.js && node test/personen.js && node test/sprich.js && node test/stopp.js && node test/stein.js && node test/test.js && node test/hort.js && node test/platz.js && node test/hinaus.js && node test/mitschreiben.js"
+    "test": "node test/logik.js && node test/haende.js && node test/herstellen.js && node test/personen.js && node test/sprich.js && node test/stopp.js && node test/stein.js && node test/test.js && node test/hort.js && node test/platz.js && node test/hinaus.js && node test/mitschreiben.js && node test/wasserloch.js"
   },
   "keywords": [],
   "author": "",
