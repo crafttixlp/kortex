@@ -887,3 +887,51 @@ Gezählt: Dinge, die es mindestens 3 Mal nannte. Gefragt mit neuer Satzform ("si
 Vergleich (nur berichtet): raten unter den genannten Dingen.
 
 Ergebnis (211100-211123): gehalten. Richtig 75,2 %, sicher falsch 2,0 %, Gerede 0 %, raten 6 %. Vorher an Probesaaten 211080-211087 eingestellt: Satz nach jeder Handlung, VERSEHEN 0,01, SICHER 0,4, kein Deckel für häufige Dinge.
+
+# Hürde für die Übungswelt selbst: `serverwelt` (festgelegt am 30.12.2026, vor dem Bauen und Einstellen; Paket 5 des Umsetzungsplans)
+Grundlage (`pruefen/server_profil.py`): 40 neue Leben ohne Grundwissen und ohne Versuchsschalter (30 aus dem Grundwissen-Versuch, R11, 10 aus dem Regeln-Versuch, R9), je die erste Spielstunde (72.000 Ticks, je Handlung höchstens 2.400). Mit festem Zufall (Saat 20261230) nach Leben geteilt: 20 zum Einstellen, 20 zum Prüfen. Andere Versuche fehlen, weil dort alte Leben liefen und „nach einer Stunde“ bei ihnen nichts heißt.
+Ehrlich dazu: Vor dem Teilen habe ich Tode je Leben, Erfolgsquoten und Todesmeldungen über alle 40 Leben zusammen gesehen. Die Prüfhälfte ist also nicht ganz unberührt. Eingestellt wird nur an der Einstellhälfte, ihre Werte einzeln sehe ich erst bei der Prüfung an.
+Die Welt läuft mit den Schaltern, die R11 hatte. Geprüft wird einmal mit 64 frischen Leben (Saaten 53400 bis 53463), zum Einstellen Saaten ab 1000.
+
+**Streng (Plan 5.3)**, gegen die Prüfhälfte: 1. Tode je 1.000 Handlungen höchstens 25 % daneben. 2. Die drei häufigsten Todesursachen in derselben Reihenfolge. 3. Erfolgsquote der fünf häufigsten Fähigkeiten je höchstens 10 Prozentpunkte daneben. 4. Mittlere Stufen nach einer Stunde höchstens 0,5 daneben.
+**Mit Zufall**: Jeder Punkt gilt auch als erfüllt, wenn der Wert der Welt in der 95-%-Bootstrapspanne der Prüfhälfte liegt (20 Leben mit Zurücklegen, 4.000 Mal). Für Punkt 2 heißt das: Die Raten der vier häufigsten Ursachen der Prüfhälfte liegen in der Welt alle in ihrer Spanne.
+Le hat am 30.12.2026, 15:57 UTC, bevor ein Ergebnis der Prüfung vorlag, „Mit Zufall“ gewählt; das strenge Ergebnis steht daneben.
+Warum zwei Fassungen: Gegen zufällig neu gezogene 20 Leben bestünde selbst eine perfekte Welt (die Einstellhälfte selbst) streng nur in 6 % der Fälle, vor allem wegen Punkt 2 (10 %): Zombie 4,2, Ertrunkener 4,1 und Skelett 3,9 Tode je 1.000 liegen fast gleichauf.
+
+**Rückblick (Plan 5.4):** Je Schalter Leben mit und ohne in der neuen Welt, Unterschied der Tode je 1.000 Handlungen (und je Stunde) in Prozent mit 95-%-Spanne, daneben die Spanne vom Server. Die Welt fällt durch, wenn sie für einen Schalter belegt mindestens 25 % weniger Tode vorhersagt und dieser Wert außerhalb der Spanne des Servers liegt. Saaten 53500 bis 53627.
+
+Ergebnis der Prüfung (30.12.2026, `ergebnisse/2026-12-30-serverwelt-pruefung.json`, 64 Leben, Saaten 53400 bis 53463): **mit Zufall bestanden, streng verfehlt** (Punkte 2 und 4).
+| Maß | Welt | Server, Prüfhälfte | 95-%-Spanne |
+|---|---|---|---|
+| Tode je 1.000 Handlungen | 19,4 | 20,3 | 15,6 bis 25,6 |
+| Stufen nach einer Stunde | 1,58 | 0,70 | 0,10 bis 1,60 |
+| erkunden / gehe_zu / graben gelingt, % | 81 / 21 / 79 | 80 / 19 / 85 | 75–84 / 14–25 / 80–88 |
+| benutzen / platzieren gelingt, % | 7 / 64 | 4 / 65 | 3–6 / 52–76 |
+| Tod durch Zombie / Spieler / Ertrunkenen / Skelett je 1.000 | 5,5 / 3,2 / 4,0 / 3,8 | 5,7 / 3,7 / 3,2 / 2,6 | 3,6–8,2 / 2,1–5,5 / 1,8–5,0 / 1,4–3,9 |
+Ehrlich: Bei den Stufen ist es ganz knapp (1,58 bei einer Grenze von 1,60). Er kommt in der Welt weiter als auf dem Server; die Einstellhälfte lag bei 1,60, die Prüfhälfte bei 0,70. Graben ist in der Welt ein Viertel aller Handlungen statt rund ein Zehntel. Sturz, Ertrinken und Feuer fehlen ganz.
+
+Ergebnis Rückblick (`pruefen/rueckblick.py`, `ergebnisse/2026-12-30-serverwelt-rueckblick.jsonl`, 64 Welten je Schalter, Saaten 53500 bis 53563, 3 Spielstunden, Grundwissen 1): **bestanden**. Tode je Stunde mit gegen ohne Schalter:
+| Schalter | Welt | Server |
+|---|---|---|
+| hingehen | −8 % [−13, −3] | −10 % [−32, +21] |
+| grundwissen | −4 % [−13, +6] | +29 % [−3, +74] |
+| enge | 0 % [−4, +3] | +9 % [−19, +44] |
+| schmerz | +1 % [−5, +7] | −6 % [−26, +17] |
+| bedrohung | −26 % [−31, −22] | −39 % [−81, +4] und −23 % [−58, +13] |
+Nur `bedrohung` sagt die Welt einen großen Nutzen voraus, und der liegt in beiden Spannen des Servers. Beim Grundwissen liegt die Welt knapp unter der Spanne des Servers, sie sieht den möglichen Schaden also nicht; Stufen +1,2 statt +0,5 auf dem Server.
+Je 1.000 Handlungen: hingehen 0 % [−5, +6], enge +3 % [−1, +6], schmerz +1 % [−5, +7], bedrohung −26 % [−31, −21], grundwissen −9 % [−17, −1]. Die Spannen des Servers gibt es nur je Stunde. Auf dem Server liefen meist alte Leben, hier neue.
+Zombie-Falle, nur angesehen (32 Einstell-Saaten, 1 Stunde): Bei Angriffen aus Hunger oder zum Heilen fielen mit Grundwissen 21 % der Tode (Server 31 %), ohne 3 % (Server 2 %, dort nur aus „leben“ gezählt). Die Falle gibt es also, sie ist etwas milder.
+Bis Punkt 4 mit mehr Serverleben geprüft ist, gilt: Tode vergleichen ja, Stufen nur mit Vorsicht. Frische Saaten ab 53564.
+
+# Hürde für die Zombie-Falle: Schalter `falle` (festgelegt am 30.12.2026, vor der Messung; Paket 5.5)
+Will er sich heilen oder satt werden, plant er mit Grundwissen oft den Angriff auf einen Zombie oder Ertrunkenen und stirbt dabei.
+Neu: Zählt für den Weg zur Rettung die eigene Erfahrung (`selbst.todesgefahr` je Fähigkeit und Zustand). Starb er so schwach an dieser Fähigkeit deutlich öfter als sonst in diesem Zustand (mehr als 12 Punkte darüber, bei wenig Erfahrung vorsichtig gerechnet), plant er ohne sie. Kein Minecraft-Wissen dabei.
+Unterschied zu `heil` (endgültig verworfen): `heil` verglich die allgemeine Schätzung des Weltmodells mit einer Grenze und sperrte fast alles, was etwas gefährlich schien. `falle` sperrt nur, woran er selbst nachweislich oft starb, und nur, wenn es schlimmer ist als sein übriges Tun in derselben Lage. Er muss dafür erst einige Male daran gestorben sein; ein kleiner Effekt ist also zu erwarten.
+Messung `pruefen/falle_messen.py` in der Serverwelt, 64 frische Welten (Saaten 53600 bis 53663), 3 Spielstunden, je mit und ohne `falle`, einmal mit Grundwissen (zwölf Leben, Saaten 1100 bis 1111) und einmal ohne.
+Bestanden, wenn alles zutrifft (95-%-Bootstrap über die Welten): 1. Mit Grundwissen belegt weniger Tode je 1.000 Handlungen. 2. Stufen in keiner der beiden Gruppen belegt weniger. 3. Ohne Grundwissen nicht belegt mehr Tode.
+Berichtet ohne Hürde: Tode bei Angriffen zur Rettung. Verfehlt heißt: bleibt aus und wird nicht nachgebessert. Auf dem Server bleibt es in jedem Fall aus bis zu einem eigenen Versuch.
+
+Ergebnis `falle` (30.12.2026, `ergebnisse/2026-12-30-falle.jsonl`, 64 Welten, 256 Leben): **verfehlt**, kommt nicht in den Kern.
+1. Verfehlt: mit Grundwissen Tode je 1.000 Handlungen −0,3 % [−2,0, +1,5]. 2. Erfüllt: Stufen gleich (3,11 und 2,31). 3. Verfehlt, aber winzig: ohne Grundwissen +0,2 %, die Spanne beginnt knapp über 0 (gerundet +0,0 bis +0,5).
+Tode bei Angriffen zur Rettung 4,75 statt 4,83 je Leben. Der Schalter griff fast nie: Bis er genug eigene Tode in genau diesem Zustand hat, sind drei Stunden meist vorbei. Lernen allein aus eigenen Toden ist für diese Falle also zu langsam.
+Der Code liegt nur als `ergebnisse/2026-12-30-falle.patch` (Schalter, Test, Messskript). Saaten 53600 bis 53663 sind verbraucht, frisch ab 53700.

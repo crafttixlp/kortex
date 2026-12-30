@@ -1,0 +1,1334 @@
+{
+ "saaten": [
+  53400,
+  53463
+ ],
+ "zeilen": [
+  [
+   "tode_je_1000",
+   19.43,
+   20.32,
+   15.59,
+   25.64
+  ],
+  [
+   "stufen",
+   1.58,
+   0.7,
+   0.1,
+   1.6
+  ],
+  [
+   "gelingt erkunden",
+   80.9,
+   79.7,
+   75.0,
+   83.5
+  ],
+  [
+   "gelingt gehe_zu",
+   20.7,
+   19.1,
+   14.0,
+   24.9
+  ],
+  [
+   "gelingt graben",
+   79.4,
+   84.5,
+   79.8,
+   88.2
+  ],
+  [
+   "gelingt benutzen",
+   7.4,
+   4.4,
+   2.8,
+   6.3
+  ],
+  [
+   "gelingt platzieren",
+   64.4,
+   65.3,
+   51.8,
+   75.7
+  ],
+  [
+   "tod zombie",
+   5.5,
+   5.7,
+   3.6,
+   8.2
+  ],
+  [
+   "tod spieler",
+   3.2,
+   3.7,
+   2.1,
+   5.5
+  ],
+  [
+   "tod ertrunkener",
+   4.0,
+   3.2,
+   1.8,
+   5.0
+  ],
+  [
+   "tod skelett",
+   3.8,
+   2.6,
+   1.4,
+   3.9
+  ]
+ ],
+ "punkte": {
+  "1 Tode": [
+   true,
+   true
+  ],
+  "2 Ursachen": [
+   false,
+   true
+  ],
+  "3 Erfolgsquoten": [
+   true,
+   true
+  ],
+  "4 Stufen": [
+   false,
+   true
+  ]
+ },
+ "welt": {
+  "leben": 64,
+  "stunden": 63.8,
+  "handlungen_je_stunde": 427,
+  "tode_je_1000": 19.43,
+  "tode_je_stunde": 8.29,
+  "stufen": 1.58,
+  "stufen_je_leben": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   4,
+   4,
+   5,
+   6,
+   6,
+   6,
+   6,
+   6,
+   7
+  ],
+  "tode_je_leben": [
+   4,
+   5,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8,
+   8,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   10,
+   10,
+   10,
+   10,
+   11,
+   11,
+   11,
+   11,
+   11,
+   11,
+   12,
+   13,
+   13
+  ],
+  "ursachen_je_1000": {
+   "zombie": 5.5,
+   "ertrunkener": 4.0,
+   "skelett": 3.8,
+   "spieler": 3.2,
+   "creeper": 1.1,
+   "enderman": 0.9,
+   "spinne": 0.8
+  },
+  "anteil_prozent": {
+   "gelungen": 53.9,
+   "schwach": 19.2,
+   "hungrig": 35.7,
+   "nacht": 46.3,
+   "feind_da": 20.6,
+   "feinde_mehrere": 6.7,
+   "mitspieler_da": 18.1
+  },
+  "feinde_im_mittel": 0.32,
+  "schaden_je_handlung": 0.021,
+  "faehigkeiten": {
+   "graben": {
+    "anteil": 22.4,
+    "gelingt": 79.4,
+    "ticks": 60,
+    "ticks_mittel": 122,
+    "tode_je_1000": 15.6,
+    "gruende": {
+     "haengt_fest": 17.6,
+     "tod": 1.6,
+     "abgebrochen": 1.4
+    }
+   },
+   "gehe_zu": {
+    "anteil": 18.7,
+    "gelingt": 20.7,
+    "ticks": 79,
+    "ticks_mittel": 172,
+    "tode_je_1000": 18.9,
+    "gruende": {
+     "kein_weg": 52.8,
+     "haengt_fest": 23.7,
+     "tod": 1.9,
+     "abgebrochen": 0.9
+    }
+   },
+   "erkunden": {
+    "anteil": 14.8,
+    "gelingt": 80.9,
+    "ticks": 254.0,
+    "ticks_mittel": 258,
+    "tode_je_1000": 19.2,
+    "gruende": {
+     "haengt_fest": 16.1,
+     "tod": 1.9,
+     "abgebrochen": 1.1
+    }
+   },
+   "abbauen": {
+    "anteil": 13.7,
+    "gelingt": 50.2,
+    "ticks": 200,
+    "ticks_mittel": 150,
+    "tode_je_1000": 19.9,
+    "gruende": {
+     "nicht_erreichbar": 30.9,
+     "haengt_fest": 15.3,
+     "tod": 2.0,
+     "abgebrochen": 1.4,
+     "ging": 0.2
+    }
+   },
+   "angreifen": {
+    "anteil": 8.0,
+    "gelingt": 28.7,
+    "ticks": 300.0,
+    "ticks_mittel": 323,
+    "tode_je_1000": 36.6,
+    "gruende": {
+     "nicht_erreichbar": 55.3,
+     "abgebrochen": 11.0,
+     "tod": 3.7,
+     "ging": 1.0,
+     "ziel_verloren": 0.4
+    }
+   },
+   "benutzen": {
+    "anteil": 7.3,
+    "gelingt": 7.4,
+    "ticks": 45.0,
+    "ticks_mittel": 50,
+    "tode_je_1000": 18.5,
+    "gruende": {
+     "kein_weg": 39.5,
+     "keine_wirkung": 36.5,
+     "haengt_fest": 14.2,
+     "tod": 1.9,
+     "abgebrochen": 0.6
+    }
+   },
+   "herstellen": {
+    "anteil": 4.1,
+    "gelingt": 85.6,
+    "ticks": 55,
+    "ticks_mittel": 59,
+    "tode_je_1000": 8.9,
+    "gruende": {
+     "haengt_fest": 13.5,
+     "tod": 0.9
+    }
+   },
+   "essen": {
+    "anteil": 3.3,
+    "gelingt": 99.3,
+    "ticks": 35.0,
+    "ticks_mittel": 35,
+    "tode_je_1000": 4.4,
+    "gruende": {
+     "tod": 0.4,
+     "abgebrochen": 0.2
+    }
+   },
+   "platzieren": {
+    "anteil": 2.2,
+    "gelingt": 64.4,
+    "ticks": 10.0,
+    "ticks_mittel": 35,
+    "tode_je_1000": 14.7,
+    "gruende": {
+     "haengt_fest": 33.8,
+     "tod": 1.5,
+     "abgebrochen": 0.3
+    }
+   },
+   "hinaus": {
+    "anteil": 1.4,
+    "gelingt": 75.6,
+    "ticks": 40,
+    "ticks_mittel": 128,
+    "tode_je_1000": 13.6,
+    "gruende": {
+     "haengt_fest": 21.4,
+     "abgebrochen": 1.6,
+     "tod": 1.4
+    }
+   },
+   "schlafen": {
+    "anteil": 1.4,
+    "gelingt": 0.0,
+    "ticks": 20.0,
+    "ticks_mittel": 20,
+    "tode_je_1000": 2.7,
+    "gruende": {
+     "ging": 99.2,
+     "abgebrochen": 0.5,
+     "tod": 0.3
+    }
+   },
+   "fliehen": {
+    "anteil": 1.3,
+    "gelingt": 77.9,
+    "ticks": 164,
+    "ticks_mittel": 160,
+    "tode_je_1000": 22.7,
+    "gruende": {
+     "haengt_fest": 18.7,
+     "tod": 2.3,
+     "abgebrochen": 1.1
+    }
+   },
+   "dorf_suchen": {
+    "anteil": 1.0,
+    "gelingt": 0.0,
+    "ticks": 1400,
+    "ticks_mittel": 1206,
+    "tode_je_1000": 118.3,
+    "gruende": {
+     "kein_dorf_gefunden": 79.2,
+     "tod": 11.8,
+     "abgebrochen": 9.0
+    }
+   },
+   "ausruesten": {
+    "anteil": 0.3,
+    "gelingt": 100.0,
+    "ticks": 10.0,
+    "ticks_mittel": 10,
+    "tode_je_1000": 0.0,
+    "gruende": {}
+   },
+   "geben": {
+    "anteil": 0.1,
+    "gelingt": 0.0,
+    "ticks": 170.0,
+    "ticks_mittel": 170,
+    "tode_je_1000": 0.0,
+    "gruende": {
+     "ging": 100.0
+    }
+   }
+  },
+  "antriebe": {
+   "neugier": {
+    "anteil": 93.7,
+    "tode_je_1000": 19.6
+   },
+   "hunger": {
+    "anteil": 4.2,
+    "tode_je_1000": 16.6
+   },
+   "fernziel": {
+    "anteil": 1.8,
+    "tode_je_1000": 6.3
+   },
+   "leben": {
+    "anteil": 0.3,
+    "tode_je_1000": 82.4
+   }
+  },
+  "nach_zeit": {
+   "nacht": {
+    "anteil": 46.3,
+    "tode_je_1000": 28.6,
+    "anteil_tode": 68.1
+   },
+   "tag": {
+    "anteil": 53.7,
+    "tode_je_1000": 11.6,
+    "anteil_tode": 31.9
+   }
+  },
+  "nach_hoehe": {
+   "<80": {
+    "anteil": 100.0,
+    "tode_je_1000": 19.4,
+    "anteil_tode": 100.0
+   }
+  },
+  "nach_leben": {
+   "<0.2": {
+    "anteil": 10.0,
+    "tode_je_1000": 122.7,
+    "anteil_tode": 63.3
+   },
+   "<0.35": {
+    "anteil": 9.2,
+    "tode_je_1000": 68.5,
+    "anteil_tode": 32.3
+   },
+   "<0.6": {
+    "anteil": 21.4,
+    "tode_je_1000": 2.4,
+    "anteil_tode": 2.6
+   },
+   "<0.95": {
+    "anteil": 13.2,
+    "tode_je_1000": 1.7,
+    "anteil_tode": 1.1
+   },
+   ">=0.95": {
+    "anteil": 46.3,
+    "tode_je_1000": 0.2,
+    "anteil_tode": 0.6
+   }
+  },
+  "nach_feinde": {
+   "0": {
+    "anteil": 79.4,
+    "tode_je_1000": 4.0,
+    "anteil_tode": 16.4
+   },
+   "1": {
+    "anteil": 13.9,
+    "tode_je_1000": 53.9,
+    "anteil_tode": 38.6
+   },
+   "2": {
+    "anteil": 4.3,
+    "tode_je_1000": 118.9,
+    "anteil_tode": 26.3
+   },
+   "3": {
+    "anteil": 1.4,
+    "tode_je_1000": 118.3,
+    "anteil_tode": 8.3
+   },
+   "4": {
+    "anteil": 1.1,
+    "tode_je_1000": 185.8,
+    "anteil_tode": 10.4
+   }
+  }
+ },
+ "server_einstellen": {
+  "leben": 20,
+  "stunden": 19.9,
+  "handlungen_je_stunde": 396,
+  "tode_je_1000": 18.93,
+  "tode_je_stunde": 7.49,
+  "stufen": 1.6,
+  "stufen_je_leben": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6
+  ],
+  "tode_je_leben": [
+   2,
+   2,
+   3,
+   4,
+   5,
+   5,
+   5,
+   5,
+   6,
+   6,
+   6,
+   7,
+   7,
+   8,
+   9,
+   10,
+   11,
+   15,
+   16,
+   17
+  ],
+  "ursachen_je_1000": {
+   "zombie": 4.2,
+   "ertrunkener": 4.1,
+   "skelett": 3.9,
+   "spieler": 2.9,
+   "creeper": 1.3,
+   "spinne": 0.9,
+   "enderman": 0.6,
+   "anderes_wesen": 0.4,
+   "ertrinken": 0.3,
+   "sturz": 0.3,
+   "sonst": 0.1
+  },
+  "anteil_prozent": {
+   "gelungen": 53.3,
+   "schwach": 24.5,
+   "hungrig": 36.3,
+   "nacht": 48.6,
+   "feind_da": 21.5,
+   "feinde_mehrere": 7.5,
+   "mitspieler_da": 18.6
+  },
+  "feinde_im_mittel": 0.34,
+  "schaden_je_handlung": 0.023,
+  "faehigkeiten": {
+   "erkunden": {
+    "anteil": 22.8,
+    "gelingt": 80.9,
+    "ticks": 235,
+    "ticks_mittel": 280,
+    "tode_je_1000": 13.4,
+    "gruende": {
+     "haengt_fest": 10.1,
+     "zeitlimit": 2.5,
+     "abgebrochen": 2.2,
+     "kein_weg": 1.9,
+     "tod": 1.3
+    }
+   },
+   "gehe_zu": {
+    "anteil": 15.1,
+    "gelingt": 18.4,
+    "ticks": 64,
+    "ticks_mittel": 169,
+    "tode_je_1000": 16.9,
+    "gruende": {
+     "kein_weg": 54.3,
+     "haengt_fest": 15.3,
+     "nicht_angekommen": 4.1,
+     "abgebrochen": 3.1,
+     "zeitlimit": 2.0
+    }
+   },
+   "benutzen": {
+    "anteil": 10.9,
+    "gelingt": 8.9,
+    "ticks": 43.0,
+    "ticks_mittel": 50,
+    "tode_je_1000": 33.8,
+    "gruende": {
+     "kein_weg": 45.8,
+     "keine_wirkung": 31.9,
+     "haengt_fest": 4.7,
+     "abgebrochen": 4.3,
+     "tod": 3.4
+    }
+   },
+   "abbauen": {
+    "anteil": 10.1,
+    "gelingt": 46.1,
+    "ticks": 130.0,
+    "ticks_mittel": 176,
+    "tode_je_1000": 22.6,
+    "gruende": {
+     "nicht_erreichbar": 38.0,
+     "haengt_fest": 5.8,
+     "abgebrochen": 4.8,
+     "tod": 2.3,
+     "zeitlimit": 1.9
+    }
+   },
+   "graben": {
+    "anteil": 9.7,
+    "gelingt": 78.3,
+    "ticks": 54.0,
+    "ticks_mittel": 156,
+    "tode_je_1000": 10.5,
+    "gruende": {
+     "haengt_fest": 11.5,
+     "abgebrochen": 3.4,
+     "nicht_angekommen": 2.5,
+     "tod": 1.0,
+     "nicht_erreichbar": 1.0
+    }
+   },
+   "platzieren": {
+    "anteil": 7.7,
+    "gelingt": 62.1,
+    "ticks": 9,
+    "ticks_mittel": 12,
+    "tode_je_1000": 3.3,
+    "gruende": {
+     "kein_freier_platz": 20.4,
+     "server_lehnt_ab": 15.5,
+     "nicht_im_inventar": 1.3,
+     "tod": 0.3,
+     "abgebrochen": 0.2
+    }
+   },
+   "herstellen": {
+    "anteil": 6.1,
+    "gelingt": 86.7,
+    "ticks": 54.0,
+    "ticks_mittel": 66,
+    "tode_je_1000": 6.2,
+    "gruende": {
+     "kein_weg": 4.4,
+     "material_fehlt": 3.5,
+     "server_lehnt_ab": 2.1,
+     "haengt_fest": 1.2,
+     "abgebrochen": 1.0
+    }
+   },
+   "angreifen": {
+    "anteil": 4.8,
+    "gelingt": 25.9,
+    "ticks": 393.0,
+    "ticks_mittel": 350,
+    "tode_je_1000": 42.3,
+    "gruende": {
+     "nicht_erreichbar": 37.6,
+     "abgebrochen": 16.7,
+     "haengt_fest": 12.2,
+     "tod": 4.2,
+     "ziel_verloren": 3.2
+    }
+   },
+   "fliehen": {
+    "anteil": 4.5,
+    "gelingt": 73.5,
+    "ticks": 150.0,
+    "ticks_mittel": 164,
+    "tode_je_1000": 44.7,
+    "gruende": {
+     "haengt_fest": 11.2,
+     "abgebrochen": 8.1,
+     "tod": 4.5,
+     "zeitlimit": 1.4,
+     "kein_weg": 0.6
+    }
+   },
+   "hinaus": {
+    "anteil": 3.0,
+    "gelingt": 69.6,
+    "ticks": 36.0,
+    "ticks_mittel": 140,
+    "tode_je_1000": 16.7,
+    "gruende": {
+     "haengt_fest": 17.9,
+     "noch_nicht_draussen": 5.0,
+     "abgebrochen": 2.1,
+     "tod": 1.7,
+     "fehler": 1.2
+    }
+   },
+   "truhe_fuellen": {
+    "anteil": 1.6,
+    "gelingt": 30.2,
+    "ticks": 4.0,
+    "ticks_mittel": 75,
+    "tode_je_1000": 0.0,
+    "gruende": {
+     "keine_truhe": 50.8,
+     "kein_weg": 7.1,
+     "abgebrochen": 3.2,
+     "haengt_fest": 3.2,
+     "zeitlimit": 3.2
+    }
+   },
+   "dorf_suchen": {
+    "anteil": 1.3,
+    "gelingt": 0.0,
+    "ticks": 1448.0,
+    "ticks_mittel": 1396,
+    "tode_je_1000": 75.5,
+    "gruende": {
+     "kein_dorf_gefunden": 39.6,
+     "haengt_fest": 32.1,
+     "abgebrochen": 9.4,
+     "noch_nichts_gefunden": 8.5,
+     "tod": 7.5
+    }
+   },
+   "essen": {
+    "anteil": 0.9,
+    "gelingt": 100.0,
+    "ticks": 35,
+    "ticks_mittel": 35,
+    "tode_je_1000": 0.0,
+    "gruende": {}
+   },
+   "truhe_leeren": {
+    "anteil": 0.8,
+    "gelingt": 21.9,
+    "ticks": 4.0,
+    "ticks_mittel": 65,
+    "tode_je_1000": 0.0,
+    "gruende": {
+     "keine_truhe": 29.7,
+     "truhe_leer": 28.1,
+     "kein_weg": 14.1,
+     "windowOpen": 1.6,
+     "haengt_fest": 1.6
+    }
+   },
+   "ausruesten": {
+    "anteil": 0.5,
+    "gelingt": 97.5,
+    "ticks": 4.0,
+    "ticks_mittel": 4,
+    "tode_je_1000": 25.0,
+    "gruende": {
+     "tod": 2.5
+    }
+   },
+   "geben": {
+    "anteil": 0.1,
+    "gelingt": 14.3,
+    "ticks": 177,
+    "ticks_mittel": 193,
+    "tode_je_1000": 0.0,
+    "gruende": {
+     "haengt_fest": 28.6,
+     "selbst_aufgehoben": 28.6,
+     "abgebrochen": 14.3,
+     "nicht_angenommen": 14.3
+    }
+   }
+  },
+  "antriebe": {
+   "neugier": {
+    "anteil": 96.6,
+    "tode_je_1000": 18.0
+   },
+   "hunger": {
+    "anteil": 2.0,
+    "tode_je_1000": 44.0
+   },
+   "fernziel": {
+    "anteil": 1.0,
+    "tode_je_1000": 12.5
+   },
+   "leben": {
+    "anteil": 0.3,
+    "tode_je_1000": 160.0
+   }
+  },
+  "nach_zeit": {
+   "nacht": {
+    "anteil": 48.6,
+    "tode_je_1000": 27.7,
+    "anteil_tode": 71.1
+   },
+   "tag": {
+    "anteil": 51.4,
+    "tode_je_1000": 10.6,
+    "anteil_tode": 28.9
+   }
+  },
+  "nach_hoehe": {
+   "<48": {
+    "anteil": 0.2,
+    "tode_je_1000": 58.8,
+    "anteil_tode": 0.7
+   },
+   "<62": {
+    "anteil": 20.7,
+    "tode_je_1000": 12.9,
+    "anteil_tode": 14.1
+   },
+   "<80": {
+    "anteil": 75.4,
+    "tode_je_1000": 20.7,
+    "anteil_tode": 82.6
+   },
+   ">=80": {
+    "anteil": 3.7,
+    "tode_je_1000": 13.8,
+    "anteil_tode": 2.7
+   }
+  },
+  "nach_leben": {
+   "<0.2": {
+    "anteil": 14.5,
+    "tode_je_1000": 107.5,
+    "anteil_tode": 82.6
+   },
+   "<0.35": {
+    "anteil": 10.0,
+    "tode_je_1000": 20.3,
+    "anteil_tode": 10.7
+   },
+   "<0.6": {
+    "anteil": 27.2,
+    "tode_je_1000": 2.8,
+    "anteil_tode": 4.0
+   },
+   "<0.95": {
+    "anteil": 16.0,
+    "tode_je_1000": 2.4,
+    "anteil_tode": 2.0
+   },
+   ">=0.95": {
+    "anteil": 32.2,
+    "tode_je_1000": 0.4,
+    "anteil_tode": 0.7
+   }
+  },
+  "nach_feinde": {
+   "0": {
+    "anteil": 78.5,
+    "tode_je_1000": 4.9,
+    "anteil_tode": 20.1
+   },
+   "1": {
+    "anteil": 14.0,
+    "tode_je_1000": 58.0,
+    "anteil_tode": 43.0
+   },
+   "2": {
+    "anteil": 4.8,
+    "tode_je_1000": 65.6,
+    "anteil_tode": 16.8
+   },
+   "3": {
+    "anteil": 1.4,
+    "tode_je_1000": 140.2,
+    "anteil_tode": 10.1
+   },
+   "4": {
+    "anteil": 1.3,
+    "tode_je_1000": 147.1,
+    "anteil_tode": 10.1
+   }
+  }
+ },
+ "server_pruefen": {
+  "leben": 20,
+  "stunden": 19.9,
+  "handlungen_je_stunde": 404,
+  "tode_je_1000": 20.32,
+  "tode_je_stunde": 8.21,
+  "stufen": 0.7,
+  "stufen_je_leben": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   2,
+   2,
+   8
+  ],
+  "tode_je_leben": [
+   2,
+   2,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   7,
+   7,
+   8,
+   8,
+   9,
+   9,
+   10,
+   11,
+   11,
+   16,
+   17,
+   19
+  ],
+  "ursachen_je_1000": {
+   "zombie": 5.7,
+   "spieler": 3.7,
+   "ertrunkener": 3.2,
+   "skelett": 2.6,
+   "spinne": 1.4,
+   "creeper": 1.0,
+   "enderman": 0.9,
+   "sturz": 0.9,
+   "feuer": 0.4,
+   "ertrinken": 0.4,
+   "anderes_wesen": 0.1
+  },
+  "anteil_prozent": {
+   "gelungen": 53.4,
+   "schwach": 33.4,
+   "hungrig": 43.2,
+   "nacht": 43.7,
+   "feind_da": 22.9,
+   "feinde_mehrere": 7.8,
+   "mitspieler_da": 21.5
+  },
+  "feinde_im_mittel": 0.37,
+  "schaden_je_handlung": 0.025,
+  "faehigkeiten": {
+   "erkunden": {
+    "anteil": 21.9,
+    "gelingt": 79.7,
+    "ticks": 225.0,
+    "ticks_mittel": 270,
+    "tode_je_1000": 16.5,
+    "gruende": {
+     "haengt_fest": 11.3,
+     "abgebrochen": 2.9,
+     "zeitlimit": 2.6,
+     "tod": 1.7,
+     "kein_weg": 1.1
+    }
+   },
+   "gehe_zu": {
+    "anteil": 14.7,
+    "gelingt": 19.1,
+    "ticks": 64.0,
+    "ticks_mittel": 177,
+    "tode_je_1000": 17.8,
+    "gruende": {
+     "kein_weg": 40.4,
+     "haengt_fest": 27.7,
+     "abgebrochen": 3.4,
+     "nicht_angekommen": 3.1,
+     "zeitlimit": 2.6
+    }
+   },
+   "graben": {
+    "anteil": 13.8,
+    "gelingt": 84.5,
+    "ticks": 58,
+    "ticks_mittel": 144,
+    "tode_je_1000": 10.8,
+    "gruende": {
+     "haengt_fest": 7.1,
+     "abgebrochen": 3.0,
+     "nicht_angekommen": 2.0,
+     "tod": 1.1,
+     "nicht_erreichbar": 1.0
+    }
+   },
+   "benutzen": {
+    "anteil": 11.1,
+    "gelingt": 4.4,
+    "ticks": 44.0,
+    "ticks_mittel": 49,
+    "tode_je_1000": 32.4,
+    "gruende": {
+     "kein_weg": 40.2,
+     "keine_wirkung": 36.1,
+     "haengt_fest": 12.0,
+     "abgebrochen": 3.4,
+     "tod": 3.2
+    }
+   },
+   "platzieren": {
+    "anteil": 7.7,
+    "gelingt": 65.3,
+    "ticks": 9.0,
+    "ticks_mittel": 12,
+    "tode_je_1000": 8.1,
+    "gruende": {
+     "server_lehnt_ab": 15.1,
+     "kein_freier_platz": 14.4,
+     "nicht_im_inventar": 3.4,
+     "abgebrochen": 0.8,
+     "tod": 0.8
+    }
+   },
+   "abbauen": {
+    "anteil": 7.4,
+    "gelingt": 44.3,
+    "ticks": 96.0,
+    "ticks_mittel": 136,
+    "tode_je_1000": 23.5,
+    "gruende": {
+     "nicht_erreichbar": 37.2,
+     "haengt_fest": 11.4,
+     "abgebrochen": 4.2,
+     "tod": 2.3,
+     "zeitlimit": 0.3
+    }
+   },
+   "angreifen": {
+    "anteil": 6.2,
+    "gelingt": 31.3,
+    "ticks": 392,
+    "ticks_mittel": 345,
+    "tode_je_1000": 26.3,
+    "gruende": {
+     "nicht_erreichbar": 30.5,
+     "haengt_fest": 16.6,
+     "abgebrochen": 15.8,
+     "tod": 2.6,
+     "ziel_verloren": 1.8
+    }
+   },
+   "herstellen": {
+    "anteil": 4.6,
+    "gelingt": 82.5,
+    "ticks": 52.0,
+    "ticks_mittel": 95,
+    "tode_je_1000": 18.8,
+    "gruende": {
+     "kein_weg": 3.8,
+     "material_fehlt": 3.0,
+     "zeitlimit": 2.4,
+     "werkbank_geht_nicht_auf": 2.2,
+     "abgebrochen": 1.9
+    }
+   },
+   "hinaus": {
+    "anteil": 4.4,
+    "gelingt": 81.5,
+    "ticks": 36.0,
+    "ticks_mittel": 105,
+    "tode_je_1000": 8.5,
+    "gruende": {
+     "haengt_fest": 11.1,
+     "abgebrochen": 2.6,
+     "noch_nicht_draussen": 2.3,
+     "schon_draussen": 0.9,
+     "tod": 0.9
+    }
+   },
+   "fliehen": {
+    "anteil": 3.6,
+    "gelingt": 67.7,
+    "ticks": 172.0,
+    "ticks_mittel": 188,
+    "tode_je_1000": 62.5,
+    "gruende": {
+     "haengt_fest": 11.1,
+     "abgebrochen": 8.7,
+     "tod": 6.2,
+     "zeitlimit": 3.1,
+     "kein_weg": 2.8
+    }
+   },
+   "dorf_suchen": {
+    "anteil": 1.6,
+    "gelingt": 0.0,
+    "ticks": 888.0,
+    "ticks_mittel": 1133,
+    "tode_je_1000": 70.3,
+    "gruende": {
+     "haengt_fest": 43.8,
+     "kein_dorf_gefunden": 34.4,
+     "abgebrochen": 9.4,
+     "tod": 7.0,
+     "noch_nichts_gefunden": 4.7
+    }
+   },
+   "truhe_fuellen": {
+    "anteil": 1.4,
+    "gelingt": 9.1,
+    "ticks": 3.0,
+    "ticks_mittel": 27,
+    "tode_je_1000": 0.0,
+    "gruende": {
+     "keine_truhe": 71.8,
+     "kein_weg": 14.5,
+     "nicht_im_inventar": 3.6,
+     "haengt_fest": 0.9
+    }
+   },
+   "essen": {
+    "anteil": 0.7,
+    "gelingt": 89.8,
+    "ticks": 35,
+    "ticks_mittel": 34,
+    "tode_je_1000": 33.9,
+    "gruende": {
+     "abgebrochen": 6.8,
+     "tod": 3.4
+    }
+   },
+   "truhe_leeren": {
+    "anteil": 0.5,
+    "gelingt": 11.4,
+    "ticks": 4.0,
+    "ticks_mittel": 50,
+    "tode_je_1000": 22.7,
+    "gruende": {
+     "keine_truhe": 54.5,
+     "kein_weg": 20.5,
+     "truhe_leer": 11.4,
+     "tod": 2.3
+    }
+   },
+   "geben": {
+    "anteil": 0.2,
+    "gelingt": 20.0,
+    "ticks": 258.0,
+    "ticks_mittel": 270,
+    "tode_je_1000": 0.0,
+    "gruende": {
+     "nicht_angenommen": 25.0,
+     "haengt_fest": 15.0,
+     "abgebrochen": 10.0,
+     "selbst_aufgehoben": 10.0,
+     "kein_weg": 10.0
+    }
+   },
+   "ausruesten": {
+    "anteil": 0.1,
+    "gelingt": 100.0,
+    "ticks": 4,
+    "ticks_mittel": 4,
+    "tode_je_1000": 0.0,
+    "gruende": {}
+   }
+  },
+  "antriebe": {
+   "neugier": {
+    "anteil": 95.7,
+    "tode_je_1000": 19.8
+   },
+   "hunger": {
+    "anteil": 2.6,
+    "tode_je_1000": 14.2
+   },
+   "leben": {
+    "anteil": 1.2,
+    "tode_je_1000": 80.0
+   },
+   "fernziel": {
+    "anteil": 0.4,
+    "tode_je_1000": 0.0
+   }
+  },
+  "nach_zeit": {
+   "nacht": {
+    "anteil": 43.7,
+    "tode_je_1000": 35.1,
+    "anteil_tode": 75.5
+   },
+   "tag": {
+    "anteil": 56.3,
+    "tode_je_1000": 8.9,
+    "anteil_tode": 24.5
+   }
+  },
+  "nach_hoehe": {
+   "<0": {
+    "anteil": 0.4,
+    "tode_je_1000": 96.8,
+    "anteil_tode": 1.8
+   },
+   "<48": {
+    "anteil": 1.6,
+    "tode_je_1000": 37.9,
+    "anteil_tode": 3.1
+   },
+   "<62": {
+    "anteil": 21.0,
+    "tode_je_1000": 16.7,
+    "anteil_tode": 17.2
+   },
+   "<80": {
+    "anteil": 76.0,
+    "tode_je_1000": 20.7,
+    "anteil_tode": 77.3
+   },
+   ">=80": {
+    "anteil": 1.0,
+    "tode_je_1000": 12.3,
+    "anteil_tode": 0.6
+   }
+  },
+  "nach_leben": {
+   "<0.2": {
+    "anteil": 18.8,
+    "tode_je_1000": 92.1,
+    "anteil_tode": 85.3
+   },
+   "<0.35": {
+    "anteil": 14.5,
+    "tode_je_1000": 10.3,
+    "anteil_tode": 7.4
+   },
+   "<0.6": {
+    "anteil": 21.7,
+    "tode_je_1000": 4.6,
+    "anteil_tode": 4.9
+   },
+   "<0.95": {
+    "anteil": 16.6,
+    "tode_je_1000": 0.8,
+    "anteil_tode": 0.6
+   },
+   ">=0.95": {
+    "anteil": 28.4,
+    "tode_je_1000": 1.3,
+    "anteil_tode": 1.8
+   }
+  },
+  "nach_feinde": {
+   "0": {
+    "anteil": 77.1,
+    "tode_je_1000": 7.6,
+    "anteil_tode": 28.8
+   },
+   "1": {
+    "anteil": 15.0,
+    "tode_je_1000": 38.9,
+    "anteil_tode": 28.8
+   },
+   "2": {
+    "anteil": 4.3,
+    "tode_je_1000": 61.2,
+    "anteil_tode": 12.9
+   },
+   "3": {
+    "anteil": 1.9,
+    "tode_je_1000": 142.9,
+    "anteil_tode": 13.5
+   },
+   "4": {
+    "anteil": 1.6,
+    "tode_je_1000": 197.0,
+    "anteil_tode": 16.0
+   }
+  }
+ }
+}

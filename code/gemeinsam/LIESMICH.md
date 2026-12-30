@@ -157,3 +157,6 @@ Antworten auf seine Post versteht Kortex als Rat, probiert ihn aus und vergisst 
 - `rezeptwahl` (an): Gibt es mehrere Rezepte für dasselbe (Eichen- oder Birkenbretter), merkt er sich alle und plant mit dem, das am leichtesten zu besorgen ist. Ohne das half Grundwissen in Minecraft beim Planen fast nie.
 - Grundwissen aus diesem Stand (Feld `varianten`) kann ein älterer Kern nicht laden.
 - Prüfen: `pruefen/test_zwischenziele.py`, `pruefen/test_rezeptwahl.py`. Messung, Server-Plan und Hürde: Ende von `HUERDEN.md`, Auswertung `pruefen/wissen_server.py`. Stand davor: `../sicherung/gemeinsam-2026-12-28-vor-zwischenzielen/`
+
+## Übungswelt, so gefährlich wie der Server
+`pruefen/serverwelt.py` ist nach echten Tagebüchern eingestellt (`server_profil.py`, geprüft mit `serverwelt_pruefen.py`, Hürde und Grenzen in HUERDEN.md). Neue Fähigkeiten zuerst dort messen: `python pruefen/serverwelt_messen.py <erste saat> <anzahl> <profil.json>`, Vergleich mit und ohne Schalter wie in `pruefen/rueckblick.py`.
