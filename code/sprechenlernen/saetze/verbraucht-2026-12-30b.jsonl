@@ -1,0 +1,296 @@
+{"lage": "angriff", "ding": "spinne", "satz": "hilfe da ist eine spinne die beißt mich voll", "nennt": true}
+{"lage": "angriff", "ding": "spinne", "satz": "alter die spinne springt mich an mach was", "nennt": true}
+{"lage": "angriff", "ding": "spinne", "satz": "du bitte hilf ma die spinne lässt mi ned in ruh", "nennt": true}
+{"lage": "angriff", "ding": "spinne", "satz": "spinne an mir", "nennt": true}
+{"lage": "angriff", "ding": "spinne", "satz": "iii geh weg du blöde spinne aua aua", "nennt": true}
+{"lage": "angriff", "ding": "spinne", "satz": "das achtbeinige vieh beißt mich grad komm her", "nennt": false}
+{"lage": "tod", "ding": "creeper", "satz": "man ein creeper hat mich gesprengt und alles liegt da", "nennt": true}
+{"lage": "tod", "ding": "creeper", "satz": "na super der creeper hat mich erwischt danke fürs aufpassen", "nennt": true}
+{"lage": "tod", "ding": "creeper", "satz": "creeper boom tot", "nennt": true}
+{"lage": "tod", "ding": "creeper", "satz": "oje jetzt hat mi der creeper in die luft gejagt", "nennt": true}
+{"lage": "tod", "ding": "creeper", "satz": "der creepr hat so gezischt und dann war ich tot", "nennt": true}
+{"lage": "tod", "ding": "creeper", "satz": "es hat nur kurz gezischt und dann hats mich zerrissen", "nennt": false}
+{"lage": "fund", "ding": "kohle", "satz": "schau mal ich hab kohle gefunden da ganz viel", "nennt": true}
+{"lage": "fund", "ding": "kohle", "satz": "kohle hier", "nennt": true}
+{"lage": "fund", "ding": "kohle", "satz": "he da schau her da is voll viel kohle in der wand", "nennt": true}
+{"lage": "fund", "ding": "kohle", "satz": "ach guck an kohle wenigstens etwas", "nennt": true}
+{"lage": "fund", "ding": "kohle", "satz": "ui da sind so schwarze steine das ist kohle oder", "nennt": true}
+{"lage": "fund", "ding": "kohle", "satz": "lauter schwarze punkte im stein hab ich grad entdeckt", "nennt": false}
+{"lage": "fund", "ding": "lava", "satz": "boah da unten ist lava das leuchtet voll", "nennt": true}
+{"lage": "fund", "ding": "lava", "satz": "achtung lava vor mir grad gesehen", "nennt": true}
+{"lage": "fund", "ding": "lava", "satz": "oha schau da fließt lava aus der wand", "nennt": true}
+{"lage": "fund", "ding": "lava", "satz": "lava gefunden", "nennt": true}
+{"lage": "fund", "ding": "lava", "satz": "pass auf ich hab grad lava entdeckt geh ned weiter", "nennt": true}
+{"lage": "fund", "ding": "lava", "satz": "da hinten blubbert was oranges und heißes schau mal", "nennt": false}
+{"lage": "brauche", "ding": "eisen", "satz": "ich brauch unbedingt eisen sonst kann ich nix bauen", "nennt": true}
+{"lage": "brauche", "ding": "eisen", "satz": "rück mal dein eisen raus mir fehlt welches", "nennt": true}
+{"lage": "brauche", "ding": "eisen", "satz": "brauch eisen", "nennt": true}
+{"lage": "brauche", "ding": "eisen", "satz": "hättest du vielleicht ein bissl eisen für mich übrig", "nennt": true}
+{"lage": "brauche", "ding": "eisen", "satz": "mir fehlt noch eisn für die rüstung", "nennt": true}
+{"lage": "brauche", "ding": "eisen", "satz": "noch drei barren von dem grauen metall dann hab ich die rüstung", "nennt": false}
+{"lage": "brauche", "ding": "diamant", "satz": "mir fehlt nur noch ein diamant für den zaubertisch", "nennt": true}
+{"lage": "brauche", "ding": "diamant", "satz": "brauch diamant dringend", "nennt": true}
+{"lage": "brauche", "ding": "diamant", "satz": "gib mir bitte einen diamant ich will auch so ne spitzhacke", "nennt": true}
+{"lage": "brauche", "ding": "diamant", "satz": "ohne diamant komm i jetzt ned weiter hast du einen", "nennt": true}
+{"lage": "brauche", "ding": "diamant", "satz": "man ich such seit ner stunde nen diamant ich brauch den", "nennt": true}
+{"lage": "brauche", "ding": "diamant", "satz": "hast du noch so einen blauen edelstein mir fehlt genau einer", "nennt": false}
+{"lage": "brauche", "ding": "gold", "satz": "ich brauch gold damit die piglins mich in ruhe lassen", "nennt": true}
+{"lage": "brauche", "ding": "gold", "satz": "hast du gold mir fehlt welches für den apfel", "nennt": true}
+{"lage": "brauche", "ding": "gold", "satz": "brauch gold", "nennt": true}
+{"lage": "brauche", "ding": "gold", "satz": "mir würd no a bissl gold abgehen für die uhr", "nennt": true}
+{"lage": "brauche", "ding": "gold", "satz": "bitte bitte gib mir gold ich will goldene schuhe haben", "nennt": true}
+{"lage": "brauche", "ding": "gold", "satz": "noch zwei gelbe barren und der apfel wär fertig", "nennt": false}
+{"lage": "brauche", "ding": "truhe", "satz": "ich brauch eine truhe mein inventar ist randvoll", "nennt": true}
+{"lage": "brauche", "ding": "truhe", "satz": "stell mal ne truhe hin ich weiß ned wohin mit dem zeug", "nennt": true}
+{"lage": "brauche", "ding": "truhe", "satz": "brauch truhe", "nennt": true}
+{"lage": "brauche", "ding": "truhe", "satz": "hast leicht a truhe für mi i kann nix mehr tragen", "nennt": true}
+{"lage": "brauche", "ding": "truhe", "satz": "wo soll ich das alles lagern mir fehlt ne trhue", "nennt": true}
+{"lage": "brauche", "ding": "truhe", "satz": "ich brauch was wo ich meine sachen reinlegen kann", "nennt": false}
+{"lage": "brauche", "ding": "wasser", "satz": "ich brauch wasser für mein feld sonst wächst da nix", "nennt": true}
+{"lage": "brauche", "ding": "wasser", "satz": "hol mal wasser ich muss das feuer löschen", "nennt": true}
+{"lage": "brauche", "ding": "wasser", "satz": "brauch wasser", "nennt": true}
+{"lage": "brauche", "ding": "wasser", "satz": "hättest du an eimer wasser für mich i brauch den grad", "nennt": true}
+{"lage": "brauche", "ding": "wasser", "satz": "mir fehlt wasser damit ich obsidian machen kann", "nennt": true}
+{"lage": "brauche", "ding": "wasser", "satz": "ich brenne gleich irgendwo muss was zum löschen her", "nennt": false}
+{"lage": "fund", "ding": "schwert", "satz": "guck mal ich hab ein schwert gefunden", "nennt": true}
+{"lage": "fund", "ding": "schwert", "satz": "oh cool da liegt einfach ein schwert rum", "nennt": true}
+{"lage": "fund", "ding": "schwert", "satz": "schwert gefunden nice", "nennt": true}
+{"lage": "fund", "ding": "schwert", "satz": "schau da hat wer sein schwert liegen lassen glaub ich", "nennt": true}
+{"lage": "fund", "ding": "schwert", "satz": "was ein schwert in der kiste hätt ich nicht gedacht", "nennt": true}
+{"lage": "fund", "ding": "schwert", "satz": "da liegt so eine klinge am boden voll cool schau", "nennt": false}
+{"lage": "fund", "ding": "bett", "satz": "schau da steht ein bett mitten im nirgendwo", "nennt": true}
+{"lage": "fund", "ding": "bett", "satz": "hier bett", "nennt": true}
+{"lage": "fund", "ding": "bett", "satz": "ui i hab grad a bett entdeckt wie gemütlich", "nennt": true}
+{"lage": "fund", "ding": "bett", "satz": "guck mal in dem haus ist ein rotes bett", "nennt": true}
+{"lage": "fund", "ding": "bett", "satz": "aha da hat einer sein bett stehen lassen", "nennt": true}
+{"lage": "fund", "ding": "bett", "satz": "da drin ist ein btet schau mal wie lustig", "nennt": true}
+{"lage": "fund", "ding": "brot", "satz": "hey da ist brot in der kiste", "nennt": true}
+{"lage": "fund", "ding": "brot", "satz": "schau mal ich hab brot gefunden mjam", "nennt": true}
+{"lage": "fund", "ding": "brot", "satz": "brot hier 5 stück", "nennt": true}
+{"lage": "fund", "ding": "brot", "satz": "da liegt einfach a brot herum wie praktisch", "nennt": true}
+{"lage": "fund", "ding": "brot", "satz": "oh guck ein brot wer hat das da vergessen", "nennt": true}
+{"lage": "fund", "ding": "brot", "satz": "frisch gebackene laibe liegen da in der kiste schau", "nennt": false}
+{"lage": "tod", "ding": "hexe", "satz": "die hexe hat mich vergiftet und jetzt bin ich tot", "nennt": true}
+{"lage": "tod", "ding": "hexe", "satz": "na toll ne hexe hat mich gekillt wo warst du", "nennt": true}
+{"lage": "tod", "ding": "hexe", "satz": "hexe hat mich", "nennt": true}
+{"lage": "tod", "ding": "hexe", "satz": "jetzt hat mi die blede hexe mit ihren tränken umbracht", "nennt": true}
+{"lage": "tod", "ding": "hexe", "satz": "ich bin gestorben wegen der hexe das ist so unfair", "nennt": true}
+{"lage": "tod", "ding": "hexe", "satz": "die alte mit dem spitzen hut hat mich totvergiftet", "nennt": false}
+{"lage": "tod", "ding": "enderman", "satz": "der enderman hat mich umgehauen ich hab ihn nur angeschaut", "nennt": true}
+{"lage": "tod", "ding": "enderman", "satz": "enderman kill rip", "nennt": true}
+{"lage": "tod", "ding": "enderman", "satz": "super jetzt hat mich der enderman erledigt meine sachen sind weg", "nennt": true}
+{"lage": "tod", "ding": "enderman", "satz": "oh nein der enderman hat mi erwischt i bin hin", "nennt": true}
+{"lage": "tod", "ding": "enderman", "satz": "ich bin tot der endermann hat sich immer hinter mich teleportiert", "nennt": true}
+{"lage": "tod", "ding": "enderman", "satz": "der lange schwarze hat mich grad totgeprügelt", "nennt": false}
+{"lage": "angriff", "ding": "zombie", "satz": "hilfe ein zombie haut mich die ganze zeit", "nennt": true}
+{"lage": "angriff", "ding": "zombie", "satz": "zombie an mir hilf", "nennt": true}
+{"lage": "angriff", "ding": "skelett", "satz": "das skelett schießt auf mich tu doch was", "nennt": true}
+{"lage": "angriff", "ding": "skelett", "satz": "aua scho wieder a pfeil das skelett hat mich im visier", "nennt": true}
+{"lage": "angriff", "ding": "creeper", "satz": "lauf da kommt ein creeper auf mich zu der zischt schon", "nennt": true}
+{"lage": "angriff", "ding": "creeper", "satz": "creeper hinter mir", "nennt": true}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "hilfe unter wasser greift mich ein ertrunkener an", "nennt": true}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "der ertrunkene wirft grad seinen dreizack nach mir", "nennt": true}
+{"lage": "angriff", "ding": "enderman", "satz": "der enderman haut mich grad hilf mir schnell", "nennt": true}
+{"lage": "angriff", "ding": "enderman", "satz": "ich hab den endermann angschaut jetzt geht er auf mi los", "nennt": true}
+{"lage": "angriff", "ding": "hexe", "satz": "die hexe bewirft mich grad mit gift mach was", "nennt": true}
+{"lage": "angriff", "ding": "hexe", "satz": "hexe greift an komm", "nennt": true}
+{"lage": "tod", "ding": "zombie", "satz": "so ein dummer zombie hat mich gerade umgebracht", "nennt": true}
+{"lage": "tod", "ding": "zombie", "satz": "zombie hat mich tot", "nennt": true}
+{"lage": "tod", "ding": "skelett", "satz": "das skelett hat mich abgeschossen ich bin tot", "nennt": true}
+{"lage": "tod", "ding": "skelett", "satz": "na bravo vom skelett erschossen worden meine sachen sind weg", "nennt": true}
+{"lage": "tod", "ding": "spinne", "satz": "die spinne hat mich totgebissen menno", "nennt": true}
+{"lage": "tod", "ding": "spinne", "satz": "jetzt bin i wegen der spinne draufgangen", "nennt": true}
+{"lage": "tod", "ding": "ertrunkener", "satz": "der ertrunkene hat mich mit dem dreizack gekillt", "nennt": true}
+{"lage": "tod", "ding": "ertrunkener", "satz": "ertrunkener hat mich erledigt", "nennt": true}
+{"lage": "tod", "ding": "lava", "satz": "ich bin in die lava gefallen alles verbrannt", "nennt": true}
+{"lage": "tod", "ding": "lava", "satz": "rip lava alles weg", "nennt": true}
+{"lage": "tod", "ding": "sturz", "satz": "aua tot nach dem sturz von der klippe", "nennt": true}
+{"lage": "tod", "ding": "sturz", "satz": "na geh der sturz hat mi umbracht i bin abigfallen", "nennt": true}
+{"lage": "tod", "ding": "ertrinken", "satz": "ich bin beim tauchen gestorben durchs ertrinken keine luft mehr", "nennt": true}
+{"lage": "tod", "ding": "ertrinken", "satz": "ertrinken lol bin tot", "nennt": true}
+{"lage": "hunger", "ding": "brot", "satz": "ich hab hunger zum glück hab ich noch brot", "nennt": true}
+{"lage": "hunger", "ding": "brot", "satz": "mein magen knurrt i iss jetz mei brot", "nennt": true}
+{"lage": "hunger", "ding": "fleisch", "satz": "hab voll hunger ich brat mir gleich mein fleisch", "nennt": true}
+{"lage": "hunger", "ding": "fleisch", "satz": "hunger ess mal fleisch", "nennt": true}
+{"lage": "hunger", "ding": "nichts", "satz": "ich hab so hunger und nichts zu essen dabei", "nennt": true}
+{"lage": "hunger", "ding": "nichts", "satz": "hunger hab nix nichts mehr", "nennt": true}
+{"lage": "fund", "ding": "diamant", "satz": "omg ein diamant schau schnell her", "nennt": true}
+{"lage": "fund", "ding": "diamant", "satz": "da glitzert a diamant in der wand schau", "nennt": true}
+{"lage": "fund", "ding": "eisen", "satz": "oh schau da ist eisen im stein", "nennt": true}
+{"lage": "fund", "ding": "eisen", "satz": "eisen gefunden", "nennt": true}
+{"lage": "fund", "ding": "gold", "satz": "guck mal gold ich hab gold gefunden", "nennt": true}
+{"lage": "fund", "ding": "gold", "satz": "ui da schimmert gold in der schlucht", "nennt": true}
+{"lage": "fund", "ding": "baum", "satz": "endlich ich seh da vorne einen baum", "nennt": true}
+{"lage": "fund", "ding": "baum", "satz": "schau mal was für a riesiger baum da steht", "nennt": true}
+{"lage": "fund", "ding": "hoehle", "satz": "hey ich hab eine höhle entdeckt komm schauen", "nennt": true}
+{"lage": "fund", "ding": "hoehle", "satz": "da höhle grad gefunden", "nennt": true}
+{"lage": "fund", "ding": "dorf", "satz": "schau da vorne ist ein dorf mit leuten", "nennt": true}
+{"lage": "fund", "ding": "dorf", "satz": "dorf gefunden gogo", "nennt": true}
+{"lage": "fund", "ding": "truhe", "satz": "boah eine truhe was da wohl drin ist", "nennt": true}
+{"lage": "fund", "ding": "truhe", "satz": "schau i hab a truhe gfunden unterm sand", "nennt": true}
+{"lage": "fund", "ding": "wasser", "satz": "da vorne ist wasser ich sehs endlich", "nennt": true}
+{"lage": "fund", "ding": "wasser", "satz": "oh guck ein wasserfall so viel wasser hier", "nennt": true}
+{"lage": "brauche", "ding": "holz", "satz": "ich brauch holz sonst kann ich keine werkbank machen", "nennt": true}
+{"lage": "brauche", "ding": "holz", "satz": "mir fehlt hloz hast du welches", "nennt": true}
+{"lage": "brauche", "ding": "stein", "satz": "brauch stein für den ofen", "nennt": true}
+{"lage": "brauche", "ding": "stein", "satz": "mir fehlen noch ein paar stein für die mauer gibst mir welche", "nennt": true}
+{"lage": "brauche", "ding": "essen", "satz": "hast du was zu essen für mich ich brauch essen", "nennt": true}
+{"lage": "brauche", "ding": "essen", "satz": "brauch essen gib her", "nennt": true}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "meine spitzhacke ist kaputt ich brauch ne neue", "nennt": true}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "kannst ma a spitzhacke borgen meine is hin", "nennt": true}
+{"lage": "brauche", "ding": "fackel", "satz": "es ist so dunkel ich brauch eine fackel", "nennt": true}
+{"lage": "brauche", "ding": "fackel", "satz": "brauch fackel seh nix", "nennt": true}
+{"lage": "brauche", "ding": "bett", "satz": "es wird nacht und ich brauch noch ein bett", "nennt": true}
+{"lage": "brauche", "ding": "bett", "satz": "mir fehlt a bett zum schlafen hast du wolle oder eins", "nennt": true}
+{"lage": "brauche", "ding": "schwert", "satz": "ich brauch ein schwert ich kann mich nicht wehren", "nennt": true}
+{"lage": "brauche", "ding": "schwert", "satz": "gib schwert hab keins", "nennt": true}
+{"lage": "brauche", "ding": "kohle", "satz": "mir fehlt kohle der ofen geht ned an", "nennt": true}
+{"lage": "brauche", "ding": "kohle", "satz": "brauch kohle für fackeln", "nennt": true}
+{"lage": "angriff", "ding": "spinne", "satz": "du sag mal die spinne da die beißt dich ja oder", "nennt": true}
+{"lage": "angriff", "ding": "spinne", "satz": "iiih nein nein die spinne springt dich an hau drauf", "nennt": true}
+{"lage": "angriff", "ding": "spinne", "satz": "na toll die spinne hat dich zum abendessen ausgesucht", "nennt": true}
+{"lage": "angriff", "ding": "spinne", "satz": "hinter dir ist äh so eine spinne und die geht auf dich los", "nennt": true}
+{"lage": "angriff", "ding": "spinne", "satz": "oh gott die spinne klettert dir nach lauf doch", "nennt": true}
+{"lage": "angriff", "ding": "spinne", "satz": "acht beine und alle wollen dir ans gesicht viel spaß beim wehren", "nennt": false}
+{"lage": "tod", "ding": "creeper", "satz": "ach je jetzt hat dich dieser creeper also in die luft gejagt", "nennt": true}
+{"lage": "tod", "ding": "creeper", "satz": "neeein der creeper ist direkt neben dir hochgegangen und du bist weg", "nennt": true}
+{"lage": "tod", "ding": "creeper", "satz": "bumm und tot der creeper sagt danke fürs kuscheln", "nennt": true}
+{"lage": "tod", "ding": "creeper", "satz": "war das jetzt der grüne dieser creeper wegen dem du gestorben bist", "nennt": true}
+{"lage": "tod", "ding": "creeper", "satz": "oh mann der blöde creeper hat dich echt gekillt ich könnt heulen", "nennt": true}
+{"lage": "tod", "ding": "creeper", "satz": "es hat gezischt du bist stehen geblieben und jetzt liegst du in einzelteilen", "nennt": false}
+{"lage": "fund", "ding": "kohle", "satz": "schau mal die schwarzen punkte da in der wand ist das nicht kohle", "nennt": true}
+{"lage": "fund", "ding": "kohle", "satz": "aaah da ist kohle da links da ganz viel", "nennt": true}
+{"lage": "fund", "ding": "kohle", "satz": "wow kohle du hast kohle entdeckt ruf die zeitung an", "nennt": true}
+{"lage": "fund", "ding": "kohle", "satz": "moment geh nochmal zurück ich glaub da war kohle im stein", "nennt": true}
+{"lage": "fund", "ding": "kohle", "satz": "omg wir haben kohle gefunden endlich wird es hell", "nennt": true}
+{"lage": "fund", "ding": "kohle", "satz": "na sieh an schwarze bröckchen im stein der grillabend ist gerettet", "nennt": false}
+{"lage": "fund", "ding": "lava", "satz": "du da vorne leuchtet was orange ich glaub das ist lava", "nennt": true}
+{"lage": "fund", "ding": "lava", "satz": "stopp stopp da ist lava da unten siehst du die", "nennt": true}
+{"lage": "fund", "ding": "lava", "satz": "oh schön ein lavasee hast du da entdeckt badehose dabei", "nennt": true}
+{"lage": "fund", "ding": "lava", "satz": "also das rote da das so blubbert das ist dann wohl lava", "nennt": true}
+{"lage": "fund", "ding": "lava", "satz": "krass guck mal wie die lava da aus der wand läuft", "nennt": true}
+{"lage": "fund", "ding": "lava", "satz": "da vorne blubbert es ganz heiß und orange geh bloß nicht näher ran", "nennt": false}
+{"lage": "brauche", "ding": "eisen", "satz": "für den eimer da bräuchtest du glaub ich noch eisen oder", "nennt": true}
+{"lage": "brauche", "ding": "eisen", "satz": "mann uns fehlt immer noch eisen ich will endlich die rüstung", "nennt": true}
+{"lage": "brauche", "ding": "eisen", "satz": "ohne eisen wird das nix mit der schere du genie", "nennt": true}
+{"lage": "brauche", "ding": "eisen", "satz": "hast du denn gar kein eisen mehr ich mein du brauchst ja welches", "nennt": true}
+{"lage": "brauche", "ding": "eisen", "satz": "bitte bitte lass uns eisen suchen du hast null barren", "nennt": true}
+{"lage": "brauche", "ding": "eisen", "satz": "eisen wär jetzt halt schon praktisch aber der herr hat ja keins", "nennt": true}
+{"lage": "brauche", "ding": "diamant", "satz": "steht da nicht dass du für den tisch noch einen diamanten brauchst", "nennt": true}
+{"lage": "brauche", "ding": "diamant", "satz": "oh nein ein einziger diamant fehlt dir nur einer", "nennt": true}
+{"lage": "brauche", "ding": "diamant", "satz": "tja ohne diamant kein tolles schwert so ist das leben", "nennt": true}
+{"lage": "brauche", "ding": "diamant", "satz": "und wo kriegt man jetzt so einen diamanten her du hast ja keinen", "nennt": true}
+{"lage": "brauche", "ding": "diamant", "satz": "wir müssen ganz tief runter du brauchst doch noch diamanten", "nennt": true}
+{"lage": "brauche", "ding": "diamant", "satz": "dir fehlt noch so ein blaues glitzerding für die gute spitzhacke", "nennt": false}
+{"lage": "brauche", "ding": "gold", "satz": "für den apfel da also den goldenen da fehlt dir das gold", "nennt": true}
+{"lage": "brauche", "ding": "gold", "satz": "hey du brauchst noch gold sonst hauen uns die schweinetypen", "nennt": true}
+{"lage": "brauche", "ding": "gold", "satz": "kein gold im haus was bist du denn für ein könig", "nennt": true}
+{"lage": "brauche", "ding": "gold", "satz": "wie viel gold brauchst du denn noch das reicht ja nicht oder", "nennt": true}
+{"lage": "brauche", "ding": "gold", "satz": "ahh mist uns geht das gold aus wir brauchen mehr davon", "nennt": true}
+{"lage": "brauche", "ding": "gold", "satz": "die uhr kannst du vergessen solang dir das gelbe zeug fehlt", "nennt": false}
+{"lage": "brauche", "ding": "truhe", "satz": "sag mal wo tust du das alles hin du bräuchtest eine truhe", "nennt": true}
+{"lage": "brauche", "ding": "truhe", "satz": "dein inventar ist voll wir brauchen sofort eine truhe", "nennt": true}
+{"lage": "brauche", "ding": "truhe", "satz": "vielleicht mal eine truhe bauen statt alles auf den boden zu schmeißen", "nennt": true}
+{"lage": "brauche", "ding": "truhe", "satz": "hm so eine truhe wär jetzt gut du kannst ja nichts mehr tragen", "nennt": true}
+{"lage": "brauche", "ding": "truhe", "satz": "och menno ohne truhe verlieren wir das ganze zeug bau eine", "nennt": true}
+{"lage": "brauche", "ding": "truhe", "satz": "du schleppst den ganzen müll rum und hast nix wo er reinpasst", "nennt": false}
+{"lage": "brauche", "ding": "wasser", "satz": "die pflanzen da die sind ja ganz trocken da fehlt doch wasser", "nennt": true}
+{"lage": "brauche", "ding": "wasser", "satz": "schnell wir brauchen wasser für das feld sonst wächst da nix", "nennt": true}
+{"lage": "brauche", "ding": "wasser", "satz": "ein feld ohne wasser ja das wird bestimmt super", "nennt": true}
+{"lage": "brauche", "ding": "wasser", "satz": "du brauchst glaub ich erst noch wasser in dem eimer der ist leer", "nennt": true}
+{"lage": "brauche", "ding": "wasser", "satz": "hast du irgendwo wasser gesehen wir haben keins und brauchen es dringend", "nennt": true}
+{"lage": "brauche", "ding": "wasser", "satz": "der eimer ist leer und dein weizen verdurstet gerade ganz großes kino", "nennt": false}
+{"lage": "fund", "ding": "schwert", "satz": "liegt da ein schwert drin schau doch mal in die kiste", "nennt": true}
+{"lage": "fund", "ding": "schwert", "satz": "oh mein gott da ist ein schwert nimm es nimm es", "nennt": true}
+{"lage": "fund", "ding": "schwert", "satz": "na bitte ein schwert liegt einfach so rum wie bestellt", "nennt": true}
+{"lage": "fund", "ding": "schwert", "satz": "ach guck das da das ist doch ein schwert oder täusch ich mich", "nennt": true}
+{"lage": "fund", "ding": "schwert", "satz": "wie cool du hast ein schwert gefunden und es glänzt sogar", "nennt": true}
+{"lage": "fund", "ding": "schwert", "satz": "uh da liegt was spitzes zum zuhauen jetzt bist du bestimmt gefährlich", "nennt": false}
+{"lage": "fund", "ding": "bett", "satz": "da steht ja ein bett einfach so in dem haus", "nennt": true}
+{"lage": "fund", "ding": "bett", "satz": "awww guck mal da ist ein rotes bett wie süß", "nennt": true}
+{"lage": "fund", "ding": "bett", "satz": "ein bett na endlich hast du dein lebensziel entdeckt", "nennt": true}
+{"lage": "fund", "ding": "bett", "satz": "wem gehört denn das bett da hinten kann man das benutzen", "nennt": true}
+{"lage": "fund", "ding": "bett", "satz": "ich seh ein bett ich seh ein bett komm schnell rein", "nennt": true}
+{"lage": "fund", "ding": "bett", "satz": "schau da in der ecke da könnte man sich ja glatt hinlegen", "nennt": false}
+{"lage": "fund", "ding": "brot", "satz": "in der kiste da liegt ja brot hast du das gesehen", "nennt": true}
+{"lage": "fund", "ding": "brot", "satz": "jaaa brot da ist brot drin gleich fünf stück", "nennt": true}
+{"lage": "fund", "ding": "brot", "satz": "glückwunsch du hast altes brot in einer fremden kiste entdeckt", "nennt": true}
+{"lage": "fund", "ding": "brot", "satz": "na schau das ist doch ein brot da unten links nicht", "nennt": true}
+{"lage": "fund", "ding": "brot", "satz": "warte warte da war brot in der truhe mach nochmal auf", "nennt": true}
+{"lage": "fund", "ding": "brot", "satz": "oh da hat jemand was vom bäcker in der kiste liegen lassen", "nennt": false}
+{"lage": "tod", "ding": "hexe", "satz": "ach die hexe hat dich vergiftet und das wars dann wohl", "nennt": true}
+{"lage": "tod", "ding": "hexe", "satz": "nein du bist tot die blöde hexe mit ihren tränken", "nennt": true}
+{"lage": "tod", "ding": "hexe", "satz": "gestorben an einer hexe na das kommt auf den grabstein", "nennt": true}
+{"lage": "tod", "ding": "hexe", "satz": "hat dich jetzt die alte da die hexe umgebracht", "nennt": true}
+{"lage": "tod", "ding": "hexe", "satz": "ich hasse diese hexe die hat dich einfach totgeschmissen", "nennt": true}
+{"lage": "tod", "ding": "hexe", "satz": "die mit dem spitzen hut hat dir einen gemixt und du bist hin", "nennt": false}
+{"lage": "tod", "ding": "enderman", "satz": "der große schwarze da der enderman der hat dich jetzt erwischt oder", "nennt": true}
+{"lage": "tod", "ding": "enderman", "satz": "oh nein der enderman hat dich umgebracht und deine sachen liegen da", "nennt": true}
+{"lage": "tod", "ding": "enderman", "satz": "tja dem enderman in die augen geschaut und zack tot", "nennt": true}
+{"lage": "tod", "ding": "enderman", "satz": "wie jetzt bist du gestorben nur weil du den enderman angeguckt hast", "nennt": true}
+{"lage": "tod", "ding": "enderman", "satz": "der enderman war plötzlich hinter dir und dann warst du tot omg", "nennt": true}
+{"lage": "tod", "ding": "enderman", "satz": "der lange dünne hat sich hinter dich teleportiert ruhe in frieden", "nennt": false}
+{"lage": "angriff", "ding": "zombie", "satz": "du der zombie da der haut dich glaub ich grad", "nennt": true}
+{"lage": "angriff", "ding": "zombie", "satz": "aaah der zombie hat dich gleich schlag zu schlag zu", "nennt": true}
+{"lage": "angriff", "ding": "skelett", "satz": "das skelett schießt auf dich geh doch mal hinter den baum", "nennt": true}
+{"lage": "angriff", "ding": "skelett", "satz": "super das skelett macht dich gerade zum nadelkissen", "nennt": true}
+{"lage": "angriff", "ding": "creeper", "satz": "weg da weg da der creeper zischt schon neben dir", "nennt": true}
+{"lage": "angriff", "ding": "creeper", "satz": "oh ein creeper rennt auf dich zu der will sicher nur reden", "nennt": true}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "da kommt so ein ertrunkener aus dem wasser und der schlägt nach dir", "nennt": true}
+{"lage": "angriff", "ding": "ertrunkener", "satz": "iih der ertrunkene wirft seinen dreizack nach dir schwimm weg", "nennt": true}
+{"lage": "angriff", "ding": "enderman", "satz": "na bravo jetzt ist der enderman sauer und prügelt auf dich ein", "nennt": true}
+{"lage": "angriff", "ding": "enderman", "satz": "äh der enderman der schreit so und haut dich ist das normal", "nennt": true}
+{"lage": "angriff", "ding": "hexe", "satz": "pass auf die hexe schmeißt grad tränke auf dich", "nennt": true}
+{"lage": "angriff", "ding": "hexe", "satz": "oh wie nett die hexe bewirft dich mit gift duck dich halt", "nennt": true}
+{"lage": "tod", "ding": "zombie", "satz": "jetzt bist du tot wegen einem zombie dem langsamsten vieh im spiel", "nennt": true}
+{"lage": "tod", "ding": "zombie", "satz": "ja hm der zombie war dann wohl stärker jetzt bist du gestorben", "nennt": true}
+{"lage": "tod", "ding": "skelett", "satz": "nein das skelett hat dich abgeschossen du warst fast daheim", "nennt": true}
+{"lage": "tod", "ding": "skelett", "satz": "ein pfeil vom skelett und du fällst tot um ganz stark", "nennt": true}
+{"lage": "tod", "ding": "spinne", "satz": "war es die spinne also ist man da gleich tot bei der", "nennt": true}
+{"lage": "tod", "ding": "spinne", "satz": "oh gott die spinne hat dich totgebissen ich kann nicht hinschauen", "nennt": true}
+{"lage": "tod", "ding": "ertrunkener", "satz": "von einem ertrunkenen umgebracht das muss man auch erstmal schaffen", "nennt": true}
+{"lage": "tod", "ding": "ertrunkener", "satz": "och der ertrunkene hat dich da am ufer jetzt doch noch getötet", "nennt": true}
+{"lage": "tod", "ding": "lava", "satz": "neeein du bist in der lava verbrannt und alles ist weg", "nennt": true}
+{"lage": "tod", "ding": "lava", "satz": "ach du bist in die lava gefallen und jetzt ist alles aus", "nennt": true}
+{"lage": "tod", "ding": "sturz", "satz": "der sturz war dann wohl doch zu tief hm jetzt bist du tot", "nennt": true}
+{"lage": "tod", "ding": "sturz", "satz": "runter kommt man immer nur halt nicht lebendig ne", "nennt": false}
+{"lage": "tod", "ding": "ertrinken", "satz": "oh nein du bist ertrunken ich hab doch gesagt tauch auf", "nennt": true}
+{"lage": "tod", "ding": "ertrinken", "satz": "tja ertrunken luft holen wär eine option gewesen", "nennt": true}
+{"lage": "hunger", "ding": "brot", "satz": "du hast doch noch brot dabei iss das mal dein magen knurrt ja", "nennt": true}
+{"lage": "hunger", "ding": "brot", "satz": "dein balken ist fast leer hau dir endlich das brot rein", "nennt": true}
+{"lage": "hunger", "ding": "fleisch", "satz": "hungern mit fleisch in der tasche das kannst auch nur du", "nennt": true}
+{"lage": "hunger", "ding": "fleisch", "satz": "hast du hunger dann nimm doch das fleisch das du da hast", "nennt": true}
+{"lage": "hunger", "ding": "nichts", "satz": "oje du verhungerst gleich und wir haben nichts zu essen gar nichts", "nennt": true}
+{"lage": "hunger", "ding": "nichts", "satz": "hunger haben und nichts eingepackt also planung ist echt deine stärke", "nennt": true}
+{"lage": "fund", "ding": "diamant", "satz": "oh mein gott diamanten da sind diamanten ich dreh durch", "nennt": true}
+{"lage": "fund", "ding": "diamant", "satz": "du das blaue da in der wand ist das so ein diamant", "nennt": true}
+{"lage": "fund", "ding": "eisen", "satz": "ach da schau her eisen und ich dachte du findest nie was", "nennt": true}
+{"lage": "fund", "ding": "eisen", "satz": "da im stein sind so bräunliche punkte ich mein das ist eisen", "nennt": true}
+{"lage": "fund", "ding": "gold", "satz": "es glänzt es ist gold da oben guck doch", "nennt": true}
+{"lage": "fund", "ding": "gold", "satz": "hm das gelbe da drüben das könnte ja gold sein", "nennt": true}
+{"lage": "fund", "ding": "baum", "satz": "da vorne steht ein baum endlich mal einer in der wüste", "nennt": true}
+{"lage": "fund", "ding": "baum", "satz": "wahnsinn ein baum du hast wirklich einen baum entdeckt respekt", "nennt": true}
+{"lage": "fund", "ding": "hoehle", "satz": "uh da geht eine höhle runter komm wir schauen rein", "nennt": true}
+{"lage": "fund", "ding": "hoehle", "satz": "da ist ja ein loch im berg ist das eine höhle", "nennt": true}
+{"lage": "fund", "ding": "dorf", "satz": "da sind häuser da ist ein dorf oh wie schön", "nennt": true}
+{"lage": "fund", "ding": "dorf", "satz": "sieh an ein dorf andere menschen das wird dir nicht gefallen", "nennt": true}
+{"lage": "fund", "ding": "truhe", "satz": "da hinten im eck steht eine truhe magst du mal reinschauen", "nennt": true}
+{"lage": "fund", "ding": "truhe", "satz": "eine truhe eine truhe mach auf was ist drin", "nennt": true}
+{"lage": "fund", "ding": "wasser", "satz": "hörst du das da plätschert doch was ja da ist wasser", "nennt": true}
+{"lage": "fund", "ding": "wasser", "satz": "oh wasser mitten in der wüste kneif mich mal einer", "nennt": true}
+{"lage": "brauche", "ding": "holz", "satz": "äh zum bauen brauchst du doch erstmal holz du hast ja gar keins", "nennt": true}
+{"lage": "brauche", "ding": "holz", "satz": "ohne holz keine werkbank also los geh bäume umarmen", "nennt": true}
+{"lage": "brauche", "ding": "stein", "satz": "uns fehlt noch stein für den ofen los komm graben", "nennt": true}
+{"lage": "brauche", "ding": "stein", "satz": "ich glaub da brauchst du mehr stein für die mauer das reicht nicht", "nennt": true}
+{"lage": "brauche", "ding": "essen", "satz": "wir haben kein essen mehr du wir müssen echt was besorgen", "nennt": true}
+{"lage": "brauche", "ding": "essen", "satz": "du bräuchtest mal was zu essen für unterwegs der rucksack ist ja leer", "nennt": true}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "mit der hand auf stein hauen ja klar oder du machst eine spitzhacke", "nennt": true}
+{"lage": "brauche", "ding": "spitzhacke", "satz": "oh nein deine spitzhacke ist kaputt du brauchst eine neue", "nennt": true}
+{"lage": "brauche", "ding": "fackel", "satz": "es ist ja stockdunkel hast du keine fackel du bräuchtest eine", "nennt": true}
+{"lage": "brauche", "ding": "fackel", "satz": "ich seh nix ich hab angst mach eine fackel wir brauchen licht", "nennt": true}
+{"lage": "brauche", "ding": "bett", "satz": "es wird dunkel und wir haben kein bett wir brauchen eins", "nennt": true}
+{"lage": "brauche", "ding": "bett", "satz": "schlafen wär schön aber dafür bräuchte der herr halt ein bett", "nennt": true}
+{"lage": "brauche", "ding": "schwert", "satz": "willst du die mit der faust hauen du brauchst doch ein schwert", "nennt": true}
+{"lage": "brauche", "ding": "schwert", "satz": "bau dir bitte ein schwert du hast ja gar nix zum kämpfen", "nennt": true}
+{"lage": "brauche", "ding": "kohle", "satz": "für fackeln da fehlt dir jetzt noch die kohle oder wie war das", "nennt": true}
+{"lage": "brauche", "ding": "kohle", "satz": "der ofen ist aus weil keine kohle da ist wer hätte das gedacht", "nennt": true}

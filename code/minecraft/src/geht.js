@@ -57,7 +57,8 @@ function geht (k, inventar, wesen, bloecke) {
   if (imWasser(bot) || gesperrtBei(k, bot.entity.position) || (bot.blockAt && !kannGraben(k))) g.graben = []
   // Im Abenteuermodus lässt der Server kein Abbauen zu: gar nicht erst versuchen, sonst hält er es für sein Unvermögen.
   if (bot.game?.gameMode === 'adventure') { g.abbauen = []; g.graben = [] }
-  if (bot.blockAt) g.hinaus = !imWasser(bot) && !gesperrtBei(k, bot.entity.position) && kannHinaus(k) ? [null] : []
+    // Auch aus dem Wasser: In einem engen Loch ist es der einzige Weg. Stufen an Wasser schließt hinaus selbst aus.
+  if (bot.blockAt) g.hinaus = !gesperrtBei(k, bot.entity.position) && kannHinaus(k) ? [null] : []
   const x = k.opt?.extra
   if (x?.has('truhe_einzeln')) {
     g.truhe_nehmen = truheDa ? [...(k.kistenInhalt ?? [])] : []

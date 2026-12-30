@@ -25,6 +25,8 @@ Jede Welt (Blockwelt, Minecraft) ist ein Körper mit denselben Nachrichten.
 - **`bloecke[].zustand`** (freiwillig): sichtbarer Zustand als Text oder Zahl, z. B. Wachstumsstufe. Der Gehirnkern ignoriert ihn vorerst.
 - **`gegenstand`** (freiwillig): daten:{name, block?, zustand?, pos?}, woher ein Gegenstand kam.
 - **`schaden`**: daten:{menge} in 0..1.
+- **`haelt`** (freiwillig, am Argument, bisher bei `benutzen` und `nutzen_auf`): true heißt, was dabei geschieht, kann daran liegen, was die Figur gerade in der Hand hält. Welches Ding was bewirkt, sagt der Körper nicht. Bei solchen Handlungen behält er das Gewählte in der Hand. Das Gehirn nutzt es nur mit dem Schalter `hand` und nur, wenn auch `ich.hand` gemeldet wird. (`haelt` in `stopp.js` ist etwas anderes: Dort hält die Figur an.)
+- **`ich.hand`** (freiwillig): Name des Dings in der Hand, "" = leere Hand.
 - **Lange Handlungen** enden nach höchstens 60 s. Ist noch nichts entschieden: ok:false, grund beginnt mit "noch_nicht" (auch "noch_nichts_…"). Das Gehirn schickt dieselbe Handlung dann bis zu 10-mal weiter und lernt erst aus dem Endergebnis.
 - **t und tageszeit**: t in Spielticks (20 je Sekunde), tageszeit 0..1 (0 = Sonnenaufgang, ab 0,54 Nacht).
 

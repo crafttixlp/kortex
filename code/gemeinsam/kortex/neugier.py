@@ -104,7 +104,7 @@ class Neugier:
         if self._merk[0] is not jetzt:
             self._merk = jetzt, {}
         wichtig, nur_arg = modell.gewicht(verb)
-        mein_ort = "nahe:" + arg
+        mein_ort = "nahe:" + arg.partition("|")[0]
 
         def zaehlt(k):
             return wichtig is None or k.partition(":")[0] in wichtig

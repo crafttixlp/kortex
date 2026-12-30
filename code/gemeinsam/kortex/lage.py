@@ -1,13 +1,13 @@
 """Wahrnehmung: macht aus der Nachricht des Körpers eine Lage (Fakt -> Zahl).
 
-Fakten: hat:<ding>, nahe:<block oder wesen>, in:<dimension>, besiegt:<art>, nacht, hungrig, leben, hunger.
+Fakten: hat:<ding>, nahe:<block oder wesen>, in:<dimension>, in_hand:<ding> (nur mit haende.py), besiegt:<art>, nacht, hungrig, leben, hunger.
 Das Gehirn kennt nur diese Vorsilben, keine Minecraft-Namen.
 """
 
 NACHT_AB = 0.54
 
 
-def lage_aus(w, besiegt, muede=False):
+def lage_aus(w, besiegt, muede=False, hand=False):
     ich = w["ich"]
     f = {}
     for name, n in (w.get("inventar") or {}).items():
@@ -17,6 +17,8 @@ def lage_aus(w, besiegt, muede=False):
         f["nahe:" + b["name"]] = 1
     for x in w.get("wesen") or []:
         f["nahe:" + x["art"]] = 1
+    if hand and ich.get("hand"):
+        f["in_hand:" + ich["hand"]] = 1
     if ich.get("dimension"):
         f["in:" + ich["dimension"]] = 1
     for art, n in besiegt.items():

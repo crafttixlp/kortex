@@ -216,7 +216,7 @@ module.exports = function haende (hilf) {
       truhe_nehmen: [truheNehmen, [gegenstand], 30],
       truhe_legen: [truheLegen, [gegenstand], 30],
       nutzen: [nutzen, [gegenstand], 10],
-      nutzen_auf: [nutzenAuf, [wesen], 30],
+      nutzen_auf: [nutzenAuf, [{ ...wesen, haelt: true }], 30], // haelt: siehe benutzen
       absteigen: [absteigen, [], 5],
       handeln: [handeln, [gegenstand], 30],
       verschanzen: [verschanzen, [], 30],

@@ -1,0 +1,5 @@
+{"angriff": ["achtung ein {ding}", "der {ding} greift dich an", "pass auf der {ding} kommt", "lauf weg vor dem {ding}"],
+ "tod": ["du bist gestorben durch {ding}", "{ding} hat dich getötet", "du bist tot wegen {ding}", "oh nein du bist gestorben {ding}"],
+ "hunger": ["du hast hunger iss {ding}", "du bist hungrig du hast {ding}", "iss das {ding}", "du musst essen nimm {ding}"],
+ "fund": ["schau da ist {ding}", "du hast {ding} gefunden", "da vorne ist {ding}", "toll {ding}"],
+ "brauche": ["du brauchst {ding}", "dir fehlt {ding}", "hol dir {ding}", "du hast kein {ding}"]}

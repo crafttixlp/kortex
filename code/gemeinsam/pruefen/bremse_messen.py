@@ -18,7 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from serverwelt_messen import FERN, R11, UNTERBROCHEN, ZWISCHEN  # noqa: E402  (setzt auch den Pfad zum Kern)
 import numpy as np                              # noqa: E402
-from kortex import Gehirn, Schalter, gehirn as kern, netze, oeffner, weltmodell  # noqa: E402
+from kortex import Gehirn, Schalter, erleben as kern, netze, oeffner, weltmodell  # noqa: E402
 from kortex.gedaechtnis import Ortsgedaechtnis  # noqa: E402
 from kortex.gegend import Gegend                # noqa: E402
 from kortex.grundwissen import Grundwissen      # noqa: E402

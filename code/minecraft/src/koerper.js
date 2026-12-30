@@ -208,7 +208,7 @@ function starte (opt = {}) {
     let grund = null
     let fehlt
     const hoehe = /^(hinaus|graben)$/.test(faehigkeit) && k.bot.entity ? Math.round(k.bot.entity.position.y) : null
-    k.mit?.beginn()
+    k.mit?.beginn(argumente)
     try {
       grund = (await Promise.race([(async () => {
         if (k.hort && !HAENDE.DRINNEN.test(faehigkeit)) await HAENDE.oeffneUnterschlupf(k, signal)

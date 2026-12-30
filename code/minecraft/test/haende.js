@@ -32,6 +32,10 @@ const main = async () => {
   await FAEHIGKEITEN.absteigen[0](k)
   assert.strictEqual(bot.vehicle, null)
 
+  // Nur bei diesen Griffen meldet der Körper, dass es auf das Ding in der Hand ankommen kann.
+  const haelt = Object.entries(FAEHIGKEITEN).filter(([, f]) => f[1].some((a) => a.haelt)).map(([name]) => name)
+  assert.deepStrictEqual(haelt.sort(), ['benutzen', 'nutzen_auf'])
+
   // Benutzen in der Hand: ohne Wirkung kein Erfolg.
   let eimer = 'bucket'
   let fuellen = false

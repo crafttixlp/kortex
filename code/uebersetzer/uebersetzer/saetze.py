@@ -36,6 +36,9 @@ class Uebersetzer:
         verb, _, arg = handlung.partition(":")
         arg, _, dim = arg.partition("@")
         m = self.w.handlung(verb)
+        if "|" in arg and not (m and "{wer}" in m[0]):     # "nutzen_auf:wesen|ding": was er dabei in der Hand hielt
+            arg, _, ding = arg.partition("|")
+            return self.tun(f"{verb}:{arg}", vergangen) + (f" ({self.w.wort(ding).sag(WEN)} in der Hand)" if ding else " (mit leerer Hand)")
         if m is None:
             ding = f" mit {self.w.wort(arg).sag(WEM)}" if arg else ""
             return f"habe „{verb}“{ding} gemacht" if vergangen else f"„{verb}“{ding} machen"
@@ -53,6 +56,8 @@ class Uebersetzer:
         art, _, x = fakt.partition(":")
         if art == "hat":
             return f"ich {self.w.wort(x).sag(WEN, n)}", "habe"
+        if art == "in_hand":
+            return f"ich {self.w.wort(x).sag(WEN)} in der Hand", "habe"
         if art == "nahe":
             return f"{self.w.wort(x).sag(WER)} in der Nähe", "ist"
         if art == "in":

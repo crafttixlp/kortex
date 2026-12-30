@@ -82,7 +82,7 @@ class Uebertragen(Muster):
     def _bekannte(self, handlung, wissen):
         """Dinge, mit denen es dieselbe Fähigkeit ernsthaft versucht hat"""
         verb = handlung.partition(":")[0] + ":"
-        return [w for h, w in wissen.items() if h.startswith(verb) and h != handlung and w.arg
+        return [w for h, w in wissen.items() if h.startswith(verb) and h != handlung and w.arg and not w.haelt
                 and (w.gut or w.ernsthaft)][-HOECHSTENS:]
 
     def gewichte(self, handlung, frage, wissen):
@@ -91,7 +91,7 @@ class Uebertragen(Muster):
         alt = self._gewichte.get((verb, frage))
         if alt and alt[0] == self.takt:
             return alt[2]
-        ws = [w for h, w in wissen.items() if h.startswith(verb + ":") and w.arg and (w.gut or w.ernsthaft)][-HOECHSTENS:]
+        ws = [w for h, w in wissen.items() if h.startswith(verb + ":") and w.arg and not w.haelt and (w.gut or w.ernsthaft)][-HOECHSTENS:]
         stand = len(ws), sum(w.versuche for w in ws), self.stand
         if alt and alt[1] == stand:
             alt[0] = self.takt

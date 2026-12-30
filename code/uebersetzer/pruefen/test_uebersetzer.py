@@ -28,6 +28,14 @@ def test_grammatik():
     assert w.wort("wheat").sag(WEN, 2.5) == "2,5 Weizen"
 
 
+def test_in_der_hand():
+    _, u = neu()
+    assert u.tun("angreifen:cow|bucket") == u.tun("angreifen:cow") + " (einen Eimer in der Hand)"
+    assert u.tun("angreifen:cow|").endswith(" (mit leerer Hand)")
+    assert u.wenn({"in_hand:bucket": 1}) == "ich einen Eimer in der Hand habe"
+    assert "|" not in u.tun("geben:Le|bucket") and "Hand" not in u.tun("geben:Le|bucket")
+
+
 def test_gedankenstrom():
     _, u = neu()
     h, v = "herstellen:stone_pickaxe", {"hat:stick": 2, "hat:cobblestone": 3}

@@ -56,7 +56,7 @@ class Plan:
             if not fehlend:
                 return kette
             # Erst Dinge besorgen, dann die Dimension, zuletzt hingehen: Nähe geht unterwegs verloren.
-            rang = {"nahe": 0, "in": 1}
+            rang = {"in_hand": -1, "nahe": 0, "in": 1}      # und unterwegs nimmt er anderes in die Hand
             if self.billig_zuerst:              # sonst läuft er zwischen zwei Zutaten hin und her, weil die ferne immer teurer ist
                 fakt = min(fehlend, key=lambda k: (-rang.get(k.partition(":")[0], 2), self.preis.get(k, UNENDLICH), k))
             else:

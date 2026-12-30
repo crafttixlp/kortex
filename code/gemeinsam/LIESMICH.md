@@ -13,6 +13,30 @@ Der Kern kennt keine Chat- und keine Minecraft-Begriffe; Tests prüfen das. Nur 
 | kortex/probe.py | testet Regeln mit und ohne | klug.js (ergebnis) | strengere Grenze |
 | chat/ | Stile, Lage erkennen, Reaktion deuten, Anweisung ans Sprachmodell | hirn.js, mind.js | sagt dazu, wie sicher die Deutung ist |
 
+Das Gehirn für Minecraft (`Gehirn`) steht seit dem 30.12.2026 in fünf Dateien, ohne geändertes Verhalten:
+
+| Datei | Inhalt |
+|---|---|
+| kortex/gehirn.py | baut die Teile zusammen, nimmt wahr, öffentliche Schnittstelle |
+| kortex/schalter.py | die einzige Liste aller Schalter, siehe unten; `Schalter` (weiter auch über `kortex.gehirn` erreichbar, das brauchen gespeicherte Zustände) |
+| kortex/erleben.py | was eine Handlung brachte, geht an alle Bereiche, die daraus lernen |
+| kortex/auswahl.py | welche Handlung als Nächstes kommt und ob sie das Risiko wert ist |
+| kortex/erkunden.py | was es aus Neugier, auf einen Tipp hin oder in der Not ausprobiert |
+
+## Schalter an einer Stelle (30.12.2026)
+`kortex/schalter.py` sagt zu jedem Schalter Standard, Bedeutung, Kommandozeile, Name in einstellungen.txt, was er braucht und was Messungen ergaben. `steuerung.py` und `pterodactyl/start.py` lesen das dort, `SCHALTER.md` wird daraus erzeugt (`python kortex/schalter.py`).
+- Neuer Schalter: ein Feld mit `_s(...)`. `befehl` und `umgebung` nur, wenn man ihn auf dem Server setzen können soll. Danach `SCHALTER.md` neu erzeugen, sonst schlägt `test_schalter.py` an.
+- Profile: `profil("versuch")` ist der Kern mit seinen Standards, `profil("server")` das Gehirn von Server 1. Neues misst man am besten als `profil("server", neu=True)` gegen `profil("server")`. Ändert sich etwas auf Server 1, dann auch `PROFILE`.
+- Das Tagebuch hält in der Tabelle `start` fest, womit er denkt: Prüfsumme des Kerns, Commit des Pakets, Welt, Saat, Ziele, wirksame Schalter, Einstellungen. Eine Zeile kommt mit dem ersten Erlebnis nach einem Start dazu, aber nur, wenn sich etwas geändert hat. Lesen: `Tagebuch(pfad).starts()`. Alte Tagebücher haben die Tabelle nicht und laden wie bisher.
+
+## Zwischenstände (eingebaut am 30.12.2026)
+`kortex/zwischenstand.py`: Die Steuerung legt alle 500 Handlungen und beim Beenden `leben.db.<Handlungen>.zwischenstand` neben das Tagebuch, die letzten zwei bleiben. Der nächste Start lädt den neuesten und spielt nur den Rest nach.
+- Das Tagebuch bleibt die Wahrheit. Passen Kern, Schalter, Körper, Ziele oder Tagebuch nicht oder ist die Datei kaputt, spielt er alles nach. Nach jeder Änderung am Kern dauert der erste Start also so lange wie früher. Die Dateien darf man jederzeit löschen.
+- Gespeichert wird nie das laufende Gehirn, sondern ein Doppel, das nur bekommt, was im Tagebuch steht. Das kostet rund 30 MB Arbeitsspeicher je Kortex.
+- `Tagebuch.loesche` (Vergessen) löscht alle Zwischenstände mit. Geladen werden nur eigene Klassen, trotzdem nie fremde Dateien danebenlegen.
+- `Gehirn(...)` allein schreibt keine, nur mit `zwischenstand=True`. Auswertungen lassen neben fremden Tagebüchern also nichts liegen.
+- Gemessen an einem echten Tagebuch (212 MB, 62.000 Handlungen): Start 0,1 statt 42 Sekunden, die nächsten 700 Entscheidungen gleich. Prüfen: `python pruefen/test_zwischenstand.py`
+
 Weggelassen, bis ein Nutzen gemessen ist: Gefühle, Träume, Stufen, eigene Wörter, Ziele.
 
 ## Aufmerksamkeit (eingebaut am 27.12.2026)
@@ -26,7 +50,7 @@ Weggelassen, bis ein Nutzen gemessen ist: Gefühle, Träume, Stufen, eigene Wör
 
 ## Selbstbild und Wagemut (eingebaut am 27.12.2026)
 `kortex/selbstbild.py`: Vor jeder Handlung legt sich Kortex fest, wie wahrscheinlich sie gelingt, und lernt danach seinen üblichen Irrtum. `g.selbst.erzaehle()` gibt das Selbstbild in Sätzen aus.
-Wagemut (`gehirn.py`): Angeschlagen erholt er sich zuerst. Je mehr er etwas will oder braucht, desto mehr Todesgefahr nimmt er an, höchstens 50 %. In Not reizt ihn Unbekanntes mehr als Bekanntes.
+Wagemut (`auswahl.py`): Angeschlagen erholt er sich zuerst. Je mehr er etwas will oder braucht, desto mehr Todesgefahr nimmt er an, höchstens 50 %. In Not reizt ihn Unbekanntes mehr als Bekanntes.
 - Gemessen in 60 neuen Übungswelten je Art: Vorhersagefehler etwa halbiert, rund ein Drittel bis fast die Hälfte weniger Tode, gleich viele Meilensteine. Der Nutzen kommt vom Wagemut, nicht vom Selbstbild allein.
 - Mit Aufmerksamkeit zusammen kam er belegt weniger weit als mit ihr allein. Standard `wagemut="allein"`: Achtet Kortex auf Signale, lernt das Selbstbild nur mit; `wagemut=True` erzwingt beides. `pruefen/zusammenspiel.py`
 - `g.selbst.fakten()`: das Selbstbild als Fakten fürs Sprechen.
@@ -160,3 +184,9 @@ Antworten auf seine Post versteht Kortex als Rat, probiert ihn aus und vergisst 
 
 ## Übungswelt, so gefährlich wie der Server
 `pruefen/serverwelt.py` ist nach echten Tagebüchern eingestellt (`server_profil.py`, geprüft mit `serverwelt_pruefen.py`, Hürde und Grenzen in HUERDEN.md). Neue Fähigkeiten zuerst dort messen: `python pruefen/serverwelt_messen.py <erste saat> <anzahl> <profil.json>`, Vergleich mit und ohne Schalter wie in `pruefen/rueckblick.py`.
+
+## Was ein Ding in der Hand bewirkt (Schalter `hand`, eingebaut 30.12.2026, aus)
+`kortex/haende.py`: Bei Griffen, die der Körper mit `"haelt": true` meldet, merkt er sich je Ziel und Ding in der Hand, was geschah ("griff:ziel|ding"), probiert Paare aus und plant damit ("in_hand:ding" kommt zuletzt). Was womit wirkt, steht nirgends. Ohne `haelt` und `ich.hand` ändert sich nichts.
+- An mit `Schalter(hand=True)`, `--hand`, auf dem Server HAND=Nummern. Dort nur mit EXTRA=nutzen sinnvoll: Sonst bietet der Körper fast nur Werkzeug zum In-die-Hand-Nehmen an, und `nutzen_auf` fehlt.
+- **Hürde in der Serverwelt verfehlt** (30.12.2026): findet mehr Wirkungen, kommt aber weniger weit. Nicht einschalten.
+- Prüfen: `pruefen/test_haende.py`. Messen: `pruefen/hand_server.py` (Serverwelt), `pruefen/hand_messen.py` (alte Welt). Hürde und Ergebnis am Ende von `HUERDEN.md`, frühere Messung in `../eisen/hand/`.

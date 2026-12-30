@@ -89,5 +89,32 @@ const laut = console.error
 console.error = () => {}
 kaputt.beginn(); kaputt.ende('warten'); kaputt.stopp()
 console.error = laut
+// Sicht wie vor der Änderung, in beide Richtungen. Auge bei (0.5, 65.62, 0.5); Zellen rechts von x=2.
+const probe = path.join(dir, 'd.jsonl')
+const w = mitschreiber(bot, probe, { takt: 10000 })
+const q = new Vec3(2, 65, 0)
+const hinten = FELDER.findIndex((f) => f.join() === '1,0,0')
+setze(q, 'dirt')
+w.beginn(); setze(q, 'air'); w.ende('abbauen')
+assert.strictEqual(lies(probe)[0].bloecke[0].vor[hinten], '?', 'durch das frische Loch nichts verraten')
+w.beginn(); setze(q, 'dirt'); w.ende('platzieren')
+assert.notStrictEqual(lies(probe)[1].bloecke[0].vor[hinten], '?', 'der neue Block verdeckt vorher nichts')
+
+// Ziele: Zelle und Name vor der Wirkung; der Aufruf selbst geht unverändert durch.
+w.stopp()
+bot.dig = (b) => 'gegraben'
+bot.placeBlock = () => 'gesetzt'
+const original = bot.dig
+const zielDatei = path.join(dir, 'e.jsonl')
+const x = mitschreiber(bot, zielDatei, { takt: 10000 })
+x.beginn({ ort: [1.5, 64, 0.5] })
+assert.strictEqual(bot.dig(bot.blockAt(new Vec3(1, 63, 1))), 'gegraben')
+assert.strictEqual(bot.placeBlock(bot.blockAt(new Vec3(1, 63, 1)), new Vec3(0, 1, 0)), 'gesetzt')
+x.ende('graben')
+const ziele = lies(zielDatei)[0].ziele
+assert.deepStrictEqual(ziele.map((z) => [z.art, z.lage.join()]), [['ort', '1,0,0'], ['abbauen', '1,-1,1'], ['setzen', '1,0,1']])
+assert.strictEqual(ziele[1].name, 'stone')
+x.stopp()
+assert.strictEqual(bot.dig, original)
 fs.rmSync(dir, { recursive: true })
 console.log('mitschreiben: alles bestanden')
