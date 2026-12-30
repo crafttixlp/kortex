@@ -28,16 +28,18 @@ from .weltmodell import Weltmodell, ursachen
 from .auswahl import Auswahl
 from .erkunden import Erkunden
 from .erleben import Erleben
+from .zwischenstand import Zwischenstand
 from .schalter import Schalter     # auch für gespeicherte Zustände: Sie suchen ihn hier
 
 
 class Gehirn(Erleben, Auswahl, Erkunden):
     VERBOTEN = 0.5              # ab dieser Todesgefahr bremst es sich ganz
-    haende = None               # auch für Zustände, die vor diesem Bereich gespeichert wurden
+    haende = zwischenstand = None   # auch für Zustände, die vor diesen Bereichen gespeichert wurden
     GENUG = 8                   # so oft darf eine Handlung nacheinander nichts ändern
 
     def __init__(self, hallo, fernziele=(), saat=0, schalter=None, tagebuch=None, grundwissen=None,
-                 mitschreiben=False, zwischenziele=()):
+                 mitschreiben=False, zwischenziele=(), zwischenstand=False):
+        """zwischenstand: neben dem Tagebuch Dateien anlegen, mit denen der nächste Start schneller geht (siehe zwischenstand.py)"""
         self.s = schalter or Schalter()
         self.fernziele = [tuple(z) for z in fernziele]
         self.zwischenziele = [tuple(z) for z in zwischenziele]      # gelten nur, bis es sie einmal erreicht hat
@@ -62,7 +64,9 @@ class Gehirn(Erleben, Auswahl, Erkunden):
         self.tempo = 5.0                        # Ticks je Block, wird gelernt
         self.nr, self.bisher, self.w, self.lage = 0, None, None, None
         self.warum, self._merkmale = "", {}
-        self._erinnere(tagebuch, grundwissen)
+        self.zwischenstand = None
+        self._erinnere(tagebuch, grundwissen, zwischenstand and {
+            "hallo": hallo, "saat": saat, "fernziele": self.fernziele, "zwischenziele": self.zwischenziele, "mitschreiben": mitschreiben})
 
     # --- Aufbau ----------------------------------------------------------------
 
@@ -134,7 +138,8 @@ class Gehirn(Erleben, Auswahl, Erkunden):
         """Personen, Besitz, Bitten, Worte und Zurufe."""
         self.bekannte = Bekannte(saat) if self.s.personen else None
         nimmt = {f["name"]: set(f["nimmt_aus"]) for f in hallo["faehigkeiten"] if f.get("nimmt_aus")}
-        self.besitz = Besitz(nimmt, saat, (lambda wer: self.bekannte.erwartet(LASSEN, wer)) if self.s.mitgefuehl else None) if self.s.besitz and self.bekannte and nimmt else None
+        self.besitz = Besitz(nimmt, saat) if self.s.besitz and self.bekannte and nimmt else None
+        self._binde()
         self.bitten = Bitten(self.besitz) if self.bekannte else None      # gilt nur, wenn ihn jemand um etwas bittet
         self.worte = None
         if self.s.worte:
@@ -147,9 +152,31 @@ class Gehirn(Erleben, Auswahl, Erkunden):
         self.erledigt = None                    # (wer, Handlung, gelang es), bis es jemand abholt
         self.kommt = None                       # [zu wem es gerade will, wie oft es das noch versucht]
 
-    def _erinnere(self, tagebuch, grundwissen):
-        """Grundwissen aus früheren Leben übernehmen, dann das eigene Tagebuch nachspielen."""
+    def _binde(self):
+        """Verbindungen zwischen den Bereichen, die sich nicht speichern lassen"""
+        if self.besitz:
+            self.besitz.moegen = self._moegen if self.s.mitgefuehl else None
+
+    def _moegen(self, wer):
+        return self.bekannte.erwartet(LASSEN, wer)
+
+    def _erinnere(self, tagebuch, grundwissen, umstaende):
+        """Grundwissen aus früheren Leben übernehmen, dann das eigene Tagebuch nachspielen, wenn möglich ab einem Zwischenstand."""
         self.tagebuch = Tagebuch(tagebuch) if tagebuch else None
+        stand = Zwischenstand(self.tagebuch, umstaende, self.s) if self.tagebuch and umstaende else None
+        if not (stand and stand.lade(self, print)):
+            self._beginne(grundwissen)
+        ab = self.nr
+        if self.tagebuch:
+            for e in self.tagebuch.alle(ab):    # dasselbe Leben geht weiter
+                self._verarbeite(e)
+        if stand:
+            if stand.nr:
+                print(f"Zwischenstand: {ab} Handlungen geladen, {self.nr - ab} nachgespielt", flush=True)
+            stand.beginne(self)
+            self.zwischenstand = stand
+
+    def _beginne(self, grundwissen):
         if self.tagebuch:
             self.welt, grundwissen = self.tagebuch.beginne(self.welt, grundwissen)
         if grundwissen:
@@ -159,9 +186,12 @@ class Gehirn(Erleben, Auswahl, Erkunden):
             self.modell.oeffner = Oeffner()
             if self.uebertragen:                # gib_an ersetzt Modell und Neugier
                 self.neugier.muster = self.modell.muster = self.uebertragen
-        if self.tagebuch:
-            for e in self.tagebuch.alle():      # dasselbe Leben geht weiter
-                self._verarbeite(e)
+
+    def beende(self):
+        """Zum Schluss: Der nächste Start soll nichts nachspielen müssen."""
+        if self.zwischenstand:
+            self.tagebuch.db.rollback()         # vielleicht mitten im Schreiben unterbrochen
+            self.zwischenstand.sichere()
 
     # --- Wahrnehmen und Lernen -------------------------------------------------
 
@@ -222,8 +252,10 @@ class Gehirn(Erleben, Auswahl, Erkunden):
         if self.gehoert:
             e["tipps"] = self.gehoert           # das Tagebuch hält fest, was von anderen kam
         if self.tagebuch:
-            self.tagebuch.schreibe(self.nr, e)
+            text = self.tagebuch.schreibe(self.nr, e)
         self._verarbeite(e)
+        if self.zwischenstand:
+            self.zwischenstand.folge(text)
 
     def rate(self, tipp):
         """Jemand gibt ihm einen Tipp (siehe tipps.py). -> True, wenn er ihn ausprobieren will"""

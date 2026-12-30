@@ -113,6 +113,20 @@ class Kern(unittest.TestCase):
                               env={**os.environ, "PYTHONHASHSEED": s}).stdout for s in ("1", "2")}
         self.assertEqual(len(aus), 1)
 
+    def gleich_nach_abbruechen(self, d, db, n):
+        """Der Zwischenstand, der alle Abbrüche mitgemacht hat, sagt dasselbe wie das ganze Tagebuch."""
+        code = ("import sys;sys.path[:0]=sys.argv[1:3];from test_kern import *;from kortex import Schalter;w=Welt(5);"
+                "g=Gehirn(w.hallo(),[],0,Schalter(tipps='',uebertragen='',regeln='',personen=False,mitgefuehl=False,schmerz=0.0,"
+                "langeweile=False,bedrohung=False,gedankenstrom='',muster=False,begriffe=''),sys.argv[3],zwischenstand=len(sys.argv)>4);"
+                "print();import pprint;print(g.nr,hash(pprint.pformat((zustand(g),g.entscheide()))))")
+        import shutil
+        shutil.copy(db, d + "/voll.db")
+        mit, ohne = (subprocess.run([sys.executable, "-c", code, str(HIER), str(HIER.parent), *a], capture_output=True, text=True, check=True,
+                                    env={**os.environ, "PYTHONHASHSEED": "0"}).stdout for a in ((db, "mit"), (d + "/voll.db",)))
+        self.assertIn("Handlungen geladen", mit)
+        self.assertEqual(mit.splitlines()[-1], ohne.splitlines()[-1])
+        self.assertTrue(ohne.strip().startswith(f"{n} "))
+
     def test_100_harte_abbrueche(self):
         with tempfile.TemporaryDirectory() as d:
             welt = Welt(5)
@@ -121,9 +135,10 @@ class Kern(unittest.TestCase):
             threading.Thread(target=s.serve_forever, daemon=True).start()
             db, r, gespeichert, verloren = d + "/a.db", random.Random(0), 0, 0
             for runde in range(100):
-                p = subprocess.Popen([sys.executable, "-m", "kortex.steuerung", "--port", str(s.server_address[1]),
+                p = subprocess.Popen([sys.executable, "-u", "-m", "kortex.steuerung", "--port", str(s.server_address[1]),
                                       "--tagebuch", db], cwd=HIER.parent, stdout=subprocess.PIPE)
-                p.stdout.readline()             # lebt und handelt
+                while b" leben " not in (zeile := p.stdout.readline()):     # bis er lebt und handelt
+                    self.assertTrue(zeile, f"Runde {runde}: vor der ersten Handlung beendet")
                 time.sleep(r.uniform(0, 0.4))
                 os.kill(p.pid, signal.SIGKILL)
                 p.wait()
@@ -138,6 +153,7 @@ class Kern(unittest.TestCase):
                 verloren, gespeichert = welt.handlungen - n, n
             s.shutdown()
             s.server_close()
+            self.gleich_nach_abbruechen(d, db, gespeichert)
             print(f"\n100 Abbrüche: {welt.handlungen} Handlungen, {gespeichert} gespeichert, {verloren} liefen beim Abbruch noch")
 
 

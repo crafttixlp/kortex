@@ -17,6 +17,7 @@ daten/
 *.db
 *.pkl
 *.wissen
+*.zwischenstand*
 .panel/
 *geheim*.jsonl
 pruefer-ablage/

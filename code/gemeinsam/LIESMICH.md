@@ -23,6 +23,14 @@ Das Gehirn für Minecraft (`Gehirn`) steht seit dem 30.12.2026 in fünf Dateien,
 | kortex/auswahl.py | welche Handlung als Nächstes kommt und ob sie das Risiko wert ist |
 | kortex/erkunden.py | was es aus Neugier, auf einen Tipp hin oder in der Not ausprobiert |
 
+## Zwischenstände (eingebaut am 30.12.2026)
+`kortex/zwischenstand.py`: Die Steuerung legt alle 500 Handlungen und beim Beenden `leben.db.<Handlungen>.zwischenstand` neben das Tagebuch, die letzten zwei bleiben. Der nächste Start lädt den neuesten und spielt nur den Rest nach.
+- Das Tagebuch bleibt die Wahrheit. Passen Kern, Schalter, Körper, Ziele oder Tagebuch nicht oder ist die Datei kaputt, spielt er alles nach. Nach jeder Änderung am Kern dauert der erste Start also so lange wie früher. Die Dateien darf man jederzeit löschen.
+- Gespeichert wird nie das laufende Gehirn, sondern ein Doppel, das nur bekommt, was im Tagebuch steht. Das kostet rund 30 MB Arbeitsspeicher je Kortex.
+- `Tagebuch.loesche` (Vergessen) löscht alle Zwischenstände mit. Geladen werden nur eigene Klassen, trotzdem nie fremde Dateien danebenlegen.
+- `Gehirn(...)` allein schreibt keine, nur mit `zwischenstand=True`. Auswertungen lassen neben fremden Tagebüchern also nichts liegen.
+- Gemessen an einem echten Tagebuch (212 MB, 62.000 Handlungen): Start 0,1 statt 42 Sekunden, die nächsten 700 Entscheidungen gleich. Prüfen: `python pruefen/test_zwischenstand.py`
+
 Weggelassen, bis ein Nutzen gemessen ist: Gefühle, Träume, Stufen, eigene Wörter, Ziele.
 
 ## Aufmerksamkeit (eingebaut am 27.12.2026)
