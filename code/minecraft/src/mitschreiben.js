@@ -3,12 +3,14 @@
 // ihrer Umgebung, ebenso viele unveränderte und die Schritte der Wesen. Eine Zeile JSON je Handlung in eine eigene
 // Datei. Nur mit Sichtlinie, sonst "?". Keine Namen von Spielern, keine Orte in der Welt.
 const fs = require('fs')
+const { Vec3 } = require('vec3')
+const { RaycastIterator } = require('prismarine-world').iterators
 
 // Die 25 Zellen (Abstand höchstens 2), Reihenfolge wie in code/weltregeln/bloecke.py, hier als [x, y, z] mit y = oben.
 const FELDER = []
 for (let x = -2; x <= 2; x++) for (let y = -2; y <= 2; y++) for (let z = -2; z <= 2; z++) if (Math.abs(x) + Math.abs(y) + Math.abs(z) <= 2) FELDER.push([x, y, z])
 
-const GRENZEN = { radius: 8, ruhig: 8, aenderungen: 32, wesen: 8, schritte: 10, takt: 500, bytes: 50e6 }
+const GRENZEN = { radius: 8, ruhig: 8, ziele: 16, aenderungen: 32, wesen: 8, schritte: 10, takt: 500, bytes: 50e6 }
 const runde = (v) => [v.x, v.y, v.z].map((n) => Math.round(n * 10) / 10)
 // Spieltick (20 je Sekunde) nach der Uhr des Körpers, über Handlungen und Neustarts hinweg vergleichbar.
 const tick = () => Math.floor(Date.now() / 50)
@@ -28,21 +30,27 @@ function mitschreiber (bot, datei, opt = {}) {
 
   const auge = () => bot.entity.position.offset(0, bot.entity.eyeHeight ?? 1.62, 0)
   // Freie Linie vom Auge zum Punkt; der Block, in dem der Punkt liegt, zählt nicht als Wand.
-  const sieht = (punkt) => {
+  // "davor" = {pos, alt}: An dieser Stelle zählt noch der alte Block, sonst verriete die Sicht den Ausgang.
+  const sieht = (punkt, davor) => {
     const von = auge()
     const weg = punkt.minus(von)
     const weit = weg.norm()
     if (weit < 0.5) return true
-    const treffer = bot.world.raycast(von, weg.scaled(1 / weit), weit)
-    return !treffer || treffer.position.equals(punkt.floored())
+    const richtung = weg.scaled(1 / weit)
+    const zelle = punkt.floored()
+    const treffer = bot.world.raycast(von, richtung, weit, davor && ((b, strahl) => !b.position.equals(davor.pos) && !!strahl.intersect(b.shapes, b.position))) // mit matcher entscheidet allein er
+    if (treffer && !treffer.position.equals(zelle)) return false
+    if (!davor || davor.pos.equals(zelle) || !davor.alt.shapes.length) return true
+    const alt = new RaycastIterator(von, richtung, weit).intersect(davor.alt.shapes, davor.pos)
+    return !alt || alt.pos.distanceTo(von) > weit
   }
-  const sichtbar = (p) => sieht(p.offset(0.5, 0.5, 0.5))
-  const name = (p) => {
-    if (!sichtbar(p)) return '?'
+  const sichtbar = (p, davor) => sieht(p.offset(0.5, 0.5, 0.5), davor)
+  const name = (p, davor) => {
+    if (!sichtbar(p, davor)) return '?'
     const b = bot.blockAt(p)
     return b ? kennung(b) : '?'
   }
-  const umgebung = (p, mitte) => FELDER.map(([x, y, z]) => (x || y || z) ? name(p.offset(x, y, z)) : mitte)
+  const umgebung = (p, mitte, davor) => FELDER.map(([x, y, z]) => (x || y || z) ? name(p.offset(x, y, z), davor) : mitte)
   const lage = (p) => { const f = bot.entity.position.floored(); return [p.x - f.x, p.y - f.y, p.z - f.z] }
 
   function aenderung (alt, neu) {
@@ -52,10 +60,32 @@ function mitschreiber (bot, datei, opt = {}) {
       lauf.geaendert.add(p.toString()) // auch Verdecktes und Weggelassenes gilt nicht als ruhig
       if (p.distanceTo(bot.entity.position) > g.radius) return
       if (bloecke.length >= g.aenderungen) { zuViel++; return }
-      if (sichtbar(p)) bloecke.push({ t: tick(), lage: lage(p), vor: umgebung(p, kennung(alt)), nach: kennung(neu) })
+      if (sichtbar(p)) bloecke.push({ t: tick(), lage: lage(p), vor: umgebung(p, kennung(alt), { pos: p, alt }), nach: kennung(neu) })
     } catch (e) { melde(e) }
   }
   bot.on('blockUpdate', aenderung)
+
+  // Woran er sich versucht: die Zelle jedes Abbauens, Setzens und Benutzens, vor der Wirkung festgehalten.
+  function ziel (art, p) {
+    try {
+      if (!lauf || !p || !bot.entity || lauf.ziele.length >= g.ziele) return
+      lauf.ziele.push({ t: tick(), art, lage: lage(p), name: name(p) })
+    } catch (e) { melde(e) }
+  }
+  const GRIFFE = {
+    dig: ['abbauen', (b) => b?.position],
+    placeBlock: ['setzen', (b, seite) => b?.position.plus(seite)],
+    activateBlock: ['benutzen', (b) => b?.position]
+  }
+  const originale = {}
+  for (const [fn, [art, wo]] of Object.entries(GRIFFE)) {
+    const orig = originale[fn] = bot[fn]
+    if (!orig) continue
+    bot[fn] = function (...a) {
+      try { ziel(art, wo(...a)) } catch (e) { melde(e) }
+      return orig.apply(this, a)
+    }
+  }
 
   // Zum Vergleich: zufällige sichtbare Zellen aus demselben Umkreis wie die Änderungen, mit ihrer Umgebung zu
   // Beginn der Handlung. So viele wie höchstens gebraucht werden; welche ruhig blieben, zeigt sich am Ende.
@@ -105,14 +135,17 @@ function mitschreiber (bot, datei, opt = {}) {
   }
 
   let takt = null
-  function beginn () {
+  function beginn (argumente) {
     if (!bot.entity) return
     clearInterval(takt)
     bloecke = []
     zuViel = 0
     try {
-      lauf = { t: tick(), start: bot.entity.position.clone(), ich: [], wesen: new Map(), geaendert: new Set() }
+      lauf = { t: tick(), start: bot.entity.position.clone(), ich: [], wesen: new Map(), geaendert: new Set(), ziele: [] }
       Object.assign(lauf, ziehe())
+      // Nennt die Handlung selbst einen Ort (gehe_zu), ist auch das ein Ziel.
+      const ort = Object.values(argumente ?? {}).find((x) => Array.isArray(x) && x.length === 3 && x.every((n) => typeof n === 'number'))
+      if (ort) ziel('ort', new Vec3(...ort).floored())
     } catch (e) { melde(e); lauf = null; return }
     probe()
     takt = setInterval(probe, g.takt)
@@ -129,6 +162,7 @@ function mitschreiber (bot, datei, opt = {}) {
       const zeile = JSON.stringify({
         handlung,
         t: l.t,
+        ziele: l.ziele,
         bloecke,
         ruhig: ruhig.map(({ p, ...z }) => z),
         aus: l.aus,
@@ -144,7 +178,12 @@ function mitschreiber (bot, datei, opt = {}) {
     lauf = null
   }
 
-  const stopp = () => { clearInterval(takt); lauf = null; bot.removeListener('blockUpdate', aenderung) }
+  const stopp = () => {
+    clearInterval(takt)
+    lauf = null
+    bot.removeListener('blockUpdate', aenderung)
+    for (const [fn, orig] of Object.entries(originale)) if (orig) bot[fn] = orig
+  }
   return { beginn, ende, stopp }
 }
 

@@ -1,6 +1,6 @@
 'use strict'
 // Ende zu Ende gegen flying-squid: unten in einem 1x1-Wasserloch (Server, 30.12.). "hinaus" holt ihn heraus.
-const { bis, neueSicht, waechter, server, bereit, ende } = require('./hilfe')
+const { warte, bis, neueSicht, waechter, server, bereit, ende } = require('./hilfe')
 const { starte } = require('../src/koerper')
 const { gehirn } = require('./gehirn-attrappe')
 const { Vec3 } = require('vec3')
@@ -19,8 +19,14 @@ async function main () {
   await setze(loch, 'water')
   await setze(loch.offset(0, 1, 0), 'air')
   await bis(() => bot.blockAt(loch).name === 'water' && bot.blockAt(loch.offset(0, 1, 0)).name === 'air')
-  await serv.players[0].teleport(loch.offset(0.5, 0, 0.5))
-  await bis(() => bot.entity.position.floored().x === loch.x && bot.entity.position.y < loch.y + 1)
+  // Der Nachbau setzt ihn manchmal nachträglich an den Start zurück: wiederholen, bis er unten bleibt.
+  const unten = () => bot.entity.position.floored().x === loch.x && bot.entity.position.y < loch.y + 1
+  for (let i = 0; i < 6 && !unten(); i++) {
+    await serv.players[0].teleport(loch.offset(0.5, 0, 0.5))
+    await bis(unten, 5000)
+    await warte(3000)
+  }
+  if (!unten()) throw new Error(`nicht im Loch: ${bot.entity.position}`)
   await neueSicht(g)
   await neueSicht(g)
   let fehler = 0
