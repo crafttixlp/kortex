@@ -8,6 +8,8 @@ import time
 import zlib
 from collections import deque
 
+from . import leute
+
 FEINDE = {"zombie", "skeleton", "creeper", "spider", "enderman", "witch", "pillager", "vindicator", "iron_golem", "drowned",
           "husk", "stray", "blaze", "ravager", "phantom", "slime", "cave_spider", "zombie_villager", "silverfish", "guardian",
           "elder_guardian", "warden", "ghast", "magma_cube", "hoglin", "zoglin", "piglin_brute", "wither_skeleton", "evoker",
@@ -23,19 +25,21 @@ ENTSCHEIDUNG = re.compile(r"^\s*(\d+) leben ([\d.]+) hunger ([\d.]+) \| (.+?) \|
 ERGEBNIS = re.compile(r"^ {7}(\w+)(?: (.+?))?: (ok|nein)(?: \((.*?)\))?(?: bei .*)?$")
 NAME = re.compile(r"^\[([A-Za-z0-9_]{1,16})\] ?(.*)$")
 TODESMELDUNG = re.compile(r"^\s*Todesmeldung: (.{1,200})$")
+SAGT = re.compile(r"^\s*sagt: (.{1,400})$")
 ADRESSE = re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?\b")      # IP-Adressen gehen niemanden etwas an
 GESTEIN = {"stone", "deepslate", "andesite", "diorite", "granite", "tuff", "cobblestone", "cobbled_deepslate", "dirt",
            "grass_block", "gravel", "sand", "sandstone", "netherrack"}
 VERLAUF_ALLE = 30       # Sekunden Spielzeit zwischen zwei Punkten im Verlauf
 VERLAUF_MAX = 1440
 ZEILEN_MAX = 1500
-FORMAT = 2
+FORMAT = 3
+GEDANKEN_MAX = 6
 
 
 def neu(nr, name):
     return {"nr": nr, "name": name, "letzte": -1, "spielzeit": 0.0, "holz": 0, "besiegt": {}, "tode": 0, "todesliste": [],
             "stufen": {}, "verlauf": [], "spur": [], "ich": None, "inventar": {}, "wesen": [], "zeit": None, "tageszeit": None,
-            "anfang": None}
+            "anfang": None, "leute": leute.neu()}
 
 
 def geschafft(e):
@@ -102,7 +106,7 @@ class Sammler:
         self.bloecke = {}                       # (name, x, y, z) -> zuletzt gesehen, für die Karte
         self.protokoll, self.zeile_nr = deque(maxlen=ZEILEN_MAX), 0
         self.log = Leser(os.path.join(daten, "konsole.log"))
-        self.erster_blick = True
+        self.erster_blick = self.liest_nach = True
         self.last, self.cpu_alt, self.last_ab, self.gesichert = {}, {}, 0.0, time.monotonic()
         try:
             with open(merkdatei, encoding="utf-8") as f:
@@ -137,7 +141,7 @@ class Sammler:
         if time.monotonic() >= self.last_ab:
             self.last_ab = time.monotonic() + 10
             self._auslastung()
-        self.erster_blick = self.erster_blick and rueckstand
+        self.erster_blick, self.liest_nach = self.erster_blick and rueckstand, rueckstand
         if time.monotonic() - self.gesichert > 60:
             self.sichere()
         return rueckstand
@@ -217,6 +221,7 @@ class Sammler:
         if k["besiegt"].get("ender_dragon"):
             k["stufen"].setdefault("drache", round(k["spielzeit"]))
         self._stand(k, nach, jetzt)
+        leute.erlebe(k["leute"], e, jetzt, k["spielzeit"])
         if not k["verlauf"] or k["spielzeit"] - k["verlauf"][-1][0] >= VERLAUF_ALLE:
             k["verlauf"].append([round(k["spielzeit"]), ich.get("leben"), ich.get("hunger"), k["holz"], k["tode"]])
             k["verlauf"] = k["verlauf"][-VERLAUF_MAX:]
@@ -272,15 +277,24 @@ class Sammler:
                 self.jetzt.clear()
 
     def _zeile(self, nr, text, zeit):
-        j = self.jetzt.setdefault(nr, {"tut": None, "warum": "", "seit": None, "zuletzt": None, "im_spiel": True, "gleiche": 0})
+        j = self.jetzt.setdefault(nr, {"tut": None, "warum": "", "seit": None, "zuletzt": None, "im_spiel": True, "gleiche": 0,
+                                       "wuensche": [], "sagt": deque(maxlen=40)})
         m = ENTSCHEIDUNG.match(text)
         if m:
             j["gleiche"] = j["gleiche"] + 1 if j["tut"] == m[4] else 1
+            # Was er wollte: gleiche Wünsche hintereinander zählen als einer.
+            wunsch = re.sub(r" \([^()]*\)", "", m[5].split(" über ")[0])
+            if not j["wuensche"] or j["wuensche"][-1]["wunsch"] != wunsch:
+                j["wuensche"] = [*j["wuensche"], {"wunsch": wunsch, "seit": zeit, "ok": 0, "nein": 0}][-GEDANKEN_MAX:]
             j.update(tut=m[4], warum=m[5], seit=zeit, leben=float(m[2]), hunger=float(m[3]), im_spiel=True)
             return
         m = ERGEBNIS.match(text)
         if m:
             j["zuletzt"] = {"tut": m[1], "ziel": m[2], "ok": m[3] == "ok", "grund": m[4]}
+            if j["wuensche"]:
+                j["wuensche"][-1]["ok" if m[3] == "ok" else "nein"] += 1
+        elif (m := SAGT.match(text)) and zeit:
+            j["sagt"].append((zeit, m[1]))
         elif "Verbindung beendet" in text:
             j["im_spiel"] = False
         else:
@@ -354,15 +368,28 @@ class Sammler:
                 "gleiche": j.get("gleiche", 0), "im_spiel": j.get("im_spiel", True),
                 "laeuft": {"kern", "koerper"} <= set(prozess.get("teile", [])), "cpu": prozess.get("cpu"), "mb": prozess.get("mb")})
         tageszeit = next((k["tageszeit"] for k in self.alle.values() if k["tageszeit"] is not None), None)
-        return {"zeit": time.time(), "tageszeit": tageszeit, "alle": liste,
+        return {"zeit": time.time(), "tageszeit": tageszeit, "liest_nach": self.liest_nach, "alle": liste,
                 "rechner": {n: w for n, w in self.last.items() if n != "je"}}
+
+    def einer_von_uns(self, wer):
+        return wer.rstrip("0123456789").lower() == self.grund.rstrip("0123456789").lower()
+
+    def _an_kortex(self, text):
+        m = re.match(r"(\w+)[,:]", text)
+        return bool(m) and self.einer_von_uns(m[1])
 
     def karte(self):
         return {"bloecke": [[n, x, z] for n, x, y, z in list(self.bloecke)]}
 
     def einzeln(self, nr):
         k = self.alle.get(nr)
-        return k and {"nr": nr, "besiegt": k["besiegt"], "todesliste": k["todesliste"][::-1], "verlauf": k["verlauf"]}
+        if not k:
+            return None
+        j = self.jetzt.get(nr) or {}
+        leute_, gehoert = leute.fuer_seite(k["leute"], self.einer_von_uns)
+        for g in gehoert:                       # Das Protokoll sagt nicht, wem er antwortet: Es zählt, was er gleich danach sagt.
+            g["sagt"] = next((s for z, s in j.get("sagt", ()) if g["um"] and -1 <= z - g["um"] <= 30 and not self._an_kortex(s)), None)
+        return {"nr": nr, "leute": leute_, "gehoert": gehoert, "wuensche": j.get("wuensche", [])[::-1], "besiegt": k["besiegt"], "todesliste": k["todesliste"][::-1], "verlauf": k["verlauf"]}
 
     def zeilen(self, ab, nr):
         return [z for z in list(self.protokoll) if z[0] > ab and (nr is None or z[2] == nr)][-300:]

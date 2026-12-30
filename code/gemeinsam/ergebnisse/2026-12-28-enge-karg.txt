@@ -1,0 +1,4 @@
+karg, Saaten 52000-52047, 4 Tage. tode je Tag, alles Übrige außer meilen und stufen in %
+jetzt       meilen 5.81  stufen 6.69  tode 0.77  fest 1.80  naechte 44.75  unten 0.00  gefuehl 0.00  schwach 7.90
+enge        meilen 5.44  stufen 6.38  tode 0.79  fest 0.40  naechte 43.18  unten 0.00  gefuehl 1.73  schwach 8.18
+enge minus jetzt: meilen -0.38 [-1.02, +0.25] | stufen -0.31 [-0.71, +0.08] | tode +0.02 [-0.13, +0.16] | fest -1.40 [-2.24, -0.68] | naechte -1.57 [-13.02, +9.36] | unten +0.00 [+0.00, +0.00] | gefuehl +1.73 [+1.28, +2.23] | schwach +0.28 [-2.27, +3.02]

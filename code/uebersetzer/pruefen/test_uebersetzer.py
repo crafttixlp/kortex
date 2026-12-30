@@ -57,9 +57,9 @@ def test_alles_was_der_koerper_kann():
 def test_zusammensetzen():
     w, _ = neu()
     assert w.wort("golden_axe").als_text() == "die Goldaxt, Goldäxte" and w.wort("golden_axe").herkunft == "gebaut"
-    assert w.wort("bamboo_shovel").herkunft == "fehlt"           # lieber fragen als raten
-    assert w.lerne_wort("bamboo_planks", "das Bambusbrett") is None
-    assert w.wort("bamboo_shovel").text == "Bambusschaufel"      # der Teil "bamboo" ist jetzt bekannt
+    assert w.wort("sapphire_shovel").herkunft == "fehlt"           # lieber fragen als raten
+    assert w.lerne_wort("sapphire_planks", "das Saphirbrett") is None
+    assert w.wort("sapphire_shovel").text == "Saphirschaufel"      # der Teil "sapphire" ist jetzt bekannt
     assert not w.fehlt
 
 
@@ -73,11 +73,11 @@ def test_eigenschaftswort():
 def test_lernen_und_fragen():
     w, u = neu()
     for _ in range(3):
-        u.sage({"art": "lage", "fakten": {"hat:piston": 1, "nacht": 1}})
-    assert w.fragen(1)[0][1:] == ("piston", "Wie heißt „piston“ auf Deutsch?", 3)
-    assert w.lerne_wort("piston", "Kolben") == "Heißt es der, die oder das Kolben?"     # Artikel unklar
-    assert w.lerne_wort("piston", "Das ist der Kolben, Kolben.") is None and not w.fragen()
-    assert u.sage({"art": "lage", "fakten": {"hat:piston": 2}}) == "Ich habe 2 Kolben."
+        u.sage({"art": "lage", "fakten": {"hat:sapphire": 1, "nacht": 1}})
+    assert w.fragen(1)[0][1:] == ("sapphire", "Wie heißt „sapphire“ auf Deutsch?", 3)
+    assert w.lerne_wort("sapphire", "Zorpel") == "Heißt es der, die oder das Zorpel?"     # Artikel unklar
+    assert w.lerne_wort("sapphire", "Das ist der Zorpel, Zorpel.") is None and not w.fragen()
+    assert u.sage({"art": "lage", "fakten": {"hat:sapphire": 2}}) == "Ich habe 2 Zorpel."
     assert w.deute("Seerose")[1] == "artikel" and w.deute("die Seerose")[1] == "mehrzahl" and w.deute("die Seerose, Seerosen")[1] == ""
     assert w.lerne_wort("mystery", "eine Zauberspitzhacke") is None
     assert w.wort("mystery").als_text() == "die Zauberspitzhacke, Zauberspitzhacken"    # Mehrzahl vom bekannten Wort
@@ -112,13 +112,13 @@ def test_neustart():
     with tempfile.TemporaryDirectory() as d:
         p = Path(d) / "gelernt.json"
         w, u = neu(p)
-        w.lerne_wort("piston", "der Kolben, Kolben")
+        w.lerne_wort("sapphire", "der Kolben, Kolben")
         w.lerne_wort("birch_log", "das Birkenholz")
-        w.wort("lantern")
+        w.wort("opal")
         w.sichere()
         w2, _ = neu(p)
-        assert w2.wort("piston").herkunft == "gelernt" and w2.wort("birch_axe").text == "Birkenaxt"
-        assert w2.fragen()[0][1] == "lantern"
+        assert w2.wort("sapphire").herkunft == "gelernt" and w2.wort("birch_axe").text == "Birkenaxt"
+        assert w2.fragen()[0][1] == "opal"
 
 
 def test_nichts_verschwindet():

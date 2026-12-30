@@ -48,7 +48,7 @@ async function main () {
   for (let i = 0; i < 8 && tief(); i++) {
     const y = bot.entity.position.y; const t = Date.now()
     const e = await g.tu('erkunden')
-    console.log('erkunden', e.ok, e.grund, `Höhe ${y} -> ${bot.entity.position.y}, ${Math.round((Date.now() - t) / 1000)} s`)
+    console.log('erkunden', e.ok, e.grund, `saeuleFehl ${JSON.stringify(k.saeuleFehl ?? null)}`, `Höhe ${y} -> ${bot.entity.position.y}, ${Math.round((Date.now() - t) / 1000)} s`)
   }
   melde('oben angekommen', !tief(), bot.entity.position)
 

@@ -596,3 +596,262 @@ Geändert (besitz.py): 1. Sieht er erst später, dass jemand eine Kiste benutzt,
 Ergebnis (`ergebnisse/2026-12-28-besitz-herrenlos*`, die Änderung als .diff): nicht bestanden, nicht übernommen, besitz.py bleibt.
 Punkt 1 bestanden: herrenlos 91 % der Rate ohne Scheu, Person da und weg. Punkt 3 bestanden: nichts belegt schlechter. Punkt 2 verfehlt: Ist der Besitzer weg, greift er bei fremden Kisten im Verhältnis öfter zu (0,52 statt 0,43 [-0,06, +0,25]), bei anwesendem seltener (0,16 statt 0,26 [-0,24, +0,05]); beides nicht belegt.
 Der alte Stand bestand in diesen frischen Welten beide Prüfungen (herrenlos 85 und 84 %). Mit den 48 Leben davor zusammen liegt er bei 80 und 81 %, also genau an der Grenze.
+
+# Hürden für zwei neue Bedürfnisse: `enge` und `muede` (festgelegt am 28.12.2026, vor der Messung)
+Wunsch von Le: Das Bedürfnis darf angeboren sein, wie er es stillt, lernt er selbst. Leitfaden ist die Bedürfnispyramide, ohne starre Stufen: Es zählt, was gerade am dringendsten ist.
+`enge` (kortex/enge.py): Kam er 30 Handlungen lang nirgends hin, wo er nicht eben schon war (16 Blöcke Abstand zu allen Flecken der letzten 300 Handlungen), und bekam nichts Neues, wächst der Drang, bis er nach 90 voll ist. Vorgegeben ist nur das Gefühl und dass Fortkommen es löst. Gelernt wird je Fähigkeit, wie weit sie zuletzt in eine Richtung führte; Hin und Her hebt sich auf. Der Drang verdrängt die Neugier stufenlos und steht hinter Hunger oder Schwäche zurück, solange die dringender sind und er dagegen einen Plan hat.
+`muede`: Der Körper meldet "wach" (0 bis 1, nach anderthalb Tagen ohne Schlaf 0). Dass Schlafen hilft und nur nachts geht, lernt er wie bei Hunger und Essen. Ohne die Meldung ändert der Schalter nichts.
+Eingestellt an 1000 bis 1015. Gemessen mit `pruefen/beduerfnis_messen.py`, frische Saaten 51800 bis 51847, 4 Tage, gepaart je Saat, 95-%-Bootstrapspanne. fest = Anteil der Handlungen, nach denen er seit 100 Handlungen im Umkreis von 12 Blöcken blieb.
+Jedes Bedürfnis einzeln gegen den jetzigen Stand, übernommen nur, wenn alles gilt:
+`enge`, Welt "tief" (Falle) und "werk": 1. fest in beiden belegt weniger. 2. Meilensteine, Stufen und Tode in keiner belegt schlechter.
+`muede`, Welt "karg" und "werk": 1. In beiden belegt mehr verschlafene Nächte. 2. Tode im Mittel in beiden nicht höher, in mindestens einer belegt weniger. 3. Meilensteine und Stufen in keiner belegt schlechter.
+Beides zusammen wird mitgemessen: Ist dabei Meilensteine, Stufen oder Tode belegt schlechter als jetzt, kommt höchstens eins in den Standard.
+Auch bestanden gilt es nur für die Übungswelt. Auf die Server kommt es erst nach dem Hunger-Versuch und mit eigenem Plan.
+Ein erster Lauf auf 51700 bis 51747 wurde nach etwa zwei Minuten abgebrochen und nicht angesehen: Ein Test zeigte, dass Pendeln über mehr als 16 Blöcke als Fortkommen zählte. Das ist behoben, die Hürde blieb gleich. Diese Saaten gelten als verbraucht.
+Ergebnis `enge` (`ergebnisse/2026-12-28-beduerfnisse-*`): **bestanden**. fest in "tief" 0,3 statt 2,6 % [-3,29, -1,44], in "werk" 2,4 statt 8,4 % [-8,35, -3,99]. Meilensteine, Stufen und Tode in keiner Welt belegt anders. Er sitzt also seltener fest, dass er dadurch weiter kommt oder länger lebt, ist nicht belegt.
+Ergebnis `muede`: **verfehlt**, bleibt aus. Verschlafene Nächte 72 statt 49 % (karg) und 75 statt 47 % (werk), Tode je Tag 0,65 statt 0,81 [-0,28, -0,05] und 0,60 statt 0,77 [-0,31, -0,04], alles belegt. Aber in "werk" kommt er belegt weniger weit: Meilensteine 3,42 statt 4,04 [-1,08, -0,21]. Naheliegend, nicht geprüft: Verschlafene Zeit fehlt zum Handeln (992 statt 1130 Handlungen in vier Tagen).
+Beides zusammen: Tode in "karg" und "werk" belegt weniger, aber in "karg" belegt weniger Meilensteine (-0,60 [-1,17, -0,02]).
+Grenze: Was "fest" misst, ist dem Gefühl ähnlich. In echten Tagebüchern schlug das Gefühl an, wo er wirklich festsaß (Kortex4 bei Höhe -41 und 2200-mal gehe_zu ohne sich zu bewegen). Ob es ihn in Minecraft herausbringt, ist ungeprüft. In zwei kurzen Tagebüchern (350 und 396 Handlungen) schlug es nie an.
+
+# Hürden für zwei Punkte aus dem Gutachten: `langeweile` und `schmerz` (festgelegt am 28.12.2026, vor der Messung)
+`langeweile` (Punkt 6): War alles Harmlose wegen Vergeblichkeit gesperrt, wählte er etwas, das er selbst für tödlich hielt. Nachgestellt in einer Mini-Welt (`pruefen/test_beduerfnisse.py`): rund 40 Tode in 300 Schritten. Jetzt kommt Tödliches nach allem Langweiligen, und vorher wird das Gesperrte wieder zugelassen.
+`schmerz` (Punkt 7): Schaden, der nicht tötet, zählt beim Planen und bei der Neugier als verlorene Zeit: mittlerer Schaden geteilt durch das jetzige Leben, mal 200 Sekunden. Vorher zählte er gar nicht. Wie weh etwas tut, lernt er; dass Schmerz etwas kostet, ist vorgegeben. Eingestellt an 1000 bis 1011 mit 60, 200 und 500.
+`pruefen/beduerfnis_messen.py`, frische Saaten 51900 bis 51947, Welten "karg" und "werk", 4 Tage, jedes einzeln gegen den Stand ohne `enge`, 95-%-Bootstrapspanne. Übernommen, wenn alles gilt:
+`langeweile`: 1. In der Mini-Welt kein Tod in den ersten 300 Schritten, 6 Saaten. 2. Meilensteine, Stufen und Tode in keiner Welt belegt schlechter.
+`schmerz`: 1. Tode im Mittel in beiden nicht höher, in mindestens einer belegt weniger. 2. Meilensteine und Stufen in keiner belegt schlechter (zu viel Angst bremste ihn früher).
+Alles Bestandene zusammen mit `enge` wird mitgemessen: Ist dabei Meilensteine, Stufen oder Tode belegt schlechter als jetzt, wird nur einzeln übernommen, was die größte Wirkung hat.
+Ergebnis `langeweile` (`ergebnisse/2026-12-28-gutachten-*`): **bestanden**. Mini-Welt 0 Tode statt rund 40 in 300 Schritten, in "karg" und "werk" alle Leben genau gleich, der Fall kommt dort nie vor.
+Ergebnis `schmerz`: **bestanden**. Tode je Tag in "karg" 0,66 statt 0,80 [-0,26, -0,04], in "werk" 0,62 statt 0,75 [-0,25, +0,00]. Meilensteine -0,25 [-0,83, +0,33] und -0,17 [-0,79, +0,46], Stufen ebenso nicht belegt anders, im Mittel aber etwas niedriger.
+Zusammen mit `enge`: in "karg" belegt weniger Meilensteine (-0,98 [-1,54, -0,44]) und Stufen, in "werk" nichts belegt schlechter. Nach der Regel oben kommt nicht alles zusammen in den Standard. Auffällig: Auch `enge+muede` war in "karg" schlechter, und `enge` allein wurde dort nie gemessen.
+
+# Nachprüfung `enge` in "karg" (festgelegt am 28.12.2026, vor der Messung)
+Frische Saaten 52000 bis 52047, 4 Tage, `enge` allein gegen jetzt. Sind Meilensteine, Stufen oder Tode belegt schlechter, bleibt `enge` trotz bestandener Hürde aus. Sind sie es nicht, bleibt es wegen des Ergebnisses zusammen mit `schmerz` trotzdem aus, wenn die Meilensteine im Mittel um mehr als 0,3 fallen.
+Ergebnis (`ergebnisse/2026-12-28-enge-karg*`): Meilensteine 5,44 statt 5,81 (-0,38 [-1,02, +0,25]), Stufen -0,31 [-0,71, +0,08], Tode gleich, fest 0,4 statt 1,8 % [-2,24, -0,68]. Nichts belegt schlechter, aber über der Grenze von 0,3: `enge` bleibt **aus**. Naheliegend, nicht geprüft: In "karg" ist langes Bleiben an einem Ort oft nützliche Arbeit, die das Gefühl abbricht.
+Standard im Kern sind damit `langeweile` und `schmerz`. In `steuerung.py` sind beide aus, bis die laufenden Server-Versuche fertig sind (`--langeweile`, `--schmerz`). Saaten 51700 bis 51747 (nicht angesehen), 51800 bis 51847, 51900 bis 51947 und 52000 bis 52047 verbraucht, frisch ab 52100.
+
+# Plan und Hürde für den Server-Versuch „Ich stecke fest“ (festgelegt am 28.12.2026, vor dem Start; Termin legt der Server-Thread fest, nach Hunger- und Grundwissen-Versuch)
+Testserver, fünf Kortexe, ein Paket mit ENGE=Nummern (gibt `--enge` weiter), über den ganzen Versuch unverändert. Alles andere wie im Alltag und bei allen gleich, SCHMERZ und LANGEWEILE aus. Kein anderer Versuch gleichzeitig.
+Ausgangspunkt: Neue Leben stecken in der ersten Stunde kaum fest. Darum beginnt jeder Abschnitt mit denselben gesicherten alten Leben des Testservers (Tagebücher und Spielerdaten, vorher sichern, nie löschen). Vorher mit `kortex/enge.py` nachrechnen: In mindestens drei der fünf Tagebücher muss der Drang in den letzten 2000 Handlungen bei mindestens 20 % über 0,37 liegen. Sonst andere Leben nehmen und das hier vermerken, bevor es losgeht.
+Acht Abschnitte zu 60 Minuten: ENGE=1,3,5 in 1, 4, 6, 7 und ENGE=2,4 in 2, 3, 5, 8. Verglichen wird jeder Kortex je Abschnittspaar (1/2, 3/4, 5/6, 7/8) an gegen aus: 20 Unterschiede.
+Hauptmaß fest: Anteil der Handlungen, nach denen er seit 100 Handlungen im Umkreis von 12 Blöcken blieb.
+Es wird eingeschaltet, wenn alles zutrifft:
+1. fest belegt weniger: 95-%-Bootstrapspanne über die 20 Unterschiede ohne 0 und Vorzeichentausch-Test unter 0,05. Zusätzlich im Mittel weniger bei mindestens vier der fünf Kortexe, weil 20 Unterschiede von nur fünf Leben stammen.
+2. Alle Tode im Mittel nicht höher.
+3. Weder Abgebautes noch Hergestelltes belegt weniger und zugleich im Mittel um mehr als 20 % weniger.
+Dazu berichtet, ohne Hürde: verschiedene Orte (Felder von 16 Blöcken), wie oft `warum` mit "enge" beginnt und womit er dann wegkam. Weil "fest" dem Gefühl ähnelt, zählen die Orte beim Deuten mit.
+Vorher ansehen (kein Beleg): Kortex4 bei Höhe -41 und Kortex2 auf dem ersten Server, fest bei -217/62/-129 seit etwa 12:15 UTC, sobald sein Tagebuch vorliegt.
+Grenze: Die Welt wird zwischen den Abschnitten nicht zurückgesetzt.
+
+# Festlegung vor dem Start des Server-Versuchs Hingehen (28.12.2026, vor 20:00 UTC)
+Fassung R14, Folge A, B, B, A zu je 60 Minuten, Hürde wie oben im Plan. A = 1, 3, 4, 9, 10. B = 2, 5, 6, 7, 8.
+Nicht gezählt: Kortex10 (steckt fest) und Kortex2 (bekam vor dem Start vom Nutzer 64 Ofenkartoffeln). Es zählen also acht.
+Bekommt einer der acht während des Versuchs von einem Spieler Essen, zählt er ebenfalls nicht; das Ergebnis mit ihm steht dann daneben.
+heimkehr ist bei allen an und kommt aus demselben Paket, ist also nicht Teil des Vergleichs.
+
+# Hürde für das Bedürfnis Sicherheit: `sicher` (festgelegt am 28.12.2026, vor der Messung)
+Angeboren ist nur das Gefühl (kortex/sicherheit.py). Woran er Gefahr merkt, lernt er: Zu jedem Zeichen (Nacht, ein Wesen oder Block in der Nähe, Höhe, Dimension) zählt er, wie viel Leben er dabei je Zeit verlor, verglichen mit sonst. Was dagegen hilft, lernt er wie bei Hunger und Essen. Bringt ein Versuch nichts, gewöhnt er sich daran und hört vorerst weniger auf die Angst.
+Eingestellt an 1000 bis 1015: Die erste Fassung (6000 Ticks voraus, ohne Gewöhnung) war zu ängstlich, 11 bis 23 % der Handlungen aus Angst und weniger Meilensteine. Jetzt 2400 Ticks mit Gewöhnung, 1 bis 3 %.
+`pruefen/beduerfnis_messen.py`, frische Saaten 52100 bis 52163, 4 Tage, gepaart, 95-%-Bootstrapspanne, `schmerz200` (heutiger Standard) gegen `schmerz200+sicher2400`. Welten "karg", "tiefg" (gefährliche Tiefe), "jagd" (Verfolger), "werk".
+Übernommen, wenn alles gilt:
+1. Tode je Tag über alle vier Welten gemittelt (je Saat) belegt weniger, und in keiner Welt belegt mehr.
+2. Meilensteine und Stufen in keiner Welt belegt schlechter.
+3. Meilensteine in keiner Welt im Mittel um mehr als 0,3 niedriger (Lehre aus `enge`).
+Ergebnis `sicher` (`ergebnisse/2026-12-28-sicher-*`): **verfehlt**, bleibt aus.
+Tode je Tag über alle vier Welten -0,05 [-0,13, +0,03], in keiner Welt belegt anders. Meilensteine und Stufen nirgends belegt schlechter, in "jagd" aber im Mittel -0,42 (Grenze 0,3). Der Vorteil beim Einstellen (12 Welten) war also Zufall oder Auswahl. Einziger belegter Unterschied: in "karg" ist er seltener schwach (6,7 statt 9,3 % [-4,68, -0,75]).
+Was gelingt: Er lernt plausibel, wovor er Angst haben sollte (Nacht, Verfolger, gefährliche Höhen), hält aber auch Harmloses für gefährlich, das oft daneben stand (Weizen, Dorfbewohner). Vermutung, nicht geprüft: In den Übungswelten kann er gegen Gefahr kaum etwas tun, es gibt keinen Unterschlupf. Nicht weiter an Schwellen drehen, erst eine Welt mit Unterschlupf bauen. Saaten 52100 bis 52163 verbraucht, frisch ab 52200.
+
+# Hürde für Sicherheit mit Unterschlupf: `sicher`, 2. Fassung (festgelegt am 28.12.2026, vor der Messung)
+Neu gegenüber der ersten Fassung: 1. Alle Zeichen zusammen erklären den Schaden, jedes bekommt nur, was die anderen nicht schon erklären. So bleibt Harmloses harmlos, das bloß daneben stand, und etwas kann auch schützen. 2. Ging es ihm nach etwas besser, bleibt er dort, bis die Angst abklingt; welche Fähigkeit hinausführt, lernt er. 3. Was ihn am zuverlässigsten sicherer machte, erwägt er auch, wenn ein Angreifer da ist.
+Neue Welten (`pruefen/hortwelt.py`): Aus vier Blöcken Baustoff kann er sich verschanzen, drinnen trifft ihn nichts. Gesagt wird ihm nur, wann es geht, nicht, dass es schützt. Dass Schutz sich lohnen kann, zeigt eine feste Regel (bei Nacht oder Verfolger hinein): Tode in "hortjagd" 0,78 statt 2,08.
+Eingestellt an 1000 bis 1023 (in "hortjagd" zuletzt Tode 1,59 statt 2,03 in vier Tagen; in "hortkarg" vor der letzten Änderung 0,81 statt 0,66, also schlechter). Beim ersten Mal verschwand der Vorteil in frischen Welten, darum jetzt viel mehr Leben.
+Läuft auf Les PC: Saaten 52200 bis 52391 (192), `schmerz200` gegen `schmerz200+sicher2400`, gepaart, 95-%-Bootstrapspanne. "hortjagd", "hortkarg", "hortwerk" je 8 Tage, "jagd" und "tiefg" (ohne Unterschlupf, Gegenprobe) je 4 Tage.
+Übernommen, wenn alles gilt:
+1. Tode je Tag über die drei Welten mit Unterschlupf gemittelt (je Saat) belegt weniger, in "hortjagd" allein ebenfalls.
+2. In keiner der fünf Welten belegt mehr Tode.
+3. Meilensteine und Stufen in keiner Welt im Mittel um mehr als 0,3 niedriger.
+Ergebnis `sicher`, 2. Fassung (`ergebnisse/2026-12-28-sicher2-*`, 192 Leben je Fassung und Welt, Les PC): **verfehlt an Punkt 2**, bleibt aus.
+1. Erfüllt: Tode je Tag über die drei Welten mit Unterschlupf -0,13 [-0,18, -0,09], "hortjagd" allein 1,29 statt 1,60 [-0,41, -0,21].
+2. Verfehlt: In "jagd" (Verfolger, kein Unterschlupf möglich) belegt mehr Tode, 2,11 statt 1,95 [+0,03, +0,28]. In den anderen vier Welten nicht mehr.
+3. Erfüllt: Meilensteine und Stufen in keiner Welt im Mittel niedriger, über die drei Welten mit Unterschlupf Meilensteine +0,29 [+0,13, +0,44], belegt mehr.
+Nebenbei in "hortjagd" öfter festgesessen (1,43 statt 0,76 % [+0,37, +1,01]), in "hortwerk" seltener (5,28 statt 7,64 %).
+Selbst gelernt: dass Verschanzen schützt und wann. Vorgegeben: das Gefühl und dass es die Fähigkeit gibt. Warum es ohne Unterschlupf schadet, ist nicht untersucht. Eine neue Fassung braucht eine neue Hürde und frische Saaten. 52200 bis 52391 verbraucht, frisch ab 52400.
+
+# Nachspiel „Ich stecke fest“ an Kortex2 (28.12.2026, kein Beleg, nur angesehen)
+Tagebuch `server-stand/hingehen/h1/Kortex2.db`, Handlungen 15800 bis 34100: nie weiter als 1,4 Blöcke von -217/62/-129 weg. 12740-mal `gehe_zu`, nur 439-mal `hinaus`.
+Das Gefühl schlug dort durchgehend an (18542 Handlungen am Stück). Mit `enge` wählte er in 148 von 150 geprüften Lagen `hinaus`, ohne in 12 von 150.
+Befreit hätte ihn das wohl nicht: `hinaus` misslang alle 439 Male, 349-mal mit "server_lehnt_ab". Der Körper kam dort nicht hinaus. Erst wenn das behoben ist, kann `enge` an solchen Stellen helfen.
+
+# Hürde für Sicherheit, 3. Fassung (festgelegt am 28.12.2026, vor der Messung)
+Warum die 2. Fassung in "jagd" schadete (nachgemessen an 52200 bis 52295): Als Zuflucht vor einem Verfolger erwog er, was ihn sonst am sichersten machte. Ohne Unterschlupf war das `erkunden`: 786-mal lief er vor Verfolgern bloß umher statt zu fliehen, 568 statt 469 Tode durch Verfolger. Nur diese Zuflucht abgeschaltet, war der Schaden weg (Tode +0,01 statt +0,21).
+Neu: Als Zuflucht gilt nur, wonach Angreifer nach seiner Erfahrung meistens weg waren (`haelt_fern`, mindestens 60 %, Unversuchtes bekommt einen Versuch, der eigene Tod zählt nicht). Sonst unverändert.
+An den schon verbrauchten Saaten (kein Beleg): "jagd" Tode +0,03 [-0,15, +0,22] statt +0,21, "hortjagd" -0,29 statt -0,25, "hortkarg" +0,07 wie zuvor.
+Frische Saaten 52400 bis 52591 (192), sonst alles wie bei der 2. Fassung: `schmerz200` gegen `schmerz200+sicher2400`, dieselben fünf Welten und Tage, dieselbe Hürde:
+1. Tode je Tag über die drei Welten mit Unterschlupf gemittelt (je Saat) belegt weniger, in "hortjagd" allein ebenfalls.
+2. In keiner der fünf Welten belegt mehr Tode.
+3. Meilensteine und Stufen in keiner Welt im Mittel um mehr als 0,3 niedriger.
+Wird sie verfehlt, ruht Sicherheit, bis es neue Erkenntnisse vom Server gibt (Koordinator).
+
+# Server-Versuch „Ich stecke fest“: angepasst auf drei Server (28.12.2026, vor dem Start; ersetzt Aufbau und Hürde des ersten Plans oben)
+Server 2, 3 und 4 gleichzeitig, je fünf Kortexe, ein Paket (mit dem Fix, dass der Körper hinauskommt) und ENGE=Nummern, für alle gleich und unverändert. SCHMERZ und LANGEWEILE aus, kein anderer Versuch auf diesen Servern.
+Vier Abschnitte zu 40 Minuten. Auf jedem Server zwei Gruppen: 1, 3, 5 und 2, 4 (Platz auf dem Server). `enge` an:
+| Abschnitt | Server 2 | Server 3 | Server 4 |
+| 1 und 4 | 1, 3, 5 | 2, 4 | 1, 3, 5 |
+| 2 und 3 | 2, 4 | 1, 3, 5 | 2, 4 |
+So hat jeder Kortex zwei Abschnitte mit und zwei ohne, und das auf seinem Server.
+Start: Jeder Abschnitt beginnt mit denselben gesicherten alten Leben (Tagebuch, Spielerdaten und, wenn möglich, Welt). Vorher sichern, nie löschen. Möglichst 15 verschiedene Leben, mindestens 10. In mindestens drei Fünfteln der Leben muss der Drang (`kortex/enge.py`) in den letzten 2000 Handlungen bei mindestens 20 % über 0,37 liegen, sonst vorher andere nehmen und hier vermerken.
+Ausgewertet wird je Leben ein Unterschied: Mittel der Abschnitte mit minus Mittel der Abschnitte ohne. Kopien desselben Lebens werden zu einem Wert gemittelt. Ein Abschnitt, in dem einem Kortex ein Spieler half oder er unter 30 Minuten lief, zählt für ihn nicht; fehlt ihm dann eine Bedingung ganz, fällt er heraus.
+Hauptmaß fest: Anteil der Handlungen, nach denen er seit 100 Handlungen im Umkreis von 12 Blöcken blieb.
+Es wird eingeschaltet, wenn alles zutrifft:
+1. fest belegt weniger: 95-%-Bootstrapspanne über die Leben ohne 0 und Vorzeichentausch-Test unter 0,05. Zusätzlich im Mittel weniger auf mindestens zwei der drei Server.
+2. Alle Tode je Stunde im Mittel nicht höher.
+3. Weder Abgebautes noch Hergestelltes belegt weniger und zugleich im Mittel um mehr als 20 % weniger.
+Berichtet ohne Hürde: verschiedene Orte (Felder von 16 Blöcken), wie oft `warum` mit "enge" beginnt, womit er wegkam, und wie oft `hinaus` gelang. Erst nach dem vierten Abschnitt auswerten.
+Ergänzt am 28.12.2026, 22:50 UTC, vor dem Start: Server 2 beginnt mit seinen fünf alten Leben. Server 3 und 4 beginnen mit Kopien der zehn Leben aus Gruppe 1 samt Welt, je fünf verschiedene (Server 3: Kortex 1 bis 5, Server 4: 6 bis 10). Das sind 15 verschiedene Leben. Zwischen den Abschnitten wird auf diesen Stand zurückgesetzt, die Umbauzeit zählt nicht.
+Sind Server 3 und 4 um 09:00 UTC nicht bereit, läuft auf Server 2 allein der erste Plan (acht Abschnitte zu 60 Minuten, Hürde von dort). Eine Mischung aus beiden gibt es nicht.
+Geändert am 28.12.2026, 22:50 UTC, vor dem Start, nach dem Vorrechnen am vorläufigen Stand: Nur 6 von 13 Leben liegen bei mindestens 20 % (Server 2: Kortex2 47 %, Kortex3 14, Kortex4 2, Kortex5 9; Gruppe 1: Kortex 34, Kortex2 51, Kortex3 32, Kortex4 16, Kortex5 7, Kortex6 50, Kortex8 8, Kortex9 11, Kortex10 100). Drei Fünftel waren also zu viel verlangt. Neue Bedingung: mindestens 6 der 15 Leben bei mindestens 20 %. Es laufen und zählen alle 15, niemand wird danach ausgesucht. Folge: Bei vielen kann `enge` wenig ändern, ein kleiner Nutzen bliebe leicht unbelegt. Ein verfehlter Punkt 1 hieße darum "nicht belegt", nicht "hilft nicht". Die Hürde selbst bleibt gleich.
+Geändert am 28.12.2026, 23:05 UTC, vor dem Start: Server 3 und 4 laufen in der Nacht (etwa 01:30 bis 04:30 UTC), Server 2 seine vier Abschnitte später am 29.12. (etwa ab 07:00 UTC). Zulässig, weil jedes Leben nur mit sich selbst verglichen wird und jeder Server in sich ausgeglichen ist. Paket und Regeln bleiben auf allen dreien gleich. Ausgewertet wird erst, wenn alle drei fertig sind, vorher sieht niemand die Zahlen an. Server 3 und 4 werden nicht für sich entschieden. Der Ausweichplan (Server 2 allein) entfällt, sobald 3 und 4 gestartet sind.
+Freigabe: Nachrechnen mit `pruefen/drang.py` an den endgültigen Tagebüchern, für Server 2 zählen Kortex99.db (Platz 1) und besitz2/tagebuecher/Kortex2 bis 5.db.
+
+# Ergebnis Sicherheit, 3. Fassung (`ergebnisse/2026-12-28-sicher3-*`, Saaten 52400 bis 52591, 192 Leben je Fassung und Welt, Les PC): **bestanden**
+1. Erfüllt: Tode je Tag über die drei Welten mit Unterschlupf -0,16 [-0,21, -0,12], "hortjagd" allein 1,22 statt 1,62 [-0,49, -0,29].
+2. Erfüllt: In keiner Welt belegt mehr Tode, "jagd" +0,00 [-0,12, +0,13], "tiefg" -0,00 [-0,13, +0,13].
+3. Erfüllt: Größter Rückgang im Mittel sind die Stufen in "hortwerk", -0,08. Meilensteine über die drei Welten mit Unterschlupf +0,32 [+0,15, +0,47], belegt mehr.
+Nebenwirkung: öfter fest in "hortjagd" (1,34 statt 0,76 %) und "hortkarg" (1,12 statt 0,88 %), seltener in "hortwerk" (5,49 statt 9,11 %), alles belegt.
+Der Nutzen kommt vom Unterschlupf, ohne ihn ist kein Unterschied belegt. Der Minecraft-Körper kennt `verschanzen` noch nicht.
+Stand: Code übernommen, Schalter noch aus. Als Standard eingeschaltet fallen drei Tests mit festen Leben durch (test_selbst, test_kern, test_worte), weil diese Leben dann anders verlaufen. Wörterlernen über 24 Leben nachgemessen: +0,00 [-0,07, +0,07], also kein Schaden. Frische Saaten ab 52600.
+Nachgerechnet am 29.12.2026, 01:12 UTC, vor dem Start (`pruefen/drang.py`, Anteil über 0,37 in den letzten 2000 Handlungen, endgültige Tagebücher): Server 2: Kortex 27,6; Kortex2 46,7; Kortex3 14,2; Kortex4 2,4; Kortex5 9,2. Gruppe 1: Kortex 0,9; Kortex2 7,3; Kortex3 16,8; Kortex4 0,0; Kortex5 28,3; Kortex6 0,8; Kortex7 3,5; Kortex8 47,2; Kortex9 100,0; Kortex10 85,3. Ab 20 %: 6 von 15, Bedingung knapp erfüllt, Server 3 und 4 dürfen starten.
+
+# Ergebnis des Server-Versuchs Hingehen (28.12.2026, 20:00 bis 29.12., 01:09 UTC, R14, viermal 60 Minuten, acht Kortexe)
+**Verfehlt**, `hingehen` und `faehrte` bleiben aus.
+1. Handlungen mit Hunger unter 35 %: an 40,2, aus 45,1 % (−4,9 [−18,3, +9,5], p = 0,53). Nicht belegt.
+2. Tode je Stunde 7,6 statt 8,4 (nicht belegt). 3. Abgebautes und Hergestelltes nicht belegt weniger.
+Hungrig hatte er mit Schalter in 57, ohne in 45 % der Momente einen Plan gegen Hunger (nicht belegt). Der Vorteil aus dem Nachspiel (5 gegen 42 %, R7-Tagebücher) zeigt sich so nicht.
+Abweichung vom Plan: Für die ersten Statistiken fehlte der Anfangsstand, darum stammen Tode, Abgebautes und Hergestelltes aus dem Protokoll (gelungene Handlungen statt Stückzahl). Der dritte Abschnitt wurde nach einem Neustart des Rechners wiederholt.
+Auffällig: Viele Pläne gegen Hunger haben unsinnige Zwischenschritte, etwa Holzstufen herstellen, um einen Zombie anzugreifen.
+
+heimkehr, nur Vorher-nachher und ohne Hürde (sieben Kortexe, R7-Ende bis R10-Ende gegen danach): Wege unter Höhe 50 je 1000 Handlungen oben 6,5 statt 11,4. Andere Änderungen der Fassungen R12 bis R14 stecken mit darin. Lebend kam er weiter fast nie zurück (3 von 120, vorher 1 von 56).
+
+# Ergebnis des Server-Versuchs Grundwissen (28.12.2026, 14:49 bis 29.12., 06:08 UTC, R11, zwölf Abschnitte, 30 Leben mit und 30 ohne)
+**Verfehlt**, Grundwissen kommt nicht auf den Server. Weder Nutzen noch Schaden ist belegt. Zahlen: `ergebnisse/2026-12-29-wissen-server.txt`.
+1. Stufen in 50 Minuten: mit 1,33, ohne 0,87 von 9 (p = 0,36). Nicht belegt.
+2. Tode in 50 Minuten: mit 8,77, ohne 6,80 (+29 %, p = 0,059). Nicht belegt mehr, aber über den erlaubten 20 %.
+Berichtet: Handlungen aus Zielen 6,7 statt 0,7 % (p < 0,001), gelungene Handlungen 46 statt 51 % (p = 0,085), Handlungen 303 statt 335 (p = 0,053).
+Störungen: a07 nach Neustart des Rechners mit frischen Leben wiederholt; ab a07 12 statt 8 Kerne (ausgewogen); die Welt wurde zwischen Abschnitten nicht zurückgesetzt.
+Nachträglich angesehen, also nur Hinweise (ganze Abschnitte, `../wissen_versuch/ursachen.py`, `tode.py`): Steinspitzhacke in 6 statt 1 von 30 Leben, mindestens eine Stufe in 16 statt 8. Das beste Leben (Eisenbarren, 8 Stufen) hatte kein Grundwissen.
+Tode mit Wissen 329, ohne 260. Mit Wissen fielen 103 der 329 bei Angriffen aus dem Drang "leben", ohne 5. Verletzt plant er dann etwa "verfaultes Fleisch vom Zombie essen, um gesund zu werden", und stirbt dabei (Zombie 57 Tode bei 93 Angriffen, Ertrunkene 41 bei 89).
+
+# Ergebnis Server-Versuch „Ich stecke fest“ (29.12.2026, Server 2, 3, 4, je 4 x 40 min, 15 Leben): **verfehlt**, `enge` bleibt aus
+Auswertung `pruefen/enge_server.py`, Werte `ergebnisse/2026-12-29-enge-server.jsonl`. Alle 60 Abschnitte zählen.
+1. Verfehlt: fest 3,5 statt 7,7 % der Handlungen, -4,1 [-12,2, +2,4], Tausch-Test p = 0,34. Auf allen drei Servern im Mittel weniger, aber nicht belegt.
+2. Verfehlt: Tode je Stunde 7,3 statt 6,7, +0,6 [-1,4, +2,5]. Nicht belegt höher, verlangt war aber im Mittel nicht höher.
+3. Erfüllt: Abgebautes 47,1 statt 47,4, Hergestelltes 74,9 statt 66,9 je Stunde (gelungene Handlungen).
+Ohne Hürde: verschiedene Orte 51,5 statt 47,0 [-3,5, +12,7]. 707 von 8670 Handlungen kamen aus `enge`, vor allem gehe_zu, hinaus und graben.
+Deutung (Vermutung): Es gab kaum etwas zu verbessern. Ohne `enge` saßen 8 von 15 Leben gar nicht fest, obwohl das Gefühl bei 6 Startleben vorher oft anschlug. `hinaus` gelang mit R15 auch ohne `enge` 269 von 367 Mal; bei Kortex2 waren es zuvor 0 von 439. Der Körper-Fix hat wohl den größeren Teil gelöst, geprüft ist das nicht, weil es andere Orte sind. "Nicht belegt" heißt hier nicht "hilft nicht".
+Festgelegt beim Auswerten, vor dem Ansehen der Zahlen: Die 100 Handlungen zählen ab Beginn des Abschnitts und nach einem Tod von vorn, wie in der Übungswelt.
+
+# Für die Rettung nicht das Leben riskieren (Schalter `heil`, 29.12.2026, vor der Messung)
+Befund aus dem Nachspiel der Hälfte der Leben mit Grundwissen (`../wissen_versuch/nachspiel_angriffe.py`): Vor den 56 tödlichen Angriffen aus dem Drang "leben" schätzte er die Todesgefahr selbst im Mittel auf 35 %, bei Zombies und Ertrunkenen meist 35 bis 50 %. Er wusste es also. `_wage` erlaubt aber umso mehr Gefahr (bis 50 %), je stärker der Wunsch ist, und der Wunsch zu heilen ist gerade dann am stärksten, wenn er am schwächsten ist.
+Neu: Für die eigene Rettung nimmt er höchstens so viel Gefahr an, wie ihm in diesem Zustand erfahrungsgemäß ohnehin droht (gelernt im Selbstbild), mindestens die übliche Vorsicht. Sonst sucht er den besten Weg ohne die gefährlichen Schritte. "leben": beim Erholen. "not": auch gegen Hunger.
+Vorprobe 52600 bis 52607 angesehen, zählt nicht. Messung `pruefen/heil_messen.py`, 8 Tage: Welt "beute" (Verfolger lassen Essbares fallen, keine Bedrohungsmeldung) Saaten 52700 bis 52763 mit jetzt, leben, not; "jagd", "karg", "werk" je 52800 bis 52831 mit jetzt, leben.
+"leben" wird Standard im Kern, wenn (95-%-Bootstrap über die Saaten): 1. in "beute" belegt weniger Tode; 2. dort weder Meilensteine noch Stufen belegt weniger; 3. in keiner der drei anderen Welten belegt mehr Tode oder belegt weniger Meilensteine.
+"not" nur, wenn es in "beute" zusätzlich belegt weniger Tode hat als "leben" und 2. erfüllt; dann noch in den anderen Welten zu messen. Auf dem Server bleibt beides aus bis zu einem eigenen Versuch.
+
+# Hürde für den Server-Versuch `schmerz` (festgelegt am 29.12.2026, vor dem Start, vom Server-Thread)
+Frage: Stirbt er in echtem Minecraft seltener, wenn Schaden beim Planen als verlorene Zeit zählt (`--schmerz`)? In den Übungswelten bestanden, dort rund 17 % weniger Tode.
+Aufbau: Server 3 und 4, je fünf Kortexe (Kopien aus Les Welt, Stand `stand-enge`), Paket R15 plus neuer `koerper.js` (wartet nach dem Tod auf die Umgebung) für beide Bedingungen gleich. Alle anderen Versuchsschalter aus. 16 Abschnitte zu 60 Minuten, die Leben laufen weiter (kein Zurücksetzen). A: Platz 1, 3, 5 mit `schmerz`, B: Platz 2 und 4. Server 3 ABBABAABABBABAAB, Server 4 umgekehrt. Jedes Leben ist acht Stunden mit und acht ohne. `versuch.py` schaltet selbst um, die Grenzen stehen als Tagebuch-Nummern in `versuch.jsonl`. Abgebrochene Abschnitte zählen nicht.
+Vorabzählung am ENGE-Versuch: 6,1 Tode je Stunde, Streuung je Abschnitt 3,7. Damit ist erst ein Unterschied von etwa 1,3 bis 1,4 Toden je Stunde (gut 20 %) sicher zu erkennen. Ein kleinerer Nutzen wie in der Übungswelt kann unerkannt bleiben.
+Übernommen, wenn beides gilt (gepaart je Leben, zehn Leben): 1. Tode je Stunde mit `schmerz` niedriger, 95-%-Bootstrapspanne unter 0 und Vorzeichentausch p < 0,05. 2. `hergestellt`, `abgebaut` und `orte` je Stunde nicht belegt niedriger.
+Im Mittel weniger Tode, aber nicht belegt: bleibt aus, als offen vermerkt. Vor Abschnitt 16 wird nichts ausgewertet, nur auf Abstürze geschaut.
+Ergebnis (30.12.2026, `pruefen/schmerz_server.py`, Werte in `ergebnisse/2026-12-30-schmerz-server.jsonl`): **verfehlt, bleibt aus, offen.** Alle 16 Abschnitte auf beiden Servern vollständig, je Leben acht mit und acht ohne.
+1. Verfehlt: Tode je Stunde 6,5 statt 6,9 (-0,4 [-2,0, +1,0], p = 0,64). Server 3 -1,5, Server 4 +0,7.
+2. Erfüllt: abgebaut -1,3 [-11,2, +6,9], hergestellt -0,6 [-11,3, +9,7], Orte -2,4 [-8,1, +2,2], nichts belegt niedriger.
+Nebenbei, ohne Hürde: Er griff etwas seltener an (14,4 statt 16,7 je Stunde, p = 0,049; eines von sieben Maßen, also nur ein Hinweis). Ab 23:01 UTC stand Gruppe 1, der Rechner war danach weniger belastet, für beide Bedingungen gleich.
+
+Ergebnis `heil`, 1. Messung (`ergebnisse/2026-12-29-heil-beute.jsonl`, 64 Saaten): **"leben" verfehlt** Punkt 1. Tode je Tag 2,60 statt 2,72 (-0,12 [-0,27, +0,01]). Tode beim Retten selbst 1,24 statt 1,89, belegt, er stirbt aber oft kurz darauf bei etwas anderem.
+"not" gegen jetzt: Tode -0,15 [-0,29, -0,02], Meilensteine +0,58 [+0,16, +0,98]. Nach der Regel oben zählt das nicht, weil es "leben" nicht belegt schlägt. Die anderen Welten für "leben" wurden abgebrochen (52800 bis 52831 verbraucht, nur Teile von "jagd" gelaufen).
+Ausgezählt (52700 bis 52715): Fast alle Tode fallen, während ihn etwas verfolgt. Der Angriff auf Beute war oft zugleich Gegenwehr.
+
+**2. Messung, neue Hürde, vor dem Lauf festgelegt (29.12.2026):** nur "not" gegen jetzt, frische Saaten, 8 Tage: "beute" 53000 bis 53127 (128), "jagd", "karg", "werk" je 53200 bis 53231 (32).
+Standard im Kern, wenn: 1. in "beute" belegt weniger Tode; 2. dort weder Meilensteine noch Stufen belegt weniger; 3. in keiner anderen Welt belegt mehr Tode oder belegt weniger Meilensteine. Verfehlt es das, bleibt es aus und wird nicht weiter verändert. Auf dem Server in jedem Fall aus bis zu einem eigenen Versuch.
+
+Ergebnis `heil`, 2. Messung (`ergebnisse/2026-12-29-heil-beute2.jsonl`, 128 Saaten): **verfehlt**, bleibt aus und wird nicht weiter verändert.
+1. Verfehlt: Tode je Tag 2,79 statt 2,79 (-0,01 [-0,14, +0,12]). Der Vorteil aus der ersten Messung hat sich nicht bestätigt.
+2. Erfüllt: Meilensteine +0,37 [+0,02, +0,72], Stufen +0,35 [+0,09, +0,62], beides belegt mehr.
+Tode beim Retten 1,22 statt 1,90 (belegt), dafür öfter schwach (13,6 statt 7,7 %) und hungrig (6,0 statt 3,9 %). Die anderen Welten entfielen, weil 1. schon verfehlt war (von 53200 bis 53231 nur ein Teil gelaufen, verbraucht).
+Nachspiel echter Tagebücher (`../wissen_versuch/nachspiel_angriffe.py`): `heil` hätte 48 von 56 tödlichen Angriffen beim Erholen gesperrt. Ob er dann überlebt hätte, sagt das nicht: In der Übungswelt starb er statt beim Angriff beim Weitermachen, weil ihn der Verfolger weiter schlug.
+Vermutung: Es fehlt die passende Antwort auf Verfolger (`bedrohung`, auf dem Server aus). `heil` zusammen mit `bedrohung` ist nicht gemessen. Frische Saaten ab 53300.
+
+# `heil` zusammen mit `bedrohung` (29.12.2026, vor der Messung festgelegt, vom Koordinator angestoßen, nur Übungswelt)
+`pruefen/heil_messen.py`, 8 Tage, Welten "beutek" und "beutef" (Verfolger lassen Essbares fallen, Körper kämpft oder flieht gut), Saaten je 53300 bis 53363. Fassungen: jetzt (beides aus, wie auf dem Server), wehr (nur `bedrohung`), wehr+not (beides).
+Bestanden, wenn über beide Welten zusammen (128 Paare, 95-%-Bootstrap): 1. wehr+not belegt weniger Tode als wehr; 2. weder Meilensteine noch Stufen belegt weniger als wehr, auch in keiner Welt einzeln; 3. wehr+not belegt weniger Tode als jetzt.
+Bei Bestehen folgen "karg" und "werk" (je 32 Saaten ab 53400) mit der Bedingung nicht belegt schlechter. Verfehlt es 1., bleibt `heil` endgültig aus. Berichtet wird auch wehr gegen jetzt.
+
+# Plan und Hürde für den Server-Versuch „Sicherheit“ (`sicher`, 3. Fassung; festgelegt am 29.12.2026, vor dem Start)
+Server 2, 3 und 4, je fünf Kortexe, dieselben 15 gesicherten Startleben samt Welt wie beim Versuch „Ich stecke fest“. Ein Paket, über den ganzen Versuch unverändert. EXTRA=verschanzen bei allen, SICHER=Nummern nur bei den Kortexen mit `sicher`. Alles andere wie im Alltag und bei allen gleich, ENGE aus, kein anderer Versuch auf diesen Servern.
+Zwei Hälften zu je 4 Stunden, vor jeder Hälfte zurück auf den Startstand. Innerhalb einer Hälfte wird nicht zurückgesetzt, denn dass Einmauern schützt, muss er erst herausfinden; 40 Minuten wären dafür zu kurz.
+| Hälfte | Server 2 | Server 3 | Server 4 |
+| 1 | SICHER=1,3,5 | SICHER=2,4 | SICHER=1,3,5 |
+| 2 | SICHER=2,4 | SICHER=1,3,5 | SICHER=2,4 |
+Vorprobe, zählt nicht: 10 Minuten auf dem echten Server. `verschanzen` muss mindestens einmal gelingen, drinnen muss "wand" gemeldet werden, und `warten` muss gehen. Danach zurücksetzen. Gelingt es nicht, nicht starten.
+Stürzt ein Körper ab, läuft er weiter. Lief ein Kortex in einer Hälfte unter 3 Stunden oder half ihm ein Spieler, fällt er heraus.
+Gezählt werden die Stunden 2 bis 4 jeder Hälfte, die erste ist Lernzeit und wird nur berichtet. Je Leben ein Unterschied: mit minus ohne.
+Es wird eingeschaltet, wenn alles zutrifft:
+1. Alle Tode je Stunde belegt weniger: 95-%-Bootstrapspanne über die Leben ohne 0 und Vorzeichentausch-Test unter 0,05. Zusätzlich im Mittel weniger auf mindestens zwei der drei Server.
+2. Weder Abgebautes noch Hergestelltes (gelungene Handlungen je Stunde) belegt weniger und zugleich im Mittel um mehr als 20 % weniger.
+Berichtet ohne Hürde: wie oft er sich einmauerte und warum (`sicher`, Neugier, Bedrohung), mit und ohne `sicher`, Zeit drinnen, Tode drinnen, verschiedene Orte, fest (steigt drinnen von selbst), erste Stunde.
+Grenze, vorab geschätzt aus dem Versuch „Ich stecke fest“ (rund 7 Tode je Stunde): Ein Viertel weniger Tode wie in "hortjagd" fände der Versuch in etwa drei von vier Fällen, kleinere Wirkungen eher nicht. In der Übungswelt lief `schmerz` mit, auf dem Server bleibt es wie im Alltag. Ausgewertet wird erst nach der zweiten Hälfte.
+
+Ergebnis (`ergebnisse/2026-12-29-heil-wehr.jsonl`, 128 Paare): **verfehlt**, `heil` bleibt endgültig aus.
+1. Verfehlt: Tode je Tag wehr+not 1,47, wehr 1,40 (+0,07 [-0,03, +0,16]). 2. Erfüllt: Meilensteine +0,07 [-0,23, +0,37], Stufen +0,04 [-0,17, +0,24]. 3. Erfüllt: gegen jetzt 1,47 statt 3,09.
+Der Nutzen kommt ganz von `bedrohung` allein: Tode 1,40 statt 3,09 (-1,68 [-1,86, -1,52]), Meilensteine +0,80 [+0,41, +1,17], Tode beim Retten 0,51 statt 1,97. In beiden Körpern belegt weniger Tode.
+Auf dem Server verfehlte `bedrohung` allein zweimal die Hürde (Richtung beide Male weniger Tode). Die Übungswelt ist dafür gebaut, dass Fliehen oder Wehren hilft, der Nutzen dort ist also eher zu groß. "karg" und "werk" entfielen. Frische Saaten ab 53400.
+
+# Zurufe und Bitten: selbst lernen statt fester Regel (festgelegt am 29.12.2026, vor der Messung; Wunsch von Le, nur Übungswelt)
+Proben mit den Saaten 210900 bis 210923. Gemessen wird mit 210800 bis 210847, je 48 Leben. Alle Personen sind erfunden.
+**Rufe** (`kortex/rufe.py`, `pruefen/rufe_messen.py`, volles Gehirn in der Kistenwelt): 40 Zurufe, etwa jeder zweite mit dem Wort, das "hör auf" heißen soll. Welches Wort, wird ausgelost. Bestanden, wenn im Mittel
+1. er bei dem Wort in mindestens 80 % aufhört, 2. bei anderen gehörten Worten in höchstens 15 %, bei nie gehörten in höchstens 10 %,
+3. bei neuen Tätigkeiten und neuen Personen in mindestens 70 %, 4. in höchstens 10 %, wenn niemanden kümmert, was er tut,
+5. er es wieder verlernt: Bringt Aufhören danach 40 Zurufe lang Ärger, hört er noch in höchstens 40 % auf. Berichtet: wie oft er das Wort hören muss, wie oft er dabei stehen bleibt.
+**Folgen** (`kortex/folgen.py`, `pruefen/folgen_messen.py`, nur dieser Teil und `bekannte.py`, ohne volles Gehirn): fünf Arten von Personen, je 12 Bitten. Bestanden, wenn er
+1. dem Freund in mindestens 80 % folgt, 2. dem Schläger in höchstens 30 %, 3. dem, der nur bei Nein zuschlägt, in mindestens 60 %,
+4. bei großer Not nie kommt, 5. all das auch bei einer Bitte, um die ihn noch niemand bat ("lass:nehmen").
+Bestehen beide, ersetzt das im Spielchat die feste Regel BITTEN (Schalter RUFE, FOLGEN).
+
+Ergebnis Zurufe und Bitten (29.12.2026, `ergebnisse/2026-12-29-rufe.jsonl`, `-folgen.jsonl`, je 48 Leben): **beide bestanden**.
+Rufe: das Wort 81,9 %, andere gehörte 7,6 %, nie gehörte 7,2 %, neue Tätigkeit 77,0 %, neue Person 75,3 %, ohne Folgen 1,6 %, umgelernt 24,9 %. Im Median nach etwa 5 Mal verlässlich (dreimal nacheinander), 4 von 48 Leben schafften es in den rund 20 Malen nicht. In 59 % blieb er stehen, sonst tat er etwas anderes.
+Folgen: Freund 100 %, Schläger 21 / 16 / 16 % (komm, nicht angreifen, nichts nehmen), nur bei Nein streng 92 bis 94 %, in Not 0 %.
+Grenzen: 1. liegt knapp über der Hürde. Alle Personen sind erfunden, `folgen` ohne volles Gehirn gemessen. Im echten Spiel ungeprüft.
+Schalter RUFE=ja und FOLGEN=ja (Umgebung, Standard aus), brauchen BITTEN, ANSAGEN, PERSONEN, SPIELCHAT. Mit FOLGEN gilt eine Bitte nur, wenn er selbst folgen will; mit RUFE ist "stopp" keine Bitte mehr, sondern ein Wort, das er lernt.
+
+# Benennen: Worte für jede Handlung, auch für neue (festgelegt am 29.12.2026, vor der Messung; Wunsch von Le, nur Übungswelt)
+`kortex/benennen.py`, `pruefen/benennen_messen.py`, volles Gehirn in der Kistenwelt. Jemand kommentiert mit erfundenen Worten, was er gerade tut, 30 % kommen erst bei der nächsten Handlung an, 5 % sind falsch, ein anderer redet Belangloses. Nach der Hälfte kommt eine ganz neue Fähigkeit dazu. Proben mit 210930 bis 210945, Messung mit 210850 bis 210897 (48 Leben).
+Bestanden, wenn im Mittel: 1. bekannte Handlungen (mindestens dreimal gehört) in mindestens 85 % richtig, 2. die neue in mindestens 75 %, 3. Paare aus Tun und Ding, die nie zusammen fielen, in mindestens 75 %, 4. Fremdes und Belangloses löst in höchstens 5 % etwas aus.
+
+Ergebnis Benennen (29.12.2026, `ergebnisse/2026-12-29-benennen.jsonl`, 48 Leben): **bestanden**. Bekannte Handlungen 95 %, die neue 95 % (41 Leben, in denen er sie mindestens dreimal kommentiert bekam; bei genau drei Malen 78 %, ab vier 100 %), nie zusammen Gehörtes 93 %, Fremdes 0 %.
+Grenzen: erfundene Worte, wenige Satzformen, eine Person, je Handlung nur ein Wort. Geprüft ist das Verstehen, nicht das Ausführen. Schalter BENENNEN=ja (Standard aus, braucht FOLGEN). Im echten Spiel ungeprüft.
+
+## Elternteil (29.12.2026, vor der Messung festgelegt)
+pruefen/eltern_messen.py, Saaten 210950-210973 (24 Leben, Kistenwelt). Gleiches Leben, zwei Benennen: ohne und mit Elternteil; beide hören die erfundenen Worte einer Person.
+Gezählt nur Handlungen, zu denen das Elternteil mindestens 3 Sätze sagte.
+1. Bitte in Befehlsform mit den Wörtern des Elternteils ("bau den Stein ab"): mit Elternteil mindestens 70 % richtige Handlung.
+2. Belangloses Gerede löst in höchstens 5 % der Fälle eine Handlung aus.
+3. Die Worte der Person versteht er mit Elternteil höchstens 5 Punkte schlechter als ohne.
+Nur berichtet: Grundform ("den Stein abbauen"), die im Elternsatz so nicht vorkommt.
+
+Ergebnis (29.12.2026): alle drei gehalten. Befehlsform 92,4 % (ohne 0), Ding dazu 93,2 %; Gerede 2,1 %; Worte der Person 94,8 gegen 94,9 %. Grundform nur 49,6 %.
+Vor der Messung geändert (Probesaaten 210930-210937): Füllwörter (schau, gerade) und "gehe_zu" entfernt, weil "wie geht es dir" sonst eine Handlung auslöste.
+
+## Elternteil nachgebessert (30.12.2026, vor der Messung festgelegt)
+Neu: Grundform-Sätze, Satz beim Laufen, trennbare Verben in benennen.py. Probiert nur auf Saaten 210930-210945.
+A. Übungswelt, frische Saaten 210974-210997: Befehlsform >= 85 %, Grundform >= 75 %, Gerede <= 5 %, Personenworte höchstens 5 Punkte schlechter.
+B. Die fünf Server-Tagebücher, gleiche Handlungen, Elternsätze neu erzeugt: Befehlsform im Mittel >= 80 % (vorher 72), Gerede im Mittel <= 7 %; essen, platzieren, herstellen je im Mittel >= 60 %.
+
+Ergebnis: A gehalten (210974-210997: 91,8 / 86,4 / 0,9 %). B beim ersten Mal verfehlt (Befehlsform 76, Gerede 10, essen und platzieren 0). Danach behoben (Vorsilbe entscheidet, kein "isst", kein Füllwort) und neu gemessen: A frisch 211000-211023: 93,0 / 87,6 / 2,1 %, Personenworte 95,2 = 95,2. B: Befehlsform 92,5, Grundform 88,8, Gerede 4,3, essen 62,5, platzieren 87,5, herstellen 96. B ist kein unabhängiger Beleg mehr (an diesen Tagebüchern nachgebessert).
+
+## Dinge, die er nur sieht (30.12.2026, vor der Messung festgelegt)
+pruefen/sehen_messen.py, frische Saaten 211100-211123 (24 Leben, Kistenwelt). Das Elternteil nennt ab und zu eines der sichtbaren Dinge; gelernt wird Wort -> Ding.
+Gezählt: Dinge, die es mindestens 3 Mal nannte. Gefragt mit neuer Satzform ("siehst du ein Schaf").
+1. Richtiges Ding sicher erkannt: mindestens 70 %.
+2. Sicher, aber falsch: höchstens 10 %.
+3. Gerede ohne Dingwort führt in höchstens 5 % zu einem Ding.
+Vergleich (nur berichtet): raten unter den genannten Dingen.

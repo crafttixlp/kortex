@@ -7,7 +7,7 @@ Das Gehirn kennt nur diese Vorsilben, keine Minecraft-Namen.
 NACHT_AB = 0.54
 
 
-def lage_aus(w, besiegt):
+def lage_aus(w, besiegt, muede=False):
     ich = w["ich"]
     f = {}
     for name, n in (w.get("inventar") or {}).items():
@@ -23,7 +23,7 @@ def lage_aus(w, besiegt):
         f["besiegt:" + art] = n
     if (w.get("tageszeit") or 0) >= NACHT_AB:
         f["nacht"] = 1
-    for k in ("leben", "hunger"):       # null = unbekannt, wird nicht geraten
+    for k in ("leben", "hunger", "wach")[:2 + muede]:       # null = unbekannt, wird nicht geraten
         if ich.get(k) is not None:
             f[k] = ich[k]
     if f.get("hunger", 1) < 0.8:

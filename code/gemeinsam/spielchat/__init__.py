@@ -1,7 +1,8 @@
 """Spielchat: Kortex antwortet, wenn er gemeint ist, und schreibt von sich aus, wenn ihm etwas wichtig genug ist.
 
 Kein Sprachmodell: Antworten kommen aus sprechen/, eigene Gedanken aus post/ und dem Übersetzer.
-Er liest das Gehirn nur. Nichts aus dem Chat wird zu einer Handlung. Ein Fehler hier schaltet nur den Chat ab.
+Er liest das Gehirn nur. Nichts aus dem Chat wird direkt zu einer Handlung;
+ein Rat (nur mit RAT=ja) ist eine Vermutung für kortex/tipps.py, die er selbst prüft. Ein Fehler hier schaltet nur den Chat ab.
 Wie oft etwas wirklich im Chat landet, begrenzt zusätzlich der Körper (minecraft/src/sprich.js).
 """
 import os
@@ -10,12 +11,16 @@ import sys
 import time
 from pathlib import Path
 
-from chat.deuten import ton
+from chat.deuten import NETTFRAGE, nett_gemeint, ton
+
+from .auftrag import KEINE, verstehe
+from .bitte import KOENNTE, KOMM, deute, sagt, zusage
 
 HIER = Path(__file__).resolve().parent.parent
 GESPRAECH = 120             # Sekunden, so lange gilt ein Gespräch als offen: Dann muss niemand seinen Namen wiederholen
 REAKTION = 300              # so lange danach zählt eine Nachricht als Antwort auf seinen Gedanken
 VERSUCHE = 4                # so viele Kortexe stehen höchstens bereit, wenn jemand keinen beim Namen nennt
+BITTET = 600                # so lange wartet er, bis er denselben Kortex noch einmal bittet, ihn nicht anzugreifen
 UNTER_SICH = 2, 600         # so viele Antworten bekommt ein anderer Kortex höchstens, in so vielen Sekunden
 
 
@@ -23,6 +28,9 @@ def stamm(name):
     """Kortex, Kortex2 und Kortex10 gehören zusammen"""
     return name.rstrip("0123456789").lower()
 
+
+GESCHENK = re.compile(r"\bgeschenk\w*\b.*\b(?:für dich|dir|von mir)\b|\b(?:das|es|hier|war|ist)\b.*\bgeschenk\b|^\W*geschenk\W*$|\bschenk\w* (?:ich )?dir\b|^\W*(?:hier|da|bitte)\W*(?:für dich|nimm|bitte|hast du|ist (?!ein|es|nicht|kein)\w+$|(?:sind|ist) (?:ein paar )?\w+ für dich)", re.I)
+TATEN = {"hinaus": "mich nach oben arbeiten", "graben": "nach unten graben", "truhe_leeren": "in die Kiste greifen", "erkunden": "mich umsehen", "fliehen": "weglaufen", "schlafen": "schlafen", "dorf_suchen": "ein Dorf suchen"}
 
 class Spielchat:
     def __init__(self, gehirn, name, sende, tagebuch=None, uhr=time.time, sag=print):
@@ -32,13 +40,18 @@ class Spielchat:
         self.plauderer = None                   # lädt erst, wenn ihn jemand anspricht: kostet rund 65 MB
         self.gespraech = {}                     # wer -> wann er ihm zuletzt antwortete
         self.nur_gedacht = set()                # mit wem das Gespräch nur durch einen eigenen Gedanken offen ist
+        self.geraten = {}                       # Kennung eines Rats -> von wem, bis er ihn geprüft hat
         self.unter_sich = {}                    # anderer Kortex -> Zeiten seiner Antworten
+        self.gaben = {}                         # wer -> (Ding, wann) des letzten Geschenks
+        self.gefragt = {}                       # wer -> wann er ihm zuletzt sagte, dass er sein Wort nicht kennt
+        self.gebeten = {}                       # anderer Kortex -> wann er ihn zuletzt bat, ihn nicht anzugreifen
         self.gedanke = None                     # (Art, wann) seines letzten eigenen Gedankens im Chat
         self.text = None                        # sein Wortlaut
         self.gedacht = None                     # Art des Gedankens, den der Körper gerade schreiben soll
         from post import Drang
         from post.gedanken import Beobachter
         self.drang, self.beobachter, self.satz = Drang(), Beobachter(gehirn), None
+        self.elternteil = None
 
     def _aus(self, e):
         self.an = False
@@ -59,9 +72,92 @@ class Spielchat:
             elif m.get("typ") == "gesagt":
                 self._gesagt(m)
             elif m.get("typ") == "ereignis" and m.get("art") == "von_person" and (m.get("daten") or {}).get("was") == "text":
+                m["daten"].pop("folgt", None)
+                self._geklaert(m["daten"])
+                self._bitte(m["daten"])         # hängt am Erlebnis, daran hält sich dann das Leben (kortex/bitten.py)
                 self._text(m["daten"])
+            elif m.get("typ") == "ereignis" and m.get("art") == "von_person" and (m.get("daten") or {}).get("was") == "gabe":
+                self.gaben[m["daten"]["wer"]] = m["daten"].get("name"), self.uhr()
+            elif m.get("typ") == "ereignis" and m.get("art") == "von_person" and (m.get("daten") or {}).get("was") == "schaden":
+                self._wehrt_sich(m["daten"]["wer"])
         except Exception as e:                  # Reden ist nie wichtiger als Weiterleben
             self._aus(e)
+
+    def _geklaert(self, d):
+        """Hat er gefragt, ob etwas nett gemeint war, zählt die Antwort als Lob oder als Ärger."""
+        d.pop("klang", None)
+        wer, p = d["wer"], self.plauderer
+        if d.get("gemeint") != "andere" and p and NETTFRAGE in p.sagte.get(wer, "") and self.uhr() - self.gespraech.get(wer, -GESPRAECH) < GESPRAECH:
+            if w := nett_gemeint(self._ohne_namen(d.get("text") or "")):
+                d["klang"], d["gemeint"] = w, "ich"
+
+    def _bitte(self, d):
+        """Bittet ihn da jemand, etwas zu lassen oder wieder zu tun? Dann steht es als d["bitte"] im Erlebnis."""
+        text = d.get("text") or ""
+        gilt_mir = d.get("gemeint") == "ich" or d.get("gemeint") == "offen" and d.get("nah") and not self._einer_von_uns(d["wer"])
+        if os.environ.get("BITTEN") != "ja" or not gilt_mir or not KOENNTE.search(text):
+            return
+        if b := deute(self._ohne_namen(text), d["wer"], [x for x in self.online if x != self.name], self._plauderer().ansagen):
+            if b.get("lass") != "das":
+                d["bitte"] = b
+            elif not getattr(self.g, "rufe", None):     # sonst findet er selbst heraus, was "stopp" heißt
+                d["bitte"] = b
+
+    def _erwaegt(self, d):
+        """Er entscheidet selbst, ob er der Bitte folgt. -> was er dazu sagt, oder None"""
+        g, text = self.g, self._ohne_namen(d.get("text") or "")
+        gilt_mir = d.get("gemeint") == "ich" or d.get("gemeint") == "offen" and d.get("nah") and not self._einer_von_uns(d["wer"])
+        if not gilt_mir:
+            return None
+        if getattr(g, "folgen", None):
+            b = d.get("bitte") or {}
+            will = "lass:" + b["lass"] if b.get("lass") else "komm" if KOMM.search(text) else None
+            if will:
+                return sagt(will, *g.erwaege(d, will), b, d["wer"])
+            tun = None if b else verstehe(text, g, lambda t: self._plauderer().selbst.ding(t, False))
+            if not b and not tun and getattr(g, "benennen", None) and "?" not in text and not KEINE.search(text):
+                tun = g.heisst(text)            # das hat er nicht von uns, sondern gelernt
+            if tun:
+                h, geht = tun
+                ja, warum = g.erwaege(d, "tu:" + h.partition(":")[0], h, geht)
+                return self._sagt_tun(h, ja, warum, d["wer"])
+            if GESCHENK.search(text):
+                return self._dank(d["wer"])
+        if getattr(g, "rufe", None) and not d.get("bitte") and len(text.split()) < 4 and KOENNTE.search(text) and (b := deute(text, d["wer"], [], self._plauderer().ansagen)) and b.get("lass") == "das":
+            t, alt = self.uhr(), self.gefragt.get(d["wer"], -BITTET)
+            if g.kennt_ruf(text, d["wer"]) or t - alt < BITTET:
+                return ""                       # Er zeigt es, statt darüber zu reden.
+            self.gefragt[d["wer"]] = t
+            return "Was das heißt, weiß ich noch nicht. Zeig es mir."
+        return None
+
+    def _tat(self, h, wer):
+        """"hinaus" -> "mich nach oben arbeiten" """
+        verb, _, ding = h.partition(":")
+        x = self._plauderer().selbst
+        if verb == "geben":
+            return f"dir {x.wen(ding)} geben"
+        return TATEN.get(verb) or x.u.tun(h)
+
+    def _sagt_tun(self, h, ja, warum, wer):
+        was = self._tat(h, wer)
+        if ja:
+            return f"Gut, ich will {was}."
+        return {"geht nicht": f"Ich soll {was}, das habe ich verstanden. Das geht hier gerade nicht.", "gefahr": f"Ich soll {was}? Das ist mir zu gefährlich.",
+                "not": "Jetzt nicht, ich muss mich erst um mich selbst kümmern."}.get(warum, f"Nein, ich will jetzt nicht {was}." + (" Du hast mir wehgetan." if warum == "wer" else ""))
+
+    def _dank(self, wer):
+        name, wann = self.gaben.get(wer, (None, -BITTET))
+        if self.uhr() - wann > BITTET:
+            return "Danke! Bei mir ist aber noch nichts angekommen."
+        return f"Danke für das Geschenk! Ich habe {self._plauderer().selbst.wen(name)} von dir bekommen."
+
+    def _wehrt_sich(self, wer):
+        """Ein anderer Kortex schlägt ihn: Er bittet ihn im Chat, das zu lassen. Fest vorgegeben, nicht gelernt."""
+        t = self.uhr()
+        if os.environ.get("BITTEN") == "ja" and self._einer_von_uns(wer) and t - self.gebeten.get(wer, -BITTET) >= BITTET:
+            self.gebeten[wer] = t
+            self.sende(typ="sagen", art="antwort", an=wer, text=f"{wer}, greif mich bitte nicht an.")
 
     def _text(self, d):
         wer, text, t = d["wer"], d.get("text") or "", self.uhr()
@@ -69,10 +165,23 @@ class Spielchat:
             self.drang.geschrieben({"worueber": "chat:" + wer, "art": "chat"}, t, selbst=False)
         else:
             self._reaktion(d, t)
+        eigen = self._erwaegt(d)                # auch wenn ein anderer antwortet: Entscheiden muss jeder selbst
         wie = self._gemeint(d, t)
         if wie is None:
             return
-        antwort = self._plauderer().nachricht(wer, self._ohne_namen(text))
+        p = self._plauderer()
+        p.befolgt = d.get("bitte")
+        if d.get("klang"):                      # die Antwort auf seine Frage, dahinter steckt nichts Neues
+            p.pending = None
+            eigen = "Dann freut es mich." if d["klang"] > 0 else "Schade, dann war es nicht nett gemeint. Was hat dich geärgert?"
+        antwort = None if d.get("klang") else p.nachricht(wer, self._ohne_namen(text))
+        if eigen is not None:
+            antwort = eigen
+            p.sagte[wer] = eigen                # gesagt hat er das, nicht den Vorschlag des Plauderers
+        elif (d.get("bitte") or {}).get("darf"):
+            antwort = "Gut, dann darf ich das wieder."
+        elif antwort and d.get("bitte") and d["bitte"]["lass"] != "das" and "Daran halte" not in antwort:
+            antwort = zusage(d["bitte"], wer)
         if not antwort:
             return
         if self._einer_von_uns(wer):
@@ -123,6 +232,26 @@ class Spielchat:
         n = re.sub(r"^[kK]", "[kc]", re.escape(stamm)) + (rf"[\s_-]?{nr}" if nr else "")
         return re.sub(rf"^\W*{n}\b[\s,:!]*|[\s,]*\b{n}(?=\W*$)", "", text, flags=re.I).strip() or "hallo"
 
+    def _rate(self, wer, tipp):
+        """Ein Rat aus dem Chat ist eine Vermutung für kortex/tipps.py, kein Befehl. Von anderen Kortexen nimmt er so keinen an."""
+        if self._einer_von_uns(wer) or not getattr(self.g, "tipps", None):
+            return False
+        nr = f"chat:{wer}:{self.uhr():.1f}"
+        if not self.g.rate({**tipp, "nr": nr}):
+            return False
+        self.geraten[nr] = wer
+        return True
+
+    def _rat_geprueft(self):
+        """Wer ihm etwas riet, erfährt, was daraus wurde."""
+        for nr, wer in list(self.geraten.items()):
+            x = self.g.tipps.alle.get(nr)
+            if x and x["stand"] == "offen":
+                continue
+            del self.geraten[nr]
+            if x and x["stand"] in ("geholfen", "widerlegt") and wer in self.online:
+                self.sende(typ="sagen", art="antwort", an=wer, text=self.plauderer.rat.leser.sage(x, x["stand"]))
+
     def _plauderer(self):
         if not self.plauderer:
             from chat import stile
@@ -130,8 +259,10 @@ class Spielchat:
             from sprechen.plaudern import Plauderer
             if self.pfad:
                 self.pfad.parent.mkdir(parents=True, exist_ok=True)
+            verstehen = os.environ.get("VERSTEHEN") == "ja"
             self.plauderer = Plauderer(Umgang(stile.hallo(), tagebuch=self.pfad and str(self.pfad)), gehirn=self.g, ansagen=os.environ.get("ANSAGEN") == "ja",
-                                       zurufe=os.environ.get("ZURUFE") == "ja")
+                                       zurufe=os.environ.get("ZURUFE") == "ja", hilfe=os.environ.get("HILFE") == "ja", jetzt=os.environ.get("JETZT") == "ja",
+                                       wer=verstehen or None, rueck=verstehen, rat=self._rate if os.environ.get("RAT") == "ja" else None)
             self.plauderer.selbst.zusammen = True
         return self.plauderer
 
@@ -144,11 +275,30 @@ class Spielchat:
         art, self.gedanke = self.gedanke[0], None
         self.drang.reaktion(art, -1 if ton(d.get("text")) < 0 else 0.6, 0.7)
 
+    def eltern(self, handlung, ok, sicht=None):
+        """Was das Elternteil zu dieser Handlung sagt, als Ereignisse fürs Gehirn (nur mit ELTERN=ja)."""
+        if not self.an or os.environ.get("ELTERN") != "ja" or not getattr(self.g, "benennen", None):
+            return []
+        try:
+            if not self.elternteil:
+                self._satz()                    # setzt den Pfad zum Wörterbuch
+                from .elternteil import Elternteil
+                self.elternteil = Elternteil(self.satz.__self__.w)
+            return self.elternteil.sage(handlung, ok) + (self.elternteil.zeige(sicht) if sicht else [])
+        except Exception as e:
+            self._aus(e)
+            return []
+
     def nach(self, handlung, ok, ereignisse):
         """Nach jeder Handlung: Beschäftigt ihn etwas so, dass er es jemandem schreiben will? Nur, wenn jemand da ist."""
         if not self.an:
             return
         try:
+            if x := getattr(self.g, "erledigt", None):
+                self.g.erledigt = None
+                self.sende(typ="sagen", art="antwort", an=x[0], text="Fertig." if x[2] else "Ich habe es versucht, aber es hat nicht geklappt.")
+            if self.geraten:
+                self._rat_geprueft()
             gedanken = self.beobachter.nach(handlung, ok, ereignisse)
             leute = self._leute()
             t = self.uhr()

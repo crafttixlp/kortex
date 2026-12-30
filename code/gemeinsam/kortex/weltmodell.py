@@ -11,7 +11,7 @@ import math
 from collections import deque
 
 FENSTER = 40
-KOERPER = ("leben", "hunger")
+KOERPER = ("leben", "hunger", "wach", "sicher")
 SPUERBAR = 0.03         # kleinere Änderungen an Leben/Hunger sind nur vergangene Zeit
 
 

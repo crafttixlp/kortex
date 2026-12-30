@@ -1,10 +1,10 @@
-"""Bedürfnisse: Leben und Hunger. Getrennte Werte; die Dringlichkeit entscheidet, wer bestimmt.
+"""Bedürfnisse: Leben, Hunger und Wachsein. Getrennte Werte; die Dringlichkeit entscheidet, wer bestimmt.
 
 Neues Bedürfnis = ein Eintrag mehr in NAMEN (der Wert muss 0..1 in der Lage stehen).
 """
 import math
 
-NAMEN = ("leben", "hunger")
+NAMEN = ("leben", "hunger", "wach", "sicher")     # wach nur mit dem Schalter muede, sicher nur mit sicher
 
 
 def mangel(lage, n=4, m=2):

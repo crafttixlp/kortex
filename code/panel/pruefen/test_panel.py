@@ -146,6 +146,36 @@ class TestSammler(Fall):
             db.commit()
         self.assertEqual(db.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()[0], 0)
 
+    def test_leute_und_chat(self):
+        """Schläge verderben es ihm mit jemandem, Geschenke bessern es; Bitten stehen mit seiner Entscheidung da."""
+        da = [{"art": "player", "wer": "Mensch", "pos": [2, 64, 2]}]
+
+        def von(was, **d):
+            return {"art": "von_person", "daten": {"wer": "Mensch", "was": was, **d}}
+        lang = [erlebnis(t, wesen=da) for t in range(0, 5000, 100)]
+        lang[1]["ereignisse"] = [von("schaden", menge=0.3)]
+        s = self.sammler()
+        self.buch(lang)
+        s.runde()
+        s.erster_blick = False
+        a = s.einzeln(1)["leute"][0]
+        self.assertTrue(a["mensch"] and a["mag"] < 0 and a["wandel"][-1]["geschah"] == {"schaden": 1}, a)
+        jetzt = time.time()
+        neu = [erlebnis(t, wesen=da) for t in range(5000, 10000, 100)]
+        neu[1]["ereignisse"] = [von("gabe", name="dirt", anzahl=64, wert=1.0), von("text", text="<b>komm</b>", gemeint="ich", um=jetzt * 1000, will="komm", folgt=False, wert=0.0),
+                                von("text", text="nicht für ihn", gemeint="andere", um=1, wert=0.0)]
+        self.buch(neu)
+        self.log("[Kortex]        sagt: Kortex2, greif mich bitte nicht an.\n[Kortex]        sagt: Nein.\n"
+                 "[Kortex]      9 leben 1.00 hunger 1.00 | graben | neugier: hat:dirt (0.10) über graben\n[Kortex]        graben: ok\n"
+                 "[Kortex]     10 leben 1.00 hunger 1.00 | graben | neugier: hat:dirt (0.20) über graben\n[Kortex]        graben: nein (kein_weg)\n")
+        s.runde()
+        b = s.einzeln(1)
+        self.assertGreater(b["leute"][0]["mag"], a["mag"])
+        self.assertEqual([(g["text"], g["folgt"], g["sagt"]) for g in b["gehoert"]], [("<b>komm</b>", False, "Nein.")])
+        self.assertEqual([(w["wunsch"], w["ok"], w["nein"]) for w in b["wuensche"]], [("neugier: hat:dirt", 1, 1)])
+        s.sichere()
+        self.assertEqual(self.sammler().einzeln(1)["leute"], b["leute"])
+
     def test_protokoll(self):
         self.buch([erlebnis(0)])
         self.buch([erlebnis(0)], "leben2.db")
@@ -240,7 +270,7 @@ class TestServer(MitServer):
         self.starte({"127.0.0.1"})
         ordner = os.path.join(self.tmp.name, "gruppe2")
         s = self.server
-        s.zweite_gruppe(ordner, os.path.join(self.tmp.name, "stand2.json"))
+        s.weitere_gruppe(2, ordner, os.path.join(self.tmp.name, "stand2.json"))
         self.assertEqual(list(s.gruppen), [1])
         eins, self.daten = self.daten, os.path.join(ordner, "daten")
         os.makedirs(os.path.join(self.daten, "post"))
@@ -250,7 +280,7 @@ class TestServer(MitServer):
             f.write('{"id": 1, "t": 5, "text": "Hallo"}\n')
         with open(os.path.join(ordner, "einstellungen.txt"), "w") as f:
             f.write("# Anzahl\nANZAHL=2\nMC_NAME=\nMC_HOST=203.0.113.9\n")
-        s.zweite_gruppe(ordner, os.path.join(self.tmp.name, "stand2.json"))
+        s.weitere_gruppe(2, ordner, os.path.join(self.tmp.name, "stand2.json"))
         for sammler, post in s.gruppen.values():
             sammler.runde()
             post.runde()

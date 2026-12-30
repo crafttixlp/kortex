@@ -34,6 +34,10 @@ class Bedrohung:
                 best = (not x.get("feind"), d), x["art"]
         return best and best[1]
 
+    def arten(self):
+        """Wer es schon angegriffen oder bedroht hat."""
+        return {k[1] for k in self.kosten if len(k) == 2}
+
     def jemand_da(self, w):
         """Kann der Schmerz von einem Wesen kommen? Hunger oder ein Sturz unterbricht nichts."""
         return any(math.dist(x["pos"], w["ich"]["pos"]) < (WEIT if self.fern and x.get("feind") else 2 * NAH) for x in w.get("wesen") or ())

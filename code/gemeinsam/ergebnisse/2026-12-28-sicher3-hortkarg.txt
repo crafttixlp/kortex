@@ -1,0 +1,4 @@
+hortkarg, Saaten 52400-52591, 8 Tage. tode je Tag, alles Übrige außer meilen und stufen in %
+schmerz200  meilen 7.56  stufen 7.67  tode 0.53  fest 0.88  naechte 43.27  unten 0.00  gefuehl 0.00  schwach 6.05  drin 0.03
+schmerz200+sicher2400meilen 8.06  stufen 7.83  tode 0.47  fest 1.12  naechte 52.97  unten 0.00  gefuehl 3.94  schwach 6.08  drin 5.66
+schmerz200+sicher2400 minus schmerz200: meilen +0.50 [+0.24, +0.77] | stufen +0.16 [+0.05, +0.27] | tode -0.06 [-0.13, +0.00] | fest +0.24 [+0.02, +0.46] | naechte +9.70 [+5.21, +13.93] | unten +0.00 [+0.00, +0.00] | gefuehl +3.94 [+3.67, +4.20] | schwach +0.03 [-1.02, +1.00] | drin +5.64 [+4.57, +6.73]

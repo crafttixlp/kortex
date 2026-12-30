@@ -9,3 +9,5 @@ Neu: `kortex/grundwissen.py` (Regeln und Gefahren ohne Orte), `kortex/charakter.
 
 Einem Kortex Wissen mitgeben: `Gehirn(hallo, ziele, grundwissen=Grundwissen.laden("wissen.pkl"))`.
 Nur eigene Dateien laden. Noch nicht in `steuerung.py` eingebaut.
+
+**Seit 29.12.2026 liegt der Code gepackt in `kortex/archiv/versuche-code.tar.xz`** (Anleitung: `kortex/archiv/LIESMICH.md`). Hier stehen nur noch Texte und Ergebnisse.

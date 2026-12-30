@@ -2,7 +2,8 @@
 
 Einstellungen: Variablen im Panel oder die Datei einstellungen.txt. Anhalten: "stop" eintippen.
 
-Zwei Gruppen: Liegt ein zweites, vollständiges Paket im Ordner gruppe2 (eigene einstellungen.txt, eigenes daten),
+Bis zu vier Gruppen (gruppe2 bis gruppe4; Datei "angehalten" im Ordner: Gruppe startet nicht von selbst).
+Liegt ein zweites, vollständiges Paket im Ordner gruppe2 (eigene einstellungen.txt, eigenes daten),
 läuft es unabhängig daneben. Befehle dann: stop, stop 1, start 1, stop 2, start 2, wissen 1, wissen 2.
 """
 import glob
@@ -173,7 +174,8 @@ def last_melden():
                 zeit = (int(w[11]) + int(w[12])) / takt
             except (OSError, IndexError, ValueError):
                 continue
-            gruppe = "G2" if "gruppe2" in " ".join(b) + (os.readlink(f"/proc/{pid}/cwd") if os.access(f"/proc/{pid}/cwd", os.R_OK) else "") else "G1"
+            wo = " ".join(b) + (os.readlink(f"/proc/{pid}/cwd") if os.access(f"/proc/{pid}/cwd", os.R_OK) else "")
+            gruppe = next((f"G{n}" for n in (2, 3, 4) if f"gruppe{n}" in wo), "G1")
             art = f"{gruppe} Kern" if "kortex.steuerung" in b else f"{gruppe} Spieler" if "start.js" in b else "Rest"
             alt = _zeiten.get(pid)
             _zeiten[pid] = (jetzt, zeit)
@@ -247,9 +249,13 @@ class Kortex:
         # Werkzeug (Versuch): WERKZEUG=1,3 wie SCHEU. Nur diese Körper melden, welches Werkzeug ein sichtbarer Block braucht.
         # Nie zusammen mit Übertragen: Dort soll er das selbst herausfinden.
         self.env["WERKZEUG_MELDEN"] = "ja" if not self.uebertragen and str(nr) in (env.get("WERKZEUG") or "").replace(" ", "").split(",") else ""
+        # Ballast (Versuch): BALLAST=1,3 wie SCHEU. Nur diese Körper können bei fast vollem Inventar etwas wegwerfen.
+        self.env["WEGWERFEN"] = "ja" if str(nr) in (env.get("BALLAST") or "").replace(" ", "").split(",") else ""
         # Spielchat: nur zusammen mit PERSONEN=ja, dann wissen es Körper und Steuerung.
         self.spielchat = (env.get("SPIELCHAT") or "").lower() == "ja" and (env.get("PERSONEN") or "").lower() == "ja"
         self.env["SPIELCHAT"] = "ja" if self.spielchat else ""
+        # Verstehen, von wem ein Satz handelt, und nachfragen: VERSTEHEN=1,3 wie SCHEU, nur mit Spielchat.
+        self.env["VERSTEHEN"] = "ja" if self.spielchat and str(nr) in (env.get("VERSTEHEN") or "").replace(" ", "").split(",") else ""
         self.koerper = self.kern = None
         self.koerper_ab = self.kern_ab = 0.0
 
@@ -272,6 +278,12 @@ class Kortex:
         # Zum Essen erst hingehen (Versuch): HINGEHEN=2,4 wie SCHEU.
         if str(self.nr) in (self.env.get("HINGEHEN") or "").replace(" ", "").split(","):
             b.append("--hingehen")
+        # Gefahr spüren und dorthin wollen, wo es sicherer ist (Versuch): SICHER=2,4 wie SCHEU.
+        if str(self.nr) in (self.env.get("SICHER") or "").replace(" ", "").split(","):
+            b.append("--sicher")
+        # Spüren, dass er feststeckt (Versuch): ENGE=2,4 wie SCHEU.
+        if str(self.nr) in (self.env.get("ENGE") or "").replace(" ", "").split(","):
+            b.append("--enge")
         if (self.env.get("PERSONEN") or "").lower() == "ja":
             b.append("--personen")
         if self.spielchat:
@@ -374,7 +386,7 @@ class Gruppe:
                                       env=self.env, stdin=subprocess.PIPE, start_new_session=True,
                                       stdout=subprocess.PIPE if self.nr > 1 else self.aus,
                                       stderr=subprocess.STDOUT)
-            if self.nr > 1:         # gleiche Namen in beiden Gruppen, darum die Nummer davor
+            if self.nr > 1:         # gleiche Namen in allen Gruppen, darum die Nummer davor
                 threading.Thread(target=self.weiter, args=(self.p,), daemon=True).start()
 
     def weiter(self, p):
@@ -395,22 +407,33 @@ class Gruppe:
                 pass
 
 
-def gruppen(zweite):
-    """Führt beide Gruppen und das Live-Panel. Eine Gruppe anzuhalten, lässt die andere laufen."""
+def weitere_gruppen():
+    """Ordner gruppe2 bis gruppe4, soweit darin ein Paket liegt."""
+    ordner = {nr: os.path.join(HIER, f"gruppe{nr}") for nr in (2, 3, 4)}
+    return {nr: o for nr, o in ordner.items() if os.path.exists(os.path.join(o, "start.py"))}
+
+
+def gruppen(weitere):
+    """Führt alle Gruppen und das Live-Panel. Eine Gruppe anzuhalten, lässt die anderen laufen."""
     # Nur die eigenen Meldungen und die des Live-Panels kommen nach gruppen.log; jede Gruppe hat ihr konsole.log.
     aus = os.dup(1)
     daten = os.path.join(HIER, "daten")
     os.makedirs(daten, exist_ok=True)
     mitschreiben(daten, "gruppen.log")
     env = einstellungen()
-    # Gruppe 2 richtet sich nur nach ihrer eigenen einstellungen.txt, nicht nach den Feldern im Panel.
+    # Gruppe 2 bis 4 richten sich nur nach ihrer eigenen einstellungen.txt, nicht nach den Feldern im Panel.
     eigene = {"MC_HOST", "MC_PORT", "EIGENER_SERVER", "MC_NAME", "FERNZIEL", "ANZAHL", "SPIELER_ANGREIFEN", "SCHEU", "BEDROHUNG", "AUFTAUCHEN", "HINGEHEN", "WERKZEUG",
-              "PERSONEN", "UEBERTRAGEN", "REGELN", "POST", "TIPPS", "SPIELCHAT", "BESITZ", "MITFUEHLEN", "ANSAGEN", "ZURUFE", "GRUNDWISSEN", "ZWISCHENZIELE", "AUFMERKSAMKEIT", "PANEL", "PANEL_PORT", "PANEL_PROXY"}
+              "PERSONEN", "UEBERTRAGEN", "REGELN", "POST", "TIPPS", "SPIELCHAT", "BESITZ", "MITFUEHLEN", "ANSAGEN", "ZURUFE", "HILFE", "RAT", "JETZT", "VERSTEHEN", "ENGE", "SICHER", "BALLAST", "EXTRA", "STOPP", "GRUNDWISSEN", "ZWISCHENZIELE", "AUFMERKSAMKEIT", "PANEL", "PANEL_PORT", "PANEL_PROXY"}
     env2 = {n: w for n, w in os.environ.items() if n not in eigene}
     env2["PATH"] = os.path.join(NODE_ORDNER, "bin") + os.pathsep + env2.get("PATH", "")
-    alle = {1: Gruppe(1, HIER, dict(os.environ, GRUPPE="1", PANEL="nein"), aus),
-            2: Gruppe(2, zweite, dict(env2, GRUPPE="2", PANEL="nein", PORT_BASIS="4810"), aus)}
-    alle[2].ab = time.monotonic() + 15      # die erste holt beim allerersten Start Node.js
+    alle = {1: Gruppe(1, HIER, dict(os.environ, GRUPPE="1", PANEL="nein"), aus)}
+    for nr, ordner in weitere.items():     # eigene Ports: 4811 ff., 4911 ff., 5011 ff.
+        alle[nr] = Gruppe(nr, ordner, dict(env2, GRUPPE=str(nr), PANEL="nein", PORT_BASIS=str(4610 + 100 * nr)), aus)
+    for i, g in enumerate(alle.values()):
+        g.ab = time.monotonic() + 15 * i    # die erste holt beim allerersten Start Node.js
+        if os.path.exists(os.path.join(g.ordner, "angehalten")):
+            g.soll = False
+            sag(f"Gruppe {g.nr} bleibt angehalten (Datei angehalten). Starten mit: start {g.nr}")
     panel = LivePanel(env)
     signal.signal(signal.SIGINT, lambda *_: ende.set())
     signal.signal(signal.SIGTERM, lambda *_: ende.set())
@@ -421,10 +444,10 @@ def gruppen(zweite):
             if wort == "stop" and not nr:
                 ende.set()
                 return
-            if wort in ("stop", "start", "wissen") and (nr or "1") in ("1", "2"):
+            if wort in ("stop", "start", "wissen") and (nr or "1") in map(str, alle):
                 alle[int(nr or 1)].befehl(wort)
     threading.Thread(target=hoeren, daemon=True).start()
-    sag("Zwei Gruppen. Befehle: stop, stop 1, start 1, stop 2, start 2, wissen 1, wissen 2")
+    sag(f"{len(alle)} Gruppen. Befehle: stop, " + ", ".join(f"stop {n}, start {n}, wissen {n}" for n in alle))
     while not ende.wait(1):
         jetzt = time.monotonic()
         panel.pflege(jetzt)
@@ -440,13 +463,13 @@ def gruppen(zweite):
             except subprocess.TimeoutExpired:
                 beende(g.p)
     beende(panel.p)
-    sag("Beide Gruppen angehalten.")
+    sag("Alle Gruppen angehalten.")
 
 
 def main():
-    zweite = os.path.join(HIER, "gruppe2")
-    if not os.environ.get("GRUPPE") and os.path.exists(os.path.join(zweite, "start.py")):
-        return gruppen(zweite)
+    weitere = weitere_gruppen()
+    if weitere and not os.environ.get("GRUPPE"):
+        return gruppen(weitere)
     daten = os.path.join(HIER, "daten")
     os.makedirs(daten, exist_ok=True)
     mitschreiben(daten)

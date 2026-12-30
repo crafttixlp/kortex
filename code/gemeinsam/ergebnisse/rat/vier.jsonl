@@ -1,0 +1,220 @@
+{"vorhaben": "gehe_zu:player", "mensch_davor": null, "kortex_davor": null, "text": "hör auf mir nachzulaufen", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:pumpkin", "mensch_davor": null, "kortex_davor": null, "text": "kürbisse kannst auch morgen suchen, is schon finster", "art": "rat", "richtung": "spaeter", "ding": "pumpkin"}
+{"vorhaben": "angreifen:blaze", "mensch_davor": "gleich kommen die lohen", "kortex_davor": "Ich bin bereit.", "text": "trink vorher feuerresistenz sonst brutzelst du", "art": "rat", "richtung": "braucht", "ding": "potion"}
+{"vorhaben": "abbauen:coal_ore", "mensch_davor": "hier, 5 Kohle für dich", "kortex_davor": "Gern.", "text": "dankeschön für die kohle", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "angreifen:creeper", "mensch_davor": "hilfe hinter mir", "kortex_davor": "Ich komme.", "text": "danke fürs retten", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:oak_planks", "mensch_davor": "ich bau grad", "kortex_davor": "Ich brauche Bretter.", "text": "reiß mir ja nicht die wand ein", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:sand", "mensch_davor": null, "kortex_davor": null, "text": "mach mal glas, ganz viel", "art": "ziel", "richtung": null, "ding": "glass"}
+{"vorhaben": "herstellen:bread", "mensch_davor": "hier samen für dich", "kortex_davor": "Danke.", "text": "pflanz als nächstes melonen an", "art": "ziel", "richtung": null, "ding": "melon"}
+{"vorhaben": "gehe_zu:village", "mensch_davor": null, "kortex_davor": null, "text": "das dorf wurde von plünderern überfallen", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "angreifen:pig", "mensch_davor": "ich geh jetzt", "kortex_davor": "Bis dann.", "text": "ok", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "herstellen:cake", "mensch_davor": "backst du grad kuchen?", "kortex_davor": "Ja, ich versuche einen Kuchen.", "text": "mach das lieber ein andermal", "art": "rat", "richtung": "spaeter", "ding": "cake"}
+{"vorhaben": "gehe_zu:house", "mensch_davor": null, "kortex_davor": null, "text": "verschwind aus meinem zimmer haha", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "herstellen:torch", "mensch_davor": "fertig?", "kortex_davor": "Ich habe 16 Fackeln.", "text": "super gemacht!", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "angreifen:creeper", "mensch_davor": "achtung creeper", "kortex_davor": "Ich sehe ihn.", "text": "schieß ihn lieber aus der ferne ab statt hinrennen", "art": "rat", "richtung": "probier", "ding": "bow"}
+{"vorhaben": "schmelzen:iron_ingot", "mensch_davor": "oje", "kortex_davor": "Was ist los?", "text": "meine hacke is gleich kaputt", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "angreifen:sheep", "mensch_davor": null, "kortex_davor": null, "text": "lass meine schafe in frieden!", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:wheat", "mensch_davor": null, "kortex_davor": null, "text": "zum geburtstag von meiner figur backst du eine torte, abgemacht", "art": "ziel", "richtung": null, "ding": "cake"}
+{"vorhaben": "abbauen:coal_ore", "mensch_davor": "was steht an", "kortex_davor": "Ich habe noch nichts Großes vor.", "text": "großes ziel für diese woche: enderdrache", "art": "ziel", "richtung": null, "ding": "ender_dragon"}
+{"vorhaben": "angreifen:sheep", "mensch_davor": null, "kortex_davor": null, "text": "nimm dir vor eine schere zu machen dann musst keine schafe hauen", "art": "ziel", "richtung": null, "ding": "shears"}
+{"vorhaben": "schmelzen:iron_ingot", "mensch_davor": "der ofen is aus", "kortex_davor": "Ich habe Eisen reingelegt.", "text": "du hast nix zum heizen, hol dir kohle", "art": "rat", "richtung": "braucht", "ding": "coal"}
+{"vorhaben": "abbauen:kelp", "mensch_davor": null, "kortex_davor": null, "text": "wie wärs mit getrocknetem seetang als brennstoff projekt", "art": "ziel", "richtung": null, "ding": "dried_kelp_block"}
+{"vorhaben": "gehe_zu:nether_portal", "mensch_davor": null, "kortex_davor": null, "text": "magst eine goldene rüstung von mir ausborgen", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:coal_ore", "mensch_davor": null, "kortex_davor": null, "text": "eh klar", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:redstone_ore", "mensch_davor": null, "kortex_davor": null, "text": "probier mal a kolbentür zu bauen, des wär cool", "art": "ziel", "richtung": null, "ding": "piston"}
+{"vorhaben": "herstellen:stick", "mensch_davor": null, "kortex_davor": null, "text": "ich will dass du dir einen bogen craftest", "art": "ziel", "richtung": null, "ding": "bow"}
+{"vorhaben": "angreifen:zombie", "mensch_davor": "ich geh schlafen im spiel", "kortex_davor": "Ich habe noch kein Bett.", "text": "kümmer dich lieber um ein bett", "art": "ziel", "richtung": null, "ding": "white_bed"}
+{"vorhaben": "angreifen:creeper", "mensch_davor": "ui was war das", "kortex_davor": "Ich habe einen Knall gehört.", "text": "ein creeper hat die halbe brücke gesprengt", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "herstellen:torch", "mensch_davor": "na gehts?", "kortex_davor": "Die Fackeln klappen nicht.", "text": "stöcke fehlen dir noch", "art": "rat", "richtung": "braucht", "ding": "stick"}
+{"vorhaben": "benutzen:furnace", "mensch_davor": "darf ich den ofen", "kortex_davor": "Ich frage lieber nach.", "text": "den ofen kannst ruhig haben is eh keiner seiner", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "angreifen:spider", "mensch_davor": null, "kortex_davor": null, "text": "warte bis tag wird dann sind die spinnen friedlich", "art": "rat", "richtung": "spaeter", "ding": "spider"}
+{"vorhaben": "angreifen:skeleton", "mensch_davor": null, "kortex_davor": null, "text": "sammel knochen für dünger", "art": "ziel", "richtung": null, "ding": "bone_meal"}
+{"vorhaben": "abbauen:pumpkin", "mensch_davor": null, "kortex_davor": null, "text": "i kann tragen wenn dein rucksack voll is", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "gehe_zu:forest", "mensch_davor": null, "kortex_davor": null, "text": "bleib stehn!!", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:dirt", "mensch_davor": "hallo kortex", "kortex_davor": "Hallo!", "text": "erstmal ne spitzhacke, das is jetzt wichtig", "art": "ziel", "richtung": null, "ding": "pickaxe"}
+{"vorhaben": "angreifen:skeleton", "mensch_davor": "da kommen drei", "kortex_davor": "Ich greife an.", "text": "ich halt dir den rücken frei", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "herstellen:iron_pickaxe", "mensch_davor": null, "kortex_davor": null, "text": "das geht nur auf der werkbank, stell dir eine hin", "art": "rat", "richtung": "braucht", "ding": "crafting_table"}
+{"vorhaben": "angreifen:horse", "mensch_davor": null, "kortex_davor": null, "text": "das braune pferd hab ich von der sophie geschenkt bekommen", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "herstellen:stick", "mensch_davor": "hast du essen", "kortex_davor": "Ich habe 4 Brot.", "text": "schmeiß mir das brot rüber", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "herstellen:crafting_table", "mensch_davor": "ich bin neu am server", "kortex_davor": "Willkommen!", "text": "fang mit einem steinschwert an", "art": "ziel", "richtung": null, "ding": "stone_sword"}
+{"vorhaben": "abbauen:obsidian", "mensch_davor": "das dauert aber", "kortex_davor": "Ich mache weiter.", "text": "hör auf am obsidian rumzuklopfen das is umsonst", "art": "rat", "richtung": "lass", "ding": "obsidian"}
+{"vorhaben": "angreifen:villager", "mensch_davor": "du hast ein schwert in der hand", "kortex_davor": "Ja.", "text": "tu den dorfleuten nix", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:dirt", "mensch_davor": null, "kortex_davor": null, "text": "wie wärs wennst als nächstes ein netherportal baust", "art": "ziel", "richtung": null, "ding": "nether_portal"}
+{"vorhaben": "herstellen:bread", "mensch_davor": "ich versteh nicht warum das ned geht", "kortex_davor": "Ich kann kein Brot herstellen.", "text": "fürs brot brauchst 3 weizen oida", "art": "rat", "richtung": "braucht", "ding": "wheat"}
+{"vorhaben": "schmelzen:glass", "mensch_davor": null, "kortex_davor": null, "text": "erst an ofen bauen, sonst wird aus dem sand nie glas", "art": "rat", "richtung": "braucht", "ding": "furnace"}
+{"vorhaben": "herstellen:anvil", "mensch_davor": null, "kortex_davor": null, "text": "für an amboss brauchst zerst drei eisenblöcke", "art": "rat", "richtung": "braucht", "ding": "iron_block"}
+{"vorhaben": "benutzen:lever", "mensch_davor": "was macht der hebel", "kortex_davor": "Ich weiß es nicht.", "text": "ned am hebel spielen bitte", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:emerald_ore", "mensch_davor": null, "kortex_davor": null, "text": "smaragde kriegst viel leichter beim handeln mit dorfbewohnern", "art": "rat", "richtung": "probier", "ding": "villager"}
+{"vorhaben": "abbauen:clay", "mensch_davor": "unser haus is aus erde", "kortex_davor": "Stimmt.", "text": "ziegel! wir brauchen a gmauerts haus, fang an", "art": "ziel", "richtung": null, "ding": "brick"}
+{"vorhaben": "gehe_zu:village", "mensch_davor": null, "kortex_davor": null, "text": "das haus mit dem roten dach hat der tobi gebaut", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "herstellen:bread", "mensch_davor": null, "kortex_davor": null, "text": "auf dem server is heut echt wenig los", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "angreifen:spider", "mensch_davor": null, "kortex_davor": null, "text": "i hob kan hunger mehr, passt schon", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:stone", "mensch_davor": null, "kortex_davor": null, "text": "gg", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "herstellen:bread", "mensch_davor": "willst du brot", "kortex_davor": "Möchtest du Brot?", "text": "nö", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "angreifen:blaze", "mensch_davor": null, "kortex_davor": null, "text": "wieviel herzen hast noch übrig", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "gehe_zu:cave", "mensch_davor": null, "kortex_davor": null, "text": "unter uns is ein dungeon glaub ich", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "angreifen:spider", "mensch_davor": "du bist runtergefallen", "kortex_davor": "Ups.", "text": "hahaha", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:iron_ore", "mensch_davor": "wie weit bist du", "kortex_davor": "Ich baue gleich Eisen ab.", "text": "mit der holzhacke wird das nix, mach dir zuerst eine aus stein", "art": "rat", "richtung": "braucht", "ding": "stone_pickaxe"}
+{"vorhaben": "herstellen:torch", "mensch_davor": "ich bin eingesperrt", "kortex_davor": "Wo bist du?", "text": "drück schnell den knopf neben dir", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "benutzen:white_bed", "mensch_davor": null, "kortex_davor": null, "text": "der simon schläft nie im bett deswegen kommen immer phantome", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:dirt", "mensch_davor": "hey", "kortex_davor": "Hallo, ich hole nur Erde.", "text": "geh bitte weg von meinem garten", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:wheat", "mensch_davor": "is der schon reif", "kortex_davor": "Ich ernte ihn.", "text": "lass den weizen noch wachsen und komm nachher wieder", "art": "rat", "richtung": "spaeter", "ding": "wheat"}
+{"vorhaben": "benutzen:chest", "mensch_davor": "da sind zwei kisten", "kortex_davor": "Ich schaue rein.", "text": "die kiste links gehört der lena", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:oak_log", "mensch_davor": "ich brauch holz", "kortex_davor": "Ich fälle diese Bäume.", "text": "die bäume da hab ich selber gepflanzt, das sind meine", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:diamond_ore", "mensch_davor": null, "kortex_davor": null, "text": "diamanten droppen nur mit ner eisenspitzhacke oder besser", "art": "rat", "richtung": "braucht", "ding": "iron_pickaxe"}
+{"vorhaben": "gehe_zu:village", "mensch_davor": null, "kortex_davor": null, "text": "sammel 20 smaragde", "art": "ziel", "richtung": null, "ding": "emerald"}
+{"vorhaben": "abbauen:oak_log", "mensch_davor": "bereit?", "kortex_davor": "Bereit.", "text": "ein stack eiche, los gehts", "art": "ziel", "richtung": null, "ding": "oak_log"}
+{"vorhaben": "abbauen:iron_ore", "mensch_davor": "ich hab wasser gefunden", "kortex_davor": "Gut zu wissen.", "text": "danach wär ein eimer nett", "art": "ziel", "richtung": null, "ding": "bucket"}
+{"vorhaben": "herstellen:torch", "mensch_davor": "ich mache Fackeln?", "kortex_davor": "Ich mache Fackeln.", "text": "aso", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "angreifen:spider", "mensch_davor": null, "kortex_davor": null, "text": "schau dass du zu einer angel kommst", "art": "ziel", "richtung": null, "ding": "fishing_rod"}
+{"vorhaben": "schmelzen:glass", "mensch_davor": "schmilzt du grad", "kortex_davor": "Ja, Glas.", "text": "mhm", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "gehe_zu:ocean_monument", "mensch_davor": null, "kortex_davor": null, "text": "zum wassertempel würd ich erst viel später, wenn du tränke hast", "art": "rat", "richtung": "spaeter", "ding": "ocean_monument"}
+{"vorhaben": "abbauen:oak_log", "mensch_davor": "schau raus", "kortex_davor": "Ich schaue.", "text": "es fängt an zu regnen", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "herstellen:ladder", "mensch_davor": "ich verlauf mich ständig", "kortex_davor": "Das ist blöd.", "text": "zeichne eine karte von der gegend", "art": "ziel", "richtung": null, "ding": "map"}
+{"vorhaben": "schmelzen:gold_ingot", "mensch_davor": "hast du eigentlich kohle", "kortex_davor": "Nein, keine.", "text": "ohne die geht der ofen ned an", "art": "rat", "richtung": "braucht", "ding": "coal"}
+{"vorhaben": "abbauen:iron_ore", "mensch_davor": "ich hätt gern eine lore", "kortex_davor": "Eine Lore braucht Eisen.", "text": "lass uns eine bahn bauen, du machst die schienen", "art": "ziel", "richtung": null, "ding": "rail"}
+{"vorhaben": "schmelzen:iron_ingot", "mensch_davor": "fertig mit schmelzen?", "kortex_davor": "Fast.", "text": "das nächste was du machst is die eisenhacke", "art": "ziel", "richtung": null, "ding": "iron_pickaxe"}
+{"vorhaben": "angreifen:slime", "mensch_davor": "hier gibts manchmal schleime", "kortex_davor": "Ich sehe keinen Schleim.", "text": "komm in der nacht nochmal her, jetzt is keiner da", "art": "rat", "richtung": "spaeter", "ding": "slime"}
+{"vorhaben": "abbauen:oak_log", "mensch_davor": "ich nehm die hälfte", "kortex_davor": "Okay, nimm sie.", "text": "passt", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "herstellen:golden_apple", "mensch_davor": null, "kortex_davor": null, "text": "8 goldbarren fehlen da noch rund um den apfel", "art": "rat", "richtung": "braucht", "ding": "gold_ingot"}
+{"vorhaben": "angreifen:chicken", "mensch_davor": null, "kortex_davor": null, "text": "neue aufgabe für dich: 10 steaks", "art": "ziel", "richtung": null, "ding": "cooked_beef"}
+{"vorhaben": "angreifen:zombie", "mensch_davor": "in der kiste liegt ein eisenschwert von dir", "kortex_davor": "Okay.", "text": "hol dir das zuerst aus deiner kiste", "art": "rat", "richtung": "braucht", "ding": "iron_sword"}
+{"vorhaben": "gehe_zu:mountain", "mensch_davor": null, "kortex_davor": null, "text": "neues projekt, laternen entlang vom weg", "art": "ziel", "richtung": null, "ding": "lantern"}
+{"vorhaben": "abbauen:dirt", "mensch_davor": null, "kortex_davor": null, "text": "unsere katze liegt grad auf der tastatur", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "gehe_zu:cave", "mensch_davor": null, "kortex_davor": null, "text": "mach die tür hinter dir zu", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:obsidian", "mensch_davor": "das dauert ewig bei dir", "kortex_davor": "Obsidian ist hart.", "text": "warum grad obsidian", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:spruce_log", "mensch_davor": null, "kortex_davor": null, "text": "du richtest dir jetzt ein lager mit kisten ein", "art": "ziel", "richtung": null, "ding": "chest"}
+{"vorhaben": "gehe_zu:ocean", "mensch_davor": "da drüben liegt kein boot mehr", "kortex_davor": "Ich schwimme rüber.", "text": "bau dir erst eins, schwimmen dauert ewig", "art": "rat", "richtung": "braucht", "ding": "oak_boat"}
+{"vorhaben": "abbauen:oak_log", "mensch_davor": null, "kortex_davor": null, "text": "ärgerlich, schon wieder alles weg beim sterben", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:iron_ore", "mensch_davor": null, "kortex_davor": null, "text": "die julia hat schon eine elytra", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "angreifen:magma_cube", "mensch_davor": "meine rüstung is schon dia", "kortex_davor": "Toll.", "text": "netherit sollte dein endziel sein", "art": "ziel", "richtung": null, "ding": "netherite_ingot"}
+{"vorhaben": "angreifen:wither", "mensch_davor": "ich hab drei schädel", "kortex_davor": "Sollen wir ihn rufen?", "text": "den wither machst besser erst wenn du volle rüstung hast, jetzt no ned", "art": "rat", "richtung": "spaeter", "ding": "wither"}
+{"vorhaben": "abbauen:sand", "mensch_davor": null, "kortex_davor": null, "text": "vielleicht", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:glass", "mensch_davor": null, "kortex_davor": null, "text": "die fenster bleiben ganz verstanden", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:diamond_ore", "mensch_davor": "wie viele hast", "kortex_davor": "Ich habe 30 Diamanten.", "text": "echt jetzt?", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:stone", "mensch_davor": null, "kortex_davor": null, "text": "dieser seed hat urviele berge", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "angreifen:enderman", "mensch_davor": null, "kortex_davor": null, "text": "bau dir ein dach 2 blöcke hoch und hau ihn von drunter", "art": "rat", "richtung": "probier", "ding": "enderman"}
+{"vorhaben": "abbauen:iron_ore", "mensch_davor": "reicht eine steinspitzhacke dafür?", "kortex_davor": "Weiß ich noch nicht.", "text": "ja aber zuerst so eine bauen sonst zerbröselt das einfach", "art": "rat", "richtung": "braucht", "ding": "stone_pickaxe"}
+{"vorhaben": "abbauen:amethyst_block", "mensch_davor": "ich kenn eine geode mit amethyst", "kortex_davor": "Ich will Amethyst holen.", "text": "das rennt nicht weg, mach das irgendwann", "art": "rat", "richtung": "spaeter", "ding": "amethyst_block"}
+{"vorhaben": "abbauen:obsidian", "mensch_davor": null, "kortex_davor": null, "text": "ohne dia pickaxe kriegst du den obsi nie raus", "art": "rat", "richtung": "braucht", "ding": "diamond_pickaxe"}
+{"vorhaben": "angreifen:zombie", "mensch_davor": "ich komm mit", "kortex_davor": "Gut.", "text": "warte kurz", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "benutzen:white_bed", "mensch_davor": null, "kortex_davor": null, "text": "du liegst in meinem bett", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "herstellen:bread", "mensch_davor": "du brauchst eine hacke fürs feld oder?", "kortex_davor": "Ich habe keine Hoe.", "text": "ohne die kommst nicht weit, mach dir eine", "art": "rat", "richtung": "braucht", "ding": "hoe"}
+{"vorhaben": "abbauen:obsidian", "mensch_davor": null, "kortex_davor": null, "text": "danach kommt der zaubertisch dran", "art": "ziel", "richtung": null, "ding": "enchanting_table"}
+{"vorhaben": "gehe_zu:village", "mensch_davor": null, "kortex_davor": null, "text": "wenn du willst zeig ich dir den weg", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "angreifen:zombie", "mensch_davor": null, "kortex_davor": null, "text": "stark, der hat keine chance gehabt", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "herstellen:stone_sword", "mensch_davor": null, "kortex_davor": null, "text": "nicht schlecht für einen bot", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:coal_ore", "mensch_davor": "hast du das gelesen", "kortex_davor": "Ja.", "text": "der max is schon wieder in der lava gelandet", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:gravel", "mensch_davor": "was machst am wochenende", "kortex_davor": "Ich spiele Minecraft.", "text": "es gibt kaiserschmarrn bei der oma", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:coal_ore", "mensch_davor": "mir is die kohle ausgegangen", "kortex_davor": "Ich suche auch welche.", "text": "in der höhle links hinten is massig kohle, probiers dort", "art": "rat", "richtung": "probier", "ding": "coal_ore"}
+{"vorhaben": "abbauen:iron_ore", "mensch_davor": "soll ich weitermachen?", "kortex_davor": "Soll ich weiter nach Eisen suchen?", "text": "ja", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "gehe_zu:ocean", "mensch_davor": null, "kortex_davor": null, "text": "wir fahren im sommer nach italien", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "angreifen:skeleton", "mensch_davor": "da unten rasselts", "kortex_davor": "Ich greife das Skelett an.", "text": "nimm unbedingt einen schild mit sonst durchlöchert der dich", "art": "rat", "richtung": "braucht", "ding": "shield"}
+{"vorhaben": "abbauen:oak_log", "mensch_davor": null, "kortex_davor": null, "text": "mir fehlt noch eisen für meine hose", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "benutzen:composter", "mensch_davor": "schau was der zombie gedroppt hat", "kortex_davor": "Eine Karotte.", "text": "karottenfarm!! mach eine", "art": "ziel", "richtung": null, "ding": "carrot"}
+{"vorhaben": "gehe_zu:ocean", "mensch_davor": null, "kortex_davor": null, "text": "ich fänds super wennst dir an dreizack holst", "art": "ziel", "richtung": null, "ding": "trident"}
+{"vorhaben": "abbauen:oak_log", "mensch_davor": "fertig mit dem holz", "kortex_davor": "Ja.", "text": "dein nächstes ziel is eine komplette eisenrüstung", "art": "ziel", "richtung": null, "ding": "iron_armor"}
+{"vorhaben": "schmelzen:iron_ingot", "mensch_davor": "wo schmilzt du das", "kortex_davor": "Ich habe keinen Ofen.", "text": "mein ofen is frei falls du ihn magst", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:diamond_ore", "mensch_davor": null, "kortex_davor": null, "text": "ich leucht dir aus ok", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "angreifen:zombie", "mensch_davor": "wer is das neben dir", "kortex_davor": "Das weiß ich nicht.", "text": "meine schwester will auch mal an den computer", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "gehe_zu:nether_portal", "mensch_davor": "das portal steht", "kortex_davor": "Ich gehe jetzt hin.", "text": "zum anzünden brauchst du noch ein feuerzeug", "art": "rat", "richtung": "braucht", "ding": "flint_and_steel"}
+{"vorhaben": "benutzen:fishing_rod", "mensch_davor": "willst du da echt angeln", "kortex_davor": "Ich probiere es.", "text": "bringt nix in der pfütze, hör auf", "art": "rat", "richtung": "lass", "ding": "fishing_rod"}
+{"vorhaben": "abbauen:gold_ore", "mensch_davor": null, "kortex_davor": null, "text": "hätt gern dass du eine uhr baust", "art": "ziel", "richtung": null, "ding": "clock"}
+{"vorhaben": "abbauen:oak_log", "mensch_davor": null, "kortex_davor": null, "text": "zu zweit gehts schneller, ich hack mit", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:stone", "mensch_davor": "bin wieder da", "kortex_davor": "Willkommen zurück.", "text": "ich geh kurz fischen", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "angreifen:skeleton", "mensch_davor": null, "kortex_davor": null, "text": "was hast du heut noch vor", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "gehe_zu:stronghold", "mensch_davor": "wo geht die reise hin", "kortex_davor": "Zur Festung.", "text": "ohne enderaugen findest die festung nie im leben", "art": "rat", "richtung": "braucht", "ding": "ender_eye"}
+{"vorhaben": "abbauen:quartz_ore", "mensch_davor": "schön warm da unten", "kortex_davor": "Ich baue Quarz ab.", "text": "wenn du eh im nether bist, mach lohenruten zu deinem ziel", "art": "ziel", "richtung": null, "ding": "blaze_rod"}
+{"vorhaben": "abbauen:sand", "mensch_davor": null, "kortex_davor": null, "text": "brauch selber noch 2 wolle fürs bett", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "herstellen:torch", "mensch_davor": null, "kortex_davor": null, "text": "ich bau mir heute einen turm", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "schmelzen:charcoal", "mensch_davor": null, "kortex_davor": null, "text": "leg stämme in den ofen dann hast du holzkohle", "art": "rat", "richtung": "probier", "ding": "oak_log"}
+{"vorhaben": "abbauen:snow", "mensch_davor": null, "kortex_davor": null, "text": "für schneebälle musst a schaufel in der hand haben", "art": "rat", "richtung": "braucht", "ding": "shovel"}
+{"vorhaben": "abbauen:iron_ore", "mensch_davor": "was planst du", "kortex_davor": "Ich sammle Eisen. Und du?", "text": "später will ich noch in den nether", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:torch", "mensch_davor": null, "kortex_davor": null, "text": "nimm die fackeln nicht weg die brauch ich", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "herstellen:crafting_table", "mensch_davor": null, "kortex_davor": null, "text": "fußballtraining is heute ausgefallen", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "angreifen:ender_dragon", "mensch_davor": null, "kortex_davor": null, "text": "ruf mich wenn du hilfe beim drachen brauchst", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:glowstone", "mensch_davor": null, "kortex_davor": null, "text": "nimm erde mit damit du dich raufbauen kannst", "art": "rat", "richtung": "braucht", "ding": "dirt"}
+{"vorhaben": "herstellen:bread", "mensch_davor": "ich hab hunger", "kortex_davor": "Ich auch.", "text": "hab genug weizen, kriegst was ab", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:iron_ore", "mensch_davor": null, "kortex_davor": null, "text": "gib mir bitte 3 fackeln", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "herstellen:iron_pickaxe", "mensch_davor": null, "kortex_davor": null, "text": "ich kann dir eisen geben wennst magst", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:iron_ore", "mensch_davor": null, "kortex_davor": null, "text": "hab zu weihnachten ein lego set gekriegt", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:gravel", "mensch_davor": "was soll ich sagen, mir is fad", "kortex_davor": "Soll ich etwas sammeln?", "text": "sammle feuerstein bitte", "art": "ziel", "richtung": null, "ding": "flint"}
+{"vorhaben": "abbauen:pumpkin", "mensch_davor": "schau mal da", "kortex_davor": "Ich sehe Kürbisse.", "text": "wem gehören eigentlich die kürbisse? meine sinds ned", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "angreifen:enderman", "mensch_davor": "wir müssen ins end", "kortex_davor": "Wie kommen wir hin?", "text": "hol 12 enderperlen", "art": "ziel", "richtung": null, "ding": "ender_pearl"}
+{"vorhaben": "angreifen:wolf", "mensch_davor": null, "kortex_davor": null, "text": "den bello rührst du nicht an", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:sand", "mensch_davor": null, "kortex_davor": null, "text": "stell dich da auf die druckplatte", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "gehe_zu:ocean", "mensch_davor": null, "kortex_davor": null, "text": "kannst du überhaupt schwimmen", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:ancient_debris", "mensch_davor": null, "kortex_davor": null, "text": "versuchs mit betten sprengen, aber weit weg stehen!", "art": "rat", "richtung": "probier", "ding": "ancient_debris"}
+{"vorhaben": "herstellen:torch", "mensch_davor": null, "kortex_davor": null, "text": "heute holen wir diamanten, das is dein job", "art": "ziel", "richtung": null, "ding": "diamond"}
+{"vorhaben": "abbauen:sand", "mensch_davor": null, "kortex_davor": null, "text": "die schildkröten legen eier am strand", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "angreifen:pig", "mensch_davor": "und was jetzt", "kortex_davor": "Ich jage Schweine.", "text": "leg dir a kleines weizenfeld an", "art": "ziel", "richtung": null, "ding": "wheat"}
+{"vorhaben": "herstellen:furnace", "mensch_davor": null, "kortex_davor": null, "text": "du könntest dir fleisch braten als vorrat", "art": "ziel", "richtung": null, "ding": "cooked_porkchop"}
+{"vorhaben": "angreifen:cow", "mensch_davor": "was brauchen wir noch", "kortex_davor": "Ich weiß nicht.", "text": "besorg leder für bücher", "art": "ziel", "richtung": null, "ding": "leather"}
+{"vorhaben": "abbauen:sugar_cane", "mensch_davor": null, "kortex_davor": null, "text": "des zuckerrohr is meins und vom flo, halbe halbe", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:iron_ore", "mensch_davor": "hallo?", "kortex_davor": "Ich bin hier.", "text": "boah du nervst", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "benutzen:chest", "mensch_davor": "nicht schon wieder", "kortex_davor": "Was meinst du?", "text": "finger weg von meiner kiste", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "gehe_zu:desert", "mensch_davor": "mir is langweilig", "kortex_davor": "Was sollen wir machen?", "text": "geh eine wüstenpyramide suchen", "art": "ziel", "richtung": null, "ding": "desert_pyramid"}
+{"vorhaben": "angreifen:pig", "mensch_davor": "essen wir was", "kortex_davor": "Ich jage ein Schwein.", "text": "die sau heißt rudi und is meine", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:oak_log", "mensch_davor": null, "kortex_davor": null, "text": "schau mal nach oben", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:stone", "mensch_davor": "da klopft doch wer", "kortex_davor": "Das bin ich.", "text": "such dir woanders a platzerl, das is mei mine", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:ancient_debris", "mensch_davor": "schon wieder wegen dem schrott gestorben?", "kortex_davor": "Ja, Lava. Ich suche weiter Netherit.", "text": "lass es bleiben, du verbrennst nur andauernd", "art": "rat", "richtung": "lass", "ding": "ancient_debris"}
+{"vorhaben": "gehe_zu:desert", "mensch_davor": null, "kortex_davor": null, "text": "ich such grad mein haus und finds nimmer", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "gehe_zu:house", "mensch_davor": null, "kortex_davor": null, "text": "du bist echt der beste", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "benutzen:furnace", "mensch_davor": null, "kortex_davor": null, "text": "voll lieb von dir", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "angreifen:cow", "mensch_davor": "wonach suchst du", "kortex_davor": "Ich suche Kühe.", "text": "kühe gibts hier eh keine, nimm halt schweine", "art": "rat", "richtung": "probier", "ding": "pig"}
+{"vorhaben": "abbauen:gravel", "mensch_davor": "ich hab was entdeckt", "kortex_davor": "Was denn?", "text": "folg mir a sekunde", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "herstellen:bread", "mensch_davor": null, "kortex_davor": null, "text": "bei uns hats heute geschneit endlich", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "gehe_zu:swamp", "mensch_davor": null, "kortex_davor": null, "text": "schleimbälle wären was für dich", "art": "ziel", "richtung": null, "ding": "slime_ball"}
+{"vorhaben": "abbauen:diamond_ore", "mensch_davor": "wie läufts mit den diamanten", "kortex_davor": "Noch keine gefunden.", "text": "einfach weitergraben, die kommen schon", "art": "rat", "richtung": "probier", "ding": "diamond_ore"}
+{"vorhaben": "benutzen:bucket", "mensch_davor": null, "kortex_davor": null, "text": "melk grad die kuh", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:iron_ore", "mensch_davor": "das schaut mühsam aus", "kortex_davor": "Ein wenig.", "text": "soll ich dir helfen?", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "herstellen:shield", "mensch_davor": "ich mach ein schild", "kortex_davor": "Aha.", "text": "und wofür soll der gut sein", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "angreifen:warden", "mensch_davor": null, "kortex_davor": null, "text": "den warden schaffst du nie, lauf einfach", "art": "rat", "richtung": "lass", "ding": "warden"}
+{"vorhaben": "angreifen:sheep", "mensch_davor": "siehst du irgendwo schafe", "kortex_davor": "Ich suche noch.", "text": "gib auf, die sind alle weg", "art": "rat", "richtung": "lass", "ding": "sheep"}
+{"vorhaben": "gehe_zu:village", "mensch_davor": "tschau dorf", "kortex_davor": "Ich gehe weiter.", "text": "wo willst du hin?", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:copper_ore", "mensch_davor": "gestern hats eingeschlagen", "kortex_davor": "Oh nein.", "text": "bau an blitzableiter für unser dach", "art": "ziel", "richtung": null, "ding": "lightning_rod"}
+{"vorhaben": "schmelzen:glass", "mensch_davor": null, "kortex_davor": null, "text": "sag mal was is dein ziel", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "angreifen:elder_guardian", "mensch_davor": null, "kortex_davor": null, "text": "nimm milch mit, gegen die müdigkeit vom wächter", "art": "rat", "richtung": "braucht", "ding": "milk_bucket"}
+{"vorhaben": "angreifen:cow", "mensch_davor": null, "kortex_davor": null, "text": "spring ins boot", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "benutzen:bone_meal", "mensch_davor": null, "kortex_davor": null, "text": "knochenmehl aufn zuckerrohr bringt in java gar nix", "art": "rat", "richtung": "lass", "ding": "bone_meal"}
+{"vorhaben": "gehe_zu:village", "mensch_davor": "wo ist das dorf", "kortex_davor": "Weißt du das?", "text": "keine ahnung", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "gehe_zu:forest", "mensch_davor": "du schaust einsam aus", "kortex_davor": "Ein bisschen.", "text": "such dir einen hund und zähm ihn", "art": "ziel", "richtung": null, "ding": "wolf"}
+{"vorhaben": "herstellen:paper", "mensch_davor": "wozu die werkbank", "kortex_davor": "Ich will Papier machen.", "text": "papier geht nur mit zuckerrohr, du hast keins", "art": "rat", "richtung": "braucht", "ding": "sugar_cane"}
+{"vorhaben": "herstellen:bread", "mensch_davor": null, "kortex_davor": null, "text": "brauchst du was", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "benutzen:enchanting_table", "mensch_davor": null, "kortex_davor": null, "text": "verzaubern kostet auch lapis, nicht nur level", "art": "rat", "richtung": "braucht", "ding": "lapis_lazuli"}
+{"vorhaben": "abbauen:sand", "mensch_davor": "ich hab vorhin sand gesehen", "kortex_davor": "Wo denn?", "text": "dort hinterm hügel, geh einfach weiter", "art": "rat", "richtung": "probier", "ding": "sand"}
+{"vorhaben": "schmelzen:iron_ingot", "mensch_davor": "bist du noch lange da", "kortex_davor": "Ich bleibe noch.", "text": "die mama sagt noch 10 minuten", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "angreifen:sheep", "mensch_davor": null, "kortex_davor": null, "text": "i war heut beim zahnarzt, war eh ned schlimm", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:dirt", "mensch_davor": null, "kortex_davor": null, "text": "menno jetzt is alles kaputt", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:coal_ore", "mensch_davor": null, "kortex_davor": null, "text": "hast noch platz im inventar", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "gehe_zu:forest", "mensch_davor": null, "kortex_davor": null, "text": "so a schas, ich häng schon wieder fest", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:stone", "mensch_davor": "bauen wir weiter", "kortex_davor": "Gern.", "text": "ich muss gleich zum abendessen", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:dirt", "mensch_davor": null, "kortex_davor": null, "text": "bin am dach decken", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "angreifen:pig", "mensch_davor": null, "kortex_davor": null, "text": "ich züchte jetzt bienen", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "herstellen:shield", "mensch_davor": "wieviel eisen hast", "kortex_davor": "Gar keins.", "text": "eins davon fehlt dir noch", "art": "rat", "richtung": "braucht", "ding": "iron_ingot"}
+{"vorhaben": "gehe_zu:lava", "mensch_davor": null, "kortex_davor": null, "text": "nie ohne wassereimer an die lava gehen", "art": "rat", "richtung": "braucht", "ding": "water_bucket"}
+{"vorhaben": "abbauen:diamond_ore", "mensch_davor": "ich hab 5", "kortex_davor": "Schön!", "text": "wie viele diamanten hast du schon", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:sugar_cane", "mensch_davor": null, "kortex_davor": null, "text": "schau mal am fluss entlang da wächst immer welches", "art": "rat", "richtung": "probier", "ding": "sugar_cane"}
+{"vorhaben": "abbauen:iron_ore", "mensch_davor": null, "kortex_davor": null, "text": "das eisen in dem ofen gehört mir gell", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:iron_ore", "mensch_davor": "du bist so still", "kortex_davor": "Ich arbeite.", "text": "was machst du da eigentlich", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:bedrock", "mensch_davor": "was is das für ein block", "kortex_davor": "Ich baue ihn ab.", "text": "bedrock geht nicht kaputt, kannst ewig klopfen", "art": "rat", "richtung": "lass", "ding": "bedrock"}
+{"vorhaben": "abbauen:stone", "mensch_davor": "es wird nacht", "kortex_davor": "Ich baue Stein ab.", "text": "bau dir doch mal ein haus", "art": "ziel", "richtung": null, "ding": "house"}
+{"vorhaben": "herstellen:white_bed", "mensch_davor": "ohne wolle kein bett", "kortex_davor": "Ich finde kein Schaf.", "text": "wenn du kein schaf findest geht wolle auch aus fäden", "art": "rat", "richtung": "probier", "ding": "string"}
+{"vorhaben": "abbauen:wheat", "mensch_davor": null, "kortex_davor": null, "text": "das feld is vom opa seinem account", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:stone", "mensch_davor": "was is das für ein zaun", "kortex_davor": "Keine Ahnung.", "text": "alles hinterm zaun ist unser grundstück", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "angreifen:ghast", "mensch_davor": "hörst du das heulen", "kortex_davor": "Den hole ich mir.", "text": "vergiss den ghast, der schwebt überm lavasee das bringt nix", "art": "rat", "richtung": "lass", "ding": "ghast"}
+{"vorhaben": "angreifen:ender_dragon", "mensch_davor": null, "kortex_davor": null, "text": "bevor du da reingehst bogen und viele pfeile bitte", "art": "rat", "richtung": "braucht", "ding": "bow"}
+{"vorhaben": "herstellen:torch", "mensch_davor": "und holzkohle?", "kortex_davor": "Daran hab ich nicht gedacht.", "text": "dann mach halt das, geht genauso", "art": "rat", "richtung": "probier", "ding": "charcoal"}
+{"vorhaben": "abbauen:coal_ore", "mensch_davor": null, "kortex_davor": null, "text": "komm mal her", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:diamond_ore", "mensch_davor": "schon was gefunden?", "kortex_davor": "Nur Kupfer.", "text": "grab tiefer, so um -58 rum findest du viel mehr", "art": "rat", "richtung": "probier", "ding": "diamond_ore"}
+{"vorhaben": "abbauen:oak_log", "mensch_davor": null, "kortex_davor": null, "text": "weißt du wie spät es im spiel is", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:stone", "mensch_davor": null, "kortex_davor": null, "text": "mach dir ein ziel: steinsäge", "art": "ziel", "richtung": null, "ding": "stonecutter"}
+{"vorhaben": "angreifen:iron_golem", "mensch_davor": null, "kortex_davor": null, "text": "bitte nicht den golem hauen der macht dich platt", "art": "rat", "richtung": "lass", "ding": "iron_golem"}
+{"vorhaben": "benutzen:crafting_table", "mensch_davor": null, "kortex_davor": null, "text": "rutsch ein stück ich komm ned vorbei", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:oak_log", "mensch_davor": "du bist heut ruhig", "kortex_davor": "Ich höre zu.", "text": "morgen hab ich mathe schularbeit", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "abbauen:oak_log", "mensch_davor": null, "kortex_davor": null, "text": "birke tuts genauso, steht ja direkt neben dir", "art": "rat", "richtung": "probier", "ding": "birch_log"}
+{"vorhaben": "abbauen:cobweb", "mensch_davor": "so viele spinnweben hier", "kortex_davor": "Ich haue sie weg.", "text": "nimm die schere dafür, geht viel besser", "art": "rat", "richtung": "probier", "ding": "shears"}
+{"vorhaben": "angreifen:sheep", "mensch_davor": null, "kortex_davor": null, "text": "da hinten läuft ein rosa schaf!!", "art": "anderes", "richtung": null, "ding": null}
+{"vorhaben": "herstellen:oak_planks", "mensch_davor": null, "kortex_davor": null, "text": "bau als nächstes ein boot", "art": "ziel", "richtung": null, "ding": "oak_boat"}
+{"vorhaben": "gehe_zu:village", "mensch_davor": null, "kortex_davor": null, "text": "steig auf den berg und schau, von oben sieht man dörfer leichter", "art": "rat", "richtung": "probier", "ding": "village"}
+{"vorhaben": "herstellen:paper", "mensch_davor": "ich möcht bessere verzauberungen", "kortex_davor": "Dafür braucht es Regale.", "text": "ziel: 15 bücherregale", "art": "ziel", "richtung": null, "ding": "bookshelf"}

@@ -1,0 +1,11 @@
+ich neu                Sätze   60 erkannt 0.809 (55/68)  falsch gemerkt 0.098 (6/61)  verwechselt 0.000 (0)  verneint als ja 0.043 (1/23)
+ich heute              Sätze   60 erkannt 0.574 (39/68)  falsch gemerkt 0.235 (12/51)  verwechselt 0.000 (0)  verneint als ja 0.043 (1/23)
+andere neu             Sätze  110 erkannt 0.806 (104/129)  falsch gemerkt 0.103 (12/116)  verwechselt 0.000 (0)  verneint als ja 0.000 (0/37)
+andere heute           Sätze  110 erkannt 0.000 (0/129)  falsch gemerkt 1.000 (100/100)  verwechselt 0.382 (42)  verneint als ja 0.000 (0/37)
+gemischt neu           Sätze   50 erkannt 0.752 (76/101)  falsch gemerkt 0.073 (6/82)  verwechselt 0.000 (0)  verneint als ja 0.053 (1/19)
+gemischt heute         Sätze   50 erkannt 0.297 (30/101)  falsch gemerkt 0.622 (51/82)  verwechselt 0.200 (10)  verneint als ja 0.053 (1/19)
+keine neu              Sätze   20 erkannt 0.000 (0/0)  falsch gemerkt 0.000 (0/0)  verwechselt 0.000 (0)  verneint als ja 0.000 (0/0)
+keine heute            Sätze   20 erkannt 0.000 (0/0)  falsch gemerkt 0.000 (0/0)  verwechselt 0.000 (0)  verneint als ja 0.000 (0/0)
+alle neu               Sätze  240 erkannt 0.789 (235/298)  falsch gemerkt 0.093 (24/259)  verwechselt 0.000 (0)  verneint als ja 0.025 (2/79)
+alle heute             Sätze  240 erkannt 0.232 (69/298)  falsch gemerkt 0.700 (163/233)  verwechselt 0.217 (52)  verneint als ja 0.025 (2/79)
+Ich-Sätze, erkannt neu minus heute: +0.235 [+0.096, +0.382]

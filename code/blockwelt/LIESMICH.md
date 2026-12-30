@@ -17,3 +17,5 @@ Lernbarkeit = Trefferquote beim Wiedersehen ueber Zufallsniveau. Vertrauen sinkt
 - Keine Bedürfnisse, Gefahren, Werkzeuge; Bloecke bleiben stehen. Kein Beleg fuer Minecraft.
 - Neugier je Blockart: in Minecraft muss "Art" sinnvoll gewaehlt werden.
 - `vertrauen` = 1 lag am Rand des Abstimmgitters.
+
+**Seit 29.12.2026 liegt der Code gepackt in `kortex/archiv/versuche-code.tar.xz`** (Anleitung: `kortex/archiv/LIESMICH.md`). Hier stehen nur noch Texte und Ergebnisse.

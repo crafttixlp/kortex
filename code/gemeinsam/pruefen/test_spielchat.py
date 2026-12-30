@@ -1,7 +1,9 @@
 """Spielchat: wann er antwortet, wann nicht, und dass Kortexe sich nicht endlos unterhalten. python pruefen/test_spielchat.py"""
+import os
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 HIER = Path(__file__).parent
 sys.path[:0] = [str(HIER), str(HIER.parent)]
@@ -119,6 +121,32 @@ class Antworten(Fall):
         c.hoere(text(LE, "Kortex2 hallo", "ich"))
         c.nach("essen", True, [])
         self.assertEqual((o, len(sagt)), ([], 1))
+
+
+class Verstehen(unittest.TestCase):
+    def reden(self, an, *saetze):
+        o = []
+        with mock.patch.dict(os.environ, {"VERSTEHEN": "ja" if an else ""}):
+            c = Spielchat(welt_und_gehirn(3)[1], "Kortex2", lambda **m: o.append(m), sag=self.fail)
+            for s in saetze:
+                c.hoere({"typ": "ereignis", "art": "von_person", "daten": {"wer": LE, "was": "text", "text": s, "gemeint": "ich"}})
+        self.assertEqual(len(o), len(saetze))
+        return c.plauderer, [m["text"] for m in o]
+
+    def test_an_und_aus(self):
+        p, _ = self.reden(True, "mein bruder wohnt in graz")
+        if p.wer_netz:                          # ohne numpy bleibt es still aus
+            self.assertEqual([f[:3] for f in p.ueber_andere(LE)], [("bruder", "wohnt", "graz")])
+            self.assertTrue(p.rueck)
+        p, _ = self.reden(False, "mein bruder wohnt in graz")
+        self.assertIsNone(p.wer_netz)
+        self.assertIsNone(p.rueck)
+
+    def test_ohne_numpy(self):
+        with mock.patch.dict(sys.modules, {"numpy": None}):
+            p, o = self.reden(True, "mein bruder wohnt in graz")
+        self.assertIsNone(p.rueck)
+        self.assertTrue(o[0])
 
 
 class UnterSich(Fall):

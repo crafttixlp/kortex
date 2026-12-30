@@ -17,10 +17,14 @@ const o = {
   spielerAngreifen: process.env.SPIELER_ANGREIFEN !== 'nein', // auf Wunsch frei; SPIELER_ANGREIFEN=nein sperrt
   liveOrdner: require('path').join(__dirname, '..', 'daten', 'live'),
   eigenschaften: process.env.EIGENSCHAFTEN === 'ja', // setzt start.py bei UEBERTRAGEN
+  wegwerfen: process.env.WEGWERFEN === 'ja', // bei fast vollem Inventar Entbehrliches wegwerfen; setzt start.py bei BALLAST
   werkzeugMelden: process.env.WERKZEUG_MELDEN === 'ja', // "braucht" nennt auch das Werkzeug für sichtbare Blöcke; setzt start.py bei WERKZEUG
   personen: process.env.PERSONEN === 'ja', // Namen, Spielchat hören und Geben
   besitz: process.env.BESITZ === 'ja', // meldet, wer welche Kiste benutzt, nur zusammen mit PERSONEN=ja
   spielchat: process.env.SPIELCHAT === 'ja', // im Spielchat schreiben, nur zusammen mit PERSONEN=ja
+  // Zusätzliche Griffe, einzeln: EXTRA=wegwerfen,truhe_einzeln,nutzen,handeln,leiter,tueren (siehe src/haende.js)
+  extra: (process.env.EXTRA || '').split(',').map((s) => s.trim()).filter(Boolean),
+  stopp: process.env.STOPP === 'ja', // "stopp" im Spielchat hält ihn kurz an, nur zusammen mit PERSONEN=ja
   aufmerksamkeit: process.env.AUFMERKSAMKEIT === 'ja',
   fehlerDatei: require('path').join(__dirname, '..', 'daten', `lesefehler-${process.env.MC_NAME || 'Kortex'}.bin`)
 }

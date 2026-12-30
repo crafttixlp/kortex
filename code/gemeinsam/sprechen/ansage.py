@@ -83,6 +83,11 @@ class Ansagen:
         self.artikel.update({w: a for a, ws in ORTE.items() for w in ws if a})
         self.spiel = {n.split()[-1].lower() for x in d.values() for n in x.split(",") if n.strip()} | set().union(*ORTE.values())
 
+    def spielding(self, x):
+        """Ist das Wort ein Ding des Spiels, auch gebeugt oder zusammengesetzt?"""
+        return x in self.spiel or any(x.endswith(e) and x[:-len(e)] in self.spiel for e in ("n", "en", "e", "s")) or any(
+            x.endswith(y) and len(x) > len(y) + 2 for y in self.spiel if len(y) > 3)
+
     def nenne(self, ding):
         """'die Truhe', ohne bekannten Artikel nur 'Truhe'"""
         a = self.artikel.get(ding) or {"m": "der", "w": "die", "s": "das"}.get(self.w.aus_text["art"].get(ding))

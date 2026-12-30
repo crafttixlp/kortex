@@ -29,3 +29,5 @@ Saaten 60000-60059 und 61000-61499 sind verbraucht.
 - Erinnerungen an einzelne Erlebnisse machen ängstlicher und je Vorfall belegt etwas schlechter, auch wo die Lage zählt. Vermutung: Bei Gefahr weicht er aus und erfährt so nie, dass nichts gekommen wäre.
 - Nur geprüft, ob die Bühne beim Reagieren auf Plötzliches hilft, nicht beim Planen zwischen den Handlungen. Dort wählt weiter der Kern das Ziel.
 Saaten 62000-62499 und 63000-63059 sind verbraucht.
+
+**Seit 29.12.2026 liegt der Code gepackt in `kortex/archiv/versuche-code.tar.xz`** (Anleitung: `kortex/archiv/LIESMICH.md`). Hier stehen nur noch Texte und Ergebnisse.

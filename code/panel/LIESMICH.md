@@ -19,8 +19,14 @@ Webseite zum Zusehen, läuft auf dem Kortex-Server neben den Kortexen (Port 1468
 - Die Position ist ohne `koerper-live.js` vom Ende der letzten Handlung (bis etwa 1 Minute alt).
 - Zeitangaben vor dem ersten Start des Panels sind Spielzeit, weil das Tagebuch keine Uhrzeit hat.
 
-## Zwei Gruppen
-Liegt neben `daten/` ein Ordner `gruppe2/` mit eigenem `daten/`, zeigt das Panel beide Gruppen getrennt (Adressen mit `?g=2`). ANZAHL und MC_NAME von Gruppe 2 liest es aus `gruppe2/einstellungen.txt`. Es läuft immer nur ein Panel, im Hauptordner.
+## Bis zu vier Gruppen
+Liegen neben `daten/` die Ordner `gruppe2/` bis `gruppe4/` mit eigenem `daten/`, zeigt das Panel jede Gruppe getrennt als "Server N" (Adressen mit `?g=N`). ANZAHL und MC_NAME liest es aus deren `einstellungen.txt`. Es läuft immer nur ein Panel, im Hauptordner. Alle 2 Sekunden liest es nur die Gruppe, der jemand zusieht, die anderen alle 15.
+
+## Warum, Mögen, Chat (Ansicht eines Kortex)
+- Warum: die Kurzschrift aus konsole.log, übersetzt in `gedanke` (worte.js). Was er sonst noch erwogen hat, schreibt der Kern nicht auf, deshalb steht nur da, was er davor wollte.
+- Mögen: `leute.py` rechnet aus dem Tagebuch nach, was bekannte.py, wahl.py, bitten.py und folgen.py rechnen. Ändern die sich, hier nachziehen und prüfen: `python -m pruefen.vergleich_leute TAGEBUCH.db ../gemeinsam` (29.12.2026: 20392 Erlebnisse von Kortex4, Unterschied 0).
+- Chat: Felder bitte, will, folgt, zuruf, wert der Nachrichten, übersetzt in `deutung`. "Er sagte danach" ist sein erster Satz im Protokoll innerhalb von 30 Sekunden, nur eine Zuordnung nach der Zeit.
+- Nicht dabei: wie sicher er sich bei Wörtern ist (rufe.py) und was er erwartet hatte; beides steht nicht im Tagebuch.
 
 ## Rangliste und Stufen
 Gereiht wird im Browser (`rangliste` in worte.js): weiteste Stufe, dann Tode je Stunde Spielzeit, dann Holz. Unter 10 Minuten Spielzeit zählt die Todesrate noch nicht. Eine Stufe zählt nur, wenn er sie selbst abgebaut oder hergestellt hat (`geschafft` in sammler.py); Gefundenes, Geschenktes und Truheninhalt zählen nicht.

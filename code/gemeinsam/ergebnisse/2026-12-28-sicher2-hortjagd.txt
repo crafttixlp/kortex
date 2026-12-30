@@ -1,0 +1,4 @@
+hortjagd, Saaten 52200-52391, 8 Tage. tode je Tag, alles Übrige außer meilen und stufen in %
+schmerz200  meilen 6.01  stufen 7.05  tode 1.60  fest 0.76  naechte 44.51  unten 0.00  gefuehl 0.00  schwach 11.44  drin 0.03
+schmerz200+sicher2400meilen 6.35  stufen 7.34  tode 1.29  fest 1.43  naechte 66.00  unten 0.00  gefuehl 4.75  schwach 11.06  drin 14.92
+schmerz200+sicher2400 minus schmerz200: meilen +0.34 [+0.03, +0.66] | stufen +0.30 [+0.10, +0.49] | tode -0.31 [-0.41, -0.21] | fest +0.67 [+0.37, +1.01] | naechte +21.49 [+16.29, +26.37] | unten +0.00 [+0.00, +0.00] | gefuehl +4.75 [+4.47, +5.03] | schwach -0.38 [-1.63, +0.88] | drin +14.89 [+13.18, +16.66]

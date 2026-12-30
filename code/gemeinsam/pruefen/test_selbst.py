@@ -8,7 +8,7 @@ from pathlib import Path
 HIER = Path(__file__).resolve().parent
 sys.path[:0] = [str(HIER), str(HIER.parent)]
 from chat import stile                              # noqa: E402
-from kortex import Gehirn, Umgang                   # noqa: E402
+from kortex import Gehirn, Schalter, Umgang         # noqa: E402
 from sprechen.plaudern import Plauderer             # noqa: E402
 from sprechen.selbst import Selbst, zu              # noqa: E402
 from uebungswelt import Welt                        # noqa: E402
@@ -16,7 +16,7 @@ from uebungswelt import Welt                        # noqa: E402
 
 def leben(saat, schritte, pfad):
     w = Welt(saat)
-    g = Gehirn(w.hallo(), [("besiegt:ender_dragon", 1)], saat, tagebuch=pfad)
+    g = Gehirn(w.hallo(), [("besiegt:ender_dragon", 1)], saat, Schalter(sicher=0), pfad)       # festes Leben: Die Fragen unten gelten dem, was es darin erlebt hat
     g.tagebuch.db.execute("PRAGMA synchronous=OFF")
     g.wahrnehmen(w.wahrnehmung())
     for _ in range(schritte):

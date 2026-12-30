@@ -14,11 +14,19 @@ const DINGE = {
   water: 'Wasser', lava: 'Lava', coal_ore: 'Kohleerz', iron_ore: 'Eisenerz', copper_ore: 'Kupfererz', gold_ore: 'Golderz', diamond_ore: 'Diamanterz', lapis_ore: 'Lapiserz', redstone_ore: 'Redstone-Erz',
   zombie: 'Zombie', skeleton: 'Skelett', creeper: 'Creeper', spider: 'Spinne', enderman: 'Enderman', drowned: 'Ertrunkener', witch: 'Hexe', zombie_villager: 'Dorfbewohner-Zombie', ender_dragon: 'Enderdrache',
   player: 'Spieler', squid: 'Tintenfisch', glow_squid: 'Leuchttintenfisch', dolphin: 'Delfin', salmon: 'Lachs', cod: 'Kabeljau', tropical_fish: 'Tropenfisch', pufferfish: 'Kugelfisch', axolotl: 'Axolotl',
+  dirt: 'Erde', coarse_dirt: 'grobe Erde', stone: 'Stein', cobblestone: 'Bruchstein', deepslate: 'Tiefenschiefer', cobbled_deepslate: 'Bruchtiefenschiefer', andesite: 'Andesit', diorite: 'Diorit', granite: 'Granit', tuff: 'Tuffstein',
+  gravel: 'Kies', sand: 'Sand', sandstone: 'Sandstein', oak_leaves: 'Eichenlaub', barrel: 'Fass', flint: 'Feuerstein', feather: 'Federn', leather: 'Leder', bone: 'Knochen', bone_meal: 'Knochenmehl', string: 'Fäden', arrow: 'Pfeile', bowl: 'Schüssel',
+  rotten_flesh: 'verrottetes Fleisch', spider_eye: 'Spinnenauge', beef: 'rohes Rindfleisch', cooked_beef: 'Steak', mutton: 'rohes Hammelfleisch', baked_potato: 'Ofenkartoffeln', potato: 'Kartoffeln', carrot: 'Karotten', bread: 'Brot', apple: 'Äpfel',
+  wheat_seeds: 'Weizenkörner', pumpkin_seeds: 'Kürbiskerne', cocoa_beans: 'Kakaobohnen', white_dye: 'weißer Farbstoff', black_dye: 'schwarzer Farbstoff', yellow_dye: 'gelber Farbstoff', ink_sac: 'Tintenbeutel', oxeye_daisy: 'Margerite', dandelion: 'Löwenzahn',
+  wooden_pickaxe: 'Holzspitzhacke', stone_pickaxe: 'Steinspitzhacke', iron_pickaxe: 'Eisenspitzhacke', wooden_axe: 'Holzaxt', stone_axe: 'Steinaxt', wooden_sword: 'Holzschwert', stone_sword: 'Steinschwert', iron_sword: 'Eisenschwert',
+  oak_fence: 'Eichenzaun', oak_button: 'Eichenknopf', oak_slab: 'Eichenstufe', oak_stairs: 'Eichentreppe', oak_sign: 'Eichenschild', jungle_slab: 'Dschungelstufe', birch_slab: 'Birkenstufe', andesite_slab: 'Andesitstufe', birch_trapdoor: 'Birkenfalltür',
+  jungle_pressure_plate: 'Dschungeldruckplatte', jungle_fence_gate: 'Dschungelzauntor', stripped_jungle_log: 'entrindeter Dschungelstamm', lever: 'Hebel',
   cow: 'Kuh', sheep: 'Schaf', pig: 'Schwein', bat: 'Fledermaus', parrot: 'Papagei', ocelot: 'Ozelot', villager: 'Dorfbewohner'
 }
 const HANDLUNGEN = {
   gehe_zu: 'geht zu', abbauen: 'baut ab:', platzieren: 'stellt auf:', essen: 'isst', herstellen: 'stellt her:', ausruesten: 'nimmt in die Hand:',
   angreifen: 'greift an:', benutzen: 'benutzt', fliehen: 'flieht', erkunden: 'erkundet die Gegend', truhe_leeren: 'leert eine Truhe',
+  graben: 'gräbt', hinaus: 'gräbt sich nach draußen', truhe_fuellen: 'legt in eine Truhe:', geben: 'verschenkt', warten: 'wartet',
   schlafen: 'will schlafen', dorf_suchen: 'sucht ein Dorf', dorf_pluendern: 'plündert ein Dorf', dorf_angreifen: 'greift ein Dorf an'
 }
 const GRUENDE = {
@@ -27,7 +35,7 @@ const GRUENDE = {
   keine_werkbank: 'keine Werkbank', schon_in_der_hand: 'schon in der Hand', tod: 'gestorben', zeitlimit: 'hat zu lange gedauert', kein_freier_platz: 'kein Platz',
   kein_bett: 'kein Bett', keine_truhe: 'keine Truhe', server_lehnt_ab: 'Server lehnt ab', satt: 'ist satt', keine_luft: 'musste Luft holen', nicht_essbar: 'nicht essbar', nicht_angekommen: 'nicht angekommen'
 }
-const ANTRIEBE = { neugier: 'Ist neugierig', vermutung: 'Hat eine Vermutung', hunger: 'Hat Hunger', leben: 'Will überleben', fernziel: 'Arbeitet am großen Ziel', zufall: 'Probiert einfach etwas' }
+const ANTRIEBE = { neugier: 'Ist neugierig', vermutung: 'Hat eine Vermutung', hunger: 'Hat Hunger', leben: 'Will überleben', fernziel: 'Arbeitet am großen Ziel', tipp: 'Probiert einen Rat aus', enge: 'Will aus der Enge heraus', zufall: 'Probiert einfach etwas' }
 const STUFENNAMEN = [['holz', 'Holz'], ['bretter', 'Bretter'], ['werkbank', 'Werkbank'], ['holzwerkzeug', 'Holzwerkzeug'], ['stein', 'Stein'], ['steinwerkzeug', 'Steinwerkzeug'],
   ['ofen', 'Ofen'], ['kupfer', 'Kupfer'], ['eisen', 'Eisen'], ['eisenwerkzeug', 'Eisenwerkzeug'], ['diamant', 'Diamant'], ['nether', 'Nether'], ['drache', 'Enderdrache']]
 
@@ -36,7 +44,9 @@ const ding = (n) => nimm(DINGE, n) || String(n).replace(/^deepslate_(.*_ore)$/, 
 function handlung (h) {
   const [art, ...rest] = String(h).split(':')
   const wort = nimm(HANDLUNGEN, art) || art.replaceAll('_', ' ')
-  return rest.length ? `${wort} ${ding(rest.join(':'))}` : wort
+  if (art === 'geben' && rest.length) { const [wer, was] = rest.join(':').split('|'); return `schenkt ${wer}: ${ding(was || 'etwas')}` }
+  if (/^-?[\d.]+,/.test(rest[0] || '')) return art === 'gehe_zu' ? 'geht zu einer Stelle, die er kennt' : wort.replace(/:$/, '')
+  return rest.length ? `${wort} ${ding(rest.join(':'))}` : wort.replace(/:$/, '')
 }
 function grund (g) {
   if (!g) return ''
@@ -48,24 +58,80 @@ function grund (g) {
 function ziel (z) {
   const [art, ...rest] = String(z).split(':')
   const was = ding(rest.join(':'))
-  if (art === 'hat') return `will haben: ${was}`
+  if (art === 'hat') return `will ${was} haben`
   if (art === 'nahe') return `will in die Nähe von ${was}`
-  if (art === 'besiegt') return `will besiegen: ${was}`
-  if (nimm(HANDLUNGEN, art)) return 'möchte wissen, was passiert'
+  if (art === 'besiegt') return `will ${was} besiegen`
+  if (nimm(HANDLUNGEN, art)) return `will wissen, was passiert, wenn er ${NEBENSATZ[art] ? NEBENSATZ[art].replace('…', was) : 'das tut'}`
   return art === 'hunger' ? 'will satt werden' : art === 'leben' ? 'will gesund werden' : ding(z)
 }
+const NEBENSATZ = {
+  gehe_zu: 'zu … geht', abbauen: '… abbaut', platzieren: '… aufstellt', essen: '… isst', herstellen: '… herstellt', ausruesten: '… in die Hand nimmt', angreifen: '… angreift', benutzen: '… benutzt',
+  fliehen: 'flieht', erkunden: 'die Gegend erkundet', truhe_leeren: 'eine Truhe leert', truhe_fuellen: '… in eine Truhe legt', graben: 'gräbt', hinaus: 'sich nach draußen gräbt', dorf_suchen: 'ein Dorf sucht', schlafen: 'schläft'
+}
 // "neugier: hat:oak_planks (0.18) über herstellen:oak_planks < abbauen:oak_log": der letzte Schritt kommt zuerst dran.
-function warum (w) {
-  if (!w) return ''
-  const m = /^(\w+)(?:: (.*))?$/.exec(w)
-  if (!m) return w
+// Zerlegt die Kurzschrift: was er will, warum, wie stark es ihn reizt und in welchen Schritten.
+function gedanke (w) {
+  const leer = { will: '', antrieb: '', reiz: null, plan: [] }
+  if (!w) return leer
+  let m
+  if ((m = /^bitte: zu (\S+), will es selbst/.exec(w))) return { ...leer, will: `will zu ${m[1]} gehen`, antrieb: 'Er wurde darum gebeten und macht es gern' }
+  if ((m = /^bitte: (\S+) für (\S+), will es selbst/.exec(w))) return { ...leer, will: `will ${m[2]} einen Gefallen tun`, antrieb: 'Er wurde darum gebeten und macht es gern', plan: [handlung(m[1])] }
+  if ((m = /^geben: (\S+) an (\S+)(?: \(([\d.]+)\))?/.exec(w))) return { ...leer, will: `will ${m[2]} etwas schenken: ${ding(m[1])}`, antrieb: 'Probiert aus, ob Schenken sich lohnt', reiz: m[3] ? Number(m[3]) : null }
+  if ((m = /^bedrohung: ([^,\s]+)/.exec(w))) return { ...leer, will: `will sich in Sicherheit bringen oder wehren: ${ding(m[1])}`, antrieb: 'Fühlt sich bedroht' }
+  if (/^platz:/.test(w)) return { ...leer, will: 'will Platz im Inventar', antrieb: 'Hat zu viel dabei' }
+  m = /^(\w+)(?:: (.*))?$/.exec(w)
+  if (!m || /^(bitte|sprechen)$/.test(m[1])) return { ...leer, will: w }
   const antrieb = nimm(ANTRIEBE, m[1]) || ding(m[1])
-  if (!m[2]) return antrieb + '.'
+  if (!m[2]) return { ...leer, antrieb }
   const [was, kette] = m[2].split(' über ')
-  const name = was.split(' ')[0]
-  const plan = kette ? kette.split(' < ').reverse().map(handlung) : []
-  const satz = ['hunger', 'leben'].includes(name) ? `${antrieb}.` : `${antrieb}: ${ziel(name)}.`
-  return satz + (plan.length > 1 ? ` Plan: ${plan.join(', dann ')}.` : '')
+  const zahl = /\(([\d.]+)\)/.exec(was)
+  return { will: ziel(was.split(' ')[0]), antrieb, reiz: zahl ? Number(zahl[1]) : null, plan: kette ? kette.split(' < ').reverse().map(handlung) : [] }
+}
+const gross = (t) => t.charAt(0).toUpperCase() + t.slice(1)
+
+// --- Was er von jemandem hält und was er im Chat versteht ---
+function gefuehl (mag) {
+  return mag <= -0.5 ? 'mag er gar nicht' : mag <= -0.15 ? 'mag er eher nicht' : mag < 0.15 ? 'ist ihm ziemlich egal' : mag < 0.5 ? 'mag er' : 'mag er sehr'
+}
+const mal = (n, eins, viele) => n === 1 ? eins : `${n} ${viele}`
+function erlebt (x, wer) {
+  const was = x.ding ? ding(x.ding) : 'etwas'
+  if (x.was === 'gabe') return `${wer} schenkte ihm ${x.anzahl > 1 ? x.anzahl + ' × ' : ''}${was}` + (x.wert > 0.05 ? '' : '. Das brachte ihm nichts, er hatte wohl schon genug')
+  if (x.was === 'schaden') return `${wer} schlug ihn` + (x.mal > 1 ? ` ${x.mal}-mal` : '')
+  if (x.was === 'lob') return `Lob: „${x.text}“`
+  if (x.was === 'schimpfen') return `Klang böse: „${x.text}“`
+  if (x.was === 'gegeben') return `Er schenkte ${wer} ${was}` + (x.mal > 1 ? ` (${x.mal}-mal)` : '')
+  return `Er griff ${wer} an` + (x.mal > 1 ? ` (${x.mal}-mal)` : '')
+}
+// Was in den zwei Minuten geschah, nach denen er seine Meinung änderte
+function anlass (w) {
+  const g = w.geschah
+  const teile = [g.schaden && mal(g.schaden, 'ein Schlag', 'Schläge'), g.gabe && mal(g.gabe, 'ein Geschenk', 'Geschenke'), g.lob && mal(g.lob, 'ein Lob', 'Mal Lob'), g.schimpfen && mal(g.schimpfen, 'ein böser Satz', 'böse Sätze')].filter(Boolean)
+  const nach = { angreifen: 'er hatte vorher selbst angegriffen', geben: 'er hatte vorher etwas verschenkt' }[w.tat]
+  return (teile.join(', ') || 'es geschah nichts Gutes und nichts Böses') + (nach ? ` (${nach})` : '')
+}
+function wen (n, wer) { return n === '*' ? 'niemanden' : n === wer ? wer + ' nicht' : n + ' nicht' }
+// -> [was er herausgehört hat, was er daraus macht, ob er folgt: true, false oder null]
+function deutung (g) {
+  const b = g.bitte || {}
+  let was = null
+  if (g.tut) was = `Darum gebeten: ${handlung(g.tut)}.`
+  else if (g.will === 'komm') was = `Er soll zu ${g.wer} kommen.`
+  else if (b.lass === 'angreifen') was = `Er soll ${wen(b.wen, g.wer)} angreifen.`
+  else if (b.lass === 'nehmen') was = `Er soll nichts aus den Kisten von ${g.wer} nehmen.`
+  else if (b.lass === 'das') was = 'Er soll aufhören mit dem, was er gerade tut.'
+  else if (b.darf) was = b.darf === 'nehmen' ? 'Er darf wieder aus den Kisten nehmen.' : 'Er darf wieder angreifen.'
+  if (was) {
+    if (b.darf) return [was, 'Hat er sich gemerkt.', null]
+    if (g.folgt === true || (g.folgt === undefined && !g.will)) return [was, 'Er folgt.', true]
+    if (g.folgt === false) return [was, 'Er sagt Nein.', false]
+    return [was, g.tut ? 'Das geht gerade nicht oder ist ihm zu gefährlich.' : `Er sieht ${g.wer} gerade nicht.`, null]
+  }
+  if (g.wert > 0) return ['Ein Lob oder Dank.', 'Das tut ihm gut.', null]
+  if (g.wert < 0) return ['Klingt böse.', 'Das mag er nicht.', null]
+  if (g.zuruf === 'anderes') return ['Eine Bitte kennt er darin nicht.', 'Er hört auf und macht etwas anderes.', null]
+  if (g.zuruf === 'innehalten') return ['Eine Bitte kennt er darin nicht.', 'Er bleibt stehen.', null]
+  return ['Keine Bitte und kein Lob erkannt.', 'Er macht weiter wie vorher.', null]
 }
 function dauer (s) {
   s = Math.max(0, Math.round(s))
@@ -99,4 +165,4 @@ function stirbt (r) {
   const n = r.jeStunde < 10 ? r.jeStunde.toFixed(1).replace('.', ',') : String(Math.round(r.jeStunde))
   return `stirbt ${n}-mal je Stunde`
 }
-if (typeof module !== 'undefined') module.exports = { handlung, warum, grund, ding, todesgrund, dauer, rangliste, stirbt }
+if (typeof module !== 'undefined') module.exports = { gedanke, gefuehl, erlebt, anlass, deutung, handlung, grund, ding, todesgrund, dauer, rangliste, stirbt }

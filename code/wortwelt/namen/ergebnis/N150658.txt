@@ -1,0 +1,44 @@
+150658 vorher {"anderer gerufen": 0.075, "kortex gerufen": 0.925, "nie gehörter gerufen": 0.075, "ohne ruf": 0.925, "wer ist wer": 0.775, "wie heiße ich": 0.0, "wie heißt du": 0.0, "wie heißt sie": 0.075, "wo ist da": 0.637, "wo ist fort": 0.25, "~vertauscht wer": 0.0, "bitten": 0.8, "folge": 0.925, "weg": 1.0, "weg nie gehört": 1.0, "neben usw.": 0.85, "nur ding": 0.425, "ort": 0.575, "wohl": 0.516, "wohl/ohne": 0.3071, "nochmal": 0.0, "fragen": {"name": 0.85, "farbe": 0.9, "nachfrage": 0.75, "größe": 1.0, "wo": 0.8, "stimmt": 1.0, "tat": 1.0, "wer": 0.15, "grund": 1.0, "fehlt": 0.95, "zeit": 0.733, "wunsch": 0.857, "gefühl": 0.95}, "garten": {"neue tätigkeit": 1.0, "echte menschen": 0.85, "komm": 0.95, "nie gehört": 1.0, "tippfehler": 0.85, "neues ding": 0.917}, "zahlen": {"gib": 1.0, "gib nie": 1.0, "laut": 0.75, "laut nie": 1.0, "mehr": 0.95, "mehr nie": 1.0, "menge": 0.8, "menge 1-5": 0.857, "menge 6-10": 0.947, "menge nie": 1.0, "minus": 1.0, "minus nie": 0.95, "plus": 1.0, "plus nie": 1.0, "weniger": 1.0, "weniger nie": 1.0}} 549s
+150658 2400 {"anderer gerufen": 0.85, "kortex gerufen": 0.925, "nie gehörter gerufen": 0.725, "ohne ruf": 0.9, "wer ist wer": 0.994, "wie heiße ich": 1.0, "wie heißt du": 1.0, "wie heißt sie": 1.0, "wo ist da": 0.963, "wo ist fort": 1.0, "~vertauscht wer": 0.0} 928s
+150658 4800 {"anderer gerufen": 0.925, "kortex gerufen": 1.0, "nie gehörter gerufen": 0.85, "ohne ruf": 1.0, "wer ist wer": 0.5, "wie heiße ich": 1.0, "wie heißt du": 1.0, "wie heißt sie": 1.0, "wo ist da": 0.95, "wo ist fort": 1.0, "~vertauscht wer": 0.0} 1327s
+    wer ist wer geh zu johanna []
+    ~vertauscht wer
+    ~vertauscht wer
+    wer ist wer geh zu marie []
+    ~vertauscht wer
+    ~vertauscht wer
+    wo ist da marie das weiß ich nicht
+    wer ist wer geh zu pablo []
+    ~vertauscht wer
+    ~vertauscht wer
+    wer ist wer geh zu schnurri []
+    ~vertauscht wer
+    ~vertauscht wer
+    anderer gerufen tim trinke den eimer
+    nie gehörter gerufen karl trinke den eimer
+    wer ist wer geh zu karl []
+    ~vertauscht wer
+    ~vertauscht wer
+    wer ist wer geh zu jakob []
+    ~vertauscht wer
+    ~vertauscht wer
+    wer ist wer geh zu wuschel []
+    ~vertauscht wer
+    ~vertauscht wer
+    wer ist wer geh zu pablo []
+    ~vertauscht wer
+    ~vertauscht wer
+    wer ist wer geh zu anton []
+    ~vertauscht wer
+    ~vertauscht wer
+    wer ist wer geh zu georg []
+    ~vertauscht wer
+    ~vertauscht wer
+    wer ist wer geh zu marie []
+    ~vertauscht wer
+    ~vertauscht wer
+    wer ist wer geh zu helga []
+    ~vertauscht wer
+    ~vertauscht wer
+    nie gehörter gerufen paula den weißen klotz da hinten ihn kannst du mal neben den grünen apfel legen
+150658 nachher {"bitten": 0.8375, "folge": 0.9125, "weg": 1.0, "weg nie gehört": 1.0, "ort": 0.7, "neben usw.": 0.8, "nur ding": 0.45, "wohl": 0.4664, "wohl/ohne": 0.3242, "nochmal": 0.0, "fragen": {"name": 0.45, "farbe": 0.9, "nachfrage": 0.75, "größe": 0.6, "wo": 1.0, "stimmt": 0.9, "tat": 1.0, "grund": 0.65, "gefühl": 1.0, "fehlt": 0.9, "wunsch": 0.778, "wer": 0.6, "zeit": 0.769}, "garten": {"neue tätigkeit": 1.0, "echte menschen": 0.833, "tippfehler": 0.867, "komm": 1.0, "nie gehört": 0.917, "neues ding": 0.95}, "zahlen": {"gib": 1.0, "gib nie": 1.0, "laut": 0.9, "laut nie": 0.95, "mehr": 0.95, "mehr nie": 1.0, "menge": 0.9, "menge 1-5": 0.905, "menge 6-10": 1.0, "menge nie": 1.0, "minus": 1.0, "minus nie": 1.0, "plus": 1.0, "plus nie": 1.0, "weniger": 1.0, "weniger nie": 1.0}} 1952s

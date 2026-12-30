@@ -55,6 +55,7 @@ def pruefe(g0, z0, saat, je=60):
 
 def alt(g, z, saat):
     g, z = copy.deepcopy((g, z))
+    z.NEUES_TUN = 0                 # dieselben Bitten wie früher
     g.gespraech.FRAGT, g.gespraech.ERZAEHLT, g.gespraech.offen = "", False, None
     a = leben.pruefe(g, z, saat, 80)
     m = messen3.pruefe(g, z, saat, 20)

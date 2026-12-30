@@ -111,6 +111,15 @@ class Test(unittest.TestCase):
         fuehre_aus(l, g, "1", "lauf", {}, [], False)
         self.assertFalse(any(x["typ"] == "abbruch" for x in l.gesendet))
 
+    def test_gestoppt_ist_nicht_gescheitert(self):
+        g = Gehirn(hallo(), saat=1)
+        g.wahrnehmen(sicht(0, ()))
+        l = Leitung({"typ": "ergebnis", "id": "1", "ok": False, "grund": "gestoppt", "t": 260}, sicht(260, ()))
+        erg, m, vorfall = fuehre_aus(l, g, "1", "tanze", {}, [], False)
+        self.assertEqual(vorfall["reaktion"], ("gestoppt", None))
+        g.erlebe("tanze", erg, m, [], vorfall)
+        self.assertEqual(g.modell.erwarte("tanze"), Gehirn(hallo(), saat=1).modell.erwarte("tanze"))
+
     def test_fliehen_gelingt_in_der_jagdwelt(self):
         """Die karge Welt macht fliehen zur Sackgasse; das hatte die Messung zuerst wertlos gemacht."""
         for koerper, (steckt, _) in KOERPER.items():

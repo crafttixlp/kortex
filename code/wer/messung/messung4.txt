@@ -1,0 +1,1 @@
+Antworten verstanden {'ja': '52/55', 'berichtigt': '54/60', 'nein': '20/20', 'anderes': '24/25'} alle 0.938, falscher Fakt gemerkt 1 (0.006)

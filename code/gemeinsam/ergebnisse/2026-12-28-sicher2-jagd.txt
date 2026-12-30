@@ -1,0 +1,4 @@
+jagd, Saaten 52200-52391, 4 Tage. tode je Tag, alles Übrige außer meilen und stufen in %
+schmerz200  meilen 4.74  stufen 6.27  tode 1.95  fest 2.01  naechte 50.88  unten 0.00  gefuehl 0.00  schwach 11.42  drin 0.00
+schmerz200+sicher2400meilen 5.16  stufen 6.65  tode 2.11  fest 2.03  naechte 54.80  unten 0.00  gefuehl 4.53  schwach 11.60  drin 0.00
+schmerz200+sicher2400 minus schmerz200: meilen +0.42 [+0.11, +0.74] | stufen +0.39 [+0.17, +0.62] | tode +0.16 [+0.03, +0.28] | fest +0.03 [-0.22, +0.27] | naechte +3.92 [-1.55, +9.52] | unten +0.00 [+0.00, +0.00] | gefuehl +4.53 [+4.26, +4.81] | schwach +0.18 [-1.36, +1.69] | drin +0.00 [+0.00, +0.00]

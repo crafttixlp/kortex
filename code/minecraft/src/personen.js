@@ -1,8 +1,9 @@
 'use strict'
 // Andere Spieler als Personen: Name, was sie Kortex tun (Ereignis "von_person"), Spielchat hören, etwas geben.
-// Chattext ist nur Erfahrung: Er wird gemeldet, nie ausgeführt. Ein Name ist kein Beweis, wer dahintersteckt.
+// Chattext ist nur Erfahrung: Er wird gemeldet, nie ausgeführt (einzige Ausnahme: "stopp", siehe stopp.js). Ein Name ist kein Beweis, wer dahintersteckt.
 const { goals } = require('mineflayer-pathfinder')
 const { laufe, nein } = require('./faehigkeiten')
+const { istStopp } = require('./stopp')
 
 const LAENGSTER_TEXT = 200
 const istSpieler = (e) => e?.type === 'player' || e?.name === 'player'
@@ -152,6 +153,8 @@ function horche (k) {
     const vorn = nah && !Object.values(bot.entities).some((e) => istSpieler(e) && e !== p.entity && e !== bot.entity && e.position.distanceTo(p.entity.position) < abstand)
     k.sprecher?.hoerte(wer)
     melde(wer, 'text', { text, nah, vorn, gemeint: an, um: Date.now() })
+    // Die eine Ausnahme (Schalter STOPP): "stopp" wirkt sofort. Andere Kortexe können ihn damit nicht anhalten.
+    if (k.halt && stamm(wer) !== stamm(bot.username) && (an === 'ich' || (an === 'offen' && nah)) && istStopp(text)) k.halt.ruf(wer)
   })
 }
 

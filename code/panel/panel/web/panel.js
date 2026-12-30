@@ -74,7 +74,8 @@ async function takt () {
     if (nr === gewaehlt) protokoll(zeilen)
     $('app').hidden = false
     $('tor').hidden = true
-    $('alt').hidden = true
+    $('alt').hidden = !stand.liest_nach
+    $('alt').textContent = 'Das Panel liest noch alte Tagebücher. Rangliste und Mögen stimmen erst, wenn das fertig ist.'
     zeige()
   } catch (f) {
     if (f.message === 'abgemeldet' || f.message === 'gewechselt') return     // beim Wechsel läuft schon ein neuer Takt
@@ -131,7 +132,7 @@ function waehle (nr) {
   if (nr) { zentriere(nr); $('einzeln').scrollIntoView({ block: 'nearest' }) }
   takt()
 }
-// --- Zwei Gruppen in zwei Welten: immer nur eine zu sehen, denn die Orte haben nichts miteinander zu tun ---
+// --- Je Server eine Gruppe in ihrer eigenen Welt: immer nur eine zu sehen, denn die Orte haben nichts miteinander zu tun ---
 function wechsle (nr) {
   gruppe = nr
   gewaehlt = einzeln = null
@@ -146,12 +147,12 @@ function zeigeGruppen () {
   const da = stand.gruppen
   $('gruppen').hidden = da.length < 2
   if ($('gruppen').children.length !== da.length) {
-    $('gruppen').replaceChildren(...da.map((g) => { const b = el('button', '', `Gruppe ${g.nr}`, el('small')); b.addEventListener('click', () => wechsle(g.nr)); return b }))
+    $('gruppen').replaceChildren(...da.map((g) => { const b = el('button', '', `Server ${g.nr}`, el('small')); b.addEventListener('click', () => wechsle(g.nr)); return b }))
   }
   da.forEach((g, i) => {
     const b = $('gruppen').children[i]
     b.setAttribute('aria-pressed', String(g.nr === gruppe))
-    b.lastChild.textContent = `${g.laufen} von ${g.alle}`
+    b.lastChild.textContent = `${g.laufen}/${g.alle}`
   })
 }
 function zeige () {
@@ -216,9 +217,10 @@ function zeigeEinzeln () {
     el('div', 'kopf', el('h2', '', k.name), zurueck),
     gross,
     ...abschnitt('Was er tut', el('p', '', (zustand(k) || (k.tut ? handlung(k.tut) : 'wartet')) + (k.seit ? `, seit ${dauer(jetzt() - k.seit)}` : '')),
-      el('p', 'leise', warum(k.warum)),
       k.gleiche >= HAENGT ? el('p', 'warnung', `Dieselbe Handlung ${k.gleiche}-mal hintereinander.`) : '',
-      z ? el('p', 'leise', `Davor: ${handlung(z.tut)}, ${z.ok ? 'geklappt' : 'nicht geklappt'}${!z.ok && z.grund ? ` (${grund(z.grund)})` : ''}.`) : ''),
+      z ? el('p', 'leise', `Davor: ${handlung(z.ziel ? `${z.tut}:${z.ziel}` : z.tut)}, ${z.ok ? 'geklappt' : 'nicht geklappt'}${!z.ok && z.grund ? ` (${grund(z.grund)})` : ''}.`) : ''),
+    ...warumTeil(k),
+    ...(einzeln?.nr === k.nr ? [...chatTeil(einzeln), ...leuteTeil(einzeln)] : []),
     ...abschnitt('Wo er ist', el('p', '', p ? `${Math.round(p[0])} / ${Math.round(p[1])} / ${Math.round(p[2])} (x, Höhe, z)` : 'unbekannt', el('span', 'leise', `, Stand ${alt}`)),
       Object.keys(nahe).length ? el('p', 'leise', 'In der Nähe: ' + Object.entries(nahe).map(([a, n]) => (n > 1 ? n + ' × ' : '') + ding(a)).join(', ')) : ''),
     ...abschnitt('Selbst geschafft', stufen, el('p', 'leise', `Platz ${rangliste(stand.alle).findIndex((r) => r.k.nr === k.nr) + 1} von ${stand.alle.length}, ${stirbt(rangliste(stand.alle).find((r) => r.k.nr === k.nr))}. ${k.holz} Stämme gesammelt in ${dauer(k.spielzeit)} Spielzeit`)),
@@ -232,9 +234,61 @@ function zeigeEinzeln () {
       ? el('ol', 'tode', ...einzeln.todesliste.map((t) => el('li', '', todesgrund(t), el('span', 'leise', `, ${t.zeit ? new Date(t.zeit * 1000).toLocaleString('de-AT', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'nach ' + dauer(t.spielzeit) + ' Spielzeit'}, dabei: ${handlung(t.dabei)}`))))
       : el('p', 'leise', 'Noch keiner.')))
   }
+  // Aufgeklapptes bleibt offen, obwohl alle zwei Sekunden neu gezeichnet wird.
+  const listen = (tu) => kasten.querySelectorAll('details').forEach((e) => tu(e, e.firstChild.textContent))
+  const fokusListe = kasten.contains(document.activeElement) && document.activeElement.tagName === 'SUMMARY' ? document.activeElement.textContent : null
+  offeneListen = new Set(); listen((e, n) => { if (e.open) offeneListen.add(n) })
   kasten.replaceChildren(...teile.filter(Boolean))
+  listen((e, n) => { e.open = offeneListen.has(n); if (n === fokusListe) e.firstChild.focus({ preventScroll: true }) })
   if (kasten.querySelector('.tode')) kasten.querySelector('.tode').scrollTop = scroll
-  if (alterFokus) zurueck.focus()
+  if (alterFokus && !fokusListe) zurueck.focus({ preventScroll: true })
+}
+// Warum er das tut: sein Wunsch, der Plan dorthin und was er davor wollte.
+function warumTeil (k) {
+  const g = gedanke(k.warum)
+  if (!g.will && !g.antrieb) return []
+  const davor = einzeln?.nr === k.nr ? einzeln.wuensche.slice(1) : []
+  return abschnitt('Warum er das tut',
+    el('p', '', g.will ? `Er ${g.will}.` : `${g.antrieb}.`),
+    g.will && g.antrieb ? el('p', 'leise', `Grund: ${g.antrieb}.${g.reiz === null ? '' : ` So sehr reizt es ihn: ${Math.round(g.reiz * 100)} von 100.`}`) : '',
+    g.plan.length > 1 ? el('ol', 'plan', ...g.plan.map((s, i) => el('li', i ? '' : 'dran', s, i ? '' : el('span', 'leise', ' (jetzt)')))) : '',
+    davor.length ? el('details', '', el('summary', '', 'Was er davor wollte'), el('ul', 'zeilen', ...davor.map((w) => {
+      const x = gedanke(w.wunsch)
+      return el('li', '', gross(x.will || x.antrieb), el('span', 'leise', w.ok + w.nein > 1 ? `, ${w.ok} von ${w.ok + w.nein} Schritten geklappt` : w.ok ? ', geklappt' : w.nein ? ', nicht geklappt' : ''))
+    }))) : '')
+}
+const wannWar = (x, spielzeit) => x.zeit ? `vor ${dauer(Math.max(0, jetzt() - x.zeit))}` : `vor ${dauer(spielzeit - x.spielzeit)} Spielzeit`
+function chatTeil (d) {
+  if (!d.gehoert.length) return abschnitt('Was er im Chat verstanden hat', el('p', 'leise', 'Ihm hat noch niemand geschrieben.'))
+  const saetze = d.gehoert.map((g) => {
+    const [was, tut, folgt] = deutung(g)
+    return el('li', '', el('p', 'satz', `${g.wer}: „${g.text}“`, el('small', 'leise', g.um ? ` vor ${dauer(Math.max(0, jetzt() - g.um))}` : '')),
+      el('p', '', `Verstanden: ${was} `, el('b', folgt === true ? 'ja' : folgt === false ? 'neinwort' : 'leise', tut)),
+      g.sicher ? '' : el('p', 'leise', 'Er war nicht sicher, ob er gemeint war.'),
+      g.sagt ? el('p', 'leise', `Er sagte danach: „${g.sagt}“`) : '')
+  })
+  return abschnitt('Was er im Chat verstanden hat', el('ol', 'zeilen', ...saetze.slice(0, 4)),
+    saetze.length > 4 ? el('details', '', el('summary', '', 'Ältere Sätze'), el('ol', 'zeilen', ...saetze.slice(4))) : '')
+}
+// Von ganz links (mag er gar nicht) bis ganz rechts (mag er sehr)
+function waage (mag) {
+  const x = 100 + mag * 96
+  return svg('svg', { class: 'waage', viewBox: '0 0 200 14', role: 'img', 'aria-label': `${Math.round(mag * 100)} auf einer Skala von −100 bis 100` },
+    svg('path', { class: 'skala', d: 'M4 7H196M100 2V12' }), svg('path', { class: mag < 0 ? 'mies' : 'lieb', d: `M100 7H${x}` }), svg('circle', { class: mag < 0 ? 'mies' : 'lieb', cx: x, cy: 7, r: 5 }))
+}
+const punkte = (m) => String(Math.round(m * 100)).replace('-', '−')
+let offeneListen = new Set()
+function leuteTeil (d) {
+  const spielzeit = stand.alle.find((k) => k.nr === d.nr).spielzeit
+  const menschen = d.leute.filter((p) => p.mensch); const andere = d.leute.filter((p) => !p.mensch)
+  const teile = menschen.flatMap((p) => abschnitt(`Was er von ${p.wer} hält`,
+    el('p', '', `${p.wer} ${gefuehl(p.mag)}`, el('span', 'leise', ` (${punkte(p.mag)}, möglich ist −100 bis 100)`)), waage(p.mag),
+    p.wandel.length ? el('p', 'klein', 'So hat sich das geändert:') : '',
+    p.wandel.length ? el('ul', 'zeilen', ...p.wandel.slice(0, 4).map((w) => el('li', '', el('b', w.auf > w.von ? 'ja' : 'neinwort', `${w.auf > w.von ? '▲' : '▼'} ${punkte(w.von)} auf ${punkte(w.auf)}`), `: ${anlass(w)}`, el('span', 'leise', `, ${wannWar(w, spielzeit)}`)))) : '',
+    p.erlebt.length ? el('details', '', el('summary', '', `Was er mit ${p.wer} erlebt hat`), el('ul', 'zeilen', ...p.erlebt.map((x) => el('li', '', erlebt(x, p.wer), el('span', 'leise', `, ${wannWar(x, spielzeit)}`))))) : ''))
+  if (andere.length) teile.push(...abschnitt('Was er von den anderen Kortexen hält', el('ul', 'andere', ...andere.map((p) => el('li', '', el('span', '', p.wer), waage(p.mag), el('span', 'leise', punkte(p.mag)))))))
+  if (!d.leute.length) teile.push(...abschnitt('Wen er kennt', el('p', 'leise', 'Er hat noch niemanden näher kennengelernt.')))
+  return teile
 }
 let zeigerBei = null
 function verlauf (d) {

@@ -11,15 +11,20 @@ from chat import deuten, stile
 
 from . import antworten as an
 from .ansage import Ansagen
-from .zuruf import Zurufe
+from .zuruf import ANGEBOT, ANGEBOT_KURZ, FUER_SICH, HILFE, HUNGER, JA_FRAGE, Zurufe, nachhaken
 from .finder import Finder
 from .formen import SAG, SCHLECHT_GESAGT, WIDERSPRUCH, Formen, ohne_einleitung
 from .formen import NEIN as BLOSS_NEIN
 from .fragen import Frager
+from .jetzt import Jetzt
 from .netz import Netz
+from .rat import SOFORT, Rat
+from . import rueckfrage
 from .regelfinder import vorsilbe
 from .regeln import GELEHRT, NUR_JETZT, Regeln, satz, stuecke
 from .verstehen import ARTEN, UNGLUECK, Versteher
+from .wer import SPRECHER, Wer
+from .wer import stuecke as stuecke_wer
 from .woerter import THEMA, Woerter
 
 LAGE = {"dank": "lieb", "zuspruch": "lieb", "beleidigung": "spott", "klage": "klage", "freude": "jubel", "frage": "frage"}
@@ -28,23 +33,42 @@ BELEIDIGUNG = dict(ARTEN)["beleidigung"]
 PAUSE = 6 * 3600        # so lange still = neues Gespräch
 GEHOERT = "gehoert:"    # "gehoert:truhe": wem etwas gehört, nur gehört und nicht erlebt
 SAGT = "fakt:"          # so heißen einzelne Fakten im Wissen des Kerns: "fakt:mag:gitarre"
+VON = "von:"            # Fakten über andere, erzählt von dieser Person: "von:bruder:wohnt:graz"
+GEFRAGT = "rueck:"      # Rückfrage mit Antwort: Satz, Satz davor, Vermutung, was stimmt
+FUERWORT = {"er", "sie", "es", "ihn", "ihm", "ihr", "ihnen", "der", "die", "den", "dem", "das"}
 
 
 class Plauderer:
-    def __init__(self, kortex, uhr=time.time, versteher=None, gehirn=None, frager=None, formen=True, regeln=True, ansagen=False, zurufe=False):
-        """gehirn: das Leben im Spiel, von dem er erzählen kann (wird nur gelesen). ansagen, zurufe: siehe ansage.py und zuruf.py, Hürden zum Teil verfehlt, daher aus"""
+    def __init__(self, kortex, uhr=time.time, versteher=None, gehirn=None, frager=None, formen=True, regeln=True, ansagen=False, zurufe=False, hilfe=False, rat=None, wer=None, rueck=False, jetzt=False):
+        """gehirn: das Leben im Spiel, von dem er erzählen kann (wird nur gelesen). ansagen, zurufe, hilfe: siehe ansage.py und zuruf.py, Hürden zum Teil verfehlt, daher aus.
+        rat(wer, tipp) -> bool: gibt einen verstandenen Rat zum Ausprobieren weiter, siehe rat.py. Ohne: Rat wird nicht erkannt.
+        jetzt: Fragen nach dem Jetzt, krumme Schreibweisen, Antworten auf seine Fragen, siehe jetzt.py
+        wer: ein Wer aus wer.py oder True (lädt es selbst), dann lernt er auch, was über andere gesagt wird. Ohne: jeder Fakt gilt dem Sprecher.
+        rueck: ist er mit wer nicht sicher, fragt er einmal nach und lernt aus der Antwort, siehe rueckfrage.py"""
         self.k, self.uhr = kortex, uhr
+        self.nachgehakt = set()                     # was er schon gefragt hat, fragt er nicht noch einmal
+        self.von_wem = {}                           # wer -> der Satz, in dem zuletzt jemand vorkam, für "er" und "sie"
         self.v = versteher or Versteher(netz=Netz.lade(), finder=Finder.lade())
         self.frager, self.selbst = frager or Frager.lade(), None
         if gehirn is not None:
             from .selbst import Selbst
             self.selbst = Selbst(gehirn)
         self.w = self.v.w
+        self.wer_netz = Wer.lade(self.w) if wer is True else wer
+        self.antwort_netz = rueckfrage.Antwort.lade(self.wer_netz) if rueck else None
+        self.rueck = self.wer_netz if self.antwort_netz else None
         self.formen = Formen(self.w) if formen else None
         self.regeln = Regeln.lade() if regeln else None
         self.ansagen = Ansagen(self.w, self.selbst and (lambda x: self.selbst.ding(x))) if ansagen else None
         self.zurufe = Zurufe(self.w, (self.ansagen or Ansagen(self.w, self.selbst and (lambda x: self.selbst.ding(x))))._ding) if zurufe else None
         self.sagte = {}                             # wer -> sein letzter Satz an diese Person, der Körper darf eigene Gedanken eintragen
+        self.rate = rat if self.selbst else None
+        self.rat = Rat((self.ansagen or Ansagen(self.w)).spielding, selbst=self.selbst) if self.rate else None
+        self.jetzt = Jetzt((self.ansagen or Ansagen(self.w)).spielding, self.w, self.selbst) if jetzt and self.selbst else None
+        self.rat_offen = {}                         # wer -> art des Vorschlags, wenn er nachfragte, welches Ding gemeint ist
+        self.zuvor = {}                             # wer -> der letzte Satz dieser Person
+        self.hilfe = hilfe                          # Hilfsangebote und "ja oder nein?"
+        self.ja_frage = {}                          # wer -> (letzte Ja-Nein-Frage der Person, seine Antwort), für "ja oder nein?"
         self.thema = {}                             # wer -> [Thema seiner letzten Frage, wie viele Nachrichten her]
         self.davor = {}                             # wer -> was zuletzt war: {"text", "fakten", "form", "unklar", "frage", "gesagt"}
         self.offen, self.n, self.letzte, self.gedanken = None, 0, None, []
@@ -60,6 +84,8 @@ class Plauderer:
                     self.formen.erlebe(e["thema"], e["wert"], e["wer"])
                 elif e["typ"] == "wissen" and e["thema"].startswith("regel:") and self.regeln:
                     self.regeln.lerne(e["thema"][6:], *json.loads(e["wert"]))
+                elif e["typ"] == "wissen" and e["thema"].startswith(GEFRAGT) and self.rueck:
+                    self.rueck.lerne(*json.loads(e["wert"]))
                 elif e["typ"] == "anlass":
                     self.zuletzt[e["anlass"]["wer"]] = e["anlass"].get("t", 0)
                     self.n += 1
@@ -72,6 +98,100 @@ class Plauderer:
     def fakten(self, wer):
         """-> [(beziehung, was, text dazu)], Neues zuletzt"""
         return [(*t[len(SAGT):].split(":", 1), v) for (x, t), v in self.k.nachfragen.wissen.items() if x == wer and t.startswith(SAGT) and v]
+
+    def ueber_andere(self, wer):
+        """-> [(person, beziehung, was, text dazu)], so wie wer es erzählt hat"""
+        return [(*t[len(VON):].split(":", 2), v) for (x, t), v in self.k.nachfragen.wissen.items() if x == wer and t.startswith(VON) and v]
+
+    def _liest(self, wer, text):
+        """-> [(person, beziehung, was, sicherheit)] aus wer.py, mit rueck auch Unsicheres"""
+        ab = self.rueck.FRAGT if self.rueck else None
+        alle, self.war_davor = self.wer_netz.fakten(text, ab), ""
+        if not alle and FUERWORT & {x[0] for x in stuecke_wer(text)[:2]}:      # "er mag pilze": der Satz davor sagt, wer
+            self.war_davor = self.von_wem.get(wer, "")
+            alle = [x for x in self.wer_netz.fakten(text, ab, self.war_davor) if x[0] != SPRECHER]
+        return alle
+
+    def _andere(self, wer, text, v):
+        """Wer tut oder ist was? Was anderen gehört, kommt aus v.fakten heraus und wird bei ihnen gemerkt -> wie viel das war"""
+        alle = self._liest(wer, text)
+        sicher = [f for f in alle if f[3] >= self.wer_netz.AB]
+        if self.rueck and v.art not in ("beleidigung", "abschied", "zuspruch", "dank", "unklar"):
+            offen = [f for f in alle if f not in sicher and f[0] not in FUERWORT and f[2] not in {x[2] for x in sicher} and (wer, *f[:3]) not in self.nachgehakt]
+            if offen:
+                self.unsicher = max(offen, key=lambda f: f[3])[:3], text, self.war_davor
+        v.fakten = [f for f in v.fakten if f[0] in ("fühlt", "ist_ein")] + [(b, was) for p, b, was, _ in sicher if p == SPRECHER]
+        return sum(self._merke_andere(wer, f, text) for f in sicher if f[0] != SPRECHER and f[0] not in FUERWORT)       # "er" ohne jemanden davor: lieber nichts merken
+
+    def _merke_andere(self, wer, f, text):
+        p, b, was = f[:3]
+        if p in {x[0] for x in stuecke_wer(text)}:
+            self.von_wem[wer] = text
+        gegen = b.removesuffix("_nicht") if b.endswith("_nicht") else b + "_nicht"
+        for q, c, x, _ in self.ueber_andere(wer):
+            if q == p and (c == b and x != was and b in ("wohnt", "alter", "heisst") or c == gegen and x == was):
+                self._vergiss(wer, (q, c, x))
+        self.k.empfange({"typ": "wissen", "wer": wer, "thema": f"{VON}{p}:{b}:{was}", "wert": text})
+        self.gedanken.append(f"{p} (von {wer}) · {b} · {was}")
+        return 1
+
+    def _vergiss(self, wer, f):
+        thema = f"{SAGT}{f[1]}:{f[2]}" if f[0] == SPRECHER else VON + ":".join(f)
+        if self.k.nachfragen.wissen.get((wer, thema)):
+            self.k.empfange({"typ": "wissen", "wer": wer, "thema": thema, "wert": ""})
+
+    def _frage_nach(self, wer, gemerkt):
+        """Er ist nicht sicher, ob er den Satz verstanden hat, und fragt statt alles anderen genau das"""
+        f, text, davor = self.unsicher
+        self.pending = ("wer", wer, f, text, davor)
+        self.nachgehakt.add((wer, *f))
+        self.gedanken.append(f"Rückfrage · {' · '.join(f)} · unsicher")
+        return f"{'Gut, das merke ich mir. ' if gemerkt else ''}{rueckfrage.frage(f, f'{davor} {text}', an.gross)}"
+
+    def _auf_rueckfrage(self, wer, text, jetzt):
+        """-> Antwortsatz, wenn text seine Rückfrage beantwortet; None: keine Antwort, die Frage verfällt"""
+        _, wen, f, satz, davor = self.pending
+        if wen != wer:
+            return None                             # jemand anderer redet dazwischen, das ist keine Antwort
+        self.pending = None
+        if not (d := self.antwort_netz.deute(text, f, f"{davor} {satz}")):
+            return None
+        art, neu = d
+        richtig = f if art == "ja" else neu
+        if art == "nein":
+            self._vergiss(wer, f)
+        if richtig:
+            quelle = satz if art == "ja" else " ".join(rueckfrage.teile(richtig, f"{text} {satz}", an.gross, True))
+            if richtig[0] == SPRECHER:
+                self._merke(wer, richtig[1:], quelle, None)
+            else:
+                self._merke_andere(wer, richtig, quelle)
+        beispiel = [satz, davor, f, richtig]
+        self.k.empfange({"typ": "wissen", "wer": wer, "thema": f"{GEFRAGT}{satz[:60].lower()}", "wert": json.dumps(beispiel, ensure_ascii=False)})
+        self.rueck.lerne(*beispiel)
+        self.gedanken.append(f"Rückfrage · beantwortet · {' · '.join(richtig) if richtig else 'stimmt nicht'}")
+        rest = rueckfrage.VORSATZ.sub("", text)
+        if art == "ja" and len(rest.split()) > 2 and rest != text:         # "ja und er mag pizza"
+            return f"Gut. {self._nachricht(wer, rest)}"
+        self.n += 1
+        self._reaktion(text, jetzt, None)
+        if art == "ja":
+            return "Gut, dann habe ich es richtig verstanden."
+        return f"Ach so: {rueckfrage.aussage(richtig, f'{text} {satz}', an.gross)}. Das merke ich mir." if richtig else "Gut, dass ich gefragt habe. Dann merke ich mir das nicht."
+
+    def _nach_anderen(self, wer, text):
+        """"wo wohnt mein bruder?" -> was wer selbst darüber erzählt hat, im Wortlaut; None: es geht um niemanden, den er kennt"""
+        t = {x[0] for x in stuecke_wer(text)}
+        fs = self.ueber_andere(wer)
+        if not (p := next((f[0] for f in reversed(fs) if f[0] in t), None)):
+            return None
+        fs = [f for f in fs if f[0] == p]
+        will = next((b for b, w in (("wohnt", {"wo", "wohnt"}), ("alter", {"alt"}), ("heisst", {"heißt", "heisst", "name"}), ("mag", {"mag", "liebt", "gern", "gerne"}),
+                                    ("hat", {"hat"}), ("will", {"will", "möchte"}), ("macht", {"macht", "tut"})) if w & t), None)
+        passt = [f for f in fs if f[1].removesuffix("_nicht") == will] if will else fs
+        if not passt:
+            return f"Das hast du mir über {an.gross(p)} noch nicht erzählt."
+        return "Du hast mir erzählt: " + " ".join(f"„{x[:120]}“" for x in dict.fromkeys(f[3] for f in passt[-3:]))
 
     def _merke(self, wer, f, text, gefragt):
         if f[0] == "ist_ein":
@@ -92,8 +212,12 @@ class Plauderer:
     # --- Gespräch ------------------------------------------------------------------
 
     def nachricht(self, wer, text):
+        if self.jetzt:
+            text = self.jetzt.gerade(text)
         antwort = self._nachricht(wer, text)
-        self.sagte[wer] = antwort
+        self.sagte[wer], self.zuvor[wer] = antwort, text
+        if self.hilfe and not nachhaken(text):
+            self.ja_frage[wer] = (text, antwort) if JA_FRAGE.match(text) or HILFE.search(text) or ANGEBOT.search(text) or HUNGER.search(text) else None
         if self.zurufe:                             # worum ging es zuletzt? Für "und du?"
             alt = self.thema.get(wer)
             if (t := next((k for k, v in an.FRAGE.items() if any(f in antwort for f in v)), None)) or re.search(r"wie geht es dir\?", antwort, re.I):
@@ -110,12 +234,21 @@ class Plauderer:
         self.zuletzt[wer] = jetzt
         gefragt = self.pending[1] if self.pending and self.pending[0] == "thema" else None
         davor, self.davor[wer] = self.davor.get(wer), None
+        self.unsicher = None                        # (Fakt, Satz, Satz davor), nach dem er gleich fragt
+        if self.pending and self.pending[0] == "wer" and (antwort := self._auf_rueckfrage(wer, text, jetzt)):
+            return antwort
         if self.regeln and (antwort := self._lerne_regel(wer, text, davor)):
             self.davor[wer] = davor and {**davor, "frage": False}
             return antwort
         if self.formen and davor and (antwort := self._lerne_form(wer, text, davor)):
             return antwort
         if self.ansagen and not (self.pending and self.pending[0] == "was_ist") and (antwort := self._ansage(wer, text, jetzt)):
+            return antwort
+        if self.hilfe and (antwort := self._hilfe(wer, text, jetzt)):
+            return antwort
+        if self.jetzt and (antwort := self._gerade_jetzt(wer, text, jetzt)):
+            return antwort
+        if self.rat and not deuten.zuspruch(text) and (antwort := self._rat(wer, text, jetzt)):
             return antwort
         if self.zurufe and not deuten.zuspruch(text) and (antwort := self._zuruf(wer, text, jetzt, davor)):
             return antwort
@@ -133,6 +266,8 @@ class Plauderer:
             tun = {x for x in stuecke(text)[1:2] if x not in ich}
             v.fakten = [x for x in v.fakten if x[1] not in tun or self.w.kategorien(x[1])]
             v.unbekannt = [x for x in v.unbekannt if x not in tun]
+        andere = self._andere(wer, text, v) if self.wer_netz and not passt and v.art != "frage" and not self.v.kennt(text) and len(text.split()) > 2 else 0
+        self.ueber_wen = andere if not v.fakten else 0
         self.davor[wer] = jetzt_war = {"text": text, "fakten": [tuple(f) for f in v.fakten], "form": passt and passt[1], "unklar": False, "gesagt": []}
         self.war = jetzt_war
         knapp = re.fullmatch(r"\W*(?:(?:das|es) ist )?(?:eine?|ne|n) ([\w-]+)\W*", text.lower())
@@ -153,13 +288,13 @@ class Plauderer:
         self.n += 1
         nr = f"{jetzt:.3f}-{self.n}"
         fremd = next((x for x in v.unbekannt if x not in self.fremd and x not in self.gelernt and len(x.split()) <= 2), None) if not nebenbei and v.art == "aussage" else None
-        darf = not fremd and lage not in stile.OHNE_NACHFRAGE and v.art not in ("abschied", "frage") and (nebenbei or v.art) != "frage"
+        darf = not fremd and not self.unsicher and lage not in stile.OHNE_NACHFRAGE and v.art not in ("abschied", "frage") and (nebenbei or v.art) != "frage"
         a = self.k.empfange({"typ": "anlass", "id": nr, "t": jetzt, "wer": wer, "kreis": [wer], "lage": lage, "text": text,
                              "erlaubt": stile.erlaubt(lage), "fragen": darf, "gemeint": "ich"})
         self.offen, self.letzte = {"id": nr, "wer": wer, "t": jetzt, "a": a}, a
         war, self.pending = self.pending, None
         self.nachgefragt = bool(war) and war[0] == "weiter"
-        antwort = self._sage(wer, text, v, a, nebenbei, fremd, pause, gefragt, ich)
+        antwort = self._frage_nach(wer, andere or v.fakten) if self.unsicher and not nebenbei else self._sage(wer, text, v, a, nebenbei, fremd, pause, gefragt, ich)
         self.gedanken.append(f"Kortex · wählt · {a['wahl']} · erwartet {a['erwartet']:+.2f}")
         jetzt_war["frage"] = "?" in antwort
         return " ".join(antwort.split())
@@ -225,7 +360,7 @@ class Plauderer:
         soll = {"schlagen": f"{teil if not mit_ort else ''}nicht {'' if teil and not mit_ort else 'mehr '}schlagen", "abbauen": f"{teil}nicht abbauen" if not mit_ort else f"{teil}nichts abbauen",
                 "nehmen": f"{teil}nichts nehmen" if mit_ort else f"{teil}in Ruhe lassen" if teil else "nichts nehmen",
                 "weg": f"{teil}wegbleiben" if teil.startswith(("von ", "vom ")) else "weggehen"}[x.was]
-        ehrlich = " Ob ich mich im Spiel daran halte, kann ich noch nicht versprechen." if self.selbst else ""
+        ehrlich = "" if not self.selbst else " Daran halte ich mich." if getattr(self, "befolgt", None) else " Ob ich mich im Spiel daran halte, kann ich noch nicht versprechen."
         return f"Ich habe verstanden: Ich soll {soll}. Das merke ich mir.{ehrlich}"
 
     @staticmethod
@@ -244,6 +379,98 @@ class Plauderer:
 
     # --- Zurufe ----------------------------------------------------------------------
 
+    def _ja_nein(self, text):
+        """Fragt jemand, ob er Hilfe braucht oder Hunger hat? -> Antwort, die mit Ja oder Nein beginnt, oder None"""
+        text = re.sub(r"\bh(?:lif|ilf|il|if)f?e\b", "hilfe", re.sub(r"\bbrauchsd?t?\b", "brauchst", text, flags=re.I), flags=re.I)
+        hunger = HUNGER.search(text)
+        if not hunger and (not (HILFE.search(text) or ANGEBOT.search(text) or ANGEBOT_KURZ.search(text) or self._bietet_essen(text)) or FUER_SICH.search(text)):
+            return None
+        if not self.selbst:
+            return "Nein, Hunger habe ich nie, ich bin ein Programm." if hunger else "Nein, danke. Hier im Chat brauche ich nichts."
+        b = self.selbst.braucht(bool(hunger))
+        return f"{b[0]}, {b[1]}." if b else None
+
+    def _bietet_essen(self, text):
+        """"willst du ein steak": ein Angebot, wenn es etwas zu essen ist"""
+        m = re.match(r"\W*(?:hey |na )?(?:willst|magst|möchtest|brauchst)(?: du)? (?:(?:ein\w*|n|nen|a|an|was|bissl|bisschen|etwas|paar|mein\w*) )*([\w-]+)(?: von mir| haben| essen| abhaben)?\W*$", text, re.I)
+        return bool(m) and (self.w.kategorien(m[1]) or [""])[0] == "essen"
+
+    def _hilfe(self, wer, text, jetzt):
+        hakt = nachhaken(text)
+        antwort = None
+        if hakt:
+            frage, war = self.ja_frage.get(wer) or (None, "")
+            if not frage:
+                antwort = "Worauf soll ich mit Ja oder Nein antworten? Stell mir die Frage bitte noch einmal."
+            else:
+                antwort = self._ja_nein(frage) or (re.match(r"[^.!?]+[.!?]", war)[0] if re.match(r"(?:Ja|Nein)\b", war) else
+                                                  "Mit Ja oder Nein kann ich das nicht sicher sagen. Frag mich bitte noch einmal anders.")
+        else:
+            antwort = self._ja_nein(text)
+        if antwort:
+            self.n += 1
+            self.pending = None
+            self._reaktion(text, jetzt, None)
+            self.gedanken.append("Zuruf · " + ("janein" if hakt else "hilfe"))
+        return antwort
+
+    def _gerade_jetzt(self, wer, text, jetzt):
+        """Was in seiner Hand ist, womit er arbeitet, wer bei ihm ist, wen er mag. Und: Hat jemand auf seine Frage geantwortet?"""
+        frage = (re.findall(r"[^.!?]+\?", self.sagte.get(wer, "")) or [""])[-1].strip()
+        if self.pending and self.pending[0] == "weiter" and frage and self.jetzt.antwortet(text) and not self.jetzt.art(text)[0]:
+            v = self.v.verstehe(text, None)
+            if v.art in ("beleidigung", "klage", "abschied", "zuspruch") or v.fakten and v.art != "frage":
+                return None                         # daraus lernt er auf dem gewohnten Weg mehr
+            self.k.empfange({"typ": "wissen", "wer": wer, "thema": "antwort:" + frage.lower(), "wert": text[:200]})
+            antwort = "In Ordnung." if NEIN.match(text) and len(text.split()) < 4 else ["Gut zu wissen, das merke ich mir.", "Aha, das merke ich mir."][self.n % 2]
+            self.gedanken.append(f"{wer} · antwortet · {frage}")
+        else:
+            art, p = self.jetzt.art(text)
+            if frage and len(text.split()) == 1 and art not in ("warnung", "hilf"):
+                return None                         # ein einzelnes Wort nach seiner Frage ist die Antwort darauf: "nichts"
+            antwort = art and self.jetzt.sage(art, text)
+            if antwort:
+                self.gedanken.append(f"Frage · will_wissen · {art} · sicher {p:.2f}")
+        if antwort:
+            self.n += 1
+            self.pending = None
+            self._reaktion(text, jetzt, None)
+        return antwort or None
+
+    def _rat(self, wer, text, jetzt):
+        """Rat und Zielvorschläge werden zu Vermutungen, die er selbst prüft"""
+        offen, sagte = self.rat_offen.pop(wer, None), self.sagte.get(wer, "")
+        antwort = None
+        if "War das nett gemeint oder nicht?" in sagte and re.fullmatch(r"\W*(ja\W+)?(war |das war )?(eh )?nett( gemeint)?\W*", text, re.I):
+            antwort = "Gut, danke. Verstanden habe ich den Satz davor aber nicht. Magst du ihn mir anders sagen?"
+        else:
+            art, sicher = self.rat.art(text)
+            if offen and len(text.split()) < 6 and "?" not in text:      # "Welches Ding meinst du?" - "eine spitzhacke"
+                art, text, sicher = offen, {"rat": "du brauchst ", "ziel": "dein ziel ist "}[offen] + text, 1.0
+            if not art or self.pending and self.pending[0] in ("was_ist", "bestaetige", "thema") and sicher < 0.7:
+                return None
+            tipp = self.rat.vermutung(text, art, [s for s in (sagte, self.zuvor.get(wer)) if s])
+            if tipp:
+                antwort = self._probiert(tipp, art, self.rate(wer, tipp))
+                self.gedanken.append(f"{wer} · rät · {tipp['handlung']} · {tipp['rat']} · nur eine Vermutung")
+            elif sicher >= 0.7 and not offen and not SOFORT.search(text):
+                self.rat_offen[wer] = art
+                antwort = {"rat": "Das klingt wie ein Rat für mich, aber ich verstehe ihn noch nicht ganz. Welches Ding meinst du?",
+                           "ziel": "Du schlägst mir etwas vor, das habe ich gemerkt. Welches Ding oder Tier meinst du genau?"}[art]
+        if antwort:
+            self.n += 1
+            self.pending = None
+            self._reaktion(text, jetzt, None)
+        return antwort
+
+    def _probiert(self, tipp, art, nimmt):
+        tun = self.selbst.tun(tipp["handlung"])
+        if not nimmt:
+            return f"Ich habe verstanden, was du mir rätst: {tun}. Ich probiere es aber nicht aus."
+        if art == "ziel" and tipp["rat"] == "probier":
+            return f"Danke für den Vorschlag! Das probiere ich aus, sobald es geht: {tun}. Ob es sich lohnt, finde ich dann selbst heraus."
+        return self.rat.leser.sage(tipp)
+
     def _zuruf(self, wer, text, jetzt, davor):
         war = self.pending
         if war and war[0] == "mehr":                # "Soll ich dir mehr davon erzählen?"
@@ -261,6 +488,10 @@ class Plauderer:
         x = self.zurufe.deute(text, bool(war and war[0] in ("thema", "was_ist", "bestaetige", "weiter") or alt and alt[1] == 0), davor_ich, war[1] if war and war[0] == "thema" else alt[0] if alt and alt[1] == 0 else None)
         if not x or x.art == "bemerkung" and (deuten.zuspruch(text) or deuten.lage(text) in ("lieb", "spott")) or war and war[0] in ("was_ist", "bestaetige") and x.art != "zurueck":
             return None
+        if x.art == "zurueck" and self.jetzt and not x.rest and self.selbst.ding(text, False) and not re.search(r"\bauch\b|\bund\b", text, re.I):
+            return None                             # "hast du ein bett" fragt nach dem Bett und gibt nicht seine Frage zurück
+        if x.art == "bemerkung" and self.wer_netz and any(f[0] not in FUERWORT | {SPRECHER} and f[3] >= self.wer_netz.AB for f in self._liest(wer, text)):
+            return None                             # "er wohnt jetzt in linz" erzählt von jemandem und bemerkt nichts zu seinem Satz
         thema = alt[0] if alt else None
         davor_satz = ""
         if x.art == "zurueck" and x.rest and thema == "geht" and len(x.rest.split()) < 6:
@@ -473,7 +704,9 @@ class Plauderer:
             return mit(nebenbei)
         name = next((an.gross(x) for b, x, _ in self.fakten(wer) if b == "heisst"), "")
         if v.art == "frage":
-            return self._auskunft(wer, text, name)
+            return self.wer_netz and self._nach_anderen(wer, text) or self._auskunft(wer, text, name)
+        if self.ueber_wen and v.art == "aussage":
+            return mit(["Gut, das merke ich mir.", "Aha, das merke ich mir."][n % 2])
         if v.art in ("aussage", "freude", "klage") and not v.fakten and not gefragt and not ich and self.frager.netz:
             absicht, p = self.frager.absicht(text, self.w)
             if p > 0.6 and absicht != "anderes":        # eine Frage, der man es nicht ansieht: "tutorial für eisenschwert"

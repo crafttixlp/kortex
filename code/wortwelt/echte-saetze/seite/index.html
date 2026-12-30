@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Sätze für Kortex</title>
+<meta name="claude:search" content="Eine Schreibseite für Übungssätze auf Deutsch. Sie zeigt kurze Situationen aus Familie, Minecraft und Zuhause, man tippt oder spricht den eigenen Satz, lässt sich auf Wunsch alles vorlesen, und Enter bringt die nächste. Jedes Thema zeigt, wie viele Sätze gut wären und wie viele schon da sind. Dazu freies Schreiben und eine Liste zum Ändern und Löschen. Blockiger Himmel mit Wiese und kleiner Figur.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&family=Rubik:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#8ecbff,#13294d);--ink:light-dark(#10233a,#eef5ff);--paper:light-dark(#ffffff,#181512);--text:light-dark(#241a12,#f3ece4);--soft:light-dark(#6a5747,#b9a897);--line:light-dark(#e2d8ce,#3a322b);--grass:light-dark(#5da93c,#3b7427);--earth:light-dark(#8a5a36,#4d321f);--hot:light-dark(#b3261e,#ff9a8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--text);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:6px}
+:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+[hidden]{display:none!important}
+.in{max-width:820px;margin:auto;padding-inline:16px}
+header{background:var(--sky);color:var(--ink);padding-top:18px}
+h1{font:600 clamp(32px,6vw,44px)/1.05 "Pixelify Sans",Rubik,sans-serif;margin:0 0 14px}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav button{border:2px solid var(--ink);background:none;padding:4px 14px;font-weight:500}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--sky)}
+#sit{font-size:clamp(21px,3.6vw,28px);line-height:1.3;font-weight:500;margin:22px 0 6px;min-height:2.6em;max-width:32em;text-wrap:pretty}
+#tip{margin:0 0 14px;max-width:60ch}
+form{display:flex;flex-wrap:wrap;gap:8px}
+#satz{flex:1 1 260px;min-height:52px;background:#1b1b1b;color:#fff;border:2px solid #000;border-radius:6px;padding:8px 14px;font-size:18px}
+#satz::placeholder{color:#b9b9b9}
+form button{padding:4px 18px;font-weight:600;border:2px solid var(--ink)}
+#ok{background:var(--ink);color:var(--sky)}#neu{background:none}
+#stand{min-height:1.5em;margin:10px 0 0;font-weight:500}
+#vor{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin:0 0 14px}#vor button{border:2px solid var(--ink);background:none;padding:4px 18px;font-weight:600}#vor label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}#vor input{width:22px;height:22px;accent-color:var(--ink)}
+#mik,#hoer{background:none}#mik[aria-pressed=true]{background:#b3261e;border-color:#b3261e;color:#fff}
+.boden{height:74px;position:relative;margin-top:6px}
+.boden svg{position:absolute;right:max(16px,calc(50% - 390px));bottom:0;height:74px;width:auto}
+.gras{height:16px;background:var(--grass)}
+.erde{height:22px;background:repeating-linear-gradient(90deg,transparent 0 30px,#0002 30px 32px),var(--earth)}
+main{padding-block:26px 60px}
+h2{font-size:21px;margin:0 0 4px}
+.kl{color:var(--soft);margin:0 0 12px;max-width:62ch}
+.zahl{font-weight:400;font-variant-numeric:tabular-nums}
+#ziel{margin:0 0 8px;font-weight:500}
+#balken{height:12px;background:var(--line);margin-bottom:12px}#balken i{display:block;height:100%;background:var(--grass)}
+ul{list-style:none;margin:0;padding:0}
+li{border-top:1px solid var(--line);padding:10px 0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+li>div{flex:1 1 240px;overflow-wrap:anywhere}
+li b{font-weight:500;font-size:17px;display:block}
+li small{color:var(--soft);font-size:14px;display:block}
+li input{width:100%;min-height:44px;padding:6px 10px;border:2px solid var(--text);border-radius:6px;background:var(--paper)}
+li button,#mehr,#undo,#noch{background:none;border:1px solid var(--line);padding:4px 12px}
+li .weg{color:var(--hot)}
+@media(max-width:600px){li>div{flex-basis:100%}#sit{min-height:0}}
+#undo,#noch{border-color:currentColor;margin-left:8px}
+</style></head><body>
+<header><div class="in">
+<h1>Sätze für Kortex</h1>
+<nav id="nav" aria-label="Thema"></nav>
+<p id="sit" aria-live="polite"></p>
+<p id="tip"></p>
+<div id="vor" hidden><button id="lesen" type="button">Vorlesen</button><label><input id="immer" type="checkbox"> Jede Situation vorlesen</label></div>
+<form id="f"><input id="satz" aria-label="Dein Satz" placeholder="Schreib wie im Chat" maxlength="400" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><button id="ok">Speichern</button><button id="neu" type="button">Andere Situation</button>
+<button id="mik" type="button" aria-pressed="false" hidden>Sprechen</button><button id="hoer" type="button" hidden>Satz anhören</button></form>
+<p id="stand" role="status"><span id="st"></span><button id="undo" type="button" hidden>Zurückholen</button><button id="noch" type="button" hidden>Nochmal versuchen</button></p>
+</div>
+<div class="boden"><svg viewBox="0 0 16 28" shape-rendering="crispEdges" aria-hidden="true"><path fill="#c98f66" d="M4 0h8v8H4z"/><path fill="#4a2d18" d="M4 0h8v2H4zM4 2h1v2H4z"/><path fill="#fff" d="M5 4h2v1H5zM9 4h2v1H9z"/><path fill="#2f4fb5" d="M6 4h1v1H6zM9 4h1v1H9z"/><path fill="#8a5638" d="M6 6h4v1H6z"/><path fill="#14a39a" d="M4 8h8v10H4zM1 8h3v4H1zM12 8h3v4h-3z"/><path fill="#c98f66" d="M1 12h3v6H1zM12 12h3v6h-3z"/><path fill="#0003" d="M12 8h3v10h-3zM10 8h2v10h-2z"/><path fill="#3a3f8f" d="M4 18h8v8H4z"/><path fill="#0003" d="M8 18h4v8H8z"/><path fill="#444" d="M4 26h8v2H4z"/></svg></div>
+<div class="gras"></div><div class="erde"></div></header>
+<main class="in"><h2 id="lt"></h2>
+<p id="ziel"></p><div id="balken" aria-hidden="true"><i></i></div>
+<p class="kl">Manche Sätze sind nur für die Prüfung. Damit übt Kortex nie.</p>
+<ul id="liste"></ul><button id="mehr" type="button" hidden>Mehr zeigen</button></main>
+<script>
+{
+const T={
+familie:{z:30,n:"Familie und Freunde",tip:"Erfundene Namen und Orte sind genauso gut.",s:[
+"Erzähl Kortex, wo jemand aus deiner Familie wohnt.","Jemand aus deiner Familie hat ein Tier. Erzähl davon.","Was isst ein Freund von dir gern?","Was mag jemand aus deiner Familie gar nicht?","Erzähl, wie ein Freund heißt und woher du ihn oder sie kennst.","Wer in deiner Familie ist älter oder jünger als du?","Was arbeitet jemand, den du kennst?","Ein Freund hat etwas nicht, das du hast.","Welche Spiele spielt ein Freund von dir?","Jemand ist umgezogen. Erzähl, wohin.","Kortex glaubt, dass jemand in Wien wohnt. Das stimmt nicht.","Welche Farbe mag jemand aus deiner Familie?","Erzähl von zwei Leuten in einem Satz.","Jemand hat bald Geburtstag.","Wer kann etwas besonders gut?","Jemand kann etwas nicht so gut.","Dein Freund hat etwas Neues bekommen.","Jemand aus deiner Familie hat Angst vor etwas.","Erzähl, was jemand gestern gemacht hat.","Wer kocht bei euch, und was?","Ein Freund von einem Freund: Erzähl etwas über diese Person.","Jemand ist heute krank oder müde.","Was für ein Auto oder Rad hat jemand?","Erzähl Kortex, mit wem du am liebsten spielst.","Jemand mochte etwas früher, jetzt nicht mehr.","Frag Kortex, ob er noch weiß, wo jemand wohnt.","Frag Kortex, was jemand gern mag.","Kortex verwechselt zwei Leute. Sag ihm, wie es richtig ist."]},
+minecraft:{z:40,n:"Minecraft",tip:"Du bist im Spiel, Kortex liest den Chat.",s:[
+"Du siehst nicht, was Kortex gerade hält. Frag ihn.","Kortex baut etwas ab. Du willst wissen, womit.","Du hörst, dass Kortex nicht allein ist. Frag nach.","Du willst wissen, welche Spieler er gut findet.","Du findest Kortex nicht.","Er ist weit weg und soll bei dir sein.","Ein Block ist im Weg. Kortex soll sich darum kümmern.","Kortex macht gerade etwas, das er sofort lassen soll.","Hinter ihm steht ein Creeper.","Er ist in ein Loch gefallen und kommt nicht heraus.","Kortex hat Hunger. Gib ihm einen Rat.","Er will Eisen, hat aber das falsche Werkzeug.","Es wird Nacht.","Kortex steht am Rand von Lava.","Du schaffst etwas nicht allein.","Du willst ihm etwas schenken.","Du brauchst Holz, und Kortex hat welches.","Er ist an deine Truhe gegangen.","Du willst wissen, was er heute gemacht hat.","Du verstehst nicht, warum er das gerade tut.","Er hat etwas richtig gut gemacht.","Er hat etwas falsch verstanden.","Du gehst jetzt offline.","Du bist gerade online gekommen und siehst ihn.","Ihr wollt zusammen etwas bauen.","Er soll sich etwas merken.","Er soll mitkommen.","Er soll an einem Platz bleiben.","Du willst wissen, wie es ihm geht.","Du willst wissen, was er als Nächstes vorhat.","Er soll einem anderen Spieler etwas geben.","Ein anderer Spieler war gemein zu ihm."]},
+zuhause:{z:30,n:"Zuhause",tip:"Kortex ist wie ein kleines Kind in der Wohnung oder im Garten.",s:[
+"Der Ball liegt weit weg, und du hättest ihn gern.","Auf dem Boden liegt viel Spielzeug.","Kortex soll etwas in die Kiste tun.","Es gibt zwei Bälle, und du willst einen bestimmten.","Er will etwas nehmen, das er nicht nehmen darf.","Zeig ihm ein Ding und sag, was es ist.","Die Tür ist zu.","Im Zimmer ist es dunkel.","Die Katze ist da. Was sagst du ihm dazu?","Er soll auf den Stuhl hinauf.","Er sitzt auf dem Tisch, und das soll er nicht.","Etwas liegt unter dem Bett.","Du hast Durst.","Es ist Zeit zum Essen.","Seine Hände sind schmutzig.","Er ist traurig.","Du bist traurig.","Er hat dir geholfen.","Im Garten sind die Blumen trocken.","Die Karotten sind groß genug.","Er soll etwas zu jemand anderem bringen.","Du suchst etwas und weißt nicht, wo es ist.","Frag ihn, welche Farbe etwas hat.","Frag ihn, wie viele Dinge da liegen.","Etwas ist kaputt gegangen.","Es ist Zeit zum Schlafen.","Es regnet, und er will hinaus.","Er soll leiser sein."]},
+frei:{n:"Frei schreiben",tip:"Alles ist erlaubt, auch Fragen, Witze und Mundart.",s:["Schreib, was du willst."]}};
+const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const lies=(k,d)=>{try{return JSON.parse(localStorage.getItem("ks-"+k))??d}catch{return d}},merk=(k,v)=>{try{localStorage.setItem("ks-"+k,JSON.stringify(v))}catch{}};
+const F=["ueben","geheim"],daten={ueben:null,geheim:null};
+let db=null,thema=lies("thema","minecraft"),sit="",zuletzt="",aus=lies("aus",[]),laeuft=false,aendert=null,zeige=40,geloescht=null,uhr;
+if(!T[thema])thema="minecraft";
+const klar=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
+const alle=()=>[...F.flatMap(f=>(daten[f]||[]).map(d=>({...d,fach:f}))),...aus.filter(a=>!F.some(f=>(daten[f]||[]).some(d=>d.id===a.id)))];
+const bereit=()=>db&&daten.ueben&&daten.geheim;
+function sag(t,dauer,undo){clearTimeout(uhr);$("st").textContent=t;$("undo").hidden=!undo;if(dauer)uhr=setTimeout(()=>{$("undo").hidden=true;$("noch").hidden||0;$("st").textContent=""},dauer)}
+// Die am wenigsten beantwortete Situation kommt als nächste.
+function naechste(){const n={};for(const d of alle())if(d.thema===thema)n[d.situation]=(n[d.situation]||0)+1;
+ const l=T[thema].s.filter(s=>s!==zuletzt||T[thema].s.length<2),m=Math.min(...l.map(s=>n[s]||0)),k=l.filter(s=>(n[s]||0)===m);
+ sit=k[Math.floor(Math.random()*k.length)];zuletzt=sit;$("sit").textContent=sit}
+function kopf(){$("nav").replaceChildren(...Object.entries(T).map(([k,t])=>{const b=el("button",t.n+" ");b.append(el("span","","zahl"));b.dataset.k=k;b.type="button";b.setAttribute("aria-pressed",k===thema);b.onclick=()=>{thema=k;merk("thema",k);zeige=40;aendert=null;kopf();naechste();liste();$("satz").focus()};return b}));
+ $("tip").textContent=T[thema].tip;$("neu").hidden=T[thema].s.length<2}
+// Zahl je Thema, z. B. "7 von 30". Frei schreiben hat kein Ziel.
+function zahlen(){const l=alle();for(const b of $("nav").children){const {z}=T[b.dataset.k],n=l.filter(d=>d.thema===b.dataset.k).length;b.lastChild.textContent=!bereit()?"":z?n+" von "+z:n}
+ const z=T[thema].z,n=l.filter(d=>d.thema===thema).length;$("ziel").textContent=!z?"Hier gibt es kein Ziel. Schreib so viel, wie du magst.":n>=z?"Ziel geschafft! Mehr Sätze helfen trotzdem.":"Gut wären "+z+" Sätze."+(bereit()&&n?" Noch "+(z-n)+".":"");
+ $("balken").hidden=!z;$("balken").firstChild.style.width=z?Math.min(100,n/z*100)+"%":0}
+function liste(){zahlen();if(aendert)return;const l=alle().filter(d=>d.thema===thema).sort((a,b)=>b.zeit-a.zeit);
+ $("lt").textContent=!bereit()&&!l.length?"Deine Sätze":l.length===1?"1 Satz bei "+T[thema].n:l.length+" Sätze bei "+T[thema].n;
+ $("mehr").hidden=l.length<=zeige;
+ $("liste").replaceChildren(...(l.length?l.slice(0,zeige).map(zeile):[el("li",bereit()?"Noch keine. Schreib oben deinen ersten Satz.":"Wird geladen …")]))}
+function zeile(d){const li=el("li"),box=el("div");box.append(el("b",d.satz),el("small",(d.thema==="frei"?"":d.situation+" ")+(d.fach==="geheim"?"(nur Prüfung)":d.fach?"":"(noch nicht gespeichert)")));li.append(box);
+ if(!d.fach)return li;
+ if(vor){const h=el("button","Anhören");h.type="button";h.onclick=()=>sprich(d.satz);li.append(h)}
+ const a=el("button","Ändern"),w=el("button","Löschen","weg");a.type=w.type="button";li.append(a,w);
+ a.onclick=()=>{if(aendert){aendert=null;liste();return}aendert=d.id;const i=el("input");i.value=d.satz;i.id="aendern";i.maxLength=400;i.spellcheck=false;i.autocapitalize="off";i.setAttribute("autocorrect","off");i.setAttribute("aria-label","Satz ändern");
+  const zu=()=>{aendert=null;liste()},gut=async()=>{const s=i.value.trim();if(!s||s===d.satz)return zu();try{await db.doc(d.fach+"/"+d.id).update({satz:s});daten[d.fach]=daten[d.fach].map(x=>x.id===d.id?{...x,satz:s}:x);sag("Geändert.",3000);zu()}catch{sag("Das Ändern hat nicht geklappt. Versuch es noch einmal.",6000)}};
+  box.replaceChildren(i);a.textContent="Speichern";a.onclick=gut;w.textContent="Abbrechen";w.className="";w.onclick=zu;i.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();gut()}if(e.key==="Escape")zu()};i.focus()};
+ w.onclick=async()=>{try{await db.doc(d.fach+"/"+d.id).delete();daten[d.fach]=daten[d.fach].filter(x=>x.id!==d.id);geloescht=d;sag("Gelöscht.",9000,true);liste()}catch{sag("Das Löschen hat nicht geklappt.",6000)}};
+ return li}
+// Jeder dritte Satz je Thema kommt ins Prüfungsfach. Gleiche Sätze bleiben im selben Fach.
+function fach(a){const l=F.flatMap(f=>daten[f].map(d=>({...d,fach:f}))),g=l.find(d=>klar(d.satz)===klar(a.satz));
+ return g?g.fach:l.filter(d=>d.thema===a.thema).length%3===2?"geheim":"ueben"}
+async function senden(){if(laeuft||!bereit())return;laeuft=true;$("noch").hidden=true;
+ try{while(aus.length){const a=aus[0];if(!F.some(f=>daten[f].some(d=>d.id===a.id))){const f=a.fach_fest||fach(a),{id,fach_fest,...rest}=a;await db.doc(f+"/"+id).set({...rest,fach:f});if(!daten[f].some(d=>d.id===id))daten[f]=[...daten[f],{...rest,id}]}
+   aus=aus.slice(1);merk("aus",aus)}if($("st").textContent==="Wird gespeichert …")sag("Gespeichert.",2500)}
+ catch{sag(aus.length+(aus.length===1?" Satz ist":" Sätze sind")+" noch nicht gespeichert.");$("noch").hidden=false}
+ laeuft=false;liste()}
+$("f").onsubmit=async e=>{e.preventDefault();if(hoert){hoert=false;try{await dik.stop()}catch{}mikrofon()}const s=$("satz").value.trim();if(!s)return;const n=new Date(),z=x=>String(x).padStart(2,"0");
+ aus=[...aus,{id:n.getTime().toString(36)+Math.random().toString(36).slice(2,7),situation:sit,satz:s,von:"Le",am:n.getFullYear()+"-"+z(n.getMonth()+1)+"-"+z(n.getDate()),thema,zeit:n.getTime(),art:gesprochen?"gesprochen":"getippt"}];merk("aus",aus);
+ $("satz").value="";merk("entwurf","");gesprochen=false;merk("gesprochen",false);sag("Wird gespeichert …");naechste();if($("immer").checked)sprich(sit);liste();$("satz").focus();senden()};
+$("satz").value=lies("entwurf","");$("satz").oninput=()=>{const v=$("satz").value;basis=v;merk("entwurf",v);if(!v){gesprochen=false;merk("gesprochen",false)}};
+$("neu").onclick=()=>{naechste();if($("immer").checked)sprich(sit);$("satz").focus()};$("mehr").onclick=()=>{zeige+=100;liste()};$("noch").onclick=()=>{sag("Wird gespeichert …");db?senden():start()};
+$("undo").onclick=()=>{const {fach:f,...d}=geloescht;aus=[...aus,{...d,fach_fest:f}];merk("aus",aus);sag("Wird gespeichert …");senden()};
+// Vorlesen und Sprechen. Beides fehlt in manchen Browsern, dann bleiben die Knöpfe weg.
+let vor=null,dik=null,hoert=false,basis=$("satz").value,gesprochen=lies("gesprochen",false);
+async function sprich(t){if(!vor||!t)return;try{if(hoert){hoert=false;mikrofon();await dik.stop()}await vor.speak(t,{language:"de"})}
+ catch(e){if(e?.code==="not_granted"){vor=null;$("vor").hidden=$("hoer").hidden=true;liste()}else if(e?.code==="rate_limited")sag("Kurz warten, dann nochmal vorlesen.",4000)}}
+function mikrofon(){$("mik").textContent=hoert?"Fertig gesprochen":"Sprechen";$("mik").setAttribute("aria-pressed",hoert)}
+function gehoert(t,fest){t=t.trim();if(!t)return;const v=(basis.trim()+" "+t).trim().slice(0,400);$("satz").value=v;if(fest)basis=v;merk("entwurf",v);gesprochen=true;merk("gesprochen",true)}
+$("mik").onclick=()=>{if(hoert){hoert=false;mikrofon();dik.stop().catch(()=>{});return}
+ vor?.stop();basis=$("satz").value;const p=dik.start();hoert=true;mikrofon();sag("Ich höre zu. Sprich deinen Satz.");
+ p.catch(e=>{hoert=false;mikrofon();if(e?.code==="not_granted"){$("mik").hidden=true;sag("Das Mikrofon ist nicht erlaubt. Tippen geht weiter.",6000)}else sag("Das Mikrofon hat nicht geklappt. Versuch es noch einmal.",6000)})};
+$("lesen").onclick=()=>sprich(sit);$("hoer").onclick=()=>sprich($("satz").value.trim());
+$("immer").checked=lies("immer",false);$("immer").onchange=e=>{merk("immer",e.target.checked);if(e.target.checked)sprich(sit)};
+async function stimme(){const u=n=>Promise.resolve(window.claude?.use?.(n)).catch(()=>null);
+ u("tts").then(t=>{if(!t)return;vor=t;$("vor").hidden=$("hoer").hidden=false;liste()});
+ u("dictation").then(d=>{if(!d)return;dik=d;$("mik").hidden=false;d.onPartial(x=>gehoert(x.text,false));d.onFinal(x=>gehoert(x.text,true));
+  d.onState(x=>{if(x.state==="idle"&&(hoert||$("st").textContent.startsWith("Ich höre"))){hoert=false;mikrofon();sag($("satz").value?"Stimmt der Satz? Dann drück Speichern.":"Ich habe nichts gehört.",8000)}})})}
+async function start(){const t=setTimeout(()=>{if(!bereit()){sag("Der Speicher antwortet nicht. Was du schreibst, bleibt auf diesem Gerät und wird später gespeichert.");$("noch").hidden=false}},10000);
+ try{db=await window.claude?.use?.("db")||null}catch{db=null}
+ if(!db){clearTimeout(t);sag("Der Speicher ist nicht erreichbar. Bist du bei Claude angemeldet? Was du schreibst, bleibt auf diesem Gerät.");$("noch").hidden=false;return}
+ for(const f of F)db.collection(f).onSnapshot(q=>{const war=bereit();if(q.metadata?.fromCache&&!q.docs.length&&!daten[f])return;daten[f]=q.docs.map(x=>({...x.data(),id:x.id}));if(!war&&bereit()){clearTimeout(t);if(!aus.length){sag("");$("noch").hidden=true}if(!$("satz").value)naechste()}liste();if(bereit())senden()},()=>{clearTimeout(t);sag("Die Sätze lassen sich gerade nicht laden.");$("noch").hidden=false})}
+kopf();naechste();liste();start();stimme();
+}
+</script></body></html>

@@ -81,10 +81,12 @@ class Test(unittest.TestCase):
         self.assertIsNone(leben.neu(1005)[0].worte.sprechen)
 
     def test_lernt(self):
-        g, z = leben.neu(1007)
-        leben.lebe(g, z, 1500)
-        e = leben.pruefe(g, z, 1007, 20)
-        self.assertGreater(e["neu"], 0.4)
+        neu = []
+        for saat in 1007, 1008, 1009:           # ein einzelnes Leben schwankt zu stark
+            g, z = leben.neu(saat)
+            leben.lebe(g, z, 1500)
+            neu.append(leben.pruefe(g, z, saat, 20)["neu"])
+        self.assertGreater(sum(neu) / 3, 0.4, neu)
 
 
 def antwort(w, v, arg):

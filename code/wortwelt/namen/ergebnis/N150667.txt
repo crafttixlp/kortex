@@ -1,0 +1,44 @@
+150667 vorher {"anderer gerufen": 0.025, "kortex gerufen": 0.975, "nie gehörter gerufen": 0.025, "ohne ruf": 0.975, "wer ist wer": 0.744, "wie heiße ich": 0.0, "wie heißt du": 0.0, "wie heißt sie": 0.062, "wo ist da": 0.463, "wo ist fort": 0.325, "~vertauscht wer": 0.0, "bitten": 0.9125, "folge": 0.9625, "weg": 1.0, "weg nie gehört": 1.0, "neben usw.": 0.775, "nur ding": 0.425, "ort": 0.6, "wohl": 0.5141, "wohl/ohne": 0.3925, "nochmal": 0.0, "fragen": {"name": 0.65, "farbe": 0.9, "nachfrage": 0.882, "größe": 1.0, "wo": 0.95, "stimmt": 1.0, "tat": 1.0, "grund": 0.7, "gefühl": 1.0, "fehlt": 0.95, "zeit": 0.857, "wer": 0.4, "wunsch": 1.0}, "garten": {"neue tätigkeit": 1.0, "echte menschen": 0.9, "tippfehler": 0.917, "komm": 1.0, "nie gehört": 1.0, "neues ding": 0.983}, "zahlen": {"gib": 1.0, "gib nie": 1.0, "laut": 0.95, "laut nie": 1.0, "mehr": 1.0, "mehr nie": 1.0, "menge": 0.95, "menge 1-5": 0.958, "menge 6-10": 1.0, "menge nie": 1.0, "minus": 0.95, "minus nie": 0.95, "plus": 1.0, "plus nie": 1.0, "weniger": 1.0, "weniger nie": 1.0}} 576s
+150667 2400 {"anderer gerufen": 0.975, "kortex gerufen": 0.925, "nie gehörter gerufen": 0.925, "ohne ruf": 0.9, "wer ist wer": 0.75, "wie heiße ich": 1.0, "wie heißt du": 1.0, "wie heißt sie": 1.0, "wo ist da": 0.838, "wo ist fort": 1.0, "~vertauscht wer": 0.0} 903s
+150667 4800 {"anderer gerufen": 0.875, "kortex gerufen": 0.95, "nie gehörter gerufen": 0.875, "ohne ruf": 0.95, "wer ist wer": 1.0, "wie heiße ich": 1.0, "wie heißt du": 1.0, "wie heißt sie": 1.0, "wo ist da": 0.838, "wo ist fort": 1.0, "~vertauscht wer": 0.0} 1300s
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    kortex gerufen kortex wirf den blauen keks
+    ohne ruf wirf den blauen keks
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    wo ist da paula das weiß ich nicht
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+    ~vertauscht wer
+150667 nachher {"bitten": 0.9, "folge": 0.95, "weg": 1.0, "weg nie gehört": 1.0, "ort": 0.675, "neben usw.": 0.875, "nur ding": 0.425, "wohl": 0.5046, "wohl/ohne": 0.434, "nochmal": 0.0, "fragen": {"name": 0.7, "farbe": 1.0, "größe": 1.0, "nachfrage": 0.833, "wo": 0.95, "stimmt": 0.95, "tat": 0.85, "grund": 0.9, "fehlt": 1.0, "zeit": 1.0, "gefühl": 1.0, "wer": 0.7, "wunsch": 0.875}, "garten": {"neue tätigkeit": 1.0, "echte menschen": 0.8, "tippfehler": 0.933, "komm": 1.0, "nie gehört": 0.9, "neues ding": 0.967}, "zahlen": {"gib": 1.0, "gib nie": 1.0, "laut": 0.8, "laut nie": 0.9, "mehr": 1.0, "mehr nie": 1.0, "menge": 0.95, "menge 1-5": 1.0, "menge 6-10": 0.952, "menge nie": 1.0, "minus": 0.95, "minus nie": 1.0, "plus": 1.0, "plus nie": 1.0, "weniger": 0.95, "weniger nie": 1.0}} 1837s

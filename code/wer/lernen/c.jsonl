@@ -1,0 +1,300 @@
+{"text":"Kaffee trinkt bei uns nur der Opa.","teil":"andere","fakten":[["opa","macht","trinkt"]]}
+{"text":"fisch mag meine mutter nicht, huhn schon","teil":"andere","fakten":[["mutter","mag_nicht","fisch"],["mutter","mag","huhn"]]}
+{"text":"Tom raucht nicht mehr.","teil":"andere","fakten":[["tom","macht_nicht","raucht"]]}
+{"text":"weder lena noch paul mögen spinat","teil":"andere","fakten":[["lena","mag_nicht","spinat"],["paul","mag_nicht","spinat"]]}
+{"text":"Die Frau von meinem Chef ist Zahnärztin.","teil":"andere","fakten":[["frau","ist","zahnärztin"]]}
+{"text":"mir erzählte der nachbar, dass er jetzt imkern will","teil":"andere","fakten":[["nachbar","will","imkern"]]}
+{"text":"Einen Garten hat Onkel Bernd nicht, aber einen Balkon.","teil":"andere","fakten":[["bernd","hat_nicht","garten"],["bernd","hat","balkon"]]}
+{"text":"jonas liebt fußball, seine schwester hasst ihn","teil":"andere","fakten":[["jonas","mag","fußball"],["schwester","mag_nicht","fußball"]]}
+{"text":"Meine Oma ist 84. Sie strickt noch jeden Abend.","teil":"andere","fakten":[["oma","alter","84"],["oma","macht","strickt"]]}
+{"text":"in Linz wohnt mein Bruder nicht mehr","teil":"andere","fakten":[["bruder","wohnt_nicht","linz"]]}
+{"text":"Sushi findet Clara toll, ihr Freund überhaupt nicht.","teil":"andere","fakten":[["clara","mag","sushi"],["freund","mag_nicht","sushi"]]}
+{"text":"der papa von mia ist kein lehrer sondern koch","teil":"andere","fakten":[["papa","ist_nicht","lehrer"],["papa","ist","koch"]]}
+{"text":"Die Chefin will keine Hunde im Büro.","teil":"andere","fakten":[["chefin","will_nicht","hunde"]]}
+{"text":"klettern geht nur noch felix, david hat aufgehört","teil":"andere","fakten":[["felix","macht","klettern"],["david","macht_nicht","klettern"]]}
+{"text":"Mein Cousin heißt nicht Markus, er heißt Marco.","teil":"andere","fakten":[["cousin","heisst_nicht","markus"],["cousin","heisst","marco"]]}
+{"text":"die tante hat drei katzen aber kein auto","teil":"andere","fakten":[["tante","hat","katzen"],["tante","hat_nicht","auto"]]}
+{"text":"Vegetarierin ist Sophie nicht, ihre Mutter allerdings schon.","teil":"andere","fakten":[["sophie","ist_nicht","vegetarierin"],["mutter","ist","vegetarierin"]]}
+{"text":"laut meiner kollegin will ihr mann nach norwegen auswandern","teil":"andere","fakten":[["mann","will","auswandern"]]}
+{"text":"Schach spielt bei den Nachbarn nur die Tochter.","teil":"andere","fakten":[["tochter","macht","schach"]]}
+{"text":"nina wohnt in bern, ihr bruder wohnt nicht dort","teil":"andere","fakten":[["nina","wohnt","bern"],["bruder","wohnt_nicht","bern"]]}
+{"text":"Herr Wagner ist seit Mai Rentner.","teil":"andere","fakten":[["wagner","ist","rentner"]]}
+{"text":"bier rührt mein schwager nicht an, wein dafür gern","teil":"andere","fakten":[["schwager","mag_nicht","bier"],["schwager","mag","wein"]]}
+{"text":"Elias ist erst sechs und will Pilot werden.","teil":"andere","fakten":[["elias","alter","sechs"],["elias","will","pilot"]]}
+{"text":"meine freundin hanna hat keine geschwister","teil":"andere","fakten":[["hanna","hat_nicht","geschwister"]]}
+{"text":"Der Mann meiner Schwester kocht nie.","teil":"andere","fakten":[["mann","macht_nicht","kocht"]]}
+{"text":"oma sagt opa schnarcht jede nacht","teil":"andere","fakten":[["opa","macht","schnarcht"]]}
+{"text":"Laura will nicht heiraten. Ihr Partner sieht das anders, er will heiraten.","teil":"andere","fakten":[["laura","will_nicht","heiraten"],["partner","will","heiraten"]]}
+{"text":"eine drohne besitzt der lukas seit weihnachten","teil":"andere","fakten":[["lukas","hat","drohne"]]}
+{"text":"Meine Nichte mag weder Pilze noch Oliven.","teil":"andere","fakten":[["nichte","mag_nicht","pilze"],["nichte","mag_nicht","oliven"]]}
+{"text":"der neue kollege kommt aus graz, wohnt aber nicht mehr da","teil":"andere","fakten":[["kollege","wohnt_nicht","graz"]]}
+{"text":"Frau Berger, unsere Vermieterin, sammelt Briefmarken.","teil":"andere","fakten":[["berger","macht","sammelt"]]}
+{"text":"tennis spielt emma nicht, sie spielt lieber badminton","teil":"andere","fakten":[["emma","macht_nicht","tennis"],["emma","macht","badminton"]]}
+{"text":"Die Schwester von Ben ist Pilotin, Ben selbst ist Bäcker.","teil":"andere","fakten":[["schwester","ist","pilotin"],["ben","ist","bäcker"]]}
+{"text":"mein vater hält nichts davon, aber meine mutter will ein wohnmobil","teil":"andere","fakten":[["mutter","will","wohnmobil"]]}
+{"text":"Der Chef trinkt keinen Alkohol.","teil":"andere","fakten":[["chef","macht_nicht","alkohol"]]}
+{"text":"katzen kann die lisa nicht ausstehen","teil":"andere","fakten":[["lisa","mag_nicht","katzen"]]}
+{"text":"Unser Nachbar hat zwei Söhne, seine Ex hat eine Tochter.","teil":"andere","fakten":[["nachbar","hat","söhne"],["ex","hat","tochter"]]}
+{"text":"max ist nicht mehr student, er arbeitet jetzt","teil":"andere","fakten":[["max","ist_nicht","student"]]}
+{"text":"Julia möchte im Sommer segeln lernen, Peter nicht.","teil":"andere","fakten":[["julia","will","segeln"],["peter","will_nicht","segeln"]]}
+{"text":"meine uroma wird morgen 97","teil":"andere","fakten":[["uroma","alter","97"]]}
+{"text":"Angeln langweilt meinen Bruder, Wandern dagegen liebt er.","teil":"andere","fakten":[["bruder","mag_nicht","angeln"],["bruder","mag","wandern"]]}
+{"text":"die lehrerin meiner tochter wohnt nicht in der stadt","teil":"andere","fakten":[["lehrerin","wohnt_nicht","stadt"]]}
+{"text":"Sein Motorrad hat Kevin verkauft, ein Fahrrad hat er noch.","teil":"andere","fakten":[["kevin","hat_nicht","motorrad"],["kevin","hat","fahrrad"]]}
+{"text":"anna isst kein fleisch, ihr mann isst es täglich","teil":"andere","fakten":[["anna","macht_nicht","fleisch"],["mann","macht","fleisch"]]}
+{"text":"Das Kind meiner Cousine heißt Frieda.","teil":"andere","fakten":[["kind","heisst","frieda"]]}
+{"text":"opa will auf keinen fall ins heim","teil":"andere","fakten":[["opa","will_nicht","heim"]]}
+{"text":"Yoga macht meine Mama dienstags, mein Papa nie.","teil":"andere","fakten":[["mama","macht","yoga"],["papa","macht_nicht","yoga"]]}
+{"text":"der freund von meiner schwester ist allergiker und hasst pollen","teil":"andere","fakten":[["freund","ist","allergiker"],["freund","mag_nicht","pollen"]]}
+{"text":"Mein Onkel hat mir erzählt, dass seine Frau Harfe spielt.","teil":"andere","fakten":[["frau","macht","harfe"]]}
+{"text":"tim hat keinen führerschein und will auch keinen","teil":"andere","fakten":[["tim","hat_nicht","führerschein"],["tim","will_nicht","führerschein"]]}
+{"text":"Nach Spanien will Marie nicht, nach Italien sehr wohl.","teil":"andere","fakten":[["marie","will_nicht","spanien"],["marie","will","italien"]]}
+{"text":"die oma von jan bäckt jeden sonntag","teil":"andere","fakten":[["oma","macht","bäckt"]]}
+{"text":"Sandra ist Veganerin, ihr Sohn ist es nicht.","teil":"andere","fakten":[["sandra","ist","veganerin"],["sohn","ist_nicht","veganerin"]]}
+{"text":"ein pferd hat die nachbarin nicht, das gehört ihrem vater","teil":"andere","fakten":[["nachbarin","hat_nicht","pferd"],["vater","hat","pferd"]]}
+{"text":"Meinem Sohn schmeckt Brokkoli überhaupt nicht.","teil":"andere","fakten":[["sohn","mag_nicht","brokkoli"]]}
+{"text":"leon sagt, sein bruder joggt jetzt jeden morgen","teil":"andere","fakten":[["bruder","macht","joggt"]]}
+{"text":"Die Zwillinge sind nicht meine, aber mein Kumpel Ole ist Vater.","teil":"andere","fakten":[["ole","ist","vater"]]}
+{"text":"frau huber wohnt im dritten stock und hasst lärm","teil":"andere","fakten":[["huber","mag_nicht","lärm"]]}
+{"text":"Simon zockt nicht mehr, seit er ein Baby hat.","teil":"andere","fakten":[["simon","macht_nicht","zockt"],["simon","hat","baby"]]}
+{"text":"meine chefin liebt tulpen, rosen findet sie kitschig","teil":"andere","fakten":[["chefin","mag","tulpen"],["chefin","mag_nicht","rosen"]]}
+{"text":"Der Freund meines Bruders ist nicht Arzt, sondern Pfleger.","teil":"andere","fakten":[["freund","ist_nicht","arzt"],["freund","ist","pfleger"]]}
+{"text":"ida tanzt ballett, ihre zwillingsschwester macht lieber judo","teil":"andere","fakten":[["ida","macht","ballett"],["zwillingsschwester","macht","judo"]]}
+{"text":"In Hamburg wohnt Onkel Fritz nicht, er lebt in Kiel.","teil":"andere","fakten":[["fritz","wohnt_nicht","hamburg"],["fritz","wohnt","kiel"]]}
+{"text":"papa wird im juni 60 und will keine feier","teil":"andere","fakten":[["papa","alter","60"],["papa","will_nicht","feier"]]}
+{"text":"Laut Mama hat Tante Vera einen neuen Freund.","teil":"andere","fakten":[["vera","hat","freund"]]}
+{"text":"krimis liest meine frau nicht, nur biografien","teil":"andere","fakten":[["frau","macht_nicht","krimis"],["frau","macht","biografien"]]}
+{"text":"Nora ist schwanger, ihr Mann ist nervös und will einen Kombi.","teil":"andere","fakten":[["nora","ist","schwanger"],["mann","will","kombi"]]}
+{"text":"der opa meiner freundin hat keine zähne mehr","teil":"andere","fakten":[["opa","hat_nicht","zähne"]]}
+{"text":"Mein Trainer mag keine Ausreden.","teil":"andere","fakten":[["trainer","mag_nicht","ausreden"]]}
+{"text":"paula hat eine schlange, ihr mitbewohner hat angst davor","teil":"andere","fakten":[["paula","hat","schlange"]]}
+{"text":"Weder mein Vater noch mein Onkel kann Ski fahren, Snowboard fährt mein Onkel.","teil":"andere","fakten":[["vater","macht_nicht","ski"],["onkel","macht_nicht","ski"],["onkel","macht","snowboard"]]}
+{"text":"der chef von meinem mann heißt krause","teil":"andere","fakten":[["chef","heisst","krause"]]}
+{"text":"Karim studiert nicht, er ist Tischler.","teil":"andere","fakten":[["karim","macht_nicht","studiert"],["karim","ist","tischler"]]}
+{"text":"seine wohnung in wien will der benni nicht aufgeben","teil":"andere","fakten":[["benni","hat","wohnung"],["benni","will_nicht","aufgeben"]]}
+{"text":"Meine Enkelin liebt Pferde, reiten will sie aber nicht.","teil":"andere","fakten":[["enkelin","mag","pferde"],["enkelin","will_nicht","reiten"]]}
+{"text":"die schwiegermutter raucht, der schwiegervater nicht","teil":"andere","fakten":[["schwiegermutter","macht","raucht"],["schwiegervater","macht_nicht","raucht"]]}
+{"text":"Finn hat einen Roller. Seine Freundin hat keinen.","teil":"andere","fakten":[["finn","hat","roller"],["freundin","hat_nicht","roller"]]}
+{"text":"ayse wohnt nicht bei ihren eltern sondern in einer wg","teil":"andere","fakten":[["ayse","wohnt_nicht","eltern"],["ayse","wohnt","wg"]]}
+{"text":"Der Postbote erzählte mir, dass er bald umschulen will.","teil":"andere","fakten":[["postbote","will","umschulen"]]}
+{"text":"mathe hasst mein kleiner, sport findet er super","teil":"andere","fakten":[["kleiner","mag_nicht","mathe"],["kleiner","mag","sport"]]}
+{"text":"Alex heißt eigentlich Alexandra.","teil":"andere","fakten":[["alex","heisst","alexandra"]]}
+{"text":"die neue von meinem ex ist friseurin","teil":"andere","fakten":[["neue","ist","friseurin"]]}
+{"text":"Gemüse pflanzt bei Familie Roth nur die Mutter, der Vater nie.","teil":"andere","fakten":[["mutter","macht","gemüse"],["vater","macht_nicht","gemüse"]]}
+{"text":"moritz sammelt keine münzen mehr, dafür jetzt schallplatten","teil":"andere","fakten":[["moritz","macht_nicht","münzen"],["moritz","macht","schallplatten"]]}
+{"text":"Die Tochter vom Bürgermeister will Tierärztin werden.","teil":"andere","fakten":[["tochter","will","tierärztin"]]}
+{"text":"eva ist laktoseintolerant, ihr bruder nicht","teil":"andere","fakten":[["eva","ist","laktoseintolerant"],["bruder","ist_nicht","laktoseintolerant"]]}
+{"text":"Meine Mitbewohnerin hat weder Fernseher noch Radio.","teil":"andere","fakten":[["mitbewohnerin","hat_nicht","fernseher"],["mitbewohnerin","hat_nicht","radio"]]}
+{"text":"der cousin von tom surft, tom selber kann nicht mal schwimmen","teil":"andere","fakten":[["cousin","macht","surft"],["tom","macht_nicht","schwimmen"]]}
+{"text":"Robert ist 45, sieht aber jünger aus.","teil":"andere","fakten":[["robert","alter","45"]]}
+{"text":"horrorfilme schaut meine schwester nicht, ihr freund schon","teil":"andere","fakten":[["schwester","macht_nicht","horrorfilme"],["freund","macht","horrorfilme"]]}
+{"text":"Mein Opa war früher Förster, heute ist er Hobbyimker.","teil":"andere","fakten":[["opa","ist","hobbyimker"]]}
+{"text":"meine kollegin will nicht befördert werden, sagt sie","teil":"andere","fakten":[["kollegin","will_nicht","befördert"]]}
+{"text":"Zwiebeln kann Lars nicht leiden, Knoblauch dagegen sehr.","teil":"andere","fakten":[["lars","mag_nicht","zwiebeln"],["lars","mag","knoblauch"]]}
+{"text":"die kleine schwester von amir heißt yasmin und ist vier","teil":"andere","fakten":[["schwester","heisst","yasmin"],["schwester","alter","vier"]]}
+{"text":"Meine Eltern mal außen vor: Onkel Theo golft.","teil":"andere","fakten":[["theo","macht","golft"]]}
+{"text":"greta wohnt in ulm, arbeitet aber in augsburg","teil":"andere","fakten":[["greta","wohnt","ulm"]]}
+{"text":"Der Hund gehört nicht Jana, sondern ihrem Nachbarn.","teil":"andere","fakten":[["jana","hat_nicht","hund"],["nachbarn","hat","hund"]]}
+{"text":"mein mann behauptet er sei kein morgenmuffel","teil":"andere","fakten":[["mann","ist_nicht","morgenmuffel"]]}
+{"text":"Sarah liebt Regen, ihr Sohn findet ihn doof.","teil":"andere","fakten":[["sarah","mag","regen"],["sohn","mag_nicht","regen"]]}
+{"text":"die physiotherapeutin von oma läuft marathon","teil":"andere","fakten":[["physiotherapeutin","macht","marathon"]]}
+{"text":"Gitarre spielt Noah schon lange nicht mehr.","teil":"andere","fakten":[["noah","macht_nicht","gitarre"]]}
+{"text":"unser hausmeister heißt nicht schulz, das ist der gärtner","teil":"andere","fakten":[["hausmeister","heisst_nicht","schulz"],["gärtner","heisst","schulz"]]}
+{"text":"Meine Tochter will ein Kaninchen, mein Sohn will keins.","teil":"andere","fakten":[["tochter","will","kaninchen"],["sohn","will_nicht","kaninchen"]]}
+{"text":"david ist single, sein bruder nicht mehr","teil":"andere","fakten":[["david","ist","single"],["bruder","ist_nicht","single"]]}
+{"text":"Tante Rosi hat ein Boot, Onkel Karl wird darauf seekrank.","teil":"andere","fakten":[["rosi","hat","boot"]]}
+{"text":"meine beste freundin hasst telefonieren","teil":"andere","fakten":[["freundin","mag_nicht","telefonieren"]]}
+{"text":"Der Sohn meiner Chefin wohnt nicht mehr zu Hause.","teil":"andere","fakten":[["sohn","wohnt_nicht","hause"]]}
+{"text":"oliver töpfert, seine frau malt aquarelle","teil":"andere","fakten":[["oliver","macht","töpfert"],["frau","macht","aquarelle"]]}
+{"text":"Laktose verträgt Mia, Gluten mag ihr Magen nicht, sie ist Zöliakiepatientin.","teil":"andere","fakten":[["mia","ist","zöliakiepatientin"]]}
+{"text":"bei uns gärtnert die mama, der papa mäht nicht mal rasen","teil":"andere","fakten":[["mama","macht","gärtnert"],["papa","macht_nicht","rasen"]]}
+{"text":"Henry ist Linkshänder, seine Schwester ist keine.","teil":"andere","fakten":[["henry","ist","linkshänder"],["schwester","ist_nicht","linkshänder"]]}
+{"text":"die frau meines bruders will unbedingt nach japan","teil":"andere","fakten":[["frau","will","japan"]]}
+{"text":"Ein Aquarium hat mein Nachbar, Fische füttern mag er nicht.","teil":"andere","fakten":[["nachbar","hat","aquarium"],["nachbar","mag_nicht","füttern"]]}
+{"text":"meine omi ist 90 und fährt kein auto mehr","teil":"andere","fakten":[["omi","alter","90"],["omi","macht_nicht","auto"]]}
+{"text":"Jule möchte nicht studieren, sie will eine Lehre.","teil":"andere","fakten":[["jule","will_nicht","studieren"],["jule","will","lehre"]]}
+{"text":"basketball liebt der enkel, die enkelin liebt handball","teil":"andere","fakten":[["enkel","mag","basketball"],["enkelin","mag","handball"]]}
+{"text":"Mein Freund Ali ist nicht verheiratet.","teil":"andere","fakten":[["ali","ist_nicht","verheiratet"]]}
+{"text":"der mann von der bäckerin imkert seit jahren","teil":"andere","fakten":[["mann","macht","imkert"]]}
+{"text":"Carla wohnt nicht in Rom, das ist ihre Schwester.","teil":"andere","fakten":[["carla","wohnt_nicht","rom"],["schwester","wohnt","rom"]]}
+{"text":"Tee trinke ich nicht, Kaffee dafür literweise.","teil":"ich","fakten":[["ich","mag_nicht","tee"],["ich","mag","kaffee"]]}
+{"text":"ich wohne nicht mehr in köln","teil":"ich","fakten":[["ich","wohnt_nicht","köln"]]}
+{"text":"Fisch mag ich nicht, Garnelen schon.","teil":"ich","fakten":[["ich","mag_nicht","fisch"],["ich","mag","garnelen"]]}
+{"text":"ich hab weder balkon noch garten","teil":"ich","fakten":[["ich","hat_nicht","balkon"],["ich","hat_nicht","garten"]]}
+{"text":"Einen Hund habe ich, eine Katze nicht.","teil":"ich","fakten":[["ich","hat","hund"],["ich","hat_nicht","katze"]]}
+{"text":"seit januar rauche ich nicht mehr","teil":"ich","fakten":[["ich","macht_nicht","rauche"]]}
+{"text":"Ich bin 34 und kein Frühaufsteher.","teil":"ich","fakten":[["ich","alter","34"],["ich","ist_nicht","frühaufsteher"]]}
+{"text":"klavier spiel ich, singen kann ich gar nicht","teil":"ich","fakten":[["ich","macht","klavier"],["ich","macht_nicht","singen"]]}
+{"text":"Nach Australien will ich irgendwann unbedingt.","teil":"ich","fakten":[["ich","will","australien"]]}
+{"text":"ich heiße nicht kathrin, ich heiße katja","teil":"ich","fakten":[["ich","heisst_nicht","kathrin"],["ich","heisst","katja"]]}
+{"text":"Ich habe einen Bruder.","teil":"ich","fakten":[["ich","hat","bruder"]]}
+{"text":"vegetarier bin ich nicht, auch wenn alle das glauben","teil":"ich","fakten":[["ich","ist_nicht","vegetarier"]]}
+{"text":"Mir schmeckt Lakritz einfach nicht.","teil":"ich","fakten":[["ich","mag_nicht","lakritz"]]}
+{"text":"kinder will ich keine","teil":"ich","fakten":[["ich","will_nicht","kinder"]]}
+{"text":"Ich arbeite als Elektrikerin und gehe abends bouldern.","teil":"ich","fakten":[["ich","ist","elektrikerin"],["ich","macht","bouldern"]]}
+{"text":"joggen war gestern, jetzt schwimme ich","teil":"ich","fakten":[["ich","macht","schwimme"]]}
+{"text":"Ein Auto besitze ich nicht und will auch keines.","teil":"ich","fakten":[["ich","hat_nicht","auto"],["ich","will_nicht","auto"]]}
+{"text":"bin übrigens linkshänder","teil":"ich","fakten":[["ich","ist","linkshänder"]]}
+{"text":"Ich hasse Montage, Freitage liebe ich.","teil":"ich","fakten":[["ich","mag_nicht","montage"],["ich","mag","freitage"]]}
+{"text":"wir sind umgezogen, ich wohne jetzt in mainz","teil":"ich","fakten":[["ich","wohnt","mainz"]]}
+{"text":"Alkohol trinke ich seit der Kur keinen.","teil":"ich","fakten":[["ich","macht_nicht","alkohol"]]}
+{"text":"ich sammle fossilien, briefmarken interessieren mich null","teil":"ich","fakten":[["ich","macht","sammle"],["ich","mag_nicht","briefmarken"]]}
+{"text":"Student bin ich nicht mehr, sondern Referendar.","teil":"ich","fakten":[["ich","ist_nicht","student"],["ich","ist","referendar"]]}
+{"text":"ich hab zwei töchter und einen sohn","teil":"ich","fakten":[["ich","hat","töchter"],["ich","hat","sohn"]]}
+{"text":"Am liebsten esse ich Knödel, Sauerkraut eher gar nicht.","teil":"ich","fakten":[["ich","mag","knödel"],["ich","mag_nicht","sauerkraut"]]}
+{"text":"für mich kommt ein umzug nicht in frage, ich will hier bleiben","teil":"ich","fakten":[["ich","will_nicht","umzug"],["ich","will","bleiben"]]}
+{"text":"Ich bin Diabetikerin.","teil":"ich","fakten":[["ich","ist","diabetikerin"]]}
+{"text":"golf spiele ich nicht, minigolf schon","teil":"ich","fakten":[["ich","macht_nicht","golf"],["ich","macht","minigolf"]]}
+{"text":"Letzten Monat bin ich 50 geworden.","teil":"ich","fakten":[["ich","alter","50"]]}
+{"text":"meinen garten liebe ich, unkraut jäten weniger","teil":"ich","fakten":[["ich","hat","garten"],["ich","mag","garten"],["ich","mag_nicht","jäten"]]}
+{"text":"Ich heiße übrigens Yusuf.","teil":"ich","fakten":[["ich","heisst","yusuf"]]}
+{"text":"ich lebe nicht in berlin, ich pendle nur hin","teil":"ich","fakten":[["ich","wohnt_nicht","berlin"],["ich","macht","pendle"]]}
+{"text":"Höhen mag ich überhaupt nicht.","teil":"ich","fakten":[["ich","mag_nicht","höhen"]]}
+{"text":"eine spülmaschine hab ich immer noch nicht","teil":"ich","fakten":[["ich","hat_nicht","spülmaschine"]]}
+{"text":"Ich will Spanisch lernen, Französisch nicht mehr.","teil":"ich","fakten":[["ich","will","spanisch"],["ich","will_nicht","französisch"]]}
+{"text":"nähen tu ich gern, stricken nie","teil":"ich","fakten":[["ich","macht","nähen"],["ich","macht_nicht","stricken"]]}
+{"text":"Verheiratet bin ich nicht.","teil":"ich","fakten":[["ich","ist_nicht","verheiratet"]]}
+{"text":"ich liebe gewitter und hasse hitze","teil":"ich","fakten":[["ich","mag","gewitter"],["ich","mag_nicht","hitze"]]}
+{"text":"Ich habe keine Allergien, weder Nüsse noch Pollen machen mir was.","teil":"ich","fakten":[["ich","hat_nicht","allergien"]]}
+{"text":"zocken ist mein hobby, fernsehen eher nicht","teil":"ich","fakten":[["ich","macht","zocken"],["ich","macht_nicht","fernsehen"]]}
+{"text":"Seit drei Jahren bin ich Witwer.","teil":"ich","fakten":[["ich","ist","witwer"]]}
+{"text":"ne wohnung in salzburg hab ich nicht mehr","teil":"ich","fakten":[["ich","hat_nicht","wohnung"]]}
+{"text":"Ich möchte endlich ein Tandem, ein E-Bike reizt mich nicht.","teil":"ich","fakten":[["ich","will","tandem"],["ich","mag_nicht","e-bike"]]}
+{"text":"ich tanze salsa und koche leidenschaftlich","teil":"ich","fakten":[["ich","macht","salsa"],["ich","macht","koche"]]}
+{"text":"Chefin will ich auf keinen Fall werden.","teil":"ich","fakten":[["ich","will_nicht","chefin"]]}
+{"text":"mein name ist nicht müller sondern möller","teil":"ich","fakten":[["ich","heisst_nicht","müller"],["ich","heisst","möller"]]}
+{"text":"Ich reite nicht, habe aber ein Pferd.","teil":"ich","fakten":[["ich","macht_nicht","reite"],["ich","hat","pferd"]]}
+{"text":"oliven gehen bei mir gar nicht, kapern auch nicht","teil":"ich","fakten":[["ich","mag_nicht","oliven"],["ich","mag_nicht","kapern"]]}
+{"text":"Ich studiere Medizin.","teil":"ich","fakten":[["ich","macht","studiere"]]}
+{"text":"ich bin erst 19","teil":"ich","fakten":[["ich","alter","19"]]}
+{"text":"Ein Haustier will ich nicht, obwohl ich Hunde mag.","teil":"ich","fakten":[["ich","will_nicht","haustier"],["ich","mag","hunde"]]}
+{"text":"kuchen back ich ständig, torten aber nie","teil":"ich","fakten":[["ich","macht","kuchen"],["ich","macht_nicht","torten"]]}
+{"text":"Ich wohne allein und bin ganz zufrieden damit.","teil":"ich","fakten":[["ich","wohnt","allein"]]}
+{"text":"handwerklich bin ich leider nicht begabt","teil":"ich","fakten":[["ich","ist_nicht","begabt"]]}
+{"text":"Opernabende liebe ich, Musicals kann ich nicht ab.","teil":"ich","fakten":[["ich","mag","opernabende"],["ich","mag_nicht","musicals"]]}
+{"text":"ich habe keine kinder, nur patenkinder","teil":"ich","fakten":[["ich","hat_nicht","kinder"],["ich","hat","patenkinder"]]}
+{"text":"Im Winter fahre ich nicht Ski, ich rodle lieber.","teil":"ich","fakten":[["ich","macht_nicht","ski"],["ich","macht","rodle"]]}
+{"text":"ich will nie wieder nachtschicht","teil":"ich","fakten":[["ich","will_nicht","nachtschicht"]]}
+{"text":"Ich bin Busfahrer, kein Taxifahrer.","teil":"ich","fakten":[["ich","ist","busfahrer"],["ich","ist_nicht","taxifahrer"]]}
+{"text":"pizza mit ananas find ich klasse","teil":"ich","fakten":[["ich","mag","ananas"]]}
+{"text":"Ich lese nicht gern, Hörbücher höre ich dagegen täglich.","teil":"ich","fakten":[["ich","mag_nicht","lese"],["ich","macht","hörbücher"]]}
+{"text":"nach dresden will ich ziehen, nicht nach leipzig","teil":"ich","fakten":[["ich","will","dresden"],["ich","will_nicht","leipzig"]]}
+{"text":"Ein Smartphone habe ich, einen Laptop nicht.","teil":"ich","fakten":[["ich","hat","smartphone"],["ich","hat_nicht","laptop"]]}
+{"text":"meditieren tu ich jeden morgen","teil":"ich","fakten":[["ich","macht","meditieren"]]}
+{"text":"Religiös bin ich nicht.","teil":"ich","fakten":[["ich","ist_nicht","religiös"]]}
+{"text":"ich mag weder karneval noch silvester","teil":"ich","fakten":[["ich","mag_nicht","karneval"],["ich","mag_nicht","silvester"]]}
+{"text":"Ich habe seit gestern einen Kleingarten.","teil":"ich","fakten":[["ich","hat","kleingarten"]]}
+{"text":"meerschweinchen hab ich drei, hamster keinen","teil":"ich","fakten":[["ich","hat","meerschweinchen"],["ich","hat_nicht","hamster"]]}
+{"text":"Ich nenne mich nicht mehr Sabine, ich heiße jetzt Bine.","teil":"ich","fakten":[["ich","heisst_nicht","sabine"],["ich","heisst","bine"]]}
+{"text":"Unsere Trainerin will nicht, dass wir aufgeben, sie selbst läuft Ultra.","teil":"andere","fakten":[["trainerin","macht","ultra"]]}
+{"text":"segelschein hab ich keinen, fliegen will ich aber lernen","teil":"ich","fakten":[["ich","hat_nicht","segelschein"],["ich","will","fliegen"]]}
+{"text":"Ich und meine Schwester sind Vegetarier.","teil":"gemischt","fakten":[["ich","ist","vegetarier"],["schwester","ist","vegetarier"]]}
+{"text":"ich mag hunde, mein mann mag sie nicht","teil":"gemischt","fakten":[["ich","mag","hunde"],["mann","mag_nicht","hunde"]]}
+{"text":"Mein Bruder und ich haben keinen Führerschein.","teil":"gemischt","fakten":[["bruder","hat_nicht","führerschein"],["ich","hat_nicht","führerschein"]]}
+{"text":"lisa tanzt, ich selbst tanze nie","teil":"gemischt","fakten":[["lisa","macht","tanzt"],["ich","macht_nicht","tanze"]]}
+{"text":"Ich wohne in Essen, meine Eltern nicht mehr.","teil":"gemischt","fakten":[["ich","wohnt","essen"],["eltern","wohnt_nicht","essen"]]}
+{"text":"meine freundin will heiraten, ich noch nicht","teil":"gemischt","fakten":[["freundin","will","heiraten"],["ich","will_nicht","heiraten"]]}
+{"text":"Spargel liebt mein Vater, mir wird davon schlecht, ich hasse ihn.","teil":"gemischt","fakten":[["vater","mag","spargel"],["ich","mag_nicht","spargel"]]}
+{"text":"ich bin lehrerin und mein freund ist es nicht","teil":"gemischt","fakten":[["ich","ist","lehrerin"],["freund","ist_nicht","lehrerin"]]}
+{"text":"Meine Mutter häkelt, ich häkle überhaupt nicht.","teil":"gemischt","fakten":[["mutter","macht","häkelt"],["ich","macht_nicht","häkle"]]}
+{"text":"tom hat ein boot, ich nicht mal ein paddel","teil":"gemischt","fakten":[["tom","hat","boot"],["ich","hat_nicht","paddel"]]}
+{"text":"Weder ich noch meine Frau trinken Kaffee.","teil":"gemischt","fakten":[["ich","macht_nicht","kaffee"],["frau","macht_nicht","kaffee"]]}
+{"text":"mein chef will expandieren, ich will eigentlich kündigen","teil":"gemischt","fakten":[["chef","will","expandieren"],["ich","will","kündigen"]]}
+{"text":"Ich bin 28, meine Schwester ist schon 31.","teil":"gemischt","fakten":[["ich","alter","28"],["schwester","alter","31"]]}
+{"text":"der nachbar grillt ständig, dabei bin ich veganer","teil":"gemischt","fakten":[["nachbar","macht","grillt"],["ich","ist","veganer"]]}
+{"text":"Meine Tochter mag Mathe, ich mochte es nie und mag es nicht.","teil":"gemischt","fakten":[["tochter","mag","mathe"],["ich","mag_nicht","mathe"]]}
+{"text":"ich hab einen hund, meine schwester hat keinen","teil":"gemischt","fakten":[["ich","hat","hund"],["schwester","hat_nicht","hund"]]}
+{"text":"Ben will nach Kanada, ich will auf keinen Fall mit.","teil":"gemischt","fakten":[["ben","will","kanada"],["ich","will_nicht","kanada"]]}
+{"text":"klassik hört mein opa, ich eher nicht, ich höre metal","teil":"gemischt","fakten":[["opa","macht","klassik"],["ich","macht_nicht","klassik"],["ich","macht","metal"]]}
+{"text":"Ich rauche nicht, mein Partner leider schon.","teil":"gemischt","fakten":[["ich","macht_nicht","rauche"],["partner","macht","rauche"]]}
+{"text":"meine oma ist schon 80, ich heiße übrigens marlene","teil":"gemischt","fakten":[["oma","alter","80"],["ich","heisst","marlene"]]}
+{"text":"Ich habe eine Cousine, die in Oslo wohnt.","teil":"gemischt","fakten":[["ich","hat","cousine"],["cousine","wohnt","oslo"]]}
+{"text":"mein kollege ist nicht so der teamplayer, ich schon","teil":"gemischt","fakten":[["kollege","ist_nicht","teamplayer"],["ich","ist","teamplayer"]]}
+{"text":"Schwimmen kann ich nicht, mein Sohn ist im Verein und schwimmt täglich.","teil":"gemischt","fakten":[["ich","macht_nicht","schwimmen"],["sohn","macht","schwimmt"]]}
+{"text":"anna und ich wollen beide keine kinder","teil":"gemischt","fakten":[["anna","will_nicht","kinder"],["ich","will_nicht","kinder"]]}
+{"text":"Ich liebe Camping, meine Frau besteht auf Hotels.","teil":"gemischt","fakten":[["ich","mag","camping"],["frau","will","hotels"]]}
+{"text":"mein papa kocht super, ich kann nicht mal eier","teil":"gemischt","fakten":[["papa","macht","kocht"],["ich","macht_nicht","eier"]]}
+{"text":"Ich studiere noch, meine beste Freundin ist schon Anwältin.","teil":"gemischt","fakten":[["ich","macht","studiere"],["freundin","ist","anwältin"]]}
+{"text":"rosenkohl ess ich gern, mein kleiner bruder nie","teil":"gemischt","fakten":[["ich","mag","rosenkohl"],["bruder","macht_nicht","rosenkohl"]]}
+{"text":"Meine Chefin heißt Petra, ich heiße auch so ähnlich: Petronella.","teil":"gemischt","fakten":[["petra","heisst","petra"],["ich","heisst","petronella"]]}
+{"text":"ich wohne nicht bei meiner mutter, mein bruder schon noch","teil":"gemischt","fakten":[["ich","wohnt_nicht","mutter"],["bruder","wohnt","mutter"]]}
+{"text":"Mir erzählte Jonas, dass er kündigen will, ich will das nicht.","teil":"gemischt","fakten":[["jonas","will","kündigen"],["ich","will_nicht","kündigen"]]}
+{"text":"wir zwei sind verschieden: ich liebe berge, meine schwester das meer","teil":"gemischt","fakten":[["ich","mag","berge"],["schwester","mag","meer"]]}
+{"text":"Meine Frau hat einen Schrebergarten, ich habe damit nichts am Hut.","teil":"gemischt","fakten":[["frau","hat","schrebergarten"],["ich","mag_nicht","schrebergarten"]]}
+{"text":"ich angle gern, meine tochter findet angeln grausam","teil":"gemischt","fakten":[["ich","macht","angle"],["tochter","mag_nicht","angeln"]]}
+{"text":"Ich bin nicht sportlich, mein Mann ist Fitnesstrainer.","teil":"gemischt","fakten":[["ich","ist_nicht","sportlich"],["mann","ist","fitnesstrainer"]]}
+{"text":"mein vermieter will verkaufen und ich will nicht ausziehen","teil":"gemischt","fakten":[["vermieter","will","verkaufen"],["ich","will_nicht","ausziehen"]]}
+{"text":"Einen Balkon habe ich nicht, aber mein Nachbar hat eine Dachterrasse.","teil":"gemischt","fakten":[["ich","hat_nicht","balkon"],["nachbar","hat","dachterrasse"]]}
+{"text":"paul und ich spielen dienstags squash","teil":"gemischt","fakten":[["paul","macht","squash"],["ich","macht","squash"]]}
+{"text":"Meine Schwester ist Frühaufsteherin, ich bin das genaue Gegenteil.","teil":"gemischt","fakten":[["schwester","ist","frühaufsteherin"],["ich","ist_nicht","frühaufsteherin"]]}
+{"text":"ich sammel nichts, mein opa sammelt bierdeckel","teil":"gemischt","fakten":[["ich","macht_nicht","sammel"],["opa","macht","bierdeckel"]]}
+{"text":"Katharina mag Jazz, mir ist er zu anstrengend, ich mag ihn nicht.","teil":"gemischt","fakten":[["katharina","mag","jazz"],["ich","mag_nicht","jazz"]]}
+{"text":"meine kinder wollen eine katze, ich bin allergiker","teil":"gemischt","fakten":[["kinder","will","katze"],["ich","ist","allergiker"]]}
+{"text":"Ich lebe seit Jahren in Bonn, mein Bruder lebt in Trier.","teil":"gemischt","fakten":[["ich","wohnt","bonn"],["bruder","wohnt","trier"]]}
+{"text":"mein date war nett, er ist zahnarzt und ich hasse zahnärzte","teil":"gemischt","fakten":[["date","ist","zahnarzt"],["ich","mag_nicht","zahnärzte"]]}
+{"text":"Erik fährt nie Fahrrad, ich dafür jeden Tag.","teil":"gemischt","fakten":[["erik","macht_nicht","fahrrad"],["ich","macht","fahrrad"]]}
+{"text":"nicht ich habe den papagei, sondern meine tante","teil":"gemischt","fakten":[["ich","hat_nicht","papagei"],["tante","hat","papagei"]]}
+{"text":"Meine Eltern wollen ein Haus kaufen, ich will lieber zur Miete bleiben.","teil":"gemischt","fakten":[["eltern","will","haus"],["ich","will","miete"]]}
+{"text":"mein freund heißt nicht kevin, und ich bin die romy","teil":"gemischt","fakten":[["freund","heisst_nicht","kevin"],["ich","heisst","romy"]]}
+{"text":"Ich hab keine Geschwister, mein Mann hat fünf Schwestern.","teil":"gemischt","fakten":[["ich","hat_nicht","geschwister"],["mann","hat","schwestern"]]}
+{"text":"die frau von meinem chef reitet, ich habe angst vor pferden","teil":"gemischt","fakten":[["frau","macht","reitet"],["ich","mag_nicht","pferden"]]}
+{"text":"Lukas ist Pfleger, ich nicht, ich arbeite in der Verwaltung.","teil":"gemischt","fakten":[["lukas","ist","pfleger"],["ich","ist_nicht","pfleger"]]}
+{"text":"mir schmeckt sushi nicht, meinem sohn komischerweise schon","teil":"gemischt","fakten":[["ich","mag_nicht","sushi"],["sohn","mag","sushi"]]}
+{"text":"Ich will abnehmen, meine Freundin will das bei sich nicht.","teil":"gemischt","fakten":[["ich","will","abnehmen"],["freundin","will_nicht","abnehmen"]]}
+{"text":"meine schwester hat zwillinge, ich nur einen kaktus","teil":"gemischt","fakten":[["schwester","hat","zwillinge"],["ich","hat","kaktus"]]}
+{"text":"Ich male in meiner Freizeit, mein Vater schnitzt.","teil":"gemischt","fakten":[["ich","macht","male"],["vater","macht","schnitzt"]]}
+{"text":"laut meiner mutter bin ich stur, sie ist aber auch nicht geduldig","teil":"gemischt","fakten":[["ich","ist","stur"],["mutter","ist_nicht","geduldig"]]}
+{"text":"Sophie und ich sind nicht mehr verheiratet.","teil":"gemischt","fakten":[["sophie","ist_nicht","verheiratet"],["ich","ist_nicht","verheiratet"]]}
+{"text":"fußball guckt bei uns nur mein mann, ich nie","teil":"gemischt","fakten":[["mann","macht","fußball"],["ich","macht_nicht","fußball"]]}
+{"text":"Ich bin Rentnerin, mein Mann will noch nicht in Rente.","teil":"gemischt","fakten":[["ich","ist","rentnerin"],["mann","will_nicht","rente"]]}
+{"text":"mein bruder ist 40 und ich bin auch schon 37","teil":"gemischt","fakten":[["bruder","alter","40"],["ich","alter","37"]]}
+{"text":"Die Kollegin neben mir summt ständig, ich mag keine Geräusche.","teil":"gemischt","fakten":[["kollegin","macht","summt"],["ich","mag_nicht","geräusche"]]}
+{"text":"ich koche thailändisch, meine frau mag scharfes aber nicht","teil":"gemischt","fakten":[["ich","macht","thailändisch"],["frau","mag_nicht","scharfes"]]}
+{"text":"Felix wohnt jetzt in Zürich, ich will ihn bald besuchen.","teil":"gemischt","fakten":[["felix","wohnt","zürich"],["ich","will","besuchen"]]}
+{"text":"meine tochter ist fünf, ich habe sonst keine kinder","teil":"gemischt","fakten":[["tochter","alter","fünf"],["ich","hat","tochter"]]}
+{"text":"Ich habe ein Klavier, spielen kann aber nur mein Sohn.","teil":"gemischt","fakten":[["ich","hat","klavier"],["ich","macht_nicht","spielen"],["sohn","macht","spielen"]]}
+{"text":"mein onkel erzählt, er will auswandern, ich bleib lieber hier","teil":"gemischt","fakten":[["onkel","will","auswandern"],["ich","will","hier"]]}
+{"text":"Weihnachten mag meine Mutter sehr, ich überhaupt nicht.","teil":"gemischt","fakten":[["mutter","mag","weihnachten"],["ich","mag_nicht","weihnachten"]]}
+{"text":"ich bin kein hundemensch, meine nachbarin hingegen total","teil":"gemischt","fakten":[["ich","ist_nicht","hundemensch"],["nachbarin","ist","hundemensch"]]}
+{"text":"Meine Frau und ich wohnen nicht mehr zusammen.","teil":"gemischt","fakten":[["frau","wohnt_nicht","zusammen"],["ich","wohnt_nicht","zusammen"]]}
+{"text":"der hund von meiner schwester liebt mich, ich mag ihn nicht","teil":"gemischt","fakten":[["schwester","hat","hund"],["ich","mag_nicht","hund"]]}
+{"text":"Ich gehe gern wandern, Tina kommt nie mit, sie hasst es.","teil":"gemischt","fakten":[["ich","macht","wandern"],["tina","mag_nicht","wandern"]]}
+{"text":"mein opa hatte nie ein handy, ich habe zwei","teil":"gemischt","fakten":[["opa","hat_nicht","handy"],["ich","hat","handy"]]}
+{"text":"Ich spiele Handball, mein Freund spielt gar nichts, er liest.","teil":"gemischt","fakten":[["ich","macht","handball"],["freund","macht","liest"]]}
+{"text":"meine frau heißt ela und ich bin der jürgen","teil":"gemischt","fakten":[["ela","heisst","ela"],["ich","heisst","jürgen"]]}
+{"text":"Jana wohnt auf dem Dorf, ich will da nie hin, aufs Dorf.","teil":"gemischt","fakten":[["jana","wohnt","dorf"],["ich","will_nicht","dorf"]]}
+{"text":"mein sohn will ein skateboard, ich halte davon nichts","teil":"gemischt","fakten":[["sohn","will","skateboard"],["ich","mag_nicht","skateboard"]]}
+{"text":"Ich bin Frührentner, meine Partnerin arbeitet als Floristin.","teil":"gemischt","fakten":[["ich","ist","frührentner"],["partnerin","ist","floristin"]]}
+{"text":"ich und mein kumpel wollen im mai pilgern","teil":"gemischt","fakten":[["ich","will","pilgern"],["kumpel","will","pilgern"]]}
+{"text":"Hast du heute schon was gegessen?","teil":"keine","fakten":[]}
+{"text":"guten morgen zusammen","teil":"keine","fakten":[]}
+{"text":"Draußen schneit es schon wieder wie verrückt.","teil":"keine","fakten":[]}
+{"text":"mein hund liebt käse über alles","teil":"keine","fakten":[]}
+{"text":"Wohnt dein Bruder eigentlich noch in Graz?","teil":"keine","fakten":[]}
+{"text":"ich bin so müde heute","teil":"keine","fakten":[]}
+{"text":"Die Katze von nebenan mag keinen Regen.","teil":"keine","fakten":[]}
+{"text":"kannst du mir ein rezept für linsensuppe schicken","teil":"keine","fakten":[]}
+{"text":"Früher wohnte hier mal eine Bäckerei.","teil":"keine","fakten":[]}
+{"text":"haha das ist ja ein ding","teil":"keine","fakten":[]}
+{"text":"Frohes neues Jahr und alles Gute!","teil":"keine","fakten":[]}
+{"text":"was magst du lieber, hunde oder katzen","teil":"keine","fakten":[]}
+{"text":"Der Bus kommt heute wohl nicht mehr.","teil":"keine","fakten":[]}
+{"text":"unser kater hasst den staubsauger","teil":"keine","fakten":[]}
+{"text":"Weißt du, wie alt Schildkröten werden können?","teil":"keine","fakten":[]}
+{"text":"bis später, ich meld mich","teil":"keine","fakten":[]}
+{"text":"Das Wetter in Hamburg ist weder warm noch trocken.","teil":"keine","fakten":[]}
+{"text":"danke dir, das hat super geklappt","teil":"keine","fakten":[]}
+{"text":"Will jemand den letzten Keks?","teil":"keine","fakten":[]}
+{"text":"der film gestern war echt nicht schlecht","teil":"keine","fakten":[]}
+{"text":"Mein Kaninchen ist schon acht Jahre alt.","teil":"keine","fakten":[]}
+{"text":"wie heißt nochmal das lied aus der werbung","teil":"keine","fakten":[]}
+{"text":"Schönes Wochenende und lasst es euch gut gehen.","teil":"keine","fakten":[]}
+{"text":"ich hab gerade voll hunger","teil":"keine","fakten":[]}
+{"text":"Die Ampel an der Ecke ist schon wieder kaputt.","teil":"keine","fakten":[]}
+{"text":"spielst du heute abend mit","teil":"keine","fakten":[]}
+{"text":"Ach je, was für ein Montag.","teil":"keine","fakten":[]}
+{"text":"der wellensittich meiner oma heißt hansi","teil":"keine","fakten":[]}
+{"text":"Kann man Pilze eigentlich einfrieren oder nicht?","teil":"keine","fakten":[]}
+{"text":"ok alles klar, machen wir so","teil":"keine","fakten":[]}
+{"text":"Meine Kollegin liebt Großraumbüros, ich kann sie nicht ausstehen.","teil":"gemischt","fakten":[["kollegin","mag","großraumbüros"],["ich","mag_nicht","großraumbüros"]]}
+{"text":"ich hab ein zelt, der marco hat nur einen schlafsack","teil":"gemischt","fakten":[["ich","hat","zelt"],["marco","hat","schlafsack"]]}

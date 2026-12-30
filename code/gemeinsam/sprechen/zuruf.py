@@ -72,6 +72,42 @@ OHNE_TUN = {"tier", "musik", "serie", "wohnort", "geht"}
 AN_IHN = _r(r"\W*[\w]+ (?:(?:\w+ )?(?:dich|dir|mir|uns|mich|dein\w*|bitte)|(?:zu |an |aus |in |auf )(?:dein\w*|mir|uns)|(?:mal )?(?:den|die|das|her|mit|hierher))\b(?! (?:gern|meistens))")
 
 
+# "brauchst du hilfe?", "kann ich dir helfen", "willst du was zu essen"
+HILFE = _r(r"\b(?:brauchst|brauchts?|benötigst|willst|wüst|magst|möchtest|bräuchtest)\b(?: du| d| kortex\w*)?(?: \w+){0,3}? (?:hilfe|hülfe|unterstützung|beistand)\b"
+           r"|\b(?:brauchst|benötigst|bräuchtest)\b(?: du)?(?: \w+){0,2}? (?:was|etwas|irgendwas|irgendetwas|essen|nahrung|futter|heilung)\b"
+           r"|\b(?:willst|magst|möchtest)\b(?: du)?(?: \w+){0,2}? (?:essen|was zu (?:essen|futtern)|etwas zu (?:essen|futtern)|futter)\b(?! \w)"
+           r"|\b(?:soll|kann|darf|sollen|können|könnt)\b (?:ich|i|ma|wir) (?:dir|da) (?:\w+ ){0,3}?(?:helfen|hölfn|beistehen|behilflich sein|(?:was|etwas|essen|futter)(?: \w+){0,2}? (?:bringen|geben|holen|schenken|abgeben))\b"
+           r"|\bwas (?:brauchst|fehlt)\b(?: du| dir)?(?: \w+)?\W*$|\b(?:ich helf|ich kann) dir (?:gern\w* )?(?:helfen\b|wenn du)|\bfehlt dir (?:was|etwas)\b|\b(?:ohne|mit) hilfe klar\b|\bkommst du (?:\w+ )?(?:klar|zurecht)\b")
+# Angebote in anderer Form: "soll ich mitkommen", "ich helf dir", "willst du meine alte rüstung haben"
+ANGEBOT = _r(r"^(?!\W*(?:(?:vor|mit|zu|bei|für) )?(?:was|wo|wie|wer|warum|wann|wohin|welche\w*)\b)(?:.*\b)?(?:soll|sollen|solln) (?:ich|i|ma|wir)\b(?!.*\b(?:erzähl\w*|sagen|zeigen|fragen|aufhören|erklären|gehen|warten|schreiben|still|mich|mir|eigentlich)\b)"
+             r"|\b(?:kann|darf|können|könnt|könnte) (?:ich|i|ma|wir) (?:\w+ ){0,3}?(?:für dich|dich|dir|da)\b.*\b(?:tun|machen|helfen|bringen|geben|holen|beschützen|begleiten|heilen|füttern|abnehmen|schenken|bauen)\b"
+             r"|\bich (?:helf\w*|hülf) (?:dir|da|gern\w*)\b|\bich (?:kann|könnt\w*) dir\b.*\bhelfen\b|\bich (?:hätt\w*|hab\w*) .*\bfür dich\b"
+             r"|\b(?:willst|wüst|magst|möchtest)(?: du)? (?:dass|das) (?:ich|i|ma|wir)\b(?!.*\b(?:gehe?|weg|aufhör\w*|still)\b)|\b(?:willst|magst|möchtest)(?: du)? .*\b(?:von mir|mein\w*)\b.*\S"
+             r"|\bkommst(?: du)? (?:\w+ )?(?:klar|zurecht|weiter)\b|\bschaffst(?: du)? (?:das|des|es) (?:\w+ )?allein\w*|\bbrauchst (?:du )?(?:werkzeug|material|nachschub|verstärkung|fackeln|waffen|rüstung|unterstützung)\b")
+ANGEBOT_KURZ = _r(r"\bhilfe gefällig\b|\bfehlt dir (?:was|etwas|irgend\w*)\b|\bzur hand gehen\b|\bwenn (?:du willst|du magst|wennst magst) (?:\w+ )?(?:geb|bring|helf|bau|mach|hol) ich dir\b"
+                  r"|\bich (?:könnt\w*|kann) dir\b.*\b(?:machen|bauen|bringen|geben|holen)\b|\blass mich dir\b.*\bhelfen\b|\breicht dein essen\b|\bbrauchst (?:du )?a hilf\b|\bich hab .*\büber\b.*\b(?:willst|magst|brauchst)\b")
+FUER_SICH = _r(r"\b(?:mir|uns) (?:\w+ ){0,3}?(?:hilfe|helfen)\b|\bhilfe von dir\b|\bbrauch(?:e|en)? (?:ich|wir)\b|\b(?:ich|wir) brauch\w*\b")
+HUNGER = _r(r"\b(?:hast|host|haste)(?: du)?(?: \w+){0,2}? hunger\b|\bbist (?:du )?(?:\w+ )?hungrig\b")
+# Nachhaken: "ja oder nein?"
+KURZ = r"(?:ja|jo|jep|jup|j|yes)"
+NEE = r"(?:nein|nien|nain|ne|nee|nö|na|n|no|nicht)"
+JANEIN = _r(rf"\b{KURZ}\s*(?:oder|od|oda|/|o|or|bzw)\s*(?:a |ein )?{NEE}\b|\b{NEE}\s*(?:oder|od|/)\s*{KURZ}\b|\b(?:ist|is|war|heißt|heisst|also|soll|bedeutet) (?:das |des |jetzt |nun |dann |ein |a |heißen |heissen )*(?:{KURZ}|(?!nicht){NEE})\s*(?:jetzt|nun|dann|oder)?(?: wie| was)?\W*(?:\?|$)"
+            rf"|\b(?:ein(?:fach)?|klares?|nur|sag|antworte?|kurz|eindeutiges?) (?:mal |nur |ein |klares |einfach |mit |bitte )*{KURZ}\b.*\b(?:oder|nein)\b|^\W*(?:also|und|jetzt|na)?\W*(?:was (?:jetzt|nun|denn jetzt)|(?:jetzt|nun|na|komm) (?:was|sag schon)(?:\W+(?:ja|nein))?|(?:ja|also)\W*(?:was|wie) (?:jetzt|nun))\W*$"
+            r"|^\W*(?:also |ja )?oder (?:nicht|doch nicht|doch)\W*$|\bdas war keine (?:richtige |klare )?antwort\b|\b(?:klare|eindeutige|richtige) antwort\b|\bbeantworte? (?:\w+ )*frage\b|\bwar das (?:jetzt )?(?:ein|a) (?:ja|nein)\b")
+
+
+def nachhaken(text):
+    """Will jemand nur noch Ja oder Nein hören? "hast du hunger, ja oder nein" ist dagegen selbst eine Frage"""
+    t = re.sub(r"(\w)\1+(?=\b|\W)", r"\1", text)
+    kurz = re.search(rf"\b(?:ist|is|war) (?:das|des) (?:jetzt |nun )?(?:ein |a )?{KURZ}\W*$|\b{KURZ}\W+(?:oder )?{NEE}\W*$|\bis des (?:jetzt )?a {KURZ}\b", t, re.I)
+    if kurz:
+        return len(t.split()) < 11 and not re.search(r"\b(?:hast|brauchst|willst|bist|kannst|magst) (?:du|d)\b", t, re.I)
+    return bool(JANEIN.search(t)) and len(t.split()) < 9 and not JA_FRAGE.match(t) and not HILFE.search(t)
+
+
+JA_FRAGE = _r(r"^\W*(?:(?:und|aber|hey|sag mal|du|kortex\w*)\W+)*(?:bist|hast|brauchst|kannst|willst|magst|möchtest|warst|gehst|machst|spielst|weißt|kennst|siehst|darfst|musst|soll|kann|darf|ist|sind|gibt|wohnst|lebst|schläfst|kommst|hörst|baust|geht|findest|hilfst)\b")
+
+
 @dataclass
 class Zuruf:
     art: str                # "zurueck", "bemerkung" oder "auffordern"

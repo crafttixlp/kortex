@@ -1,0 +1,300 @@
+{"satz": "meine tante züchtet seit heuer wachteln", "vermutet": ["tante", "macht", "wachteln"], "antwort": "jep", "art": "ja", "richtig": ["tante", "macht", "wachteln"]}
+{"satz": "der kevin traut sich ned aufs rad", "vermutet": ["kevin", "macht_nicht", "rad"], "antwort": "der jonas, ned der kevin", "art": "berichtigt", "richtig": ["jonas", "macht_nicht", "rad"]}
+{"satz": "unsa hausmeister sammelt bierdeckel", "vermutet": ["hausmeister", "macht", "bierdeckel"], "antwort": "👍", "art": "ja", "richtig": ["hausmeister", "macht", "bierdeckel"]}
+{"satz": "oma mag koan fisch", "vermutet": ["oma", "mag_nicht", "fisch"], "antwort": "opa", "art": "berichtigt", "richtig": ["opa", "mag_nicht", "fisch"]}
+{"satz": "bin seit september lehrling beim tischler", "vermutet": ["ich", "ist", "lehrling"], "antwort": "was droppt der boss da hinten", "art": "anderes", "richtig": null}
+{"satz": "die nina hat zwei rennmäuse", "vermutet": ["nina", "hat", "rennmäuse"], "antwort": "hamster sinds", "art": "berichtigt", "richtig": ["nina", "hat", "hamster"]}
+{"satz": "mein cousin lebt jetzt in villach", "vermutet": ["cousin", "wohnt", "villach"], "antwort": "cousine eigentlich", "art": "berichtigt", "richtig": ["cousine", "wohnt", "villach"]}
+{"satz": "ich vertrag keine milch und trink sie auch nie", "vermutet": ["ich", "macht_nicht", "milch"], "antwort": "so ists", "art": "ja", "richtig": ["ich", "macht_nicht", "milch"]}
+{"satz": "der neue im büro heißt ferdinand", "vermutet": ["neue", "heisst", "ferdinand"], "antwort": "florian, nicht ferdinand", "art": "berichtigt", "richtig": ["neue", "heisst", "florian"]}
+{"satz": "meine schwägerin will nimma nach kroatien", "vermutet": ["schwägerin", "will_nicht", "kroatien"], "antwort": "na geh", "art": "nein", "richtig": null}
+{"satz": "unser trainer raucht nicht", "vermutet": ["trainer", "macht_nicht", "raucht"], "antwort": "kurz afk hund bellt", "art": "anderes", "richtig": null}
+{"satz": "ich steh total auf kürbissuppe", "vermutet": ["ich", "mag", "kürbissuppe"], "antwort": "voll", "art": "ja", "richtig": ["ich", "mag", "kürbissuppe"]}
+{"satz": "die leni studiert noch ned", "vermutet": ["leni", "ist_nicht", "studiert"], "antwort": "lena is die die ned studiert", "art": "berichtigt", "richtig": ["lena", "ist_nicht", "studiert"]}
+{"satz": "mein onkel fährt jeden sonntag zum fischen", "vermutet": ["onkel", "macht", "fischen"], "antwort": "mei opa macht des, der onkel schlaft", "art": "berichtigt", "richtig": ["opa", "macht", "fischen"]}
+{"satz": "wir ham daheim kein wlan im keller", "vermutet": ["ich", "hat_nicht", "wlan"], "antwort": "leider ja", "art": "ja", "richtig": ["ich", "hat_nicht", "wlan"]}
+{"satz": "da max is allergisch auf nüsse drum mag er die ned", "vermutet": ["max", "mag_nicht", "nüsse"], "antwort": "erdnüsse nur", "art": "berichtigt", "richtig": ["max", "mag_nicht", "erdnüsse"]}
+{"satz": "meine chefin wohnt ned in linz sondern pendelt", "vermutet": ["chefin", "wohnt_nicht", "linz"], "antwort": "stimmt, sie fährt jeden tag 1h", "art": "ja", "richtig": ["chefin", "wohnt_nicht", "linz"]}
+{"satz": "mein bruder heißt eh ned sebastian, alle sagen nur so", "vermutet": ["bruder", "heisst_nicht", "sebastian"], "antwort": "gib mir mal holz", "art": "anderes", "richtig": null}
+{"satz": "sara spielt handball im verein", "vermutet": ["sara", "macht", "handball"], "antwort": "Volleyball", "art": "berichtigt", "richtig": ["sara", "macht", "volleyball"]}
+{"satz": "ich bin kein morgenmensch", "vermutet": ["ich", "ist_nicht", "morgenmensch"], "antwort": "hahaha genau", "art": "ja", "richtig": ["ich", "ist_nicht", "morgenmensch"]}
+{"satz": "die omi strickt socken für alle", "vermutet": ["omi", "macht", "socken"], "antwort": "hauben strickts, socken kauft sie", "art": "berichtigt", "richtig": ["omi", "macht", "hauben"]}
+{"satz": "der nachbar mag unsern kater gar ned", "vermutet": ["nachbar", "mag_nicht", "kater"], "antwort": "die nachbarin!", "art": "berichtigt", "richtig": ["nachbarin", "mag_nicht", "kater"]}
+{"satz": "meine freundin ist krankenschwester", "vermutet": ["freundin", "ist", "krankenschwester"], "antwort": "nö", "art": "nein", "richtig": null}
+{"satz": "emil is erst 7", "vermutet": ["emil", "alter", "7"], "antwort": "8, hatte letzte woche geburtstag", "art": "berichtigt", "richtig": ["emil", "alter", "8"]}
+{"satz": "i hob koa schwester", "vermutet": ["ich", "hat_nicht", "schwester"], "antwort": "mhm", "art": "ja", "richtig": ["ich", "hat_nicht", "schwester"]}
+{"satz": "papa will sich a boot kaufen", "vermutet": ["papa", "will", "boot"], "antwort": "der onkel, papa wird seekrank", "art": "berichtigt", "richtig": ["onkel", "will", "boot"]}
+{"satz": "mein mitbewohner kocht nie", "vermutet": ["mitbewohner", "macht_nicht", "kocht"], "antwort": "wann startet die runde", "art": "anderes", "richtig": null}
+{"satz": "die frau berger mag opern", "vermutet": ["berger", "mag", "opern"], "antwort": "herr huber ist der opernfan", "art": "berichtigt", "richtig": ["huber", "mag", "opern"]}
+{"satz": "mei schwester ist vegan", "vermutet": ["schwester", "ist", "vegan"], "antwort": "käse isst sie schon, also vegetarisch", "art": "berichtigt", "richtig": ["schwester", "ist", "vegetarisch"]}
+{"satz": "der tobi hat keinen führerschein", "vermutet": ["tobi", "hat_nicht", "führerschein"], "antwort": "doch, seit juni", "art": "nein", "richtig": null}
+{"satz": "jana will ned heiraten", "vermutet": ["jana", "will_nicht", "heiraten"], "antwort": "100%", "art": "ja", "richtig": ["jana", "will_nicht", "heiraten"]}
+{"satz": "mein sohn baut den ganzen tag lego", "vermutet": ["sohn", "macht", "lego"], "antwort": "meine tochter, der sohn zockt nur", "art": "berichtigt", "richtig": ["tochter", "macht", "lego"]}
+{"satz": "ich hasse wäsche aufhängen", "vermutet": ["ich", "mag_nicht", "aufhängen"], "antwort": "bügeln meinte ich", "art": "berichtigt", "richtig": ["ich", "mag_nicht", "bügeln"]}
+{"satz": "unsere katze mag opa nicht, opa mag sie aber auch ned", "vermutet": ["opa", "mag_nicht", "katze"], "antwort": "yes", "art": "ja", "richtig": ["opa", "mag_nicht", "katze"]}
+{"satz": "der marco wohnt nimma bei den eltern", "vermutet": ["marco", "wohnt_nicht", "eltern"], "antwort": "✓", "art": "ja", "richtig": ["marco", "wohnt_nicht", "eltern"]}
+{"satz": "meine mama heißt brigitte", "vermutet": ["mama", "heisst", "brigitte"], "antwort": "birgit*", "art": "berichtigt", "richtig": ["mama", "heisst", "birgit"]}
+{"satz": "paul möchte unbedingt nach japan", "vermutet": ["paul", "will", "japan"], "antwort": "korea, japan war er schon", "art": "berichtigt", "richtig": ["paul", "will", "korea"]}
+{"satz": "mein chef hat drei kinder", "vermutet": ["chef", "hat", "kinder"], "antwort": "woher soll i des wissen wennst so fragst, falsch", "art": "nein", "richtig": null}
+{"satz": "die clara ist schon 30", "vermutet": ["clara", "alter", "30"], "antwort": "die klara mit k, egal stimmt", "art": "ja", "richtig": ["clara", "alter", "30"]}
+{"satz": "ich geh nie ins fitnesscenter", "vermutet": ["ich", "macht_nicht", "fitnesscenter"], "antwort": "sie, ned ich. meine mitbewohnerin", "art": "berichtigt", "richtig": ["mitbewohnerin", "macht_nicht", "fitnesscenter"]}
+{"satz": "onkel rudi is pensionist", "vermutet": ["rudi", "ist", "pensionist"], "antwort": "kommst du mit zur mine?", "art": "anderes", "richtig": null}
+{"satz": "der bub vom nachbarn hat a schlange", "vermutet": ["bub", "hat", "schlange"], "antwort": "mädl", "art": "berichtigt", "richtig": ["mädl", "hat", "schlange"]}
+{"satz": "i mag ananas auf pizza ned", "vermutet": ["ich", "mag_nicht", "ananas"], "antwort": "pfui ja", "art": "ja", "richtig": ["ich", "mag_nicht", "ananas"]}
+{"satz": "lukas lernt gerade gitarre", "vermutet": ["lukas", "macht", "gitarre"], "antwort": "bass. großer unterschied", "art": "berichtigt", "richtig": ["lukas", "macht", "bass"]}
+{"satz": "die tini will keine kinder", "vermutet": ["tini", "will_nicht", "kinder"], "antwort": "so hab ichs ned gsagt", "art": "nein", "richtig": null}
+{"satz": "mein freund ist bäcker und steht um 2 auf", "vermutet": ["freund", "ist", "bäcker"], "antwort": "konditor, bäcker sagt er nicht gern", "art": "berichtigt", "richtig": ["freund", "ist", "konditor"]}
+{"satz": "wir haben ein gartenhaus", "vermutet": ["ich", "hat", "gartenhaus"], "antwort": "sicha", "art": "ja", "richtig": ["ich", "hat", "gartenhaus"]}
+{"satz": "da felix mag spinat", "vermutet": ["felix", "mag", "spinat"], "antwort": "ich mag den, der felix speibt davon", "art": "berichtigt", "richtig": ["ich", "mag", "spinat"]}
+{"satz": "kathi heißt eigentlich katharina", "vermutet": ["kathi", "heisst", "katharina"], "antwort": "brb essen", "art": "anderes", "richtig": null}
+{"satz": "der lehrer hat keine geduld", "vermutet": ["lehrer", "hat_nicht", "geduld"], "antwort": "lehrerin", "art": "berichtigt", "richtig": ["lehrerin", "hat_nicht", "geduld"]}
+{"satz": "ich will heuer keinen urlaub", "vermutet": ["ich", "will_nicht", "urlaub"], "antwort": "korrekt", "art": "ja", "richtig": ["ich", "will_nicht", "urlaub"]}
+{"satz": "meine nichte tanzt ballett", "vermutet": ["nichte", "macht", "ballett"], "antwort": "neffe!! und er is stolz drauf", "art": "berichtigt", "richtig": ["neffe", "macht", "ballett"]}
+{"satz": "der simon is linkshänder", "vermutet": ["simon", "ist", "linkshänder"], "antwort": "david is der linkshänder", "art": "berichtigt", "richtig": ["david", "ist", "linkshänder"]}
+{"satz": "mein hund heißt bruno, ich bin 19", "vermutet": ["ich", "alter", "19"], "antwort": "91 lol nein spaß, 19 passt", "art": "ja", "richtig": ["ich", "alter", "19"]}
+{"satz": "die moni hat jetzt an neuen job in graz, wohnt aber ned dort", "vermutet": ["moni", "wohnt_nicht", "graz"], "antwort": "wos host gfrogt?", "art": "anderes", "richtig": null}
+{"satz": "papa hasst zahnarzt", "vermutet": ["papa", "mag_nicht", "zahnarzt"], "antwort": "die mama. papa geht sogar gern hin", "art": "berichtigt", "richtig": ["mama", "mag_nicht", "zahnarzt"]}
+{"satz": "ich sammle alte münzen", "vermutet": ["ich", "macht", "münzen"], "antwort": "briefmarken 📮", "art": "berichtigt", "richtig": ["ich", "macht", "briefmarken"]}
+{"satz": "unser postler ist gar ned unfreundlich", "vermutet": ["postler", "ist_nicht", "unfreundlich"], "antwort": "^^ eben", "art": "ja", "richtig": ["postler", "ist_nicht", "unfreundlich"]}
+{"satz": "meine cousine will pilotin werden", "vermutet": ["cousine", "will", "pilotin"], "antwort": "ne", "art": "nein", "richtig": null}
+{"satz": "tom hat nie geld dabei", "vermutet": ["tom", "hat_nicht", "geld"], "antwort": "tim", "art": "berichtigt", "richtig": ["tim", "hat_nicht", "geld"]}
+{"satz": "der jakob mag horrorfilme", "vermutet": ["jakob", "mag", "horrorfilme"], "antwort": "komödien. von horror kriegt er albträume", "art": "berichtigt", "richtig": ["jakob", "mag", "komödien"]}
+{"satz": "mein opa is 80 und fährt noch ski", "vermutet": ["opa", "alter", "80"], "antwort": "jawohl, und wie", "art": "ja", "richtig": ["opa", "alter", "80"]}
+{"satz": "i leb in a wg in innsbruck", "vermutet": ["ich", "wohnt", "innsbruck"], "antwort": "mach die tür zu es wird nacht", "art": "anderes", "richtig": null}
+{"satz": "die lisa reitet seit sie klein ist", "vermutet": ["lisa", "macht", "reitet"], "antwort": "nicht lisa. magdalena", "art": "berichtigt", "richtig": ["magdalena", "macht", "reitet"]}
+{"satz": "mein bruder mag keine pilze", "vermutet": ["bruder", "mag_nicht", "pilze"], "antwort": "oliven sinds", "art": "berichtigt", "richtig": ["bruder", "mag_nicht", "oliven"]}
+{"satz": "vroni hat einen zwillingsbruder", "vermutet": ["vroni", "hat", "zwillingsbruder"], "antwort": "jaaa der anton", "art": "ja", "richtig": ["vroni", "hat", "zwillingsbruder"]}
+{"satz": "ich bin doch kein informatiker", "vermutet": ["ich", "ist_nicht", "informatiker"], "antwort": "passt schon, is wurscht was i bin, falsch halt", "art": "nein", "richtig": null}
+{"satz": "meine schwester zieht ned nach wien, will sie gar ned", "vermutet": ["schwester", "will_nicht", "wien"], "antwort": "salzburg will sie ned, wien schon", "art": "berichtigt", "richtig": ["schwester", "will_nicht", "salzburg"]}
+{"satz": "der herr gruber hat einen papagei", "vermutet": ["gruber", "hat", "papagei"], "antwort": "wellensittich 🐦", "art": "berichtigt", "richtig": ["gruber", "hat", "wellensittich"]}
+{"satz": "sophie mag mathe", "vermutet": ["sophie", "mag", "mathe"], "antwort": "wer hat meine spitzhacke", "art": "anderes", "richtig": null}
+{"satz": "mein vater schnarcht und gibts ned zu, er is 61", "vermutet": ["vater", "alter", "61"], "antwort": "16… ich mein 62", "art": "berichtigt", "richtig": ["vater", "alter", "62"]}
+{"satz": "ich spiel jeden abend schach", "vermutet": ["ich", "macht", "schach"], "antwort": "mein papa, ich kanns ned mal", "art": "berichtigt", "richtig": ["papa", "macht", "schach"]}
+{"satz": "die neue kollegin kommt aus polen und wohnt in enns", "vermutet": ["kollegin", "wohnt", "enns"], "antwort": "richtig", "art": "ja", "richtig": ["kollegin", "wohnt", "enns"]}
+{"satz": "luisa will a tattoo", "vermutet": ["luisa", "will", "tattoo"], "antwort": "piercing*", "art": "berichtigt", "richtig": ["luisa", "will", "piercing"]}
+{"satz": "mein großvater trinkt keinen kaffee", "vermutet": ["großvater", "macht_nicht", "kaffee"], "antwort": "uroma wars", "art": "berichtigt", "richtig": ["uroma", "macht_nicht", "kaffee"]}
+{"satz": "der fabi is beim bundesheer", "vermutet": ["fabi", "ist", "bundesheer"], "antwort": "zivildiener is er", "art": "berichtigt", "richtig": ["fabi", "ist", "zivildiener"]}
+{"satz": "meine eltern sagen ich hab kein taktgefühl", "vermutet": ["ich", "hat_nicht", "taktgefühl"], "antwort": "frechheit, stimmt ned", "art": "nein", "richtig": null}
+{"satz": "die resi mag ihren schwager ned", "vermutet": ["resi", "mag_nicht", "schwager"], "antwort": "aha du hasts verstanden", "art": "ja", "richtig": ["resi", "mag_nicht", "schwager"]}
+{"satz": "ich heiß übrigens dominik", "vermutet": ["ich", "heisst", "dominik"], "antwort": "dominic mit c", "art": "berichtigt", "richtig": ["ich", "heisst", "dominic"]}
+{"satz": "der andi schraubt an alten autos herum", "vermutet": ["andi", "macht", "autos"], "antwort": "hansi", "art": "berichtigt", "richtig": ["hansi", "macht", "autos"]}
+{"satz": "meine tochter wünscht sich ein pony", "vermutet": ["tochter", "will", "pony"], "antwort": "/home", "art": "anderes", "richtig": null}
+{"satz": "jonas hat keine brille mehr", "vermutet": ["jonas", "hat_nicht", "brille"], "antwort": "yup, laser op", "art": "ja", "richtig": ["jonas", "hat_nicht", "brille"]}
+{"satz": "mein schwager wohnt in tulln", "vermutet": ["schwager", "wohnt", "tulln"], "antwort": "krems. tulln war vorher", "art": "berichtigt", "richtig": ["schwager", "wohnt", "krems"]}
+{"satz": "die maria liest keine zeitung", "vermutet": ["maria", "macht_nicht", "zeitung"], "antwort": "marianne", "art": "berichtigt", "richtig": ["marianne", "macht_nicht", "zeitung"]}
+{"satz": "ich mag den winter", "vermutet": ["ich", "mag", "winter"], "antwort": "gar nicht", "art": "nein", "richtig": null}
+{"satz": "unsere oma ist schwerhörig", "vermutet": ["oma", "ist", "schwerhörig"], "antwort": "eh", "art": "ja", "richtig": ["oma", "ist", "schwerhörig"]}
+{"satz": "der chris will nimma rauchen", "vermutet": ["chris", "will_nicht", "rauchen"], "antwort": "christoph meinst, chris pofelt fröhlich weiter", "art": "berichtigt", "richtig": ["christoph", "will_nicht", "rauchen"]}
+{"satz": "meine mitbewohnerin hat a zimmerpflanze namens gerda", "vermutet": ["mitbewohnerin", "hat", "zimmerpflanze"], "antwort": "lass uns zum dorf gehen", "art": "anderes", "richtig": null}
+{"satz": "meine mutter töpfert am mittwoch", "vermutet": ["mutter", "macht", "töpfert"], "antwort": "ganz genau", "art": "ja", "richtig": ["mutter", "macht", "töpfert"]}
+{"satz": "ich hätt gern an eigenen garten", "vermutet": ["ich", "will", "garten"], "antwort": "balkon reicht mir, des will i", "art": "berichtigt", "richtig": ["ich", "will", "balkon"]}
+{"satz": "der valentin mag keine hunde", "vermutet": ["valentin", "mag_nicht", "hunde"], "antwort": "katzen", "art": "berichtigt", "richtig": ["valentin", "mag_nicht", "katzen"]}
+{"satz": "die steffi is friseurin", "vermutet": ["steffi", "ist", "friseurin"], "antwort": "die babsi", "art": "berichtigt", "richtig": ["babsi", "ist", "friseurin"]}
+{"satz": "mein opa hat kein handy", "vermutet": ["opa", "hat_nicht", "handy"], "antwort": "jap, will a keins", "art": "ja", "richtig": ["opa", "hat_nicht", "handy"]}
+{"satz": "der nico wohnt in hallein", "vermutet": ["nico", "wohnt", "hallein"], "antwort": "hä nein", "art": "nein", "richtig": null}
+{"satz": "unsre nachbarn füttern die igel, frau pichler vor allem", "vermutet": ["pichler", "macht", "igel"], "antwort": "herr pichler, sie hat angst vor denen", "art": "berichtigt", "richtig": ["herr", "macht", "igel"]}
+{"satz": "ich bin 24 und mein bruder 17", "vermutet": ["bruder", "alter", "17"], "antwort": "18*", "art": "berichtigt", "richtig": ["bruder", "alter", "18"]}
+{"satz": "emma spielt nicht mehr flöte", "vermutet": ["emma", "macht_nicht", "flöte"], "antwort": "richtig so, gott sei dank", "art": "ja", "richtig": ["emma", "macht_nicht", "flöte"]}
+{"satz": "mein kollege heißt mustafa", "vermutet": ["kollege", "heisst", "mustafa"], "antwort": "wie komm ich zum portal", "art": "anderes", "richtig": null}
+{"satz": "die tante erni mag schlager", "vermutet": ["erni", "mag", "schlager"], "antwort": "volksmusik, schlager findts furchtbar", "art": "berichtigt", "richtig": ["erni", "mag", "volksmusik"]}
+{"satz": "i will ned in die stadt ziehn", "vermutet": ["ich", "will_nicht", "stadt"], "antwort": "mir wurscht, mei freindin sträubt sich", "art": "berichtigt", "richtig": ["freindin", "will_nicht", "stadt"]}
+{"satz": "der michi hat a neue playstation", "vermutet": ["michi", "hat", "playstation"], "antwort": "xbox -.-", "art": "berichtigt", "richtig": ["michi", "hat", "xbox"]}
+{"satz": "meine schwester ist nicht verheiratet", "vermutet": ["schwester", "ist_nicht", "verheiratet"], "antwort": "exakt", "art": "ja", "richtig": ["schwester", "ist_nicht", "verheiratet"]}
+{"satz": "der herr wimmer joggt jeden tag", "vermutet": ["wimmer", "macht", "joggt"], "antwort": "frau", "art": "berichtigt", "richtig": ["frau", "macht", "joggt"]}
+{"satz": "ich ess kein fleisch", "vermutet": ["ich", "mag_nicht", "fleisch"], "antwort": "essen tu ichs nur ned, mögen schon. falsch", "art": "nein", "richtig": null}
+{"satz": "leon möcht baggerfahrer werden", "vermutet": ["leon", "will", "baggerfahrer"], "antwort": "kranfahrer seit gestern", "art": "berichtigt", "richtig": ["leon", "will", "kranfahrer"]}
+{"satz": "die oma wohnt ned im heim", "vermutet": ["oma", "wohnt_nicht", "heim"], "antwort": "is so", "art": "ja", "richtig": ["oma", "wohnt_nicht", "heim"]}
+{"satz": "mein freund zockt nur strategiespiele", "vermutet": ["freund", "macht", "strategiespiele"], "antwort": "ex freund bitte. und egal, hast du eisen?", "art": "anderes", "richtig": null}
+{"satz": "julia hat eine stute", "vermutet": ["julia", "hat", "stute"], "antwort": "sarah, julia hat höhenangst und angst vor pferden", "art": "berichtigt", "richtig": ["sarah", "hat", "stute"]}
+{"satz": "der papa von mir ist maurer", "vermutet": ["papa", "ist", "maurer"], "antwort": "maler. steht beides mit ma, ich weiß", "art": "berichtigt", "richtig": ["papa", "ist", "maler"]}
+{"satz": "ich wohn in klosterneuburg", "vermutet": ["ich", "wohnt", "klosterneuburg"], "antwort": "jo eh", "art": "ja", "richtig": ["ich", "wohnt", "klosterneuburg"]}
+{"satz": "die kim mag sushi ned", "vermutet": ["kim", "mag_nicht", "sushi"], "antwort": "Ben mags ned, Kim liebts", "art": "berichtigt", "richtig": ["ben", "mag_nicht", "sushi"]}
+{"satz": "mein onkel hat keine haare mehr", "vermutet": ["onkel", "hat_nicht", "haare"], "antwort": "😂 ja", "art": "ja", "richtig": ["onkel", "hat_nicht", "haare"]}
+{"satz": "meine freundin klettert", "vermutet": ["freundin", "macht", "klettert"], "antwort": "sie bouldert, klettern is was anderes", "art": "berichtigt", "richtig": ["freundin", "macht", "bouldert"]}
+{"satz": "der benni is 12", "vermutet": ["benni", "alter", "12"], "antwort": "keine ahnung wie du drauf kommst aber nein", "art": "nein", "richtig": null}
+{"satz": "ich mag meine neue frisur", "vermutet": ["ich", "mag", "frisur"], "antwort": "brille! frisur war gestern", "art": "berichtigt", "richtig": ["ich", "mag", "brille"]}
+{"satz": "unser direktor will keine handys in der schule", "vermutet": ["direktor", "will_nicht", "handys"], "antwort": "direktorin", "art": "berichtigt", "richtig": ["direktorin", "will_nicht", "handys"]}
+{"satz": "mama kann ned schwimmen und geht a nie", "vermutet": ["mama", "macht_nicht", "schwimmen"], "antwort": "stimmt leider", "art": "ja", "richtig": ["mama", "macht_nicht", "schwimmen"]}
+{"satz": "die hanna is veganerin", "vermutet": ["hanna", "ist", "veganerin"], "antwort": "wie spät is es bei euch", "art": "anderes", "richtig": null}
+{"satz": "mein bruder will nach australien auswandern", "vermutet": ["bruder", "will", "australien"], "antwort": "neuseeland", "art": "berichtigt", "richtig": ["bruder", "will", "neuseeland"]}
+{"satz": "ich hab zwei meerschweinchen", "vermutet": ["ich", "hat", "meerschweinchen"], "antwort": "meine nichte hat die", "art": "berichtigt", "richtig": ["nichte", "hat", "meerschweinchen"]}
+{"satz": "der alex wohnt jetzt in amstetten", "vermutet": ["alex", "wohnt", "amstetten"], "antwort": "👌", "art": "ja", "richtig": ["alex", "wohnt", "amstetten"]}
+{"satz": "frau holzer backt die besten kuchen", "vermutet": ["holzer", "macht", "kuchen"], "antwort": "torten eigentlich", "art": "berichtigt", "richtig": ["holzer", "macht", "torten"]}
+{"satz": "meine omi heißt walpurga", "vermutet": ["omi", "heisst", "walpurga"], "antwort": "walli sagt jeder, aber ja", "art": "ja", "richtig": ["omi", "heisst", "walpurga"]}
+{"satz": "der david mag keinen regen", "vermutet": ["david", "mag_nicht", "regen"], "antwort": "schnee meint er, regen is ihm egal. also schnee", "art": "berichtigt", "richtig": ["david", "mag_nicht", "schnee"]}
+{"satz": "sandra ist alleinerzieherin", "vermutet": ["sandra", "ist", "alleinerzieherin"], "antwort": "nimmer", "art": "nein", "richtig": null}
+{"satz": "ich tu nie bügeln", "vermutet": ["ich", "macht_nicht", "bügeln"], "antwort": "mein mann. ich bügel eh", "art": "berichtigt", "richtig": ["mann", "macht_nicht", "bügeln"]}
+{"satz": "paula hat keinen bock auf haustiere und hat auch keins", "vermutet": ["paula", "hat_nicht", "haustiere"], "antwort": "pauli, das ist a bua", "art": "berichtigt", "richtig": ["pauli", "hat_nicht", "haustiere"]}
+{"satz": "mein neffe is 5", "vermutet": ["neffe", "alter", "5"], "antwort": "fast 6, also noch 5 ja", "art": "ja", "richtig": ["neffe", "alter", "5"]}
+{"satz": "opa sammelt pfeifen", "vermutet": ["opa", "macht", "pfeifen"], "antwort": "skip die nacht bitte", "art": "anderes", "richtig": null}
+{"satz": "ich bin nicht schüchtern", "vermutet": ["ich", "ist_nicht", "schüchtern"], "antwort": "nope, gar ned. also hast recht", "art": "ja", "richtig": ["ich", "ist_nicht", "schüchtern"]}
+{"satz": "der gerhard fährt motorrad", "vermutet": ["gerhard", "macht", "motorrad"], "antwort": "gernot", "art": "berichtigt", "richtig": ["gernot", "macht", "motorrad"]}
+{"satz": "unser nachbar hat einen pool", "vermutet": ["nachbar", "hat", "pool"], "antwort": "whirlpool. pool wär schön", "art": "berichtigt", "richtig": ["nachbar", "hat", "whirlpool"]}
+{"satz": "die lara mag keine spinnen", "vermutet": ["lara", "mag_nicht", "spinnen"], "antwort": "logisch", "art": "ja", "richtig": ["lara", "mag_nicht", "spinnen"]}
+{"satz": "mein chef wohnt in mödling", "vermutet": ["chef", "wohnt", "mödling"], "antwort": "geraten? falsch", "art": "nein", "richtig": null}
+{"satz": "meine cousine macht yoga", "vermutet": ["cousine", "macht", "yoga"], "antwort": "pilates", "art": "berichtigt", "richtig": ["cousine", "macht", "pilates"]}
+{"satz": "ich will mal nach island", "vermutet": ["ich", "will", "island"], "antwort": "irland mit r", "art": "berichtigt", "richtig": ["ich", "will", "irland"]}
+{"satz": "die mama mag keine überraschungen", "vermutet": ["mama", "mag_nicht", "überraschungen"], "antwort": "da papa", "art": "berichtigt", "richtig": ["papa", "mag_nicht", "überraschungen"]}
+{"satz": "mein kleiner bruder heißt noah", "vermutet": ["bruder", "heisst", "noah"], "antwort": "Aso ja", "art": "ja", "richtig": ["bruder", "heisst", "noah"]}
+{"satz": "der franz hat hühner", "vermutet": ["franz", "hat", "hühner"], "antwort": "enten sinds, fünf stück", "art": "berichtigt", "richtig": ["franz", "hat", "enten"]}
+{"satz": "ich les gern krimis vorm schlafen", "vermutet": ["ich", "macht", "krimis"], "antwort": "was gibts heut bei dir zu essen?", "art": "anderes", "richtig": null}
+{"satz": "die julia will ned autofahren", "vermutet": ["julia", "will_nicht", "autofahren"], "antwort": "julia is die fahrlehrerin lol, jule hat den bammel", "art": "berichtigt", "richtig": ["jule", "will_nicht", "autofahren"]}
+{"satz": "papa is 48", "vermutet": ["papa", "alter", "48"], "antwort": "49 seit sonntag", "art": "berichtigt", "richtig": ["papa", "alter", "49"]}
+{"satz": "mein schatz hat ka geduld mit computern", "vermutet": ["schatz", "hat_nicht", "geduld"], "antwort": "oh ja wie wahr", "art": "ja", "richtig": ["schatz", "hat_nicht", "geduld"]}
+{"satz": "meine oma war nie in wien und will auch nimmer hin", "vermutet": ["oma", "will_nicht", "wien"], "antwort": "die uroma*", "art": "berichtigt", "richtig": ["uroma", "will_nicht", "wien"]}
+{"satz": "i hob an bandscheibenvorfall und darf ned heben", "vermutet": ["ich", "macht_nicht", "heben"], "antwort": "leider", "art": "ja", "richtig": ["ich", "macht_nicht", "heben"]}
+{"satz": "carina ist polizistin", "vermutet": ["carina", "ist", "polizistin"], "antwort": "corinna", "art": "berichtigt", "richtig": ["corinna", "ist", "polizistin"]}
+{"satz": "der martin mag bier ned", "vermutet": ["martin", "mag_nicht", "bier"], "antwort": "na sicher mag der bier", "art": "nein", "richtig": null}
+{"satz": "mein sohn will einen hund", "vermutet": ["sohn", "will", "hund"], "antwort": "welpen oder hund, is eh wurscht, passt", "art": "ja", "richtig": ["sohn", "will", "hund"]}
+{"satz": "unsere lehrerin ist aus tirol und wohnt jetzt in ried", "vermutet": ["lehrerin", "wohnt", "ried"], "antwort": "bin gleich wieder da", "art": "anderes", "richtig": null}
+{"satz": "ich mag tomaten nur als soße, roh nie", "vermutet": ["ich", "mag_nicht", "tomaten"], "antwort": "gurken. tomaten ess ich gern", "art": "berichtigt", "richtig": ["ich", "mag_nicht", "gurken"]}
+{"satz": "meine schwester häkelt kleine frösche", "vermutet": ["schwester", "macht", "frösche"], "antwort": "tante", "art": "berichtigt", "richtig": ["tante", "macht", "frösche"]}
+{"satz": "der opa hat keine zähne mehr", "vermutet": ["opa", "hat_nicht", "zähne"], "antwort": "bingo", "art": "ja", "richtig": ["opa", "hat_nicht", "zähne"]}
+{"satz": "lena is 16 und darf noch nicht fort", "vermutet": ["lena", "alter", "16"], "antwort": "lene, nicht lena", "art": "berichtigt", "richtig": ["lene", "alter", "16"]}
+{"satz": "ich komm aus gmunden und wohn auch dort", "vermutet": ["ich", "wohnt", "gmunden"], "antwort": "der sepp wohnt dort, ich bin nur oft da", "art": "berichtigt", "richtig": ["sepp", "wohnt", "gmunden"]}
+{"satz": "die chefin raucht nimmer", "vermutet": ["chefin", "macht_nicht", "raucht"], "antwort": "jo und sie is seitdem unausstehlich", "art": "ja", "richtig": ["chefin", "macht_nicht", "raucht"]}
+{"satz": "der jürgen ist witwer", "vermutet": ["jürgen", "ist", "witwer"], "antwort": "geschieden, die frau lebt noch zum glück", "art": "berichtigt", "richtig": ["jürgen", "ist", "geschieden"]}
+{"satz": "meine mama hat höhenangst", "vermutet": ["mama", "hat", "höhenangst"], "antwort": "falsch", "art": "nein", "richtig": null}
+{"satz": "der flo hört nur metal", "vermutet": ["flo", "mag", "metal"], "antwort": "rap. metal is mein ding", "art": "berichtigt", "richtig": ["flo", "mag", "rap"]}
+{"satz": "ich tauch gern", "vermutet": ["ich", "macht", "tauch"], "antwort": "der patrick taucht, ich plansch nur", "art": "berichtigt", "richtig": ["patrick", "macht", "tauch"]}
+{"satz": "oma heißt ned elisabeth sondern elfriede", "vermutet": ["oma", "heisst_nicht", "elisabeth"], "antwort": "ja eh sag i ja", "art": "ja", "richtig": ["oma", "heisst_nicht", "elisabeth"]}
+{"satz": "die isabella mag keine clowns", "vermutet": ["isabella", "mag_nicht", "clowns"], "antwort": "puppen sinds, clowns findts lustig", "art": "berichtigt", "richtig": ["isabella", "mag_nicht", "puppen"]}
+{"satz": "mein vermieter wohnt nicht im haus", "vermutet": ["vermieter", "wohnt_nicht", "haus"], "antwort": "schmeiß mir mal a brot rüber", "art": "anderes", "richtig": null}
+{"satz": "der kurt züchtet bienen", "vermutet": ["kurt", "macht", "bienen"], "antwort": "karl", "art": "berichtigt", "richtig": ["karl", "macht", "bienen"]}
+{"satz": "anna will im sommer nicht arbeiten", "vermutet": ["anna", "will_nicht", "arbeiten"], "antwort": "who wouldn't. also ja", "art": "ja", "richtig": ["anna", "will_nicht", "arbeiten"]}
+{"satz": "ich hab a rennrad", "vermutet": ["ich", "hat", "rennrad"], "antwort": "mountainbike*", "art": "berichtigt", "richtig": ["ich", "hat", "mountainbike"]}
+{"satz": "meine nachbarin ist hebamme", "vermutet": ["nachbarin", "ist", "hebamme"], "antwort": "meine schwägerin, die nachbarin is in pension", "art": "berichtigt", "richtig": ["schwägerin", "ist", "hebamme"]}
+{"satz": "der timo isst nie frühstück", "vermutet": ["timo", "macht_nicht", "frühstück"], "antwort": "Theo", "art": "berichtigt", "richtig": ["theo", "macht_nicht", "frühstück"]}
+{"satz": "ich bin 33", "vermutet": ["ich", "alter", "33"], "antwort": "23! seh ich so alt aus", "art": "berichtigt", "richtig": ["ich", "alter", "23"]}
+{"satz": "mein bruder hat keine freundin", "vermutet": ["bruder", "hat_nicht", "freundin"], "antwort": "inzwischen schon 😏", "art": "nein", "richtig": null}
+{"satz": "die hilde spielt bridge", "vermutet": ["hilde", "macht", "bridge"], "antwort": "schnapsen, bridge kennt bei uns keiner", "art": "berichtigt", "richtig": ["hilde", "macht", "schnapsen"]}
+{"satz": "wir wollen a sauna im keller", "vermutet": ["ich", "will", "sauna"], "antwort": "ja bitte!!", "art": "ja", "richtig": ["ich", "will", "sauna"]}
+{"satz": "der luca mag latein", "vermutet": ["luca", "mag", "latein"], "antwort": "die luna", "art": "berichtigt", "richtig": ["luna", "mag", "latein"]}
+{"satz": "mein opa war bauer, jetzt is er imker", "vermutet": ["opa", "ist", "imker"], "antwort": "k", "art": "ja", "richtig": ["opa", "ist", "imker"]}
+{"satz": "der roman wohnt in zwettl", "vermutet": ["roman", "wohnt", "zwettl"], "antwort": "gmünd", "art": "berichtigt", "richtig": ["roman", "wohnt", "gmünd"]}
+{"satz": "meine tochter hasst rosa", "vermutet": ["tochter", "mag_nicht", "rosa"], "antwort": "und wie", "art": "ja", "richtig": ["tochter", "mag_nicht", "rosa"]}
+{"satz": "ich geh freitags kegeln", "vermutet": ["ich", "macht", "kegeln"], "antwort": "bowling, kegeln is für meine eltern", "art": "berichtigt", "richtig": ["ich", "macht", "bowling"]}
+{"satz": "die petra hat a cabrio", "vermutet": ["petra", "hat", "cabrio"], "antwort": "da peter, ihr mann", "art": "berichtigt", "richtig": ["peter", "hat", "cabrio"]}
+{"satz": "mein onkel ist jäger", "vermutet": ["onkel", "ist", "jäger"], "antwort": "wo is mein bett hin??", "art": "anderes", "richtig": null}
+{"satz": "der jan will ned studieren", "vermutet": ["jan", "will_nicht", "studieren"], "antwort": "jannik", "art": "berichtigt", "richtig": ["jannik", "will_nicht", "studieren"]}
+{"satz": "oma is 77", "vermutet": ["oma", "alter", "77"], "antwort": "siebenasiebzg, jo", "art": "ja", "richtig": ["oma", "alter", "77"]}
+{"satz": "ich kann ned kochen und machs auch ned", "vermutet": ["ich", "macht_nicht", "kochen"], "antwort": "backen tu i ned, kochen scho", "art": "berichtigt", "richtig": ["ich", "macht_nicht", "backen"]}
+{"satz": "die melli mag pferde", "vermutet": ["melli", "mag", "pferde"], "antwort": "im gegenteil", "art": "nein", "richtig": null}
+{"satz": "mein bruder lötet ständig irgendwas", "vermutet": ["bruder", "macht", "lötet"], "antwort": "mei papa lötet, da bruder schaut zua", "art": "berichtigt", "richtig": ["papa", "macht", "lötet"]}
+{"satz": "die sabine ist blind auf einem auge, autofahren tut sie nicht", "vermutet": ["sabine", "macht_nicht", "autofahren"], "antwort": "so is es", "art": "ja", "richtig": ["sabine", "macht_nicht", "autofahren"]}
+{"satz": "der herbert hat eine werkstatt", "vermutet": ["herbert", "hat", "werkstatt"], "antwort": "hubert*", "art": "berichtigt", "richtig": ["hubert", "hat", "werkstatt"]}
+{"satz": "ich möcht gern französisch können", "vermutet": ["ich", "will", "französisch"], "antwort": "spanisch, französisch hab ich aufgegeben", "art": "berichtigt", "richtig": ["ich", "will", "spanisch"]}
+{"satz": "meine oma mag den pfarrer nicht", "vermutet": ["oma", "mag_nicht", "pfarrer"], "antwort": "bürgermeister! mitm pfarrer trinkts kaffee", "art": "berichtigt", "richtig": ["oma", "mag_nicht", "bürgermeister"]}
+{"satz": "der moritz is stotterer und redet ned gern", "vermutet": ["moritz", "macht_nicht", "redet"], "antwort": "können wir tauschen? 5 kohle gegen apfel", "art": "anderes", "richtig": null}
+{"satz": "kerstin wohnt in baden", "vermutet": ["kerstin", "wohnt", "baden"], "antwort": "yess", "art": "ja", "richtig": ["kerstin", "wohnt", "baden"]}
+{"satz": "mein papa hat kein auto", "vermutet": ["papa", "hat_nicht", "auto"], "antwort": "meine mama hat keins, papa hat 2", "art": "berichtigt", "richtig": ["mama", "hat_nicht", "auto"]}
+{"satz": "der sohn von der gabi ist 9", "vermutet": ["sohn", "alter", "9"], "antwort": "10", "art": "berichtigt", "richtig": ["sohn", "alter", "10"]}
+{"satz": "ich bin linkshänderin", "vermutet": ["ich", "ist", "linkshänderin"], "antwort": "verwechslung, das is meine zwillingsschwester", "art": "berichtigt", "richtig": ["zwillingsschwester", "ist", "linkshänderin"]}
+{"satz": "der erik will a drohne", "vermutet": ["erik", "will", "drohne"], "antwort": "jup, zu weihnachten hat ers ned kriegt", "art": "ja", "richtig": ["erik", "will", "drohne"]}
+{"satz": "mein mann mag keinen käse", "vermutet": ["mann", "mag_nicht", "käse"], "antwort": "lol nein", "art": "nein", "richtig": null}
+{"satz": "die susi hat drei katzen", "vermutet": ["susi", "hat", "katzen"], "antwort": "vier mittlerweile. 4", "art": "berichtigt", "richtig": ["susi", "hat", "4"]}
+{"satz": "opa hansi wohnt nimma in kärnten", "vermutet": ["hansi", "wohnt_nicht", "kärnten"], "antwort": "in der steiermark wohnt er nimma, kärnten schon. steiermark", "art": "berichtigt", "richtig": ["hansi", "wohnt_nicht", "steiermark"]}
+{"satz": "der tom malt aquarelle", "vermutet": ["tom", "macht", "aquarelle"], "antwort": "thomas bitte, der malt", "art": "berichtigt", "richtig": ["thomas", "macht", "aquarelle"]}
+{"satz": "ich liebe lakritze", "vermutet": ["ich", "mag", "lakritze"], "antwort": "hihi ja", "art": "ja", "richtig": ["ich", "mag", "lakritze"]}
+{"satz": "meine freundin ist kindergärtnerin", "vermutet": ["freundin", "ist", "kindergärtnerin"], "antwort": "volksschullehrerin", "art": "berichtigt", "richtig": ["freundin", "ist", "volksschullehrerin"]}
+{"satz": "der nachbar mäht nie den rasen", "vermutet": ["nachbar", "macht_nicht", "rasen"], "antwort": "hast du schon diamanten gefunden", "art": "anderes", "richtig": null}
+{"satz": "die miriam will keinen fernseher", "vermutet": ["miriam", "will_nicht", "fernseher"], "antwort": "der bernd will keinen. sie schon", "art": "berichtigt", "richtig": ["bernd", "will_nicht", "fernseher"]}
+{"satz": "mein kind heißt ylvie", "vermutet": ["kind", "heisst", "ylvie"], "antwort": "ilvi* so schreibt mans bei uns", "art": "berichtigt", "richtig": ["kind", "heisst", "ilvi"]}
+{"satz": "der gustl is 90 und topfit", "vermutet": ["gustl", "alter", "90"], "antwort": "unglaublich aber wahr", "art": "ja", "richtig": ["gustl", "alter", "90"]}
+{"satz": "ich hab keine geschwister", "vermutet": ["ich", "hat_nicht", "geschwister"], "antwort": "eva is einzelkind, ich hab an ganzen haufen", "art": "berichtigt", "richtig": ["eva", "hat_nicht", "geschwister"]}
+{"satz": "meine schwester sammelt steine", "vermutet": ["schwester", "macht", "steine"], "antwort": "muscheln, keine steine", "art": "berichtigt", "richtig": ["schwester", "macht", "muscheln"]}
+{"satz": "die ulli mag den sommer ned", "vermutet": ["ulli", "mag_nicht", "sommer"], "antwort": "uschi", "art": "berichtigt", "richtig": ["uschi", "mag_nicht", "sommer"]}
+{"satz": "mein opa will ins altersheim auf keinen fall", "vermutet": ["opa", "will_nicht", "altersheim"], "antwort": "niemals, genau", "art": "ja", "richtig": ["opa", "will_nicht", "altersheim"]}
+{"satz": "ich wohn bei meiner freundin", "vermutet": ["ich", "wohnt", "freundin"], "antwort": "nicht wirklich", "art": "nein", "richtig": null}
+{"satz": "der manu ist elektriker", "vermutet": ["manu", "ist", "elektriker"], "antwort": "installateur, sonst hätt ich licht", "art": "berichtigt", "richtig": ["manu", "ist", "installateur"]}
+{"satz": "die conny hat einen hasen", "vermutet": ["conny", "hat", "hasen"], "antwort": "wos fia a biom is des", "art": "anderes", "richtig": null}
+{"satz": "mein dad kocht jeden sonntag gulasch", "vermutet": ["dad", "macht", "gulasch"], "antwort": "schnitzel!", "art": "berichtigt", "richtig": ["dad", "macht", "schnitzel"]}
+{"satz": "der raphi will pfarrer werden, kein witz", "vermutet": ["raphi", "will", "pfarrer"], "antwort": "gabriel ist das, raphi will gar nix", "art": "berichtigt", "richtig": ["gabriel", "will", "pfarrer"]}
+{"satz": "die oma näht keine knöpfe mehr an, sieht zu schlecht", "vermutet": ["oma", "macht_nicht", "knöpfe"], "antwort": "ja, die arme", "art": "ja", "richtig": ["oma", "macht_nicht", "knöpfe"]}
+{"satz": "ich mag formel 1", "vermutet": ["ich", "mag", "formel"], "antwort": "mein vater schauts, ich schlaf dabei. vater", "art": "berichtigt", "richtig": ["vater", "mag", "formel"]}
+{"satz": "lisi wohnt in schwaz", "vermutet": ["lisi", "wohnt", "schwaz"], "antwort": "☝️ passt", "art": "ja", "richtig": ["lisi", "wohnt", "schwaz"]}
+{"satz": "der bernhard ist diabetiker", "vermutet": ["bernhard", "ist", "diabetiker"], "antwort": "bertl", "art": "berichtigt", "richtig": ["bertl", "ist", "diabetiker"]}
+{"satz": "meine tante hat einen friseursalon", "vermutet": ["tante", "hat", "friseursalon"], "antwort": "nagelstudio. haare macht sie keine", "art": "berichtigt", "richtig": ["tante", "hat", "nagelstudio"]}
+{"satz": "der kleine mag kein gemüse", "vermutet": ["kleine", "mag_nicht", "gemüse"], "antwort": "ausser karotten, aber grundsätzlich ja", "art": "ja", "richtig": ["kleine", "mag_nicht", "gemüse"]}
+{"satz": "ich will nie wieder zelten", "vermutet": ["ich", "will_nicht", "zelten"], "antwort": "wir sind quitt. nächstes thema", "art": "anderes", "richtig": null}
+{"satz": "der chef heißt herr wagner", "vermutet": ["chef", "heisst", "wagner"], "antwort": "wegner mit e", "art": "berichtigt", "richtig": ["chef", "heisst", "wegner"]}
+{"satz": "mei mam rennt marathon", "vermutet": ["mam", "macht", "marathon"], "antwort": "mei tant", "art": "berichtigt", "richtig": ["tant", "macht", "marathon"]}
+{"satz": "der vinz is 14", "vermutet": ["vinz", "alter", "14"], "antwort": "nah dran aber nein", "art": "nein", "richtig": null}
+{"satz": "die nachbarin hat keinen balkon", "vermutet": ["nachbarin", "hat_nicht", "balkon"], "antwort": "jo, desweng raucht sie bei uns", "art": "ja", "richtig": ["nachbarin", "hat_nicht", "balkon"]}
+{"satz": "ich hätt gern a tiny house", "vermutet": ["ich", "will", "house"], "antwort": "i brauch platz, des is der sophie ihr traum", "art": "berichtigt", "richtig": ["sophie", "will", "house"]}
+{"satz": "mein cousin ist zauberer, so richtig beruflich", "vermutet": ["cousin", "ist", "zauberer"], "antwort": "jongleur. zaubern kann der ned", "art": "berichtigt", "richtig": ["cousin", "ist", "jongleur"]}
+{"satz": "der xaver liebt blasmusik", "vermutet": ["xaver", "mag", "blasmusik"], "antwort": "und obs stimmt", "art": "ja", "richtig": ["xaver", "mag", "blasmusik"]}
+{"satz": "meine mitschülerin mag turnen ned", "vermutet": ["mitschülerin", "mag_nicht", "turnen"], "antwort": "mitschüler", "art": "berichtigt", "richtig": ["mitschüler", "mag_nicht", "turnen"]}
+{"satz": "papa schaut nie nachrichten", "vermutet": ["papa", "macht_nicht", "nachrichten"], "antwort": "sport schaut er nie, nachrichten dauernd. also sport", "art": "berichtigt", "richtig": ["papa", "macht_nicht", "sport"]}
+{"satz": "die uroma is 101", "vermutet": ["uroma", "alter", "101"], "antwort": "pass auf, hinter dir creeper!", "art": "anderes", "richtig": null}
+{"satz": "der rene hat a tattoo am hals", "vermutet": ["rene", "hat", "tattoo"], "antwort": "am arm, aber tattoo stimmt", "art": "ja", "richtig": ["rene", "hat", "tattoo"]}
+{"satz": "ich bin seit kurzem vegetarierin", "vermutet": ["ich", "ist", "vegetarierin"], "antwort": "pescetarierin, fisch ess ich noch", "art": "berichtigt", "richtig": ["ich", "ist", "pescetarierin"]}
+{"satz": "mein nachbar sammelt gartenzwerge", "vermutet": ["nachbar", "macht", "gartenzwerge"], "antwort": "knapp daneben, der opa von gegenüber", "art": "berichtigt", "richtig": ["opa", "macht", "gartenzwerge"]}
+{"satz": "die nadine will keinen hund", "vermutet": ["nadine", "will_nicht", "hund"], "antwort": "so ein blödsinn", "art": "nein", "richtig": null}
+{"satz": "unser briefträger wohnt in perg", "vermutet": ["briefträger", "wohnt", "perg"], "antwort": "in freistadt", "art": "berichtigt", "richtig": ["briefträger", "wohnt", "freistadt"]}
+{"satz": "meine frau ist grafikerin", "vermutet": ["frau", "ist", "grafikerin"], "antwort": "stimmt genau, seit 10 jahren", "art": "ja", "richtig": ["frau", "ist", "grafikerin"]}
+{"satz": "der sigi hat keinen job grad", "vermutet": ["sigi", "hat_nicht", "job"], "antwort": "sigi hackelt eh, sein bruder sitzt daheim", "art": "berichtigt", "richtig": ["bruder", "hat_nicht", "job"]}
+{"satz": "ich spiel fußball, linker verteidiger", "vermutet": ["ich", "macht", "fußball"], "antwort": "hockey. fußball nur im fernsehn", "art": "berichtigt", "richtig": ["ich", "macht", "hockey"]}
+{"satz": "die fanny mag keine hochzeiten", "vermutet": ["fanny", "mag_nicht", "hochzeiten"], "antwort": "lass das thema", "art": "anderes", "richtig": null}
+{"satz": "mein enkel will feuerwehrmann werden", "vermutet": ["enkel", "will", "feuerwehrmann"], "antwort": "enkelin! feuerwehrfrau wird sie", "art": "berichtigt", "richtig": ["enkelin", "will", "feuerwehrmann"]}
+{"satz": "der wastl ist ned dumm, nur faul", "vermutet": ["wastl", "ist_nicht", "dumm"], "antwort": "amen", "art": "ja", "richtig": ["wastl", "ist_nicht", "dumm"]}
+{"satz": "meine schwiegermutter strickt ned gern und tuts a ned", "vermutet": ["schwiegermutter", "macht_nicht", "strickt"], "antwort": "schwiegermama häkelt ned, stricken dauernd. häkelt", "art": "berichtigt", "richtig": ["schwiegermutter", "macht_nicht", "häkelt"]}
+{"satz": "anni is 4", "vermutet": ["anni", "alter", "4"], "antwort": "3 erst", "art": "berichtigt", "richtig": ["anni", "alter", "3"]}
+{"satz": "die gitti wohnt in liezen", "vermutet": ["gitti", "wohnt", "liezen"], "antwort": "nein nein", "art": "nein", "richtig": null}
+{"satz": "ich mag gewitter", "vermutet": ["ich", "mag", "gewitter"], "antwort": "was hast du alles im inventar", "art": "anderes", "richtig": null}
+{"satz": "der kilian hat a gecko", "vermutet": ["kilian", "hat", "gecko"], "antwort": "leguan sogar, viel größer", "art": "berichtigt", "richtig": ["kilian", "hat", "leguan"]}
+{"satz": "mein bro spielt nur noch valorant", "vermutet": ["bro", "macht", "valorant"], "antwort": "fortnite 🙄", "art": "berichtigt", "richtig": ["bro", "macht", "fortnite"]}
+{"satz": "die astrid mag kaffee ned", "vermutet": ["astrid", "mag_nicht", "kaffee"], "antwort": "ingrid*", "art": "berichtigt", "richtig": ["ingrid", "mag_nicht", "kaffee"]}
+{"satz": "ich heiß nicht kevin", "vermutet": ["ich", "heisst_nicht", "kevin"], "antwort": "richtig erkannt", "art": "ja", "richtig": ["ich", "heisst_nicht", "kevin"]}
+{"satz": "der pepi will ned in pension", "vermutet": ["pepi", "will_nicht", "pension"], "antwort": "kann wer das licht anmachen", "art": "anderes", "richtig": null}
+{"satz": "die amelie hat kein fahrrad", "vermutet": ["amelie", "hat_nicht", "fahrrad"], "antwort": "emily, amelie radelt jeden tag", "art": "berichtigt", "richtig": ["emily", "hat_nicht", "fahrrad"]}
+{"satz": "mein bruder ist kein student mehr", "vermutet": ["bruder", "ist_nicht", "student"], "antwort": "yep, fertig", "art": "ja", "richtig": ["bruder", "ist_nicht", "student"]}
+{"satz": "die vanessa wohnt nicht mehr in steyr", "vermutet": ["vanessa", "wohnt_nicht", "steyr"], "antwort": "+1", "art": "ja", "richtig": ["vanessa", "wohnt_nicht", "steyr"]}
+{"satz": "der hund von uns heißt ned rex", "vermutet": ["hund", "heisst_nicht", "rex"], "antwort": "jawoll", "art": "ja", "richtig": ["hund", "heisst_nicht", "rex"]}
+{"satz": "ich bin kein fan von schlager", "vermutet": ["ich", "mag_nicht", "schlager"], "antwort": "sowas von", "art": "ja", "richtig": ["ich", "mag_nicht", "schlager"]}
+{"satz": "der papa mag sein neues handy", "vermutet": ["papa", "mag", "handy"], "antwort": "^ das", "art": "ja", "richtig": ["papa", "mag", "handy"]}
+{"satz": "meine tante ist keine lehrerin, sie ist sekretärin", "vermutet": ["tante", "ist_nicht", "lehrerin"], "antwort": "ganz recht", "art": "ja", "richtig": ["tante", "ist_nicht", "lehrerin"]}
+{"satz": "opa fritz wohnt nimma allein", "vermutet": ["fritz", "wohnt_nicht", "allein"], "antwort": "jo seit die oma wieder da is", "art": "ja", "richtig": ["fritz", "wohnt_nicht", "allein"]}
+{"satz": "die neue heißt nicht sandra", "vermutet": ["neue", "heisst_nicht", "sandra"], "antwort": "👍🏻", "art": "ja", "richtig": ["neue", "heisst_nicht", "sandra"]}
+{"satz": "ich mag nebel irgendwie", "vermutet": ["ich", "mag", "nebel"], "antwort": "mega", "art": "ja", "richtig": ["ich", "mag", "nebel"]}
+{"satz": "der poldi is ka jäger", "vermutet": ["poldi", "ist_nicht", "jäger"], "antwort": "so schauts aus", "art": "ja", "richtig": ["poldi", "ist_nicht", "jäger"]}
+{"satz": "meine schwester isst nix mit gelatine", "vermutet": ["schwester", "macht_nicht", "gelatine"], "antwort": "yeah", "art": "ja", "richtig": ["schwester", "macht_nicht", "gelatine"]}
+{"satz": "der ferdl hat an traktor", "vermutet": ["ferdl", "hat", "traktor"], "antwort": "freilich", "art": "ja", "richtig": ["ferdl", "hat", "traktor"]}
+{"satz": "meine oma will ka hörgerät", "vermutet": ["oma", "will_nicht", "hörgerät"], "antwort": "leider wahr", "art": "ja", "richtig": ["oma", "will_nicht", "hörgerät"]}
+{"satz": "ich bin heuer 40 geworden", "vermutet": ["ich", "alter", "40"], "antwort": "autsch, ja", "art": "ja", "richtig": ["ich", "alter", "40"]}
+{"satz": "die resi wohnt ned in wien", "vermutet": ["resi", "wohnt_nicht", "wien"], "antwort": "genau so", "art": "ja", "richtig": ["resi", "wohnt_nicht", "wien"]}
+{"satz": "mein kollege ist kein raucher", "vermutet": ["kollege", "ist_nicht", "raucher"], "antwort": "richtig, nur kaugummi", "art": "ja", "richtig": ["kollege", "ist_nicht", "raucher"]}
+{"satz": "der manfred heißt ned manfred sondern alfred", "vermutet": ["manfred", "heisst_nicht", "manfred"], "antwort": "passt 😄", "art": "ja", "richtig": ["manfred", "heisst_nicht", "manfred"]}
+{"satz": "mein opa mag keine tauben", "vermutet": ["opa", "mag_nicht", "tauben"], "antwort": "blödsinn", "art": "nein", "richtig": null}
+{"satz": "die kerstin hat eine boutique", "vermutet": ["kerstin", "hat", "boutique"], "antwort": "x", "art": "nein", "richtig": null}
+{"satz": "ich bin nicht der älteste daheim", "vermutet": ["ich", "ist_nicht", "älteste"], "antwort": "falsch verstanden", "art": "nein", "richtig": null}
+{"satz": "der robert wohnt in leoben", "vermutet": ["robert", "wohnt", "leoben"], "antwort": "nope", "art": "nein", "richtig": null}
+{"satz": "meine mama will heuer ned garteln", "vermutet": ["mama", "will_nicht", "garteln"], "antwort": "so a schmarrn", "art": "nein", "richtig": null}
+{"satz": "der hund von der susi beißt ned, die susi mag ihn", "vermutet": ["susi", "mag", "hund"], "antwort": "👎", "art": "nein", "richtig": null}
+{"satz": "der florian ist kein veganer", "vermutet": ["florian", "ist_nicht", "veganer"], "antwort": "stimmt so ned", "art": "nein", "richtig": null}
+{"satz": "mein lehrer heißt nicht huber", "vermutet": ["lehrer", "heisst_nicht", "huber"], "antwort": "du liegst daneben", "art": "nein", "richtig": null}
+{"satz": "ich sammel nix, schon gar keine figuren", "vermutet": ["ich", "macht_nicht", "figuren"], "antwort": "quatsch mit soße", "art": "nein", "richtig": null}
+{"satz": "der paul is 15", "vermutet": ["paul", "alter", "15"], "antwort": "niemals", "art": "nein", "richtig": null}
+{"satz": "die oma wohnt ned bei uns", "vermutet": ["oma", "wohnt_nicht", "uns"], "antwort": "hm, ned ganz. eigentlich gar ned", "art": "nein", "richtig": null}
+{"satz": "mein vater golft seit neuestem", "vermutet": ["vater", "macht", "golft"], "antwort": "nix da", "art": "nein", "richtig": null}
+{"satz": "meine schwester mag ihre haare ned", "vermutet": ["schwester", "mag_nicht", "haare"], "antwort": "wo hast du das schaf her", "art": "anderes", "richtig": null}
+{"satz": "der kai will unbedingt a moped", "vermutet": ["kai", "will", "moped"], "antwort": "/spawn", "art": "anderes", "richtig": null}
+{"satz": "ich bin kein langschläfer", "vermutet": ["ich", "ist_nicht", "langschläfer"], "antwort": "regnets bei dir auch so", "art": "anderes", "richtig": null}
+{"satz": "der hans wohnt nimmer in bruck", "vermutet": ["hans", "wohnt_nicht", "bruck"], "antwort": "kannst du mir folgen?", "art": "anderes", "richtig": null}
+{"satz": "die maus von meiner tochter heißt krümel", "vermutet": ["maus", "heisst", "krümel"], "antwort": "gute nacht leute", "art": "anderes", "richtig": null}
+{"satz": "meine mutter hat keinen geschirrspüler", "vermutet": ["mutter", "hat_nicht", "geschirrspüler"], "antwort": "ich hab grad voll den lag", "art": "anderes", "richtig": null}
+{"satz": "der bene spielt minecraft seit der alpha", "vermutet": ["bene", "macht", "minecraft"], "antwort": "bau mal a brücke", "art": "anderes", "richtig": null}
+{"satz": "opa is 85", "vermutet": ["opa", "alter", "85"], "antwort": "mir is fad", "art": "anderes", "richtig": null}
+{"satz": "ich mag den geruch von heu", "vermutet": ["ich", "mag", "geruch"], "antwort": "essen ist fertig, bb", "art": "anderes", "richtig": null}
+{"satz": "die lotte will ned in den kindergarten", "vermutet": ["lotte", "will_nicht", "kindergarten"], "antwort": "schau, a regenbogen", "art": "anderes", "richtig": null}
+{"satz": "mein onkel ist kein bauer", "vermutet": ["onkel", "ist_nicht", "bauer"], "antwort": "hast du meine nachricht gesehen", "art": "anderes", "richtig": null}
+{"satz": "der nachbar heißt ned maier", "vermutet": ["nachbar", "heisst_nicht", "maier"], "antwort": "1 sec", "art": "anderes", "richtig": null}
+{"satz": "die jasmin hat keine zeit für hobbys", "vermutet": ["jasmin", "hat_nicht", "zeit"], "antwort": "wer is noch online", "art": "anderes", "richtig": null}
+{"satz": "mein bruder mag nur scharfes essen", "vermutet": ["bruder", "mag", "scharfes"], "antwort": "gibs zu, du hast die truhe geplündert", "art": "anderes", "richtig": null}
+{"satz": "ich will keinen nachwuchs", "vermutet": ["ich", "will_nicht", "nachwuchs"], "antwort": "wie geht nochmal das craften", "art": "anderes", "richtig": null}
+{"satz": "die erika töpfert nimmer", "vermutet": ["erika", "macht_nicht", "töpfert"], "antwort": "stopp, nicht abbauen!", "art": "anderes", "richtig": null}
+{"satz": "der gregor hat eine eigene firma", "vermutet": ["gregor", "hat", "firma"], "antwort": "oida der sonnenuntergang", "art": "anderes", "richtig": null}
+{"satz": "meine cousine ist model", "vermutet": ["cousine", "ist", "model"], "antwort": "teleportier mich", "art": "anderes", "richtig": null}
+{"satz": "der vinzenz spielt nicht mehr schlagzeug", "vermutet": ["vinzenz", "macht_nicht", "schlagzeug"], "antwort": "der valentin", "art": "berichtigt", "richtig": ["valentin", "macht_nicht", "schlagzeug"]}
+{"satz": "die frau eder wohnt im erdgeschoss", "vermutet": ["eder", "wohnt", "erdgeschoss"], "antwort": "herr moser. eder is ganz oben", "art": "berichtigt", "richtig": ["moser", "wohnt", "erdgeschoss"]}
+{"satz": "ich mag keine achterbahnen", "vermutet": ["ich", "mag_nicht", "achterbahnen"], "antwort": "ich fahr 5x hintereinander, mei bua steigt ned ein", "art": "berichtigt", "richtig": ["bua", "mag_nicht", "achterbahnen"]}

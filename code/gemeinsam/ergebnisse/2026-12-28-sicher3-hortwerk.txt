@@ -1,0 +1,4 @@
+hortwerk, Saaten 52400-52591, 8 Tage. tode je Tag, alles Übrige außer meilen und stufen in %
+schmerz200  meilen 5.88  stufen 8.03  tode 0.42  fest 9.11  naechte 31.76  unten 0.00  gefuehl 0.00  schwach 3.84  drin 0.01
+schmerz200+sicher2400meilen 5.89  stufen 7.94  tode 0.39  fest 5.49  naechte 40.80  unten 0.00  gefuehl 2.65  schwach 3.59  drin 0.46
+schmerz200+sicher2400 minus schmerz200: meilen +0.01 [-0.28, +0.30] | stufen -0.08 [-0.28, +0.10] | tode -0.04 [-0.09, +0.01] | fest -3.62 [-5.08, -2.23] | naechte +9.05 [+5.21, +12.69] | unten +0.00 [+0.00, +0.00] | gefuehl +2.65 [+2.46, +2.87] | schwach -0.25 [-1.07, +0.56] | drin +0.44 [+0.23, +0.71]

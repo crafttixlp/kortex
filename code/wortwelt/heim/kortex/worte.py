@@ -34,6 +34,16 @@ def gleicher_teil(a, b):
     return 0.0
 
 
+@lru_cache(200000)
+def fast_gleich(a, b):
+    """Ein Laut zu viel, zu wenig, anders oder zwei vertauscht?"""
+    if a == b or abs(len(a) - len(b)) > 1 or min(len(a), len(b)) < 3 or max(len(a), len(b)) < 4:
+        return False
+    i = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+    x, y = a[i:], b[i:]
+    return x[1:] == y or x == y[1:] or x[1:] == y[1:] or x[:2] == y[1::-1] and x[2:] == y[2:]
+
+
 class Wegsinn:
     """Wohin und was dort tun? Jedes Wort spricht für Handlungen und für Merkmale des Wegs (nach rechts, zwei weit). Gelernt wird aus Irrtum:
     Was "links" schon erklärt, wird nicht auch "grab" zugeschrieben. So versteht es Zusammenstellungen, die es nie hörte."""
@@ -94,6 +104,12 @@ class Worte:
     LERNT = 2.5             # so schnell lernt es, woran man Verbote erkennt
     GENANNT = 5.0           # so deutlich muss der Anhaltspunkt selbst genannt sein
     ANHALT = 1.0            # so ungern nimmt es an, dass noch ein zweites Ding als Anhaltspunkt genannt ist
+    GEHOER = True           # False: Vergleich, der jedes vertippte Wort für ein fremdes hält
+    WERSINN = 1.0           # so viel sagt das Lernen aus Irrtum darüber, ob der gemeint ist, der spricht
+    WER = {True: ("spricht",), False: ("andere",)}
+    DINGWORT = 0.25         # so viel sagt der Name eines Dings darüber, was damit zu tun ist
+    NAME = 4.0              # so gut muss ein Wort auf etwas passen, um ein Name zu sein
+    TATSINN = 1.0           # so viel zählt, was es aus Irrtum über Handlungsworte lernte
     AUA = 0.1               # so viel erwarteter Schmerz nimmt ihm fast alle Lust
 
     def __init__(self, faehig, saat=0, ordnung=True, sprache=None):
@@ -379,6 +395,12 @@ class Worte:
         if tat and ding in getattr(self, "richtungen", ()) and tat in (wahl := self._wege()):
             self.wegsinn = getattr(self, "wegsinn", None) or Wegsinn()
             self.wegsinn.lerne(alle_worte, wahl[None], (tat, ding), 1.0 if bitte else 0.5)
+        if tat in self.faehig and self.TATSINN:
+            self.tatsinn = getattr(self, "tatsinn", None) or Wegsinn()
+            self.tatsinn.lerne(alle_worte, {v: (v,) for v in self.faehig}, tat, 1.0 if bitte else 0.5)
+        if tat in self.faehig and self.WERSINN and wer in self.hier:
+            self.wersinn = getattr(self, "wersinn", None) or Wegsinn()
+            self.wersinn.lerne(alle_worte, self.WER, (ziel or ding) == wer, 1.0 if bitte else 0.5)
         if tat:
             taten, tat_von = (self.taten, self.tat) if bitte else (self.beitaten, self.beitat)
             taten[tat] = taten.get(tat, 0) + 1
@@ -459,6 +481,7 @@ class Worte:
                 if t and t[1]:
                     self.lerne(worte, t[0], t[1], t[2], wer, tut=d.get("tut") if d.get("tut") != wer else None)
             elif art == "bitte":
+                worte = self.hoere_hin(worte)
                 self.bitte = {"worte": worte, "wer": wer, "schritte": 0, "getan": False,
                               "meint": self.verstehe(worte, wer, nach, arten, f"{self.saat}/{nr}"), "sicher": self.sicher, "werte": self.werte, "folgt": self.folgt, "eigen": dict(self.eigen), "hier": self.hier}
                 self.bitte["getan"] = bool(self.bitte["meint"]) and self.bitte["meint"][3] == LASS      # nichts tun ist schnell getan
@@ -488,6 +511,29 @@ class Worte:
                 self.bitte = None
 
     # --- Verstehen ----------------------------------------------------------------
+
+    def _mal(self, w):
+        """So oft hörte es das Wort schon"""
+        return sum(self.tat.get(w, {}).values()) + sum(self.beitat.get(w, {}).values()) + sum(self.hiess.get(w, {}).values())
+
+    def hoere_hin(self, worte):
+        """In einer Bitte: Klingt ein fremdes Wort fast wie ein gut bekanntes, war wohl das gemeint ("nim"). Zwei zusammengezogene Worte trennt
+        es, wenn es beide kennt ("nachoben"). Zeigt jemand auf etwas und nennt es, lernt es dagegen das neue Wort."""
+        aus = []
+        for w in worte:
+            if not self.GEHOER or self._mal(w) >= 3 or w in self.hiess:
+                aus.append(w)
+                continue
+            oft = {x: self._mal(x) for x in {*self.tat, *self.hiess}}
+            teile = [(min(oft.get(w[:i], 0), oft.get(w[i:], 0)), w[:i], w[i:]) for i in range(3, len(w) - 2)]
+            nah = [(n, x) for x, n in oft.items() if n >= 8 and fast_gleich(w, x)]
+            if nah:
+                aus.append(max(nah)[1])
+            elif teile and max(teile)[0] >= 8:
+                aus += max(teile)[1:]
+            else:
+                aus.append(w)
+        return aus
 
     def _lesarten(self, worte):
         """{lesart: log, wie wahrscheinlich diese Worte so gemeint sind}"""
@@ -523,6 +569,16 @@ class Worte:
                 aus[v] = aus.get(v, 0.0) + n * g ** 2
         return aus
 
+    def _ist_name(self, w):
+        """Heißt so ein Ding? Dann fiel es, als jemand auf etwas zeigte, und passt nur auf wenige"""
+        z = getattr(self, "_namen", None)
+        if not z or z[0] != self.gehoert // 200:
+            z = self._namen = self.gehoert // 200, {}
+        if w not in z[1]:
+            b = self.bild.get(w)
+            z[1][w] = bool(b) and sum(self.hiess.get(w, {}).values()) >= 2 and self._passt(w, [{k: x / n for k, x in b[1].items() if (n := self._oft(b, k))}], self._grund())[0] > self.NAME
+        return z[1][w]
+
     def _handlung(self, worte):
         """{fähigkeit: wie viel spricht dafür}"""
         g, n = sum(self.taten.values()), len(self.faehig)
@@ -539,12 +595,16 @@ class Worte:
             for w in dict.fromkeys(worte):
                 t = self.tat.get(w, {})         # seltene Worte sagen wenig, auch nicht dagegen; ähnlich Klingendes hilft aus
                 pw = (nah[w].get(v, 0.0) + self.EIGEN * pv) / (sum(nah[w].values()) + self.EIGEN)
-                s += math.log((t.get(v, 0) + self.RUHIG * pw) / (sum(t.values()) + self.RUHIG) / pv)
+                f = self.DINGWORT if self.DINGWORT < 1 and self._ist_name(w) else 1.0
+                s += f * math.log((t.get(v, 0) + self.RUHIG * pw) / (sum(t.values()) + self.RUHIG) / pv)
                 if (e := self.beitat.get(w)) and len(self.beitaten) > 1:
                     pe = (e.get(v, 0) + self.BEI * pb) / (sum(e.values()) + self.BEI)       # aus Erzähltem zählt nur, was für etwas spricht
-                    s += self.NEBENBEI * max(0.0, math.log(pe / pb))
+                    s += f * self.NEBENBEI * max(0.0, math.log(pe / pb))
                 s -= math.log(1 + self.TADEL * self.nicht.get((w, v), 0) / (1 + t.get(v, 0))) / len(worte)
             werte[v] = s
+        if self.TATSINN and getattr(self, "tatsinn", None):         # was das Ding schon erklärt, spricht nicht auch für die Handlung
+            for v, p in self.tatsinn.chancen(worte, {v: (v,) for v in self.faehig}).items():
+                werte[v] += self.TATSINN * math.log(max(1e-4, p) * n)
         return werte
 
     def moegliche(self, w, arten):
@@ -642,6 +702,11 @@ class Worte:
                     o[v, d, z, TU] = tat[v] + paar[d, z] - 2 * lz + lesen[TU]
         if getattr(self, "richtungen", None):
             self._ordne_wege(worte, o)
+        if self.WERSINN and getattr(self, "wersinn", None) and wer in nr:
+            q = self.wersinn.chancen(worte, self.WER)
+            for m in o:
+                if m[3] == TU:
+                    o[m] += self.WERSINN * math.log(max(1e-9, q[(m[2] or m[1]) == wer]))
         return o
 
     # --- Handeln ------------------------------------------------------------------

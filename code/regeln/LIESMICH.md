@@ -17,3 +17,5 @@ Saaten verbraucht: 160000-160099, 160200-160259, 160300-160399, 161000-161399, 1
 ## Zweite Fassung
 `kortex/bewaehrt.py`, Schalter `regeln="bewährt"` (braucht numpy, sonst nur Regeln): dazu viele kleine Gewichte, die erst nach bestandenen Vorhersagen mitreden. Alle Hürden bestanden, siehe `HUERDEN.md`. Prüfen: `python pruefen/test_bewaehrt.py`.
 Rechenzeit in Regelland mit "geht": rund 4,1 statt 2,0 s je Leben. Weitere Saaten verbraucht: 164000-164199, 165000-165099, 165200-165299, 166000-166059.
+
+**Seit 29.12.2026 liegt der Code gepackt in `kortex/archiv/versuche-code.tar.xz`** (Anleitung: `kortex/archiv/LIESMICH.md`). Hier stehen nur noch Texte und Ergebnisse.

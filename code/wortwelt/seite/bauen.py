@@ -1,16 +1,16 @@
 """Baut den Ordner der Seite.   python bauen.py <ordner des npm-Pakets pyodide 0.29.4> <kortex.pkl aus trainiere.py> <ziel>"""
-import base64, json, shutil, sys, zipfile
+import base64, json, os, shutil, sys, zipfile
 from pathlib import Path
 quelle, pkl, ziel, hier = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), Path(__file__).resolve().parent
-stand = hier.parent / "heim"
+stand = hier.parent / os.environ.get("HEIM", "heim")
 ziel.mkdir(parents=True, exist_ok=True)
 for n in ("pyodide.js", "pyodide.asm.js", "pyodide.asm.wasm", "pyodide-lock.json"):
     shutil.copyfile(quelle / n, ziel / n)
 kern = {f"kortex/{p.name}": p.read_text() for p in sorted((stand / "kortex").iterdir()) if p.suffix in (".py", ".json", ".txt")}
-for n in ("zuhause.py", "wege.py", "familie.py", "daheim.py", "plaudern.py", "plauderheim.py", "hoehe.py", "saetze_ueben.json"):
+for n in ("zuhause.py", "wege.py", "familie.py", "daheim.py", "plaudern.py", "plauderheim.py", "hoehe.py", "draussen.py", "viele.py", "zahlen.py", "frei.py", "namen.py", "saetze_frei.json", "saetze_ueben.json", "saetze_echt.json"):
     kern[n] = (stand / "welt" / n).read_text()
 kern["stube.py"] = (hier / "stube.py").read_text()
-for n in ("alt1.b64", "alt2.b64", "alt3.b64", "alt4.b64", "alt5.b64"):
+for n in ("alt1.b64", "alt2.b64", "alt3.b64", "alt4.b64", "alt5.b64", "alt6.b64", "alt7.b64", "alt8.b64", "alt9.b64"):
     kern[n] = (hier / n).read_text()                        # Worte früherer Fassungen, damit Beigebrachtes herausgerechnet werden kann
 kern["kortex.b64"] = base64.b64encode(pkl.read_bytes()).decode()
 (ziel / "kern.json").write_text(json.dumps(kern, ensure_ascii=False, indent=0))

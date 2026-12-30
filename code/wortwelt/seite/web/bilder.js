@@ -22,6 +22,29 @@ const BILDER = (() => {
     haus: c => r(-19, -24, 38, 24, c, 1) + p("M-24-24L0-44L24-24Z", c) + r(-5, -14, 10, 14, "#7a4a28", 1) + r(8, -18, 7, 7, "#fff", 1),
     "unbekanntes ding": c => p("M-18 0L-13-22L-22-34L-7-29L0-42L7-29L22-34L13-22L18 0L8-6L0 0L-8-6Z", c) + k(0, -18, 6, "#fff") + `<path d="M-10-10h20" class="s"/>`,
   };
+  const hof = {
+    stein: () => p("M-20 0Q-24-14-12-22Q2-30 14-20Q24-10 20 0Z", "#9a98a3") + licht("M-12-18q6-6 13-4q-8 2-9 7z"),
+    brot: () => p("M-22 0Q-28-20-14-22H14Q28-20 22 0Z", "#d79a55") + `<path class="s" d="M-10-20l5 9M0-21l5 9M10-20l5 9" fill="none"/>`,
+    karotte: () => p("M-24-4Q0-22 14-18Q20-12 14-6Q-2-2-24-4Z", "#f58a1f") + p("M14-14l12-10l-2 9l9-1l-9 6l6 5l-14-2z", "#3f9a48"),
+    ei: () => p("M0-28C10-28 15-14 13-8C11 2-11 2-13-8C-15-14-10-28 0-28Z", "#fff6e2"),
+    blume: () => `<path class="s" d="M0 0V-24" fill="none" style="stroke:#2c7a3a;stroke-width:4"/>` + p("M0-6q12-10 14-1q-6 6-14 1z", "#3f9a48") + [[0, -42], [10, -34], [6, -23], [-6, -23], [-10, -34]].map(([x, y]) => k(x, y, 7, "#f06aa8")).join("") + k(0, -32, 6, "#ffd21f"),
+    schaufel: () => r(-3, -56, 6, 36, HOLZ, 1) + r(-9, -62, 18, 7, HOLZ) + p("M-12-24H12V-10Q8 0 0 2Q-8 0-12-10Z", "#8d93a3"),
+    eimer: () => p("M-16-28Q0-50 16-28", "none") + p("M-18-28H18L13 0H-13Z", "#a9b4c4") + `<ellipse class="s" cx="0" cy="-28" rx="18" ry="5" fill="#4f9be0"/>`,
+    stock: () => p("M-28-4L20-20L24-28L27-19L31-17L24-14L-26 1Z", "#8a5a34"),
+    kuchen: () => r(-22, -18, 44, 18, "#f7e2c0", 4) + p("M-22-16Q-22-28-14-28H14Q22-28 22-16Q16-8 11-16Q5-8 0-16Q-6-8-11-16Q-17-8-22-16Z", "#f29ab4") + k(0, -32, 5, "#e5281f"),
+    holz: () => r(-22, -20, 42, 20, "#a06a3c", 8) + `<ellipse class="s" cx="18" cy="-10" rx="7" ry="10" fill="#e8bd86"/><ellipse class="s" cx="18" cy="-10" rx="3" ry="5" fill="none"/>`,
+    baum: () => p("M-10 0L-7-60H7L10 0Z", "#8a5a34") + p("M-14-52Q-46-50-42-80Q-52-108-24-114Q-14-140 10-132Q36-134 38-108Q54-88 38-70Q32-48 12-54Q0-44-14-52Z", "#3f9a48") + licht("M-28-86q2-16 16-18q-10 8-10 20z"),
+    busch: () => p("M-34 0Q-48-16-32-28Q-28-48-8-44Q8-56 22-42Q42-38 36-20Q46-6 34 0Z", "#4aa84a") + [[-18, -20], [2, -30], [18, -14]].map(([x, y]) => k(x, y, 4, "#e5281f")).join(""),
+    zaun: () => r(-46, -36, 92, 7, HELL, 1) + r(-46, -17, 92, 7, HELL, 1) + [-40, -14, 12, 38].map(x => p(`M${x - 6} 0V-44L${x}-52L${x + 6}-44V0Z`, HOLZ)).join(""),
+    boot: () => r(-3, -78, 5, 54, HOLZ, 1) + p("M6-76L34-34H6Z", "#fff") + p("M-50-26H50Q42 0 26 0H-28Q-44-2-50-26Z", "#c0563f"),
+    leiter: () => `<path class="s" d="M-16 0L-10-96M16 0L10-96M-15-14H15M-14-32H14M-13-50H13M-12-68H12M-11-84H11" fill="none" style="stroke:#8a5a34;stroke-width:5"/>`,
+    brunnen: () => r(-30, -84, 6, 60, HOLZ, 1) + r(24, -84, 6, 60, HOLZ, 1) + p("M-42-78L0-104L42-78Z", "#c0563f") + r(-34, -34, 68, 34, "#a9a7b4", 4) + `<ellipse class="s" cx="0" cy="-34" rx="34" ry="8" fill="#4f9be0"/><path class="s" d="M-34-17H34M-12-34V-17M12-17V0" fill="none" opacity=".4"/>`,
+    kuh: () => [-28, -14, 10, 22].map(x => r(x, -20, 8, 20, "#fff")).join("") + p("M-34-54H28Q34-34 26-18H-30Q-38-34-34-54Z", "#fff") + p("M-24-53Q-8-54-10-40Q-18-32-26-40ZM6-34Q20-40 22-26Q14-16 4-22Z", "#5a3a2c") + p("M-34-50q-8 14-4 24", "none") + p("M22-74l-4-8M42-74l4-8", "none") + r(18, -76, 28, 32, "#fff", 10) + r(20, -56, 26, 14, "#f2a9a0", 7) + auge(26, -66) + auge(38, -66),
+    schaf: () => [-18, -8, 6, 14].map(x => r(x, -14, 6, 14, T, 1)).join("") + p("M-26-14Q-38-24-26-34Q-26-48-12-44Q0-54 10-44Q24-46 24-32Q32-20 20-12Q8-6-2-12Q-16-4-26-14Z", "#fff") + p("M16-44Q34-50 36-34Q34-22 24-24Q14-28 16-44Z", "#4a3a42") + `<circle cx="24" cy="-37" r="2.4" fill="#fff"/><circle cx="31" cy="-37" r="2.4" fill="#fff"/>`,
+    schwein: () => [-20, -8, 6, 14].map(x => r(x, -12, 7, 12, "#ee93a0", 2)).join("") + p("M-26-26q-10-2-8-10q6-2 6 5", "none") + `<ellipse class="s" cx="-2" cy="-25" rx="27" ry="17" fill="#f7aab4"/>` + p("M12-44l2-9l8 6M30-46l6-6l1 10", "#ee93a0") + k(24, -32, 14, "#f7aab4") + `<ellipse class="s" cx="27" cy="-28" rx="7" ry="5" fill="#ee93a0"/>` + auge(20, -37) + auge(31, -37),
+    huhn: () => `<path class="s" d="M-4-8V0M5-8V0" fill="none"/>` + p("M-24-32Q-14-26-4-28Q4-46 14-44Q22-42 20-28Q18-6 0-6Q-22-8-24-32Z", "#fff") + p("M8-44q-1-8 4-6q3-6 6 0q5 0 2 7z", "#e5281f") + p("M21-38l9 4l-9 3z", "#ffb01f") + auge(15, -37),
+    pferd: () => [-28, -16, 8, 20].map(x => r(x, -30, 8, 30, "#8a5230", 2)).join("") + p("M-32-56q-14 8-10 30", "none") + p("M-34-58H14L26-92Q42-96 52-74Q50-66 40-70L30-30H-30Q-38-44-34-58Z", "#a5653a") + p("M26-94Q12-84 8-56L18-58Q22-78 32-92Z", "#4a2a1c") + p("M30-93l2-9l7 8z", "#a5653a") + auge(38, -82),
+  };
   const andere = {
     bett: () => r(-46, -58, 8, 58, HOLZ) + r(38, -36, 8, 36, HOLZ) + r(-40, -28, 80, 18, "#fff") + p("M-14-30H40V-10H-14Z", "#6fa8dc") + r(-36, -38, 24, 12, "#fff", 6),
     tisch: () => r(-36, -44, 7, 44, HOLZ) + r(29, -44, 7, 44, HOLZ) + r(-44, -52, 88, 10, HELL),
@@ -38,6 +61,15 @@ const BILDER = (() => {
   andere.mama = () => mensch(y => p(`M-18 ${y + 12}Q-24 ${y - 20} 0 ${y - 20}Q24 ${y - 20} 18 ${y + 12}Q16 ${y - 6} 4 ${y - 9}Q-12 ${y - 6}-18 ${y + 12}Z`, "#6b3a1e"), "#2453a6", 66);
   andere.papa = () => mensch(y => p(`M-17 ${y - 3}Q-16 ${y - 20} 0 ${y - 20}Q16 ${y - 20} 17 ${y - 3}Q0 ${y - 13}-17 ${y - 3}Z`, "#2e2320"), "#f3f0ea", 76);
   andere.oma = () => mensch(y => k(0, y - 20, 8, "#dcd6e0") + p(`M-18 ${y + 3}Q-20 ${y - 18} 0 ${y - 18}Q20 ${y - 18} 18 ${y + 3}Q8 ${y - 9}-18 ${y + 3}Z`, "#dcd6e0") + `<circle cx="-6" cy="${y + 1}" r="5" fill="none" class="s"/><circle cx="6" cy="${y + 1}" r="5" fill="none" class="s"/>`, "#8a3f7c", 58);
+  // Leute mit eigenem Namen: an Haar und Größe bleiben sie zu erkennen, die Kleider wechseln
+  const HAARE = ["#6b3a1e", "#2e2320", "#d9a441", "#b5522b", "#8a6a4a"];
+  const person = d => {
+    const n = [...d.name].reduce((s, c) => s * 31 + c.charCodeAt(0) >>> 0, 7), f = HAARE[n % 5], frau = d.g === "f", lang = frau && n % 3;
+    const haar = y => frau
+      ? (lang ? p(`M-18 ${y + 14}Q-24 ${y - 20} 0 ${y - 20}Q24 ${y - 20} 18 ${y + 14}Q16 ${y - 6} 4 ${y - 9}Q-12 ${y - 6}-18 ${y + 14}Z`, f) : k(-19, y - 2, 6, f) + k(19, y - 2, 6, f) + p(`M-17 ${y}Q-18 ${y - 20} 0 ${y - 20}Q18 ${y - 20} 17 ${y}Q4 ${y - 12}-17 ${y}Z`, f))
+      : p(`M-17 ${y - 3}Q-16 ${y - 21} 0 ${y - 20}Q16 ${y - 21} 17 ${y - 3}Q${n % 2 ? 6 : -6} ${y - 13}-17 ${y - 3}Z`, f);
+    return mensch(haar, d.kleid, d.sorte === "kind" ? 44 : frau ? 64 : 74);
+  };
   // die Figur des Menschen, der die Seite benutzt: eine junge Frau in Pulli und Jeans
   const HAAR = "#8a4a22", STRICH = `stroke="${T}" stroke-width="1.6" stroke-linecap="round" fill="none"`;
   andere.du = () => p("M-15-104C-27-96-19-82-25-70C-29-60-21-52-13-55L13-55C21-52 29-60 25-70C19-82 27-96 15-104Z", HAAR)
@@ -55,9 +87,10 @@ const BILDER = (() => {
     lippe: () => `<path d="M-32 0A32 10 0 0 0 32 0V64H-32Z" style="fill:var(--boden)"/><path d="M-32 0A32 10 0 0 0 32 0" class="s" fill="none"/>`,
     leiter: d => `<path class="s" d="M-16 0V-${d.h + 12}M16 0V-${d.h + 12}${Array.from({ length: Math.floor(d.h / 13) }, (_, i) => `M-16-${13 * i + 9}H16`).join("")}" fill="none" style="stroke:#7a4a28;stroke-width:5"/>`,
   };
-  const HOEHE = { bett: 30, tisch: 52, kiste: 50, korb: 36, schrank: 108, ofen: 74, lampe: 104 }, DRIN = { bett: 26, tisch: 50, kiste: 40, korb: 32, schrank: 50, ofen: 30, lampe: 70 };
+  const HOEHE = { bett: 30, tisch: 52, kiste: 50, korb: 36, schrank: 108, ofen: 74, lampe: 104, baum: 120, busch: 44, zaun: 46, boot: 28, leiter: 90, brunnen: 38 }, DRIN = { bett: 26, tisch: 50, kiste: 40, korb: 32, schrank: 50, ofen: 30, lampe: 70, baum: 70, busch: 22, zaun: 24, boot: 22, leiter: 48, brunnen: 34 };
   // steht über dem, der traurig ist; sichtbar nur mit der Klasse "traurig"
-  const KOPF = { hund: 60, katze: 66, vogel: 44, mama: 112, papa: 122, oma: 118 };
-  const wolke = d => KOPF[d.name] ? `<g class="wolke" transform="translate(0-${d.du ? 118 : KOPF[d.name]})"><path class="s" d="M-15 0Q-24-1-22-9Q-19-16-11-14Q-7-23 3-20Q11-19 12-12Q22-13 21-5Q20 0 14 0Z" fill="#aeb6c9"/><path d="M-10 4l-2 6M0 4l-2 6M10 4l-2 6" stroke="#2453e6" stroke-width="2.4" stroke-linecap="round"/></g>` : "";
-  return { wolke, male: d => kulisse[d.name] ? kulisse[d.name](d) : spiel[d.name] ? `<g transform="scale(${d.gross === false && d.art !== "neu" ? .68 : 1.12})">${spiel[d.name](FARBE[d.farbe])}</g>` : andere[d.du ? "du" : d.name](), HOEHE, DRIN };
+  const KOPF = { kuh: 90, schaf: 62, schwein: 62, huhn: 60, pferd: 108, hund: 60, katze: 66, vogel: 44, mama: 112, papa: 122, oma: 118 };
+  const kopf = d => KOPF[d.sorte] || { kind: 92, frau: 112, mann: 122 }[d.sorte] || KOPF[d.name];
+  const wolke = d => kopf(d) ? `<g class="wolke" transform="translate(0-${d.du ? 118 : kopf(d)})"><path class="s" d="M-15 0Q-24-1-22-9Q-19-16-11-14Q-7-23 3-20Q11-19 12-12Q22-13 21-5Q20 0 14 0Z" fill="#aeb6c9"/><path d="M-10 4l-2 6M0 4l-2 6M10 4l-2 6" stroke="#2453e6" stroke-width="2.4" stroke-linecap="round"/></g>` : "";
+  return { wolke, male: d => d.art === "kulisse" ? kulisse[d.name](d) : spiel[d.name] ? `<g transform="scale(${d.gross === false && d.art !== "neu" ? .68 : 1.12})">${spiel[d.name](FARBE[d.farbe])}</g>` : d.kleid ? person(d) : (hof[d.name] || andere[d.du ? "du" : d.sorte || d.name])(), HOEHE, DRIN };
 })();

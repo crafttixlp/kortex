@@ -19,4 +19,5 @@ if [ -n "$3" ]; then schreibe g2.zip g2.zip; curl "${A[@]}" "$P/files/contents?f
 pw stop; for i in $(seq 40); do sleep 2; [ "$(st)" = offline ] && break; done; [ "$(st)" = offline ] || { echo "Testserver laeuft noch"; exit 1; }
 for d in playerdata stats advancements; do mv2 $T world/$d world/alt-$d-$N; done
 pw start; for i in $(seq 60); do sleep 3; [ "$(st)" = running ] && break; done; st; sleep 8; curl "${A[@]}" "$T/files/contents?file=/logs/latest.log" | grep -E 'Done|Whitelist' | cut -c1-90
-if [ -n "$GANZ" ]; then bash ganz.sh "$GANZ"; else bef "start 2"; date -u +%T; fi
+kz(){ curl "${A[@]}" $P/resources | grep -o '"current_state":"[a-z]*"' | cut -d'"' -f4; }
+if [ -n "$NEUSTART" ]; then curl "${A[@]}" "${J[@]}" -d '{"signal":"stop"}' $P/power; for i in $(seq 60); do sleep 2; [ "$(kz)" = offline ] && break; done; [ "$(kz)" = offline ] || { echo "Kortex-Server steht nicht"; exit 1; }; los; elif [ -n "$GANZ" ]; then bash ganz.sh "$GANZ"; else bef "start 2"; date -u +%T; fi

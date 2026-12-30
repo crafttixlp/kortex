@@ -8,7 +8,7 @@ Körper -> Kortex
 - `ereignis` mit art "von_person", daten {wer, was, ...}:
   - was "gabe": name, anzahl. Nur, wenn Kortex es wirklich aufgehoben hat.
   - was "schaden": menge 0..1, zusätzlich zum üblichen Ereignis `schaden`.
-  - was "text": text (höchstens 200 Zeichen), nah, gemeint ("ich", "andere", "offen"). Reine Erfahrung, löst nie eine Handlung aus.
+  - was "text": text (höchstens 200 Zeichen), nah, gemeint ("ich", "andere", "offen"). Reine Erfahrung, löst nie eine Handlung aus. Einzige Ausnahme, fest im Körper (STOPP=ja, nur mit PERSONEN=ja, Standard aus, minecraft/src/stopp.js): Auf "stopp", "hör auf", "lass das" bricht er ab und meldet erst nach 10 s `ergebnis` mit grund "gestoppt"; daraus lernt das Gehirn nichts über die Handlung.
   - was "angenommen": name, anzahl. Die Person hob ein Geschenk erst auf, als `geben` schon beendet war (höchstens 60 s später).
   - was "benutzt": name, ort [x,y,z] wie in `bloecke`. Jemand hat das vor seinen Augen geöffnet.
   - Weitere `was` sind erlaubt und werden nur gemerkt.

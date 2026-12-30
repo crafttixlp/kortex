@@ -86,11 +86,11 @@ class Kern(unittest.TestCase):
     def test_neustart_mit_netzen(self):
         from kortex import Schalter
         with tempfile.TemporaryDirectory() as d:
-            w = Welt(1005, unscharf=True)     # ein Leben, in dem ein Netz wächst
-            g = Gehirn(w.hallo(), FERN, 1005, Schalter(netze="wachsend"), d + "/a.db")
+            w = Welt(1005, unscharf=True)     # ein Leben, in dem ein Netz wächst (mit sicher verläuft es anders)
+            g = Gehirn(w.hallo(), FERN, 1005, Schalter(netze="wachsend", sicher=0), d + "/a.db")
             g.wahrnehmen(w.wahrnehmung())
             lebe(g, w, 1500)
-            neu = Gehirn(w.hallo(), FERN, 1005, Schalter(netze="wachsend"), d + "/a.db")
+            neu = Gehirn(w.hallo(), FERN, 1005, Schalter(netze="wachsend", sicher=0), d + "/a.db")
             neu.wahrnehmen(w.wahrnehmung())
             self.assertGreater(g.netze.angelegt, 0)
             self.assertEqual(zustand(g), zustand(neu))

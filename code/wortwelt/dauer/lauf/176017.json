@@ -1,0 +1,515 @@
+{
+ "2500": {
+  "fragen": {
+   "name": {
+    "richtig": 0.7,
+    "falsch": 0.1,
+    "weiß nicht": 0.2,
+    "still": 0.0,
+    "n": 30
+   },
+   "farbe": {
+    "richtig": 0.5,
+    "falsch": 0.167,
+    "weiß nicht": 0.333,
+    "still": 0.0,
+    "n": 30
+   },
+   "nachfrage": {
+    "richtig": 0.333,
+    "falsch": 0.0,
+    "weiß nicht": 0.667,
+    "still": 0.0,
+    "n": 60
+   },
+   "größe": {
+    "richtig": 0.867,
+    "falsch": 0.0,
+    "weiß nicht": 0.133,
+    "still": 0.0,
+    "n": 30
+   },
+   "wo": {
+    "richtig": 0.833,
+    "falsch": 0.0,
+    "weiß nicht": 0.167,
+    "still": 0.0,
+    "n": 30
+   },
+   "stimmt": {
+    "richtig": 0.7,
+    "falsch": 0.067,
+    "weiß nicht": 0.233,
+    "still": 0.0,
+    "n": 30
+   },
+   "tat": {
+    "richtig": 0.967,
+    "falsch": 0.0,
+    "weiß nicht": 0.033,
+    "still": 0.0,
+    "n": 30
+   },
+   "grund": {
+    "richtig": 0.867,
+    "falsch": 0.133,
+    "weiß nicht": 0.0,
+    "still": 0.0,
+    "n": 30
+   },
+   "wunsch": {
+    "richtig": 0.2,
+    "falsch": 0.0,
+    "weiß nicht": 0.8,
+    "still": 0.0,
+    "n": 15
+   },
+   "fehlt": {
+    "richtig": 0.967,
+    "falsch": 0.033,
+    "weiß nicht": 0.0,
+    "still": 0.0,
+    "n": 30
+   },
+   "gefühl": {
+    "richtig": 0.8,
+    "falsch": 0.133,
+    "weiß nicht": 0.067,
+    "still": 0.0,
+    "n": 30
+   },
+   "wer": {
+    "richtig": 0.967,
+    "falsch": 0.0,
+    "weiß nicht": 0.033,
+    "still": 0.0,
+    "n": 30
+   }
+  },
+  "sprache": {
+   "laenge": 2.5,
+   "verschieden": 0.246,
+   "ab 4 worten": 0.257,
+   "n": 268
+  },
+  "bitten": 0.8166666666666667,
+  "folge": 0.9333333333333333,
+  "gross_mb": 8.1
+ },
+ "5000": {
+  "fragen": {
+   "name": {
+    "richtig": 1.0,
+    "falsch": 0.0,
+    "weiß nicht": 0.0,
+    "still": 0.0,
+    "n": 30
+   },
+   "farbe": {
+    "richtig": 0.433,
+    "falsch": 0.1,
+    "weiß nicht": 0.467,
+    "still": 0.0,
+    "n": 30
+   },
+   "nachfrage": {
+    "richtig": 0.466,
+    "falsch": 0.052,
+    "weiß nicht": 0.483,
+    "still": 0.0,
+    "n": 58
+   },
+   "größe": {
+    "richtig": 0.833,
+    "falsch": 0.0,
+    "weiß nicht": 0.167,
+    "still": 0.0,
+    "n": 30
+   },
+   "wo": {
+    "richtig": 0.833,
+    "falsch": 0.0,
+    "weiß nicht": 0.167,
+    "still": 0.0,
+    "n": 30
+   },
+   "stimmt": {
+    "richtig": 0.933,
+    "falsch": 0.067,
+    "weiß nicht": 0.0,
+    "still": 0.0,
+    "n": 30
+   },
+   "tat": {
+    "richtig": 0.8,
+    "falsch": 0.067,
+    "weiß nicht": 0.133,
+    "still": 0.0,
+    "n": 30
+   },
+   "grund": {
+    "richtig": 0.667,
+    "falsch": 0.233,
+    "weiß nicht": 0.1,
+    "still": 0.0,
+    "n": 30
+   },
+   "fehlt": {
+    "richtig": 1.0,
+    "falsch": 0.0,
+    "weiß nicht": 0.0,
+    "still": 0.0,
+    "n": 30
+   },
+   "wer": {
+    "richtig": 1.0,
+    "falsch": 0.0,
+    "weiß nicht": 0.0,
+    "still": 0.0,
+    "n": 30
+   },
+   "gefühl": {
+    "richtig": 1.0,
+    "falsch": 0.0,
+    "weiß nicht": 0.0,
+    "still": 0.0,
+    "n": 30
+   },
+   "wunsch": {
+    "richtig": 0.952,
+    "falsch": 0.048,
+    "weiß nicht": 0.0,
+    "still": 0.0,
+    "n": 21
+   },
+   "zeit": {
+    "richtig": 0.5,
+    "falsch": 0.0,
+    "weiß nicht": 0.5,
+    "still": 0.0,
+    "n": 2
+   }
+  },
+  "sprache": {
+   "laenge": 2.42,
+   "verschieden": 0.267,
+   "ab 4 worten": 0.251,
+   "n": 303
+  },
+  "bitten": 0.8333333333333334,
+  "folge": 0.9333333333333333,
+  "gross_mb": 8.3
+ },
+ "10000": {
+  "fragen": {
+   "name": {
+    "richtig": 1.0,
+    "falsch": 0.0,
+    "weiß nicht": 0.0,
+    "still": 0.0,
+    "n": 30
+   },
+   "farbe": {
+    "richtig": 0.667,
+    "falsch": 0.067,
+    "weiß nicht": 0.267,
+    "still": 0.0,
+    "n": 30
+   },
+   "nachfrage": {
+    "richtig": 0.4,
+    "falsch": 0.2,
+    "weiß nicht": 0.4,
+    "still": 0.0,
+    "n": 60
+   },
+   "größe": {
+    "richtig": 0.533,
+    "falsch": 0.433,
+    "weiß nicht": 0.033,
+    "still": 0.0,
+    "n": 30
+   },
+   "wo": {
+    "richtig": 0.9,
+    "falsch": 0.033,
+    "weiß nicht": 0.067,
+    "still": 0.0,
+    "n": 30
+   },
+   "stimmt": {
+    "richtig": 0.867,
+    "falsch": 0.133,
+    "weiß nicht": 0.0,
+    "still": 0.0,
+    "n": 30
+   },
+   "tat": {
+    "richtig": 1.0,
+    "falsch": 0.0,
+    "weiß nicht": 0.0,
+    "still": 0.0,
+    "n": 30
+   },
+   "grund": {
+    "richtig": 0.7,
+    "falsch": 0.3,
+    "weiß nicht": 0.0,
+    "still": 0.0,
+    "n": 30
+   },
+   "gefühl": {
+    "richtig": 1.0,
+    "falsch": 0.0,
+    "weiß nicht": 0.0,
+    "still": 0.0,
+    "n": 30
+   },
+   "fehlt": {
+    "richtig": 0.9,
+    "falsch": 0.1,
+    "weiß nicht": 0.0,
+    "still": 0.0,
+    "n": 30
+   },
+   "zeit": {
+    "richtig": 0.667,
+    "falsch": 0.333,
+    "weiß nicht": 0.0,
+    "still": 0.0,
+    "n": 3
+   },
+   "wunsch": {
+    "richtig": 0.824,
+    "falsch": 0.176,
+    "weiß nicht": 0.0,
+    "still": 0.0,
+    "n": 17
+   },
+   "wer": {
+    "richtig": 0.733,
+    "falsch": 0.033,
+    "weiß nicht": 0.233,
+    "still": 0.0,
+    "n": 30
+   }
+  },
+  "sprache": {
+   "laenge": 2.46,
+   "verschieden": 0.291,
+   "ab 4 worten": 0.291,
+   "n": 289
+  },
+  "bitten": 0.8333333333333334,
+  "folge": 0.9333333333333333,
+  "gross_mb": 8.7
+ },
+ "20000": {
+  "fragen": {
+   "name": {
+    "richtig": 0.933,
+    "falsch": 0.067,
+    "weiß nicht": 0.0,
+    "still": 0.0,
+    "n": 30
+   },
+   "farbe": {
+    "richtig": 0.667,
+    "falsch": 0.067,
+    "weiß nicht": 0.267,
+    "still": 0.0,
+    "n": 30
+   },
+   "nachfrage": {
+    "richtig": 0.633,
+    "falsch": 0.017,
+    "weiß nicht": 0.35,
+    "still": 0.0,
+    "n": 60
+   },
+   "größe": {
+    "richtig": 0.8,
+    "falsch": 0.133,
+    "weiß nicht": 0.067,
+    "still": 0.0,
+    "n": 30
+   },
+   "wo": {
+    "richtig": 0.8,
+    "falsch": 0.0,
+    "weiß nicht": 0.2,
+    "still": 0.0,
+    "n": 30
+   },
+   "stimmt": {
+    "richtig": 0.933,
+    "falsch": 0.067,
+    "weiß nicht": 0.0,
+    "still": 0.0,
+    "n": 30
+   },
+   "tat": {
+    "richtig": 1.0,
+    "falsch": 0.0,
+    "weiß nicht": 0.0,
+    "still": 0.0,
+    "n": 30
+   },
+   "grund": {
+    "richtig": 0.033,
+    "falsch": 0.2,
+    "weiß nicht": 0.767,
+    "still": 0.0,
+    "n": 30
+   },
+   "gefühl": {
+    "richtig": 0.867,
+    "falsch": 0.0,
+    "weiß nicht": 0.133,
+    "still": 0.0,
+    "n": 30
+   },
+   "fehlt": {
+    "richtig": 0.8,
+    "falsch": 0.2,
+    "weiß nicht": 0.0,
+    "still": 0.0,
+    "n": 30
+   },
+   "zeit": {
+    "richtig": 0.333,
+    "falsch": 0.667,
+    "weiß nicht": 0.0,
+    "still": 0.0,
+    "n": 12
+   },
+   "wer": {
+    "richtig": 1.0,
+    "falsch": 0.0,
+    "weiß nicht": 0.0,
+    "still": 0.0,
+    "n": 30
+   },
+   "wunsch": {
+    "richtig": 1.0,
+    "falsch": 0.0,
+    "weiß nicht": 0.0,
+    "still": 0.0,
+    "n": 22
+   }
+  },
+  "sprache": {
+   "laenge": 2.39,
+   "verschieden": 0.268,
+   "ab 4 worten": 0.288,
+   "n": 299
+  },
+  "bitten": 0.8166666666666667,
+  "folge": 0.9166666666666666,
+  "gross_mb": 9.6
+ },
+ "40000": {
+  "fragen": {
+   "name": {
+    "richtig": 1.0,
+    "falsch": 0.0,
+    "weiß nicht": 0.0,
+    "still": 0.0,
+    "n": 30
+   },
+   "farbe": {
+    "richtig": 0.833,
+    "falsch": 0.033,
+    "weiß nicht": 0.133,
+    "still": 0.0,
+    "n": 30
+   },
+   "nachfrage": {
+    "richtig": 0.717,
+    "falsch": 0.133,
+    "weiß nicht": 0.15,
+    "still": 0.0,
+    "n": 60
+   },
+   "größe": {
+    "richtig": 0.633,
+    "falsch": 0.333,
+    "weiß nicht": 0.033,
+    "still": 0.0,
+    "n": 30
+   },
+   "wo": {
+    "richtig": 0.867,
+    "falsch": 0.0,
+    "weiß nicht": 0.133,
+    "still": 0.0,
+    "n": 30
+   },
+   "stimmt": {
+    "richtig": 0.933,
+    "falsch": 0.067,
+    "weiß nicht": 0.0,
+    "still": 0.0,
+    "n": 30
+   },
+   "tat": {
+    "richtig": 1.0,
+    "falsch": 0.0,
+    "weiß nicht": 0.0,
+    "still": 0.0,
+    "n": 30
+   },
+   "grund": {
+    "richtig": 0.767,
+    "falsch": 0.167,
+    "weiß nicht": 0.067,
+    "still": 0.0,
+    "n": 30
+   },
+   "fehlt": {
+    "richtig": 1.0,
+    "falsch": 0.0,
+    "weiß nicht": 0.0,
+    "still": 0.0,
+    "n": 30
+   },
+   "gefühl": {
+    "richtig": 0.933,
+    "falsch": 0.0,
+    "weiß nicht": 0.067,
+    "still": 0.0,
+    "n": 30
+   },
+   "wer": {
+    "richtig": 1.0,
+    "falsch": 0.0,
+    "weiß nicht": 0.0,
+    "still": 0.0,
+    "n": 30
+   },
+   "wunsch": {
+    "richtig": 1.0,
+    "falsch": 0.0,
+    "weiß nicht": 0.0,
+    "still": 0.0,
+    "n": 13
+   },
+   "zeit": {
+    "richtig": 0.333,
+    "falsch": 0.333,
+    "weiß nicht": 0.333,
+    "still": 0.0,
+    "n": 3
+   }
+  },
+  "sprache": {
+   "laenge": 2.27,
+   "verschieden": 0.276,
+   "ab 4 worten": 0.236,
+   "n": 326
+  },
+  "bitten": 0.85,
+  "folge": 0.9333333333333333,
+  "gross_mb": 10.9
+ }
+}

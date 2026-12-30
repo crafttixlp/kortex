@@ -1,5 +1,6 @@
 """python pruefen/test_zuruf.py"""
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -15,7 +16,7 @@ V = Versteher(netz=Netz.lade())
 
 class Zuruftest(unittest.TestCase):
     def setUp(self):
-        self.p = Plauderer(Umgang(stile.hallo()), versteher=V, ansagen=True, zurufe=True)
+        self.p = Plauderer(Umgang(stile.hallo()), versteher=V, ansagen=True, zurufe=True, hilfe=True)
 
     def frag(self, thema):
         self.p.thema["Le"], self.p.pending = [thema, 0], ("thema", thema)
@@ -61,6 +62,27 @@ class Zuruftest(unittest.TestCase):
             self.frag(thema)
             self.assertNotIn("Auf Zuruf", a := self.p.nachricht("Le", x), x)
             self.assertNotIn("Ich soll", a, x)
+
+    def test_hilfe_ja_oder_nein_passt_zur_lage(self):
+        from test_selbst import leben
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        g, _ = leben(1003, 60, d.name + "/a.db")
+        self.addCleanup(g.tagebuch.zu)
+        p = Plauderer(Umgang(stile.hallo()), versteher=V, gehirn=g, ansagen=True, zurufe=True, hilfe=True)
+        for lage, soll in (({"leben": 0.5, "hunger": 0.1}, "Ja, ich brauche etwas zu essen"), ({"leben": 0.3, "hunger": 0.9}, "Ja, ich habe nur noch 30 Prozent"), ({"leben": 1.0, "hunger": 0.9}, "Nein, danke")):
+            g.lage = lage
+            self.assertTrue((a := p.nachricht("Le", "brauchst du hilfe?")).startswith(soll), a)
+            self.assertTrue((a := p.nachricht("Le", "ja oder nein?")).startswith(soll), a)
+        self.assertTrue(p.nachricht("Le", "hast du hunger").startswith("Nein"))
+
+    def test_ja_oder_nein_ohne_frage(self):
+        self.assertIn("Worauf", self.p.nachricht("Le", "ja oder nein?"))
+
+    def test_wer_selbst_hilfe_braucht_bietet_keine_an(self):
+        for x in ("kannst du mir helfen", "ich brauche hilfe", "brauchst du das schwert noch"):
+            self.p.nachricht("Le", x)
+            self.assertNotIn("Zuruf · hilfe", self.p.gedanken, x)
 
     def test_aus(self):
         p = Plauderer(Umgang(stile.hallo()), versteher=V, ansagen=True)

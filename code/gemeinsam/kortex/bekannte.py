@@ -35,8 +35,8 @@ class Bekannte:
 
     # --- Erleben ---------------------------------------------------------------
 
-    def erlebe(self, w, handlung, ok, ereignisse, t, nr=0):
-        """w: Wahrnehmung vor der Handlung, t: Zeit danach. Alles hier steht so im Tagebuch."""
+    def erlebe(self, w, handlung, ok, ereignisse, t, nr=0, geschont=()):
+        """w: Wahrnehmung vor der Handlung, t: Zeit danach. geschont: wen es dabei sicher nicht angriff. Alles hier steht so im Tagebuch."""
         for wer, o in list(self.offen.items()):
             if w["t"] - o[2] >= self.FRIST:
                 self._schliesse(wer)
@@ -44,7 +44,7 @@ class Bekannte:
             if wer not in self.offen:
                 self.offen[wer] = [LASSEN, "", w["t"], 0.0, 0]
                 self._zaehle(wer, "begegnungen")
-        akt, wer, womit = self._tat(w, handlung, ok)
+        akt, wer, womit = self._tat(w, handlung, ok, geschont)
         if akt:
             alt = self.offen.get(wer)           # eine kaum begonnene Begegnung sagt nichts über das In-Ruhe-Lassen
             if alt and (alt[0] != LASSEN or w["t"] - alt[2] >= self.FRIST / 2):
@@ -76,12 +76,12 @@ class Bekannte:
                         d.get("name") or d.get("text") or "")
 
     @staticmethod
-    def _tat(w, handlung, ok):
+    def _tat(w, handlung, ok, geschont=()):
         verb, _, arg = handlung.partition(":")
         if verb == GEBEN:
             wer, _, womit = arg.partition("|")
             return GEBEN if ok else VERGEBLICH, wer, womit
-        if verb == ANGREIFEN and (wer := naechste(w, arg)):
+        if verb == ANGREIFEN and (wer := naechste(w, arg, geschont)):
             return ANGREIFEN, wer, ""
         return None, None, None
 
@@ -151,9 +151,9 @@ def anwesende(w):
     return sorted({x["wer"] for x in w.get("wesen") or [] if x.get("wer")})
 
 
-def naechste(w, art):
+def naechste(w, art, ohne=()):
     """Name der nächsten Person dieser Art; dorthin richtet der Körper einen Angriff. None: niemand mit Namen"""
-    da = [(math.dist(x["pos"], w["ich"]["pos"]), x.get("wer") or "") for x in w.get("wesen") or [] if x["art"] == art]
+    da = [(math.dist(x["pos"], w["ich"]["pos"]), x.get("wer") or "") for x in w.get("wesen") or [] if x["art"] == art and x.get("wer") not in ohne]
     return min(da)[1] or None if da else None
 
 

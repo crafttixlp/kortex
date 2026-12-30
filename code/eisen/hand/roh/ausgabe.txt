@@ -1,0 +1,15 @@
+Handwelt, Saaten 136000-136039, 4 Tage
+an+ziel   funde 2.10  zweitstufig 0.47  nachschub 50.85  geschafft 0.47  griffe 25.05  treffer 119.55  stufen 7.10  steinhacke 0.90  eisenbarren 0.53  tode 0.63  ms 11.93
+aus+ziel  funde 0.33  zweitstufig 0.00  nachschub 0.00  geschafft 0.00  griffe 6.79  treffer 6.47  stufen 7.30  steinhacke 0.97  eisenbarren 0.57  tode 0.66  ms 14.12
+an+ziel minus aus+ziel: funde +1.77 [+1.35, +2.17] | zweitstufig +0.47 [+0.33, +0.62] | nachschub +50.85 [+20.98, +90.00] | geschafft +0.47 [+0.33, +0.62] | griffe +18.27 [+16.21, +20.45] | treffer +113.08 [+54.15, +190.03] | stufen -0.20 [-0.90, +0.50] | steinhacke -0.07 [-0.20, +0.03] | eisenbarren -0.05 [-0.28, +0.17] | tode -0.03 [-0.21, +0.17] | ms -2.18 [-3.24, -1.19]
+Handwelt, Saaten 136000-136039, 5 Tage
+an        funde 2.15  zweitstufig 0.12  nachschub 0.00  geschafft 0.00  griffe 20.29  treffer 29.07  stufen 7.62  steinhacke 1.00  eisenbarren 0.60  tode 0.53  ms 17.93
+aus       funde 0.17  zweitstufig 0.00  nachschub 0.00  geschafft 0.00  griffe 4.19  treffer 5.95  stufen 7.47  steinhacke 0.95  eisenbarren 0.60  tode 0.51  ms 18.50
+an+leer   funde 0.00  zweitstufig 0.00  nachschub 0.00  geschafft 0.00  griffe 19.63  treffer 0.00  stufen 8.12  steinhacke 1.00  eisenbarren 0.78  tode 0.42  ms 17.31
+aus+leer  funde 0.00  zweitstufig 0.00  nachschub 0.00  geschafft 0.00  griffe 3.52  treffer 0.00  stufen 7.95  steinhacke 0.97  eisenbarren 0.78  tode 0.53  ms 18.34
+an minus aus: funde +1.98 [+1.68, +2.27] | zweitstufig +0.12 [+0.03, +0.23] | nachschub +0.00 [+0.00, +0.00] | geschafft +0.00 [+0.00, +0.00] | griffe +16.10 [+15.13, +17.08] | treffer +23.12 [+19.77, +26.70] | stufen +0.15 [-0.35, +0.68] | steinhacke +0.05 [+0.00, +0.12] | eisenbarren +0.00 [-0.20, +0.20] | tode +0.02 [-0.11, +0.15] | ms -0.56 [-2.25, +1.04]
+an+leer minus aus+leer: funde +0.00 [+0.00, +0.00] | zweitstufig +0.00 [+0.00, +0.00] | nachschub +0.00 [+0.00, +0.00] | geschafft +0.00 [+0.00, +0.00] | griffe +16.11 [+15.19, +17.02] | treffer +0.00 [+0.00, +0.00] | stufen +0.17 [-0.30, +0.68] | steinhacke +0.03 [+0.00, +0.07] | eisenbarren +0.00 [-0.17, +0.17] | tode -0.11 [-0.24, +0.02] | ms -1.03 [-2.93, +0.87]
+Handwelt, Saaten 137000-137039, 4 Tage
+an+ziel   funde 2.55  zweitstufig 0.95  nachschub 77.50  geschafft 0.95  griffe 26.99  treffer 172.72  stufen 7.03  steinhacke 0.97  eisenbarren 0.47  tode 0.67  ms 15.29
+aus+ziel  funde 0.23  zweitstufig 0.00  nachschub 0.00  geschafft 0.00  griffe 6.57  treffer 5.78  stufen 7.42  steinhacke 0.97  eisenbarren 0.60  tode 0.63  ms 21.00
+an+ziel minus aus+ziel: funde +2.33 [+2.00, +2.65] | zweitstufig +0.95 [+0.88, +1.00] | nachschub +77.50 [+45.27, +114.08] | geschafft +0.95 [+0.88, +1.00] | griffe +20.42 [+18.58, +22.45] | treffer +166.95 [+104.08, +238.78] | stufen -0.40 [-0.97, +0.20] | steinhacke +0.00 [-0.07, +0.07] | eisenbarren -0.12 [-0.35, +0.10] | tode +0.04 [-0.11, +0.17] | ms -5.71 [-7.40, -3.96]
