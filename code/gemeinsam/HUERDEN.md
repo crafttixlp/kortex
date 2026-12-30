@@ -953,3 +953,27 @@ Ergebnis `hand` in der Serverwelt (30.12.2026, `ergebnisse/2026-12-30-hand-serve
 Die Tode sind kein Gewinn: Griffe sind kurz, deshalb zählt er mehr Handlungen. Je Stunde stirbt er fast gleich oft (8,2 statt 8,4).
 Kontrolle ohne jede Wirkung (`-leer.jsonl`, dieselben Welten): Stufen −0,16 [−0,65, +0,32]. Das Probieren allein kostet also nicht belegt etwas. Der Verlust kommt vermutlich vor allem daher, dass er Gefundenes sammelt, das in dieser Welt zu nichts nütze ist, statt Holz und Stein zu holen. Bewiesen ist das nicht.
 Grenzen: Wirkungen sind ausgelost und ohne Nutzen für seine Ziele, im echten Spiel wäre das bei Eimer oder Schere anders. Saaten 138000 bis 138095 sind verbraucht, frisch ab 138096.
+
+# Hürde für die Gefahrenwelt: `serverwelt` mit Sturz, Ertrinken und Feuer (festgelegt am 30.12.2026, vor dem Bauen und Einstellen)
+Neue Welt `pruefen/gefahrenwelt.py`, abgeleitet von der Serverwelt. Die Serverwelt selbst bleibt unverändert, frühere und laufende Messungen darin gelten weiter.
+**Eingestellt** wird an allen 40 Leben ohne Grundwissen, die schon für die Serverwelt gezählt wurden (beide Hälften, die alte Prüfhälfte ist verbraucht). Saaten zum Einstellen 1000 bis 1099.
+Dort je 1.000 Handlungen: Sturz 0,6, Ertrinken 0,3, Feuer 0,2 (11, 5 und 3 Tode). Vier der fünf Ertrunkenen lagen im selben Wasserloch. In allen übrigen Protokollen (837.700 Handlungen, meist alte Leben): 0,43, 0,02 und 0,24.
+**Geprüft** wird einmal an den 30 Leben mit Grundwissen aus demselben Versuch (R11, `wissen`), erste Spielstunde, gegen 64 frische Leben der Welt (Saaten 56000 bis 56063), die Wissen aus zwölf Leben der Welt bekommen (Saaten 1100 bis 1111, je 2 Stunden). Die Welt muss also vorhersagen, wie es mit Vorwissen ausgeht, ohne dass daran eingestellt wurde.
+Ehrlich dazu: Ganz unberührt sind diese 30 Leben nicht. Aus dem Grundwissen-Versuch ist bekannt, dass sie 29 % mehr Tode je Stunde und 0,5 Stufen mehr hatten als die ohne, und dass 31 % ihrer Tode bei Angriffen zur Rettung fielen. Todesursachen, Erfolgsquoten und Anteile der Fähigkeiten hat für sie noch niemand gezählt.
+Die Daten von Server 1 vom 30.12. (`weltmodell-1230`) taugen nicht: fortgesetzte Leben mit altem Wissen, drei Kortexe im Wasserloch, nur zwei Protokolle und keine Tagebücher im Projektordner.
+
+Bestanden, wenn alle sechs Punkte erfüllt sind, streng oder mit Zufall (wie Le es am 30.12. für die Serverwelt wählte); das strenge Ergebnis steht daneben.
+| Punkt | streng | mit Zufall: in der Spanne |
+|---|---|---|
+| 1. Tode je 1.000 Handlungen | höchstens 25 % daneben | ja |
+| 2. Todesursachen | die ersten drei in gleicher Folge | Raten der vier häufigsten |
+| 3. Erfolgsquote der fünf häufigsten Fähigkeiten | je höchstens 10 Punkte daneben | ja |
+| 4. Stufen nach einer Stunde | höchstens 0,5 daneben | ja |
+| 5. Sturz, Ertrinken und Feuer zusammen, je 1.000 | höchstens 0,5 daneben | ja |
+| 6. Anteil von `graben` an allen Handlungen | höchstens 5 Punkte daneben | ja |
+Spanne: 99-%-Bootstrap über die Leben, der Zufall beider Seiten eingerechnet. Vorher durchgerechnet (`gefahrenwelt_pruefen.py kraft`): Eine vollkommene Welt besteht so in 84 % der Fälle (mit 95 % nur 63 %, streng 8 %), die alte Serverwelt nie; sie scheitert an 5 und 6.
+Verfehlt heißt: Die Welt wird nicht an den 30 Leben nachgestellt. Was nicht stimmt, steht dann als Grenze dabei.
+
+**Rückblick** wie bei der Serverwelt, für die Schalter, die es noch gibt (`bedrohung`, `schmerz`, `grundwissen`): 64 Welten, Saaten 56100 bis 56163. Durchgefallen, wenn die Welt belegt mindestens 25 % weniger Tode vorhersagt und das außerhalb der Spanne des Servers liegt.
+
+**Fester Vergleichswert**: `profil("server")`, alle echten Schalter zusammen, 96 Welten (Saaten 56200 bis 56295), 3 Spielstunden, neue Leben ohne Grundwissen. Keine Hürde, nur Zahlen: Tode, Stufen, Ursachen, mit Spannen, dazu wie groß ein Unterschied sein muss, um bei 96 Welten aufzufallen. Neue Schalter werden danach auf denselben Saaten als `profil("server", neu=...)` dagegen gemessen; ihre Hürde nennt vorher ein einziges Hauptziel.

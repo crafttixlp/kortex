@@ -115,10 +115,10 @@ def zusammen(leben):
                for d in ("zeit", "hoehe", "leben", "feinde")}}
 
 
-def tagebuch(datei):
+def tagebuch(datei, grundwissen=False):
     c = sqlite3.connect(f"file:{datei}?mode=ro&immutable=1", uri=True)
-    if c.execute("select grundwissen is not null from geburt").fetchone()[0]:
-        raise ValueError("Leben mit Grundwissen")
+    if c.execute("select grundwissen is not null from geburt").fetchone()[0] != grundwissen:
+        raise ValueError("Leben mit Grundwissen" if not grundwissen else "Leben ohne Grundwissen")
     for nr, d in c.execute("select nr, daten from erlebnis order by nr"):
         yield nr, json.loads(d)
 
