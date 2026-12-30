@@ -15,6 +15,10 @@ class Zaehler(Ohr):
     WERBEN = False
 
 
+class Vorher(Ohr):
+    NUR = 0.0               # Fassung vom 30.12.2026, erste Messung
+
+
 def paare(saetze):
     aus = {}
     for s in saetze:
@@ -83,7 +87,7 @@ def weitergeben(meister, w, saat):
 
 
 def lauf(saat, pruef, lehrer=None):
-    quellen = {"lehrer": (Ohr, lehrer or W.lehrer_saetze()), "muster": (Ohr, W.muster_saetze()), "zaehlen": (Zaehler, lehrer or W.lehrer_saetze())}
+    quellen = {"lehrer": (Ohr, lehrer or W.lehrer_saetze()), "vorher": (Vorher, lehrer or W.lehrer_saetze()), "muster": (Ohr, W.muster_saetze()), "zaehlen": (Zaehler, lehrer or W.lehrer_saetze())}
     for name, (art, saetze) in quellen.items():
         w, ohr, rng = W.Welt(saat), art(saat), random.Random(saat)
         for m in lerne(ohr, w, paare(saetze), rng, max(MENGEN), MENGEN):
@@ -96,8 +100,9 @@ def lauf(saat, pruef, lehrer=None):
 
 if __name__ == "__main__":
     pruef = [s for f in sys.argv[4:] for s in W.lade(f)]
+    gelernt = {(s["lage"], s["ding"]) for s in W.lehrer_saetze()}
     with open(sys.argv[3], "a") as aus:                     # welche Sätze zu nie gehörten Verbindungen gehören
-        aus.write(json.dumps({"neu": [int((s["lage"], s["ding"]) in W.NIE) for s in pruef]}) + "\n")
+        aus.write(json.dumps({"neu": [int((s["lage"], s["ding"]) not in gelernt) for s in pruef]}) + "\n")
     with open(sys.argv[3], "a") as aus:
         for s in range(int(sys.argv[1]), int(sys.argv[1]) + int(sys.argv[2])):
             for z in lauf(s, pruef):

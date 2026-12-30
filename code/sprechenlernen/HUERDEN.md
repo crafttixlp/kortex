@@ -27,3 +27,15 @@ Prüfsätze SHA-256: 7b420be0f30e3d716d656450fe5219c3fd9c7585cd7a02f45300d6d0838
 
 **Zu 3:** Hört er ein Ding nur in einer Lage, hält er die Lage für einen Teil der Bedeutung: "Spinne" kennt er nur vom Sterben, also denkt er auch beim Angriff an Tod (Lage bei Angriff + neu: 2 %). Kinder machen denselben Fehler, bis sie das Wort in mehreren Lagen hören.
 Die Prüfsätze liegen jetzt als `saetze/verbraucht-2026-12-30.jsonl` hier und taugen nicht mehr zum Prüfen.
+
+# Zweite Messung: nie gehörte Verbindungen (30.12.2026, vor der Messung)
+**Änderung:** Beim Verstehen redet ein Wort, das vor allem etwas anderes meint, kaum noch mit (`NUR`, `NOTFALLS` in `ohr.py`). "Spinne" meint die Spinne, nicht das Sterben. Eingestellt an den verbrauchten Prüfsätzen, Saaten 1000 bis 1005. Ein Versuch, das schon beim Hören zu erzwingen, machte alles schlechter und flog heraus.
+**Prüfung:** 296 neue geheime Sätze von zwei Schreibern mit anderen Rollen, davon 168 zu 14 nie gehörten Verbindungen, acht davon ganz neu ("Diamant brauchen", "Bett finden"). Ungelesen. 8 Leben, Saaten 242100 bis 242107, einmal.
+1. Nie gehörte Verbindungen: beides zusammen mindestens 50 %.
+2. Dort belegt besser als vorher.
+3. Bekannte Verbindungen höchstens 10 Punkte schlechter als vorher (beim Einstellen waren es 9).
+4. Nie gehörte Verbindungen: höchstens 5 Punkte schlechter als mit festen Mustern.
+5. Insgesamt Lage mindestens 65 %, genanntes Ding mindestens 85 %.
+6. Weitergeben wie Hürde 5 oben: spricht mindestens 80 %, versteht mindestens 70 % vom ersten.
+Prüfsätze SHA-256: 56ea8be0bd58c174a0c42c7f8159a80e2246fdf2e67e3b390be1b3e0fc0669f6
+Prüfsätze SHA-256: e56b92b4620bf9cd253211fb0b53c775ed4fb044165628482763883757e7fe6e

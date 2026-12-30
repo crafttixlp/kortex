@@ -29,6 +29,8 @@ class Ohr:
     KLAR = 0.5          # wie sehr Wörter, die etwas Bestimmtes meinen, mehr zählen als solche, die überall fallen
     AEHNLICH = 0.4      # ab so viel gemeinsamen Stücken hilft ein bekanntes Wort bei einem unbekannten
     HAUPT = 1.0         # wie sehr zählt vor allem das, was ein Wort hauptsächlich meint (sonst hieße "eisen" auch gleich "gefunden")
+    NUR = 4.0           # ein Wort meint möglichst nur eins: Meint es vor allem etwas anderes, redet es hier kaum mit
+    NOTFALLS = 0.05     # so viel zählt trotzdem, womit es sonst zusammen vorkam. Entscheidet nur, wenn sonst nichts spricht
     WERBEN = True       # aus: einfaches Mitzählen (zum Vergleich)
 
     def __init__(self, saat=0):
@@ -107,8 +109,10 @@ class Ohr:
         punkte = {z: 0.0 for z in kandidaten}
         for w in satz.split():
             h = self._hinweis(w)
+            oben = max(h.values(), default=0)
             for z in punkte:
-                punkte[z] += h.get(z, -0.0)
+                x = h.get(z, 0.0)
+                punkte[z] += x * (self.NOTFALLS + (1 - self.NOTFALLS) * (x / oben) ** self.NUR) if x > 0 else x
         r = sorted(punkte.items(), key=lambda x: -x[1])
         return r[0][0], r[0][1] - (r[1][1] if len(r) > 1 else 0)
 
