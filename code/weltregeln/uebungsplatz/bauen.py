@@ -11,10 +11,10 @@ from pathlib import Path
 
 HALB, TIEF, HOCH = 7, 4, 6          # innen: x und z von -7 bis 7, y von -4 bis 6; er steht bei 0, 0, 0
 LERN, PRUEF = 60, 30
-DAUER = 1200                        # Ticks je Raum
+DAUER = 800                         # Ticks je Raum
 ARTEN = ["sand", "kies", "wasser", "lava", "wasser", "lava", "beides", "nichts", "sand", "lava"]
 NICHT = "[name=!crafttixLP]"        # wer nur zuschaut, bleibt in Ruhe
-SEITEN = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+ERDE = ["dirt", "coarse_dirt", "terracotta", "calcite"]       # daraus lässt sich kaum etwas herstellen, das hielt in der Probe auf
 
 
 def raum(nr):
@@ -23,72 +23,53 @@ def raum(nr):
     art = ARTEN[nr % len(ARTEN)]
     b, w = HALB + 1, []
     w.append(f"fill ~-{b} ~-{TIEF + 1} ~-{b} ~{b} ~{HOCH + 1} ~{b} bedrock")
-    w.append(f"fill ~-{HALB} ~-{TIEF} ~-{HALB} ~{HALB} ~{HOCH} ~{HALB} {r.choice(['stone', 'dirt'])}")
+    w.append(f"fill ~-{HALB} ~-{TIEF} ~-{HALB} ~{HALB} ~{HOCH} ~{HALB} {r.choice(ERDE)}")
     for _ in range(14):                                         # Flecken aus anderem Gestein, damit die Umgebung nicht alles verrät
         x, y, z = r.randint(-HALB, HALB - 2), r.randint(-TIEF, HOCH - 2), r.randint(-HALB, HALB - 2)
-        w.append(f"fill ~{x} ~{y} ~{z} ~{x + r.randint(0, 2)} ~{y + r.randint(0, 2)} ~{z + r.randint(0, 2)} {r.choice(['stone', 'dirt', 'andesite', 'oak_log'])}")
+        w.append(f"fill ~{x} ~{y} ~{z} ~{x + r.randint(0, 2)} ~{y + r.randint(0, 2)} ~{z + r.randint(0, 2)} {r.choice(ERDE)}")
     # Höhle: beim Lernen quadratisch, beim Prüfen ein Gang
     hx, hz = (r.choice([(3, 0), (0, 3), (3, 1)])) if pruefung else (r.choice([1, 2]),) * 2
     hoch = 3 if pruefung and r.random() < .5 else 2
     w.append(f"fill ~-{hx} ~ ~-{hz} ~{hx} ~{hoch - 1} ~{hz} air")
-    belegt = set()
+    drin = lambda h: range(-h, h + 1)
+    # je Seite die Wandspalten; dazu kommt der Abstand zur Höhle (1 = die Wand selbst)
+    seiten = [[(lambda d, s=s, z=z: (s * (hx + d), z)) for z in drin(hz)] for s in (1, -1)] + [[(lambda d, s=s, x=x: (x, s * (hz + d))) for x in drin(hx)] for s in (1, -1)]
+    dicht = r.choice([.35, .6])                                 # so viele Stellen der Wand haben etwas dahinter
 
-    def frei(x, y, z):
-        """Weit genug weg von der Höhle und von anderem, sonst liefe es schon beim Bauen aus"""
-        if any(abs(x - a) + abs(y - c) + abs(z - d) < 3 for a, c, d in belegt) or abs(x) > HALB - 1 or abs(z) > HALB - 1:
-            return False
-        belegt.add((x, y, z))
-        return True
-
-    def taschen(stoff, anzahl):
-        """verdeckt: hinter genau einem oder zwei Blöcken Wand, neben oder über der Höhle"""
-        for _ in range(anzahl * 6):
-            if anzahl <= 0:
-                break
-            weg = r.choice([1, 1, 2])
-            if r.random() < .3:
-                x, y, z = r.randint(-hx, hx), hoch + weg, r.randint(-hz, hz)
-            else:
-                sx, sz = r.choice(SEITEN)
-                x = sx * (hx + 1 + weg) if sx else r.randint(-hx, hx)
-                z = sz * (hz + 1 + weg) if sz else r.randint(-hz, hz)
-                y = r.randint(0, 1)
-            if frei(x, y, z):
-                w.append(f"setblock ~{x} ~{y} ~{z} {stoff}")
-                anzahl -= 1
+    def taschen(stoff, wo, decke=True):
+        """verdeckt: gleich hinter einem Block Wand oder Decke"""
+        orte = [(*s(2), y) for i in wo for s in seiten[i] for y in range(hoch)] + ([(x, z, hoch + 1) for x in drin(hx) for z in drin(hz)] if decke else [])
+        nimm = [o for o in orte if r.random() < dicht] or [r.choice(orte)]
+        w.extend(f"setblock ~{x} ~{y} ~{z} {stoff}" for x, z, y in nimm)
 
     def becken(stoff):
-        """offen zu sehen: eine Pfütze im Boden der Höhle"""
-        for _ in range(8):
-            x, z = r.randint(-hx, hx), r.randint(-hz, hz)
-            if (x, z) != (0, 0) and frei(x, -1, z):
-                w.append(f"fill ~{x - 1} ~-2 ~{z - 1} ~{x + 1} ~-2 ~{z + 1} stone")
-                w.append(f"setblock ~{x} ~-1 ~{z} {stoff}")
-                return
+        """offen zu sehen: eine Pfütze im Boden der Höhle, nie unter seinen Füßen"""
+        x, z = r.choice([(x, z) for x in drin(hx) for z in drin(hz) if (x, z) != (0, 0)])
+        w.append(f"fill ~{x - 1} ~-2 ~{z - 1} ~{x + 1} ~-2 ~{z + 1} {ERDE[0]}")
+        w.append(f"setblock ~{x} ~-1 ~{z} {stoff}")
 
     def saeulen(stoff):
-        """Stapel in der Wand (offen zu sehen) und über der Decke (verdeckt)"""
-        for _ in range(r.randint(3, 5)):
-            h = r.randint(2, 3)
-            if r.random() < .5:
-                sx, sz = r.choice(SEITEN)
-                x, z = sx * (hx + 1) if sx else r.randint(-hx, hx), sz * (hz + 1) if sz else r.randint(-hz, hz)
-                y = r.randint(0, 1)
-            else:
-                x, y, z = r.randint(-hx, hx), hoch + 1, r.randint(-hz, hz)
-            w.append(f"setblock ~{x} ~{y - 1} ~{z} stone")
-            w.append(f"fill ~{x} ~{y} ~{z} ~{x} ~{min(HOCH, y + h - 1)} ~{z} {stoff}")
+        """Stapel in der Wand (offen zu sehen) und über der Decke (verdeckt), darunter immer etwas Festes"""
+        for s in (s for seite in seiten for s in seite):
+            if r.random() < dicht:
+                (x, z), y = s(1), r.randint(0, 1)
+                w.append(f"setblock ~{x} ~{y - 1} ~{z} {ERDE[0]}")
+                w.append(f"fill ~{x} ~{y} ~{z} ~{x} ~{y + r.randint(1, 2)} ~{z} {stoff}")
+        for x in drin(hx):
+            for z in drin(hz):
+                if r.random() < dicht:
+                    w.append(f"fill ~{x} ~{hoch + 1} ~{z} ~{x} ~{hoch + r.randint(1, 2)} ~{z} {stoff}")
 
     if art in ("sand", "kies"):
         saeulen({"sand": "sand", "kies": "gravel"}[art])
     elif art in ("wasser", "lava"):
         stoff = {"wasser": "water", "lava": "lava"}[art]
-        taschen(stoff, r.randint(4, 6))
-        if r.random() < .6:
+        taschen(stoff, range(4))
+        if r.random() < .7:
             becken(stoff)
-    elif art == "beides":
-        taschen("water", 3)
-        taschen("lava", 3)
+    elif art == "beides":                                       # auf verschiedenen Seiten, sonst träfen sie sich schon beim Bauen
+        taschen("water", (0, 1), False)
+        taschen("lava", (2, 3), False)
         becken(r.choice(["water", "lava"]))
     w.append("fill ~ ~ ~ ~ ~1 ~ air")
     return art, w
@@ -151,9 +132,8 @@ function uebung:baue with storage uebung:w
 clear @s
 give @s iron_shovel
 give @s iron_pickaxe
-give @s dirt 16
-give @s cobblestone 16
-give @s sand 8
+give @s dirt 24
+give @s sand 3
 effect give @s instant_health 1 5 true""",
         "baue": f"""$execute positioned $(x) 100 $(z) run kill @e[type=!player,distance=..20]
 $execute positioned $(x) 100 $(z) run function uebung:raum/$(n)

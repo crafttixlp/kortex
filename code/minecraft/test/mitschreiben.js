@@ -154,6 +154,14 @@ async function folgen () {
   await warte(300)
   assert.strictEqual(lies(fdatei).length, anzahl)
   bot.entity.position = hier
+  // Tod mitten im Zusehen: Das bis dahin Gesehene bleibt.
+  setze(p, 'dirt')
+  y.beginn()
+  bot.dig(bot.blockAt(p)); setze(p, 'air'); setze(p, 'lava')
+  bot.emit('death')
+  const tod = lies(fdatei)[anzahl]
+  assert(tod.bis >= 1)
+  assert.strictEqual(tod.zellen[0].dann[0][1], 'lava:0')
   y.stopp()
 }
 folgen().then(() => {

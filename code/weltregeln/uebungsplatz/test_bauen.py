@@ -32,6 +32,8 @@ for nr in range(LERN + PRUEF):
         assert (b == "bedrock") == rand, (nr, x, y, z, b)
         if b in FLUESSIG:
             assert all(w[x + a, y, z + c] != "air" for a, c in ((1, 0), (-1, 0), (0, 1), (0, -1))) and w[x, y - 1, z] != "air", ("läuft aus", nr, x, y, z)
+            anders = (FLUESSIG - {b}).pop()
+            assert all(w[x + a, y + d, z + c] != anders for a, d, c in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))), ("trifft sich", nr, x, y, z)
         if b in FAELLT:
             assert w[x, y - 1, z] != "air", ("fällt", nr, x, y, z)
     da = {b for b in w.values() if b in FLUESSIG | FAELLT}

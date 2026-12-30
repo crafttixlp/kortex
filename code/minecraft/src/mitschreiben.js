@@ -60,12 +60,28 @@ function mitschreiber (bot, datei, opt = {}) {
   try { folgenGroesse = fs.statSync(folgenDatei).size } catch {}
   const griffe = new Map() // Zelle -> {art, t} der letzten Griffe
   const offen = new Set()
+  const etwasSichtbar = (p) => [[0.5, 0.5, 0.5], ...NACHBARN.slice(1).map((o) => o.map((n) => 0.5 + 0.45 * n))].some((o) => sieht(p.offset(...o)))
+  function schreibeFolge (f, bis) {
+    clearTimeout(f.uhr)
+    offen.delete(f)
+    try {
+      if (!bis && (!bot.entity || bot.entity.position.distanceTo(f.wo) > 2 * g.radius)) return // versetzt: nicht zu Ende gesehen
+      const { wo, uhr, zellen, ...z } = f
+      const zeile = JSON.stringify({ ...z, ...(bis ? { bis } : {}), zellen: zellen.map(({ p, ...c }) => c) }) + '\n'
+      if (folgenGroesse + Buffer.byteLength(zeile) > g.bytes) { folgenGroesse = g.bytes; return }
+      folgenGroesse += Buffer.byteLength(zeile)
+      fs.appendFileSync(folgenDatei, zeile)
+    } catch (e) { melde(e) }
+  }
+  // Wer daran stirbt, hat das Wichtigste gesehen: was bis dahin geschah, zählt ("bis" in Ticks).
+  const gestorben = () => { for (const f of [...offen]) schreibeFolge(f, Math.max(1, tick() - f.t)) }
+  for (const e of ['death', 'respawn']) bot.on(e, gestorben) // 'death' allein kommt auf dem Server nicht immer
   function folge (alt, neu) {
     const p = neu.position
     const jetzt = tick()
     for (const f of offen) {
       const c = f.zellen.find((c) => c.p.equals(p))
-      if (c && c.dann.length < 4) c.dann.push([jetzt - f.t, sichtbar(p) ? kennung(neu) : '?'])
+      if (c && c.dann.length < 4) c.dann.push([jetzt - f.t, etwasSichtbar(p) ? kennung(neu) : '?'])
     }
     const griff = griffe.get(p.toString())
     if (!griff || jetzt - griff.t > 400) return
@@ -76,17 +92,7 @@ function mitschreiber (bot, datei, opt = {}) {
       .map((c) => ({ ...c, vor: umgebung(c.p, kennung(bot.blockAt(c.p))), dann: [] }))
     const f = { t: jetzt, art: griff.art, lage: lage(p), von: kennung(alt), nach: kennung(neu), zellen, wo: bot.entity.position.clone() }
     offen.add(f)
-    f.uhr = setTimeout(() => {
-      offen.delete(f)
-      try {
-        if (!bot.entity || bot.entity.position.distanceTo(f.wo) > 2 * g.radius) return // versetzt oder gestorben: nicht zu Ende gesehen
-        const { wo, uhr, ...z } = f
-        const zeile = JSON.stringify({ ...z, zellen: zellen.map(({ p, ...c }) => c) }) + '\n'
-        if (folgenGroesse + Buffer.byteLength(zeile) > g.bytes) { folgenGroesse = g.bytes; return }
-        folgenGroesse += Buffer.byteLength(zeile)
-        fs.appendFileSync(folgenDatei, zeile)
-      } catch (e) { melde(e) }
-    }, g.nachlauf * 50)
+    f.uhr = setTimeout(() => schreibeFolge(f), g.nachlauf * 50)
     f.uhr.unref?.()
   }
 
@@ -231,6 +237,7 @@ function mitschreiber (bot, datei, opt = {}) {
     lauf = null
     for (const f of offen) clearTimeout(f.uhr)
     offen.clear()
+    for (const e of ['death', 'respawn']) bot.removeListener(e, gestorben)
     bot.removeListener('blockUpdate', aenderung)
     for (const [fn, orig] of Object.entries(originale)) if (orig) bot[fn] = orig
   }
