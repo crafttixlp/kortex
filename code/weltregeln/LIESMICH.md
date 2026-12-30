@@ -37,3 +37,6 @@ Nichts davon ist entschieden, das macht Le.
 2. **Hier noch einmal messen, an diesen echten Daten:** Regeln gegen Netz gegen Tabelle, getrennt nach Leben. Neue Hürde vorher festlegen.
 3. **Erst wenn das hält:** `regelfinder.py` als `kortex/weltregeln.py` hinter einen Schalter (Standard aus), nach Paket 4 des Umsetzungsplans. Nutzen zuerst nur als Warnung vor eigenen Griffen ("dann läuft Lava herein"), gemessen in der neuen Übungswelt aus Paket 5.
 4. Wesen danach: Die Vorhersage, wohin ein Angreifer geht, dient Fliehen und Verschanzen.
+
+## Gegenprobe
+`fremdwelt/`: dasselbe in Crafter-OO, einer Welt, die wir nicht gebaut haben. Die Aufteilung hält, der Vorsprung der Regeln ist dort viel kleiner.

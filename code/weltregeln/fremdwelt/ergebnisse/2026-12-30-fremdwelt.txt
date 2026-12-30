@@ -1,0 +1,60 @@
+
+griffe, 8 Saaten: Überraschung in Bits (kleiner ist besser) / Treffer / Unehrlichkeit
+     100 abstimmung 1.371/0.704/0.081  ohne_konto 1.341/0.692/0.118  liste 1.571/0.643/0.162  netz 1.584/0.630/0.113  tabelle 1.240/0.706/0.160
+     300 abstimmung 0.981/0.761/0.091  ohne_konto 0.981/0.777/0.098  liste 1.168/0.777/0.086  netz 1.240/0.779/0.113  tabelle 0.933/0.763/0.094
+    1000 abstimmung 0.601/0.858/0.041  ohne_konto 0.611/0.855/0.041  liste 0.730/0.872/0.033  netz 0.743/0.853/0.061  tabelle 0.636/0.841/0.061
+    3000 abstimmung 0.344/0.924/0.028  ohne_konto 0.351/0.925/0.027  liste 0.512/0.909/0.017  netz 0.361/0.919/0.024  tabelle 0.509/0.877/0.036
+   10000 abstimmung 0.178/0.959/0.020  ohne_konto 0.180/0.958/0.019  liste 0.441/0.920/0.012  netz 0.201/0.953/0.010  tabelle 0.446/0.889/0.022
+  Treffer nur dort, wo wirklich etwas geschah:
+     100 abstimmung 0.000  ohne_konto 0.002  liste 0.028  netz 0.054  tabelle 0.165
+     300 abstimmung 0.207  ohne_konto 0.185  liste 0.250  netz 0.173  tabelle 0.340
+    1000 abstimmung 0.306  ohne_konto 0.320  liste 0.443  netz 0.312  tabelle 0.407
+    3000 abstimmung 0.507  ohne_konto 0.515  liste 0.575  netz 0.560  tabelle 0.411
+   10000 abstimmung 0.666  ohne_konto 0.666  liste 0.597  netz 0.634  tabelle 0.434
+
+wesen, 8 Saaten: Überraschung in Bits (kleiner ist besser) / Treffer / Unehrlichkeit
+     100 abstimmung 2.055/0.537/0.076  ohne_konto 2.160/0.530/0.075  liste 1.981/0.557/0.068  netz 1.994/0.560/0.073  tabelle 2.029/0.547/0.071
+     300 abstimmung 1.969/0.563/0.064  ohne_konto 2.000/0.554/0.058  liste 1.941/0.565/0.055  netz 1.956/0.556/0.051  tabelle 2.012/0.548/0.074
+    1000 abstimmung 1.887/0.570/0.065  ohne_konto 1.852/0.572/0.049  liste 1.900/0.579/0.052  netz 1.820/0.577/0.046  tabelle 1.920/0.558/0.048
+    3000 abstimmung 1.720/0.588/0.031  ohne_konto 1.710/0.591/0.031  liste 1.774/0.607/0.041  netz 1.686/0.601/0.043  tabelle 1.849/0.567/0.038
+   10000 abstimmung 1.548/0.635/0.024  ohne_konto 1.543/0.635/0.022  liste 1.679/0.634/0.023  netz 1.520/0.642/0.039  tabelle 1.768/0.571/0.024
+
+1. Griffe, 1000 Fälle: belegt besser als das Netz: gehalten
+     griffe 1000: Abstimmung minus netz -0.142 [-0.246, -0.031]
+2. 3000 Fälle: belegt besser als der bisherige Regelfinder: gehalten
+     griffe 3000: Abstimmung minus liste -0.168 [-0.234, -0.104]
+     wesen 3000: Abstimmung minus liste -0.053 [-0.094, -0.011]
+3. Ab 300 Fällen nirgends mehr als 0,05 Bits schlechter als das Netz: VERFEHLT
+     griffe 300: Abstimmung minus netz -0.258 [-0.456, -0.068]
+     griffe 1000: Abstimmung minus netz -0.142 [-0.246, -0.031]
+     griffe 3000: Abstimmung minus netz -0.016 [-0.068, +0.032]
+     griffe 10000: Abstimmung minus netz -0.023 [-0.041, -0.006]
+     wesen 300: Abstimmung minus netz +0.013 [-0.034, +0.055]
+     wesen 1000: Abstimmung minus netz +0.067 [+0.030, +0.102]   <- verfehlt
+     wesen 3000: Abstimmung minus netz +0.034 [-0.011, +0.094]
+     wesen 10000: Abstimmung minus netz +0.029 [+0.011, +0.044]
+4. Ab 1000 Fällen ehrlich: gesagte und wirkliche Sicherheit höchstens 0,05 auseinander: VERFEHLT
+     griffe 1000: 0.041
+     griffe 3000: 0.028
+     griffe 10000: 0.020
+     wesen 1000: 0.065   <- verfehlt
+     wesen 3000: 0.031
+     wesen 10000: 0.024
+5. Ab 1000 Fällen belegt besser als die Tabelle: VERFEHLT
+     griffe 1000: Abstimmung minus tabelle -0.035 [-0.086, +0.028]   <- verfehlt
+     griffe 3000: Abstimmung minus tabelle -0.165 [-0.194, -0.138]
+     griffe 10000: Abstimmung minus tabelle -0.269 [-0.285, -0.252]
+     wesen 1000: Abstimmung minus tabelle -0.032 [-0.058, -0.007]
+     wesen 3000: Abstimmung minus tabelle -0.129 [-0.154, -0.106]
+     wesen 10000: Abstimmung minus tabelle -0.220 [-0.240, -0.203]
+Ohne Hürde: Was bringt das Vertrauenskonto?
+     griffe 100: mit minus ohne +0.030 [-0.030, +0.081]
+     griffe 300: mit minus ohne +0.000 [-0.043, +0.048]
+     griffe 1000: mit minus ohne -0.010 [-0.031, +0.010]
+     griffe 3000: mit minus ohne -0.007 [-0.023, +0.006]
+     griffe 10000: mit minus ohne -0.003 [-0.005, -0.001]
+     wesen 100: mit minus ohne -0.105 [-0.176, -0.040]
+     wesen 300: mit minus ohne -0.031 [-0.068, -0.002]
+     wesen 1000: mit minus ohne +0.035 [+0.013, +0.058]
+     wesen 3000: mit minus ohne +0.010 [+0.004, +0.018]
+     wesen 10000: mit minus ohne +0.005 [+0.002, +0.009]
