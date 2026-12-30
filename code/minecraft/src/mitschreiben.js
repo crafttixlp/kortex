@@ -8,8 +8,13 @@ const fs = require('fs')
 const FELDER = []
 for (let x = -2; x <= 2; x++) for (let y = -2; y <= 2; y++) for (let z = -2; z <= 2; z++) if (Math.abs(x) + Math.abs(y) + Math.abs(z) <= 2) FELDER.push([x, y, z])
 
-const GRENZEN = { radius: 8, aenderungen: 32, wesen: 8, schritte: 10, takt: 500, bytes: 50e6 }
+const GRENZEN = { radius: 8, ruhig: 8, aenderungen: 32, wesen: 8, schritte: 10, takt: 500, bytes: 50e6 }
 const runde = (v) => [v.x, v.y, v.z].map((n) => Math.round(n * 10) / 10)
+// Spieltick (20 je Sekunde) nach der Uhr des Körpers, über Handlungen und Neustarts hinweg vergleichbar.
+const tick = () => Math.floor(Date.now() / 50)
+// Bei Wasser und Lava steckt die Fließstufe nicht im Namen: "water:3".
+const FLIESST = /^(water|lava)$/
+const kennung = (b) => FLIESST.test(b.name) ? `${b.name}:${b.getProperties().level ?? 0}` : b.name
 
 function mitschreiber (bot, datei, opt = {}) {
   const g = { ...GRENZEN, ...opt }
@@ -32,33 +37,49 @@ function mitschreiber (bot, datei, opt = {}) {
     return !treffer || treffer.position.equals(punkt.floored())
   }
   const sichtbar = (p) => sieht(p.offset(0.5, 0.5, 0.5))
-  const name = (p) => (sichtbar(p) && bot.blockAt(p)?.name) || '?'
+  const name = (p) => {
+    if (!sichtbar(p)) return '?'
+    const b = bot.blockAt(p)
+    return b ? kennung(b) : '?'
+  }
   const umgebung = (p, mitte) => FELDER.map(([x, y, z]) => (x || y || z) ? name(p.offset(x, y, z)) : mitte)
   const lage = (p) => { const f = bot.entity.position.floored(); return [p.x - f.x, p.y - f.y, p.z - f.z] }
 
   function aenderung (alt, neu) {
     try {
-      if (!lauf || !alt || !neu || alt.name === neu.name || !bot.entity) return
+      if (!lauf || !alt || !neu || !bot.entity || kennung(alt) === kennung(neu)) return
       const p = neu.position
+      lauf.geaendert.add(p.toString()) // auch Verdecktes und Weggelassenes gilt nicht als ruhig
       if (p.distanceTo(bot.entity.position) > g.radius) return
       if (bloecke.length >= g.aenderungen) { zuViel++; return }
-      if (sichtbar(p)) bloecke.push({ p: p.clone(), lage: lage(p), vor: umgebung(p, alt.name), nach: neu.name })
+      if (sichtbar(p)) bloecke.push({ t: tick(), lage: lage(p), vor: umgebung(p, kennung(alt)), nach: kennung(neu) })
     } catch (e) { melde(e) }
   }
   bot.on('blockUpdate', aenderung)
 
-  // Zum Vergleich: zufällige sichtbare Zellen, an denen sich nichts geändert hat.
-  function ruhige (anzahl) {
-    const liste = []
-    const mitte = bot.entity.position.floored()
-    const zufall = () => Math.floor(Math.random() * 9) - 4
-    for (let i = 0; i < anzahl * 8 && liste.length < anzahl; i++) {
-      const p = mitte.offset(zufall(), zufall(), zufall())
-      if (bloecke.some((b) => b.p.equals(p)) || !sichtbar(p)) continue
-      const n = bot.blockAt(p)?.name
-      if (n) liste.push({ lage: lage(p), vor: umgebung(p, n), nach: n })
+  // Zum Vergleich: zufällige sichtbare Zellen aus demselben Umkreis wie die Änderungen, mit ihrer Umgebung zu
+  // Beginn der Handlung. So viele wie höchstens gebraucht werden; welche ruhig blieben, zeigt sich am Ende.
+  // "aus" zählt alle sichtbaren Zellen im Umkreis, aus denen gezogen wurde.
+  function ziehe () {
+    const wahl = []
+    let aus = 0
+    const ich = bot.entity.position
+    const mitte = ich.floored()
+    const r = Math.ceil(g.radius)
+    const anzahl = Math.max(g.ruhig, g.aenderungen)
+    for (let x = -r; x <= r; x++) {
+      for (let y = -r; y <= r; y++) {
+        for (let z = -r; z <= r; z++) {
+          const p = mitte.offset(x, y, z)
+          if (p.distanceTo(ich) > g.radius || !bot.blockAt(p) || !sichtbar(p)) continue
+          aus++ // jede sichtbare Zelle hat dieselbe Chance
+          if (wahl.length < anzahl) wahl.push(p)
+          else { const i = Math.floor(Math.random() * aus); if (i < anzahl) wahl[i] = p }
+        }
+      }
     }
-    return liste
+    for (let i = wahl.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [wahl[i], wahl[j]] = [wahl[j], wahl[i]] }
+    return { aus, zellen: wahl.map((p) => { const n = kennung(bot.blockAt(p)); return { p, lage: lage(p), vor: umgebung(p, n), nach: n } }) }
   }
 
   function probe () {
@@ -89,7 +110,10 @@ function mitschreiber (bot, datei, opt = {}) {
     clearInterval(takt)
     bloecke = []
     zuViel = 0
-    lauf = { start: bot.entity.position.clone(), ich: [], wesen: new Map() }
+    try {
+      lauf = { t: tick(), start: bot.entity.position.clone(), ich: [], wesen: new Map(), geaendert: new Set() }
+      Object.assign(lauf, ziehe())
+    } catch (e) { melde(e); lauf = null; return }
     probe()
     takt = setInterval(probe, g.takt)
     takt.unref?.()
@@ -101,10 +125,13 @@ function mitschreiber (bot, datei, opt = {}) {
     if (!l || !bot.entity || groesse >= g.bytes) { lauf = null; return }
     try {
       probe()
+      const ruhig = l.zellen.filter((z) => !l.geaendert.has(z.p.toString())).slice(0, Math.max(g.ruhig, bloecke.length))
       const zeile = JSON.stringify({
         handlung,
-        bloecke: bloecke.map(({ p, ...b }) => b),
-        ruhig: ruhige(bloecke.length),
+        t: l.t,
+        bloecke,
+        ruhig: ruhig.map(({ p, ...z }) => z),
+        aus: l.aus,
         ...(zuViel ? { weggelassen: zuViel } : {}),
         ich: l.ich,
         wesen: [...l.wesen.values()]

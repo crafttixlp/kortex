@@ -37,14 +37,41 @@ const mitte = FELDER.findIndex((f) => f.every((n) => n === 0))
 assert.strictEqual(z.bloecke[0].vor[mitte], 'stone')
 assert.strictEqual(z.bloecke[0].nach, 'air')
 assert.strictEqual(z.bloecke[0].vor[FELDER.findIndex((f) => f.join() === '0,-2,0')], '?', 'unter dem Boden nichts verraten')
-assert.strictEqual(z.ruhig.length, 1)
+assert.strictEqual(z.ruhig.length, 8)
+assert(z.aus > 100, 'gezählt, woraus gezogen wurde: ' + z.aus)
+assert(z.bloecke[0].t >= z.t)
+assert(z.ruhig.every((r) => Math.hypot(...r.lage) <= 10 && r.vor[mitte] === r.nach))
+
+// Ohne Änderung trotzdem 8 ruhige Zellen
+const still = path.join(dir, 'c.jsonl')
+const s = mitschreiber(bot, still, { takt: 10000 })
+s.beginn(); s.ende('warten')
+assert.strictEqual(lies(still)[0].ruhig.length, 8)
+assert.deepStrictEqual(lies(still)[0].bloecke, [])
+
+// Fließstufe: gleicher Name, andere Stufe ist eine Änderung. Umgebung der Ruhigen zeigt den Beginn.
+const wasser = new Vec3(0, 64, 2)
+const stufe = (n) => {
+  const alt = bot.blockAt(wasser)
+  bot.world.setBlockStateId(wasser, bot.registry.blocksByName.water.minStateId + n)
+  bot.emit('blockUpdate', alt, bot.blockAt(wasser))
+}
+stufe(3)
+s.beginn(); stufe(5); stufe(5); s.ende('warten')
+const f = lies(still)[1]
+assert.strictEqual(f.bloecke.length, 1)
+assert.strictEqual(f.bloecke[0].vor[mitte], 'water:3')
+assert.strictEqual(f.bloecke[0].nach, 'water:5')
+assert(f.ruhig.every((r) => !r.vor.includes('water:5')), 'ruhige Umgebung vom Beginn')
+assert(f.ruhig.every((r) => r.lage.join() !== '0,0,2'), 'Geändertes ist nicht ruhig')
+s.stopp()
 assert.deepStrictEqual(z.wesen.map((w) => w.art), ['zombie'], 'hinter der Wand kein Wesen')
 assert.strictEqual(z.wesen[0].orte.length, 2)
 assert.notDeepStrictEqual(z.wesen[0].orte[0], z.wesen[0].orte[1])
 
 // Deckel je Handlung und je Datei
 const klein = path.join(dir, 'b.jsonl')
-const n = mitschreiber(bot, klein, { takt: 10000, aenderungen: 2, bytes: 6000 })
+const n = mitschreiber(bot, klein, { takt: 10000, aenderungen: 2, bytes: 12000 })
 for (let i = 0; i < 20; i++) {
   n.beginn()
   for (let dz = -2; dz <= 2; dz++) setze(new Vec3(1, 63, dz), i % 2 ? 'stone' : 'dirt')
@@ -52,7 +79,7 @@ for (let i = 0; i < 20; i++) {
 }
 assert.strictEqual(lies(klein)[0].bloecke.length, 2)
 assert.strictEqual(lies(klein)[0].weggelassen, 3)
-assert(fs.statSync(klein).size <= 6000)
+assert(fs.statSync(klein).size <= 12000)
 
 // Nach stopp() kommt nichts mehr; eine kaputte Datei stört nicht.
 m.stopp(); n.stopp()
