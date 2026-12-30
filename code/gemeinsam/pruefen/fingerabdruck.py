@@ -22,15 +22,17 @@ HIER = Path(__file__).resolve().parent
 sys.path[:0] = [str(HIER), str(HIER.parent)]
 from kargwelt import Kargwelt                   # noqa: E402
 from kortex import Gehirn, Schalter             # noqa: E402
+from kortex.schalter import profil              # noqa: E402
 from uebungswelt import Welt                    # noqa: E402
 from werkwelt import Werkwelt                   # noqa: E402
 
 WELTEN = {"uebungswelt": Welt, "kargwelt": Kargwelt, "werkwelt": Werkwelt}
-# "server": wie kortex.steuerung mit den Schaltern, die zuletzt auf dem Server an waren
+# "server1": das Profil von Server 1 (kortex/schalter.py). "server": dazu Regeln und Mitgefühl, die dort aus sind; bleibt als alter Vergleich
 FASSUNGEN = {"standard": {},
              "server": dict(personen=True, mitgefuehl=True, rufe=True, folgen=True, benennen=True,
                             uebertragen="an", regeln="bewährt", gedankenstrom="still", schmerz=0.0,
-                            langeweile=False, muster=False, begriffe="")}
+                            langeweile=False, muster=False, begriffe=""),
+             "server1": {k: getattr(profil("server"), k) for k in Schalter.__dataclass_fields__}}
 FERNZIEL = [("besiegt:ender_dragon", 1)]
 NACH_NEUSTART = 200
 

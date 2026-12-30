@@ -12,9 +12,10 @@ import time
 from pathlib import Path
 
 from .aufmerksamkeit import REAKTION
-from .gehirn import Gehirn, Schalter
+from .gehirn import Gehirn
 from .grundwissen import Grundwissen
 from .rufe import INNEHALTEN, WEITER, Rufe
+from .schalter import aus_angaben, befehle_alle as schalter_befehle, umgebungsnamen, wirkungslos
 from .umgang import Umgang
 
 try:
@@ -208,13 +209,13 @@ def oeffne_spielchat(name, l, g, tagebuch, sag):
 
 
 def lebe(host="127.0.0.1", port=4711, fernziele=(), tagebuch=None, saat=0, schritte=None, sag=print, grundwissen=None,
-         schalter=None, post=None, spielchat=None, zwischenziele=()):
+         schalter=None, post=None, spielchat=None, zwischenziele=(), einstellungen=None):
     l = Leitung(host, port)
     hallo = warte_auf(l, "hallo")
     if "optionen" in hallo:                     # dieser Körper hat es mit jemandem zu tun, nicht mit Dingen
         return begleite(l, Umgang(hallo, saat, tagebuch=tagebuch), schritte, sag)
     g = Gehirn(hallo, fernziele, saat, schalter, tagebuch=tagebuch, grundwissen=grundwissen, zwischenziele=zwischenziele,
-               zwischenstand=True)
+               zwischenstand=True, einstellungen=einstellungen)
     wach = bool(g.aufmerksamkeit) and set(REAKTION.values()) <= set(hallo.get("reaktionen") or ())
     try:
         g.wahrnehmen(warte_auf(l, "wahrnehmung"))
@@ -258,7 +259,7 @@ def _ende(*_):
     sys.exit(0)
 
 
-if __name__ == "__main__":
+def main(argumente=None):
     p = argparse.ArgumentParser()
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=4711)
@@ -267,26 +268,24 @@ if __name__ == "__main__":
     p.add_argument("--zwischenziel", action="append", default=[], help="Fakt, z. B. hat:furnace; gilt, bis es ihn in diesem Leben einmal erreicht hat")
     p.add_argument("--schritte", type=int)
     p.add_argument("--grundwissen", help="Startwissen für ein neues Leben (siehe grundwissen.py)")
-    p.add_argument("--ohne-aufmerksamkeit", action="store_true", help="achtet nicht auf Plötzliches, wie früher")
-    p.add_argument("--begriffe", action="store_true", help="eigene Begriffe und Ähnlichkeit; hier noch aus, weil nur in der Übungswelt geprüft")
-    p.add_argument("--bedrohung", action="store_true", help="flieht oder wehrt sich, wenn ein Angreifer nah ist (Versuch; nur, wenn der Körper sagt, womit)")
-    p.add_argument("--muede", action="store_true", help="spürt Müdigkeit, wenn der Körper wach meldet; was hilft, lernt es (Versuch)")
-    p.add_argument("--sicher", action="store_true", help="spürt, wo Gefahr droht, und will dorthin, wo es sicherer ist; hier noch aus, weil nur in der Übungswelt geprüft")
-    p.add_argument("--schmerz", action="store_true", help="Schaden zählt auch, wenn er nicht tötet; hier noch aus, weil nur in der Übungswelt geprüft")
-    p.add_argument("--langeweile", action="store_true", help="wählt nichts Tödliches, bloß weil sonst nichts zu tun ist; hier noch aus, bis die laufenden Versuche fertig sind")
-    p.add_argument("--gedankenstrom", action="store_true", help="denkt immer weiter; hier noch aus, weil nur in der Übungswelt geprüft")
-    p.add_argument("--hand", action="store_true", help="lernt, was ein Griff mit welchem Ding in der Hand bewirkt (Versuch; nur, wenn der Körper haelt und hand meldet)")
-    p.add_argument("--regeln", action="store_true", help="findet selbst Regeln über Eigenschaften, prüft sie und benutzt sie dann; schließt --uebertragen ein (Versuch)")
-    p.add_argument("--uebertragen", action="store_true", help="überträgt Gelerntes auf ähnliche, nie gesehene Dinge, wenn der Körper Eigenschaften meldet (Versuch)")
-    p.add_argument("--personen", action="store_true", help="erkennt andere am Namen und kann ihnen etwas geben (nur, wenn der Körper Namen meldet)")
     p.add_argument("--post", help="Datei ORDNER/NAME.jsonl: schreibt dort hinein, was es erzählen möchte. Dafür denkt es still mit")
-    p.add_argument("--tipps", action="store_true", help="probiert aus, was ihm jemand auf seine Post antwortet (nur mit --post)")
     p.add_argument("--spielchat", metavar="NAME", help="eigener Name im Spiel: antwortet im Chat und schreibt von sich aus (braucht --personen)")
-    a, unbekannt = p.parse_known_args()
+    kern = p.add_argument_group("Schalter", "was sie bedeuten und was gemessen ist: schalter.py und SCHALTER.md")
+    for befehl, was in schalter_befehle().items():
+        kern.add_argument(befehl, action="store_true", help=was)
+    a, unbekannt = p.parse_known_args(argumente)
     if unbekannt:                               # alte Einstellungen dürfen ihn nicht umwerfen
         print(f"Hinweis: unbekannte Schalter werden übergangen: {' '.join(unbekannt)}", flush=True)
     wissen = Grundwissen.aus_bytes(Path(a.grundwissen).read_bytes()) if a.grundwissen else None
     signal.signal(signal.SIGTERM, _ende)
-    lebe(a.host, a.port, [(z, 1) for z in a.fernziel], a.tagebuch, schritte=a.schritte, grundwissen=wissen,
-         schalter=Schalter(tipps="an" if a.tipps and a.post else "", uebertragen="an" if a.uebertragen or a.regeln else "", regeln="bewährt" if a.regeln else "", personen=a.personen, mitgefuehl=os.environ.get("MITFUEHLEN") == "ja", rufe=os.environ.get("RUFE") == "ja", folgen=os.environ.get("FOLGEN") == "ja", benennen=os.environ.get("BENENNEN") == "ja", muede=a.muede, hand=a.hand, schmerz=200.0 if a.schmerz else 0.0, sicher=2400 if a.sicher else 0, langeweile=a.langeweile, bedrohung=a.bedrohung, aufmerksamkeit=not a.ohne_aufmerksamkeit, gedankenstrom="an" if a.gedankenstrom else "still" if a.post or a.spielchat else "",
-                          muster=a.begriffe, begriffe="und" if a.begriffe else ""), post=a.post, spielchat=a.spielchat, zwischenziele=[(z, 1) for z in a.zwischenziel])
+    gesetzt = {b for b in schalter_befehle() if getattr(a, b[2:].replace("-", "_"))}
+    schalter = aus_angaben(gesetzt, os.environ, bool(a.post), bool(a.spielchat))
+    for h in wirkungslos(schalter):
+        print(f"Hinweis: ohne Wirkung, {h}", flush=True)
+    lebe(a.host, a.port, [(z, 1) for z in a.fernziel], a.tagebuch, schritte=a.schritte, grundwissen=wissen, schalter=schalter,
+         post=a.post, spielchat=a.spielchat, zwischenziele=[(z, 1) for z in a.zwischenziel],
+         einstellungen={n: w for n in sorted(umgebungsnamen()) if (w := os.environ.get(n))})
+
+
+if __name__ == "__main__":
+    main()

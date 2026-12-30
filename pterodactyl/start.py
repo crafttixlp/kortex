@@ -8,6 +8,7 @@ läuft es unabhängig daneben. Befehle dann: stop, stop 1, start 1, stop 2, star
 """
 import glob
 import hashlib
+import importlib.util
 import os
 import platform
 import shutil
@@ -25,6 +26,21 @@ NODE_ORDNER = os.path.join(HIER, ".node")
 NODE_QUELLE = "https://nodejs.org/dist/latest-v22.x/"
 ende = threading.Event()
 wissen_bitte = threading.Event()
+
+
+def lade_schalter():
+    """Die einzige Liste aller Schalter liegt beim Kern. Sie wird allein geladen, denn numpy ist hier vielleicht noch nicht da."""
+    for pfad in (os.path.join(HIER, "gehirn", "kortex", "schalter.py"),                         # im Paket
+                 os.path.join(HIER, "..", "code", "gemeinsam", "kortex", "schalter.py")):       # im Repo
+        if os.path.exists(pfad):
+            spec = importlib.util.spec_from_file_location("kortex_schalter", pfad)
+            m = sys.modules[spec.name] = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(m)
+            return m
+    sys.exit("gehirn/kortex/schalter.py fehlt, das Paket ist unvollständig.")
+
+
+schalter = lade_schalter()
 
 
 def sag(text):
@@ -244,21 +260,18 @@ class Kortex:
         self.wissen = os.path.join(daten, "grundwissen.wissen")
         self.port = int(env.get("PORT_BASIS") or 4710) + nr    # jede Gruppe braucht eigene Ports
         self.env = dict(env, MC_NAME=self.name, GEHIRN_PORT=str(self.port))
-        # Übertragen (Versuch): UEBERTRAGEN=2,4 wie BEDROHUNG. Nur diese Körper melden Eigenschaften.
-        # Regeln selbst finden (Versuch): REGELN=1,3,5 wie BEDROHUNG, schließt Übertragen ein.
-        self.regeln = str(nr) in (env.get("REGELN") or "").replace(" ", "").split(",")
-        self.uebertragen = self.regeln or str(nr) in (env.get("UEBERTRAGEN") or "").replace(" ", "").split(",")
-        self.env["EIGENSCHAFTEN"] = "ja" if self.uebertragen else ""
-        # Werkzeug (Versuch): WERKZEUG=1,3 wie BEDROHUNG. Nur diese Körper melden, welches Werkzeug ein sichtbarer Block braucht.
-        # Nie zusammen mit Übertragen: Dort soll er das selbst herausfinden.
-        self.env["WERKZEUG_MELDEN"] = "ja" if not self.uebertragen and str(nr) in (env.get("WERKZEUG") or "").replace(" ", "").split(",") else ""
-        # Ballast (Versuch): BALLAST=1,3 wie BEDROHUNG. Nur diese Körper können bei fast vollem Inventar etwas wegwerfen.
-        self.env["WEGWERFEN"] = "ja" if str(nr) in (env.get("BALLAST") or "").replace(" ", "").split(",") else ""
-        # Spielchat: nur zusammen mit PERSONEN=ja, dann wissen es Körper und Steuerung.
-        self.spielchat = (env.get("SPIELCHAT") or "").lower() == "ja" and (env.get("PERSONEN") or "").lower() == "ja"
+        # Was die Einstellungen bedeuten und für wen sie gelten, steht in gehirn/kortex/schalter.py.
+        def an(name):
+            return schalter.gewaehlt(name, env, nr)
+        self.schalter = schalter.befehle(env, nr)
+        uebertragen = an("REGELN") or an("UEBERTRAGEN")     # nur diese Körper melden Eigenschaften
+        self.env["EIGENSCHAFTEN"] = "ja" if uebertragen else ""
+        # Nie zusammen mit Übertragen: Dort soll er selbst herausfinden, welches Werkzeug ein Block braucht.
+        self.env["WERKZEUG_MELDEN"] = "ja" if an("WERKZEUG") and not uebertragen else ""
+        self.env["WEGWERFEN"] = "ja" if an("BALLAST") else ""
+        self.spielchat = schalter.spielchat_an(env)         # nur mit PERSONEN, dann wissen es Körper und Steuerung
         self.env["SPIELCHAT"] = "ja" if self.spielchat else ""
-        # Verstehen, von wem ein Satz handelt, und nachfragen: VERSTEHEN=1,3 wie BEDROHUNG, nur mit Spielchat.
-        self.env["VERSTEHEN"] = "ja" if self.spielchat and str(nr) in (env.get("VERSTEHEN") or "").replace(" ", "").split(",") else ""
+        self.env["VERSTEHEN"] = "ja" if self.spielchat and an("VERSTEHEN") else ""
         self.koerper = self.kern = None
         self.koerper_ab = self.kern_ab = 0.0
 
@@ -267,39 +280,21 @@ class Kortex:
         for n in ENTFERNT:
             if self.nr == 1 and self.env.get(n):
                 sag(f"Hinweis: {n} gibt es nicht mehr, die Einstellung wird übergangen.")
-        if self.uebertragen:
-            b.append("--regeln" if self.regeln else "--uebertragen")
-            sag(f"{self.name}: " + ("findet selbst Regeln" if self.regeln else "mit Übertragen"))
-        # Fliehen oder wehren (Versuch): BEDROHUNG=2,4 (Nummern der Kortexe), leer = niemand.
-        if str(self.nr) in (self.env.get("BEDROHUNG") or "").replace(" ", "").split(","):
-            b.append("--bedrohung")
-            sag(f"{self.name}: mit Bedrohung")
-        # Gefahr spüren und dorthin wollen, wo es sicherer ist (Versuch): SICHER=2,4 wie BEDROHUNG.
-        if str(self.nr) in (self.env.get("SICHER") or "").replace(" ", "").split(","):
-            b.append("--sicher")
-        # Schaden zählt beim Planen auch, wenn er nicht tötet (Versuch): SCHMERZ=2,4 wie BEDROHUNG.
-        if str(self.nr) in (self.env.get("SCHMERZ") or "").replace(" ", "").split(","):
-            b.append("--schmerz")
-        # Lernen, was ein Griff mit welchem Ding in der Hand bewirkt (Versuch): HAND=2,4 wie BEDROHUNG. Mit EXTRA=nutzen darf er alles in die Hand nehmen.
-        if str(self.nr) in (self.env.get("HAND") or "").replace(" ", "").split(","):
-            b.append("--hand")
-        if (self.env.get("PERSONEN") or "").lower() == "ja":
-            b.append("--personen")
+        b += self.schalter
+        if self.schalter:
+            sag(f"{self.name}: {' '.join(self.schalter)}")
         if self.spielchat:
             b += ["--spielchat", self.name]
         # Post: schreibt von sich aus, zu lesen im Live-Panel. Ändert nichts daran, was er im Spiel tut.
-        if (self.env.get("POST") or "").lower() == "ja":
+        if schalter.gewaehlt("POST", self.env, self.nr):
             b += ["--post", os.path.join(os.path.dirname(self.tagebuch), "post", self.name + ".jsonl")]
-            # Tipps: probiert aus, was ihm auf seine Post geantwortet wird, und behält es nur, wenn es hilft.
-            if (self.env.get("TIPPS") or "").lower() == "ja":
-                b.append("--tipps")
         if self.env.get("FERNZIEL"):
             b += ["--fernziel", self.env["FERNZIEL"]]
         # Zwischenziele gelten, bis er sie in diesem Leben einmal erreicht hat: ZWISCHENZIELE=hat:furnace,hat:iron_ingot
         for z in filter(None, (self.env.get("ZWISCHENZIELE") or "").replace(" ", "").split(",")):
             b += ["--zwischenziel", z]
         # Grundwissen gilt nur für ein neues Leben; danach steckt es in dessen Tagebuch.
-        # GRUNDWISSEN=1,3 wie BEDROHUNG: nur diese bekommen es (Versuch). Leer = alle.
+        # GRUNDWISSEN=1,3: nur diese bekommen es (Versuch). Leer = alle.
         nur = (self.env.get("GRUNDWISSEN") or "").replace(" ", "")
         if not os.path.exists(self.tagebuch) and (not nur or str(self.nr) in nur.split(",")):
             if os.path.exists(self.wissen):
@@ -421,8 +416,7 @@ def gruppen(weitere):
     mitschreiben(daten, "gruppen.log")
     env = einstellungen()
     # Gruppe 2 bis 4 richten sich nur nach ihrer eigenen einstellungen.txt, nicht nach den Feldern im Panel.
-    eigene = {"MC_HOST", "MC_PORT", "EIGENER_SERVER", "MC_NAME", "FERNZIEL", "ANZAHL", "SPIELER_ANGREIFEN", "BEDROHUNG", "WERKZEUG",
-              "PERSONEN", "UEBERTRAGEN", "REGELN", "POST", "TIPPS", "SPIELCHAT", "BESITZ", "MITFUEHLEN", "ANSAGEN", "ZURUFE", "HILFE", "RAT", "JETZT", "VERSTEHEN", "SCHMERZ", "SICHER", "HAND", "BALLAST", "EXTRA", "STOPP", "MITSCHREIBEN", "GRUNDWISSEN", "ZWISCHENZIELE", "AUFMERKSAMKEIT", "PANEL", "PANEL_PORT", "PANEL_PROXY"}
+    eigene = schalter.umgebungsnamen() | {"MC_HOST", "MC_PORT", "EIGENER_SERVER", "MC_NAME", "FERNZIEL", "ANZAHL", "PANEL", "PANEL_PORT", "PANEL_PROXY"}
     env2 = {n: w for n, w in os.environ.items() if n not in eigene}
     env2["PATH"] = os.path.join(NODE_ORDNER, "bin") + os.pathsep + env2.get("PATH", "")
     alle = {1: Gruppe(1, HIER, dict(os.environ, GRUPPE="1", PANEL="nein"), aus)}

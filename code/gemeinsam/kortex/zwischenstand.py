@@ -44,6 +44,17 @@ def _kern():
 KERN = _kern()                  # gleich beim Start: Später könnte schon eine neuere Fassung auf der Platte liegen
 
 
+def _paket():
+    """Commit, aus dem das Server-Paket gebaut wurde (legt werkzeuge/paket.py bei), sonst "" """
+    try:
+        return (Path(__file__).resolve().parents[2] / "COMMIT.txt").read_text("utf-8").strip()
+    except OSError:
+        return ""
+
+
+PAKET = _paket()
+
+
 def dateien(tagebuch):
     """Alle Zwischenstände dieses Tagebuchs, der neueste zuerst -> [(Handlungen, Pfad)]"""
     vorn, o = f"{tagebuch}.", []
