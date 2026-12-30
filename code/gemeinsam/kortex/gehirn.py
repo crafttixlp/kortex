@@ -17,6 +17,7 @@ from .gegend import Gegend
 from .lage import lage_aus
 from .lernen import erfuellt
 from .merkmale import merkmale
+from .haende import Haende, ziel_von
 from .neugier import Neugier
 from .tipps import Tipps
 from .strom import Gedankenstrom
@@ -32,6 +33,7 @@ from .schalter import Schalter     # auch für gespeicherte Zustände: Sie suche
 
 class Gehirn(Erleben, Auswahl, Erkunden):
     VERBOTEN = 0.5              # ab dieser Todesgefahr bremst es sich ganz
+    haende = None               # auch für Zustände, die vor diesem Bereich gespeichert wurden
     GENUG = 8                   # so oft darf eine Handlung nacheinander nichts ändern
 
     def __init__(self, hallo, fernziele=(), saat=0, schalter=None, tagebuch=None, grundwissen=None,
@@ -71,6 +73,7 @@ class Gehirn(Erleben, Auswahl, Erkunden):
         for f in hallo["faehigkeiten"]:
             a = (f.get("argumente") or [None])[0]
             self.faehig[f["name"]] = a
+        self.haende = Haende(self.faehig) if self.s.hand else None
         self.arten = {n: a.get("arten") for n, a in self.faehig.items() if a}
         # Angeborenes, wenn der Körper es meldet: "hilft": ["hunger"] heißt, diese Fähigkeit ist dafür da
         self.instinkt = {f["name"]: set(f.get("hilft") or ()) for f in hallo["faehigkeiten"]}
@@ -165,7 +168,7 @@ class Gehirn(Erleben, Auswahl, Erkunden):
     def wahrnehmen(self, w):
         """Neue Wahrnehmung ohne abgeschlossene Handlung (z. B. nach dem Start)."""
         self._sieh(w)
-        self.w, self.lage, self._merkmale = w, lage_aus(w, self.besiegt, self.s.muede), {}
+        self.w, self.lage, self._merkmale = w, lage_aus(w, self.besiegt, self.s.muede, bool(self.haende)), {}
         if self.sicherheit:
             self.lage["sicher"] = self.sicherheit.gefuehl(self.lage, w["ich"]["pos"][1])
         self.erreicht.update(z[0] for z in self.zwischenziele if ist_fertig(self.lage, z))
@@ -261,14 +264,14 @@ class Gehirn(Erleben, Auswahl, Erkunden):
         """-> (gelingen, todesgefahr). Wo ein Netz mitredet und die Lage passt, zählt das Netz."""
         leben, risiko = self.lage.get("leben", 1) if leben is None else leben, None
         if self.netze and erfuellt(voraus, self.lage):
-            arg = h.partition(":")[2]
+            arg = ziel_von(h)
             x = self._merkmale.get(arg)
             if x is None:
                 x = self._merkmale[arg] = merkmale(self.w, self.lage, arg)
             netz_p, risiko = self.netze.gelingen(h, x), self.netze.risiko(h, x, leben)
             p = p if netz_p is None else netz_p
         if risiko is None and self.und and self.und.lagen and erfuellt(voraus, self.lage):
-            risiko = self.und.risiko(h, merkmale(self.w, self.lage, h.partition(":")[2]), leben)
+            risiko = self.und.risiko(h, merkmale(self.w, self.lage, ziel_von(h)), leben)
         if not self.s.bremse:
             return p, 0
         return p, self.modell.risiko(h, leben) if risiko is None else risiko
@@ -378,6 +381,9 @@ class Gehirn(Erleben, Auswahl, Erkunden):
         geht = self.w.get("geht") or {}
         if self.umsonst.get(h, 0) >= self.GENUG or self._verwehrt(h):
             return True
+        if self.haende and verb in self.haende.verben:      # "geht" nennt nur, was hier in Reichweite ist
+            arg = ziel_von(h)
+            return verb in geht and "nahe:" + arg in self.lage and arg not in geht[verb]
         return verb in geht and (arg or None) not in geht[verb]
 
     def _zu(self, tipp):
@@ -432,6 +438,8 @@ class Gehirn(Erleben, Auswahl, Erkunden):
                     self.lage.get(k, 0) >= n for k, n in voraus.items()):
                 continue                        # zu gefährlich, oder es fehlt etwas, das nur der Körper kennt
             o[h] = (voraus, folgen, p, aufschlag(1 + dauer / 20 + self._schmerz(h), risiko) / self._schonung(h))
+        if self.haende:
+            self.haende.ergaenze(self, o)
         for d, x in self.orte.orte:             # Dinge in anderen Dimensionen: erst hinüber, dann hingehen
             if d != dim:
                 for verb, a in self.faehig.items():

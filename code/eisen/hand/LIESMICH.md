@@ -1,4 +1,6 @@
-# Was ein Ding in der Hand bewirkt (Stand 28.12.2026, 22:35 UTC, ruht)
+# Was ein Ding in der Hand bewirkt (Versuch vom 28.12.2026)
+
+**Seit 30.12.2026 im Kern** (Schalter `hand`, Standard aus): `../../gemeinsam/kortex/haende.py`, Hürde und Messung in der Serverwelt (verfehlt: findet mehr, kommt aber weniger weit) am Ende von `../../gemeinsam/HUERDEN.md`. `kern.patch` ist nur noch der alte Stand und passt nicht mehr. Darunter die Notiz von damals.
 
 `kern.patch` gegen `gemeinsam/` vom 28.12. ca. 21:15 UTC (`patch -p1` im Ordner), noch NICHT eingebaut. Schalter `hand`, Standard aus; ausgeschaltet entscheidet der Kern genau wie vorher (2000 Entscheidungen verglichen).
 

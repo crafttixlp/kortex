@@ -45,6 +45,7 @@ class Schalter:
     erwachen: bool = True       # rechnet das Aufwachen nach dem Tod nicht der nächsten Handlung an
     ballast: bool = True        # gibt bei fast vollem Besitz her, was am wenigsten nützt (nur wo der Körper "hilft: platz" meldet)
     muster: bool = True         # schätzt Unbekanntes nach Ähnlichem ein (nur zusammen mit begriffe belegt)
+    hand: bool = False          # lernt, was ein Griff bewirkt, je nachdem, was er dabei hält, und nimmt es dafür in die Hand (nur wo der Körper "haelt" und "hand" meldet)
     personen: bool = True       # erkennt andere am Namen, lernt aus dem, was sie tun, und kann etwas geben (nur wo der Körper Namen meldet)
     besitz: bool = True        # lernt, wann es Ärger bringt, sich etwas zu nehmen (nur wo der Körper "nimmt_aus" meldet)
     rufe: bool = False          # lernt aus den Folgen, was ein Zuruf mitten in der Handlung heißt (nur mit personen)

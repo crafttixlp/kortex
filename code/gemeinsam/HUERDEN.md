@@ -935,3 +935,21 @@ Ergebnis `falle` (30.12.2026, `ergebnisse/2026-12-30-falle.jsonl`, 64 Welten, 25
 1. Verfehlt: mit Grundwissen Tode je 1.000 Handlungen −0,3 % [−2,0, +1,5]. 2. Erfüllt: Stufen gleich (3,11 und 2,31). 3. Verfehlt, aber winzig: ohne Grundwissen +0,2 %, die Spanne beginnt knapp über 0 (gerundet +0,0 bis +0,5).
 Tode bei Angriffen zur Rettung 4,75 statt 4,83 je Leben. Der Schalter griff fast nie: Bis er genug eigene Tode in genau diesem Zustand hat, sind drei Stunden meist vorbei. Lernen allein aus eigenen Toden ist für diese Falle also zu langsam.
 Der Code liegt nur als `ergebnisse/2026-12-30-falle.patch` (Schalter, Test, Messskript). Saaten 53600 bis 53663 sind verbraucht, frisch ab 53700.
+
+
+# Hürde für „In der Hand“: Schalter `hand` in der Serverwelt (festgelegt am 30.12.2026, vor der Messung; Paket 6)
+Der Versuch aus `../eisen/hand/` ist auf den aufgeteilten Kern übertragen. Gemessen wird mit `pruefen/hand_server.py` in `Handserver` (`pruefen/handwelt.py`): die Serverwelt, dazu je Saat ausgeloste Wirkungen von Griffen (fünf mit je einem bestimmten Ding, eine aufbauende, eine mit jedem Ding). Der Körper bietet dort wie mit EXTRA=nutzen alles zum In-die-Hand-Nehmen an. Schalter wie R11 auf dem Server, dazu `gedankenstrom="still"` wie mit Spielchat.
+96 frische Welten (Saaten 138000 bis 138095), 3 Spielstunden, je mit und ohne `hand`; 95-%-Bootstrap über die Unterschiede je Welt.
+Bestanden, wenn alles zutrifft: 1. **Finden**: belegt mehr der fünf Wirkungen gefunden. 2. **Tode** je 1.000 Handlungen nicht belegt mehr. 3. **Stufen** nicht belegt weniger.
+Berichtet ohne Hürde: dieselben 96 Welten, in denen kein Griff etwas bewirkt (`+leer`), Anteil der Griffe, Handlungen.
+Vorher an Einstell-Saaten 1000 bis 1039 angesehen. Dort fiel ein Fehler auf, den die alte Welt nicht zeigte: Ging ein bekannter Griff an einem Ort nicht (kein Weg), versuchte er ihn bis zu 3.300-mal weiter, weil sich nur der Griff samt Ding als gescheitert merkte. Behoben (`erleben.py`), Test dazu in `test_haende.py`. Sonst nichts eingestellt.
+
+Ergebnis `hand` in der Serverwelt (30.12.2026, `ergebnisse/2026-12-30-hand-server.jsonl`, 96 Welten): **verfehlt** (Punkt 3). Der Schalter bleibt aus und kommt so nicht auf den Server.
+| Maß | ohne | mit `hand` | Unterschied |
+|---|---|---|---|
+| 1. Wirkungen gefunden, von 5 | 0,20 | 0,72 | +0,52 [+0,36, +0,68], erfüllt |
+| 2. Tode je 1.000 Handlungen | 17,4 | 15,2 | −2,2 [−2,9, −1,4], erfüllt |
+| 3. Stufen nach 3 Stunden | 2,70 | 1,99 | −0,71 [−1,21, −0,21], **verfehlt** |
+Die Tode sind kein Gewinn: Griffe sind kurz, deshalb zählt er mehr Handlungen. Je Stunde stirbt er fast gleich oft (8,2 statt 8,4).
+Kontrolle ohne jede Wirkung (`-leer.jsonl`, dieselben Welten): Stufen −0,16 [−0,65, +0,32]. Das Probieren allein kostet also nicht belegt etwas. Der Verlust kommt vermutlich vor allem daher, dass er Gefundenes sammelt, das in dieser Welt zu nichts nütze ist, statt Holz und Stein zu holen. Bewiesen ist das nicht.
+Grenzen: Wirkungen sind ausgelost und ohne Nutzen für seine Ziele, im echten Spiel wäre das bei Eimer oder Schere anders. Saaten 138000 bis 138095 sind verbraucht, frisch ab 138096.

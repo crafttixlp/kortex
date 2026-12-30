@@ -170,3 +170,9 @@ Antworten auf seine Post versteht Kortex als Rat, probiert ihn aus und vergisst 
 
 ## Übungswelt, so gefährlich wie der Server
 `pruefen/serverwelt.py` ist nach echten Tagebüchern eingestellt (`server_profil.py`, geprüft mit `serverwelt_pruefen.py`, Hürde und Grenzen in HUERDEN.md). Neue Fähigkeiten zuerst dort messen: `python pruefen/serverwelt_messen.py <erste saat> <anzahl> <profil.json>`, Vergleich mit und ohne Schalter wie in `pruefen/rueckblick.py`.
+
+## Was ein Ding in der Hand bewirkt (Schalter `hand`, eingebaut 30.12.2026, aus)
+`kortex/haende.py`: Bei Griffen, die der Körper mit `"haelt": true` meldet, merkt er sich je Ziel und Ding in der Hand, was geschah ("griff:ziel|ding"), probiert Paare aus und plant damit ("in_hand:ding" kommt zuletzt). Was womit wirkt, steht nirgends. Ohne `haelt` und `ich.hand` ändert sich nichts.
+- An mit `Schalter(hand=True)`, `--hand`, auf dem Server HAND=Nummern. Dort nur mit EXTRA=nutzen sinnvoll: Sonst bietet der Körper fast nur Werkzeug zum In-die-Hand-Nehmen an, und `nutzen_auf` fehlt.
+- **Hürde in der Serverwelt verfehlt** (30.12.2026): findet mehr Wirkungen, kommt aber weniger weit. Nicht einschalten.
+- Prüfen: `pruefen/test_haende.py`. Messen: `pruefen/hand_server.py` (Serverwelt), `pruefen/hand_messen.py` (alte Welt). Hürde und Ergebnis am Ende von `HUERDEN.md`, frühere Messung in `../eisen/hand/`.

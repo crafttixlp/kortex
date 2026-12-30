@@ -1226,7 +1226,7 @@ const FAEHIGKEITEN = {
   truhe_leeren: [truheLeeren, [], 60],
   truhe_fuellen: [truheFuellen, [gegenstand], 60],
   schlafen: [schlafen, [], 60],
-  benutzen: [benutzen, [block], 30],
+  benutzen: [benutzen, [{ ...block, haelt: true }], 30], // haelt: Was dabei geschieht, kann daran liegen, was er in der Hand hat (ich.hand)
   dorf_suchen: [dorfSuchen, [], 60],
   dorf_pluendern: [dorfPluendern, [], 60],
   dorf_angreifen: [dorfAngreifen, [], 60]
