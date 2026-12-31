@@ -3,6 +3,7 @@
 Von Le freigegeben ([Plan](https://claude.ai/artifact/P3oX1mQJoeY63BPyfDrHNn)): Testserver 2, fünf neue Kortexe, höchstens drei Stunden.
 In drei Stunden normalem Leben kamen Wasser, Lava und fallender Sand fast nie vor (`../echt`). Hier stecken sie in kleinen Räumen.
 
+- `folgen.py`, `messen.py`, `auswerten.py`: Fälle, Messung, Hürden (`HUERDEN.md`).
 - `python bauen.py <ordner>` schreibt das Datenpaket für Minecraft 1.21.1. `python test_bauen.py` baut alle Räume im Kopf nach: Nichts läuft aus oder fällt, bevor er etwas tut.
 - 60 Räume zum Lernen, 30 zum Prüfen mit anderer Höhle (Gang statt Quadrat, manchmal höher). Umschalten: `function uebung:pruefen` in der Serverkonsole.
 - Jeder Kortex hat eine eigene Bahn mit zwei Bauplätzen, 256 Blöcke von der nächsten entfernt. Nach 40 Sekunden oder nach einem Tod kommt der nächste Raum. Alle Räume stehen in Grundgestein, heraus kommt er nicht.
