@@ -1,0 +1,91 @@
+
+== r11, 64 Welten
+                      Tode/h   gegen ohne [95 %] [streng, 14 Vergleiche]      Stufen  gegen ohne [95 %] [streng]       je Stunde        Handl. geändert hungrig schwach
+aehnlich               8.12     -2 % [-7, +3] [-10, +6]              2.34 +0.12 [-0.44, +0.67] [-0.72, +0.95]   7.89  7.94  8.55    1398      0    43 %    21 %
+ohne                   8.29     +0 % [+0, +0] [+0, +0]               2.22 +0.00 [+0.00, +0.00] [+0.00, +0.00]   8.34  8.34  8.20    1360      0    43 %    21 %
+mehr                   7.59     -8 % [-13, -3] [-16, -1]             2.84 +0.62 [-0.14, +1.41] [-0.48, +1.75]   7.42  7.66  7.72    1344      0    44 %    20 %
+merken                 8.47     +2 % [-2, +7] [-4, +9]               2.69 +0.47 [-0.08, +1.02] [-0.38, +1.25]   8.33  8.88  8.23    1384      0    43 %    21 %
+geteilt                7.68     -7 % [-12, -3] [-14, -0]             1.83 -0.39 [-0.98, +0.19] [-1.25, +0.48]   7.41  7.86  7.77    1235      0    46 %    20 %
+nutzen                 7.26    -12 % [-17, -8] [-19, -6]             2.59 +0.38 [-0.27, +1.02] [-0.56, +1.31]   7.36  7.06  7.38    1395    376    52 %    28 %
+mehr_merken            7.14    -14 % [-20, -9] [-23, -7]             2.61 +0.39 [-0.17, +0.92] [-0.45, +1.14]   6.61  7.28  7.53    1262      0    47 %    20 %
+lage                   8.48     +2 % [+1, +4] [+0, +5]               2.09 -0.12 [-0.48, +0.17] [-0.66, +0.28]   8.38  8.44  8.64    1365     12    43 %    21 %
+alles                  8.07     -3 % [-8, +2] [-10, +5]              3.92 +1.70 [+1.06, +2.34] [+0.77, +2.72]   7.59  8.64  7.98    1454      0    52 %    20 %
+alles_nutzen           5.93    -28 % [-33, -23] [-35, -21]           3.83 +1.61 [+1.02, +2.20] [+0.72, +2.50]   5.89  5.53  6.38    1332    287    59 %    35 %
+vorausschau            4.64    -44 % [-48, -40] [-50, -38]           2.69 +0.47 [-0.25, +1.16] [-0.58, +1.50]   4.64  4.45  4.83    1272    380    56 %    37 %
+ziel                   8.28     -0 % [-6, +5] [-8, +8]               2.77 +0.55 [-0.11, +1.19] [-0.45, +1.52]   7.94  8.44  8.50    1372      0    44 %    21 %
+vorausschau_ehrlich    5.22    -37 % [-41, -33] [-43, -31]           2.56 +0.34 [-0.27, +0.95] [-0.56, +1.25]   5.17  5.12  5.36    1286    398    53 %    32 %
+alles_ziel             8.23     -1 % [-6, +4] [-8, +7]               3.69 +1.47 [+0.86, +2.09] [+0.59, +2.39]   7.70  8.44  8.56    1488      0    52 %    21 %
+alles_lage             4.16    -50 % [-53, -46] [-55, -44]           4.33 +2.11 [+1.44, +2.75] [+1.09, +3.09]   3.67  4.22  4.59    1493    172    72 %    35 %
+Paarweise:
+  mehr_merken gegen mehr: Tode -6 % [-12, +0], Stufen -0.23 [-0.91, +0.52]
+  alles_nutzen gegen alles: Tode -26 % [-31, -22], Stufen -0.09 [-0.61, +0.41]
+  alles_lage gegen alles: Tode -48 % [-51, -45], Stufen +0.41 [-0.31, +1.08]
+  alles_ziel gegen alles: Tode +2 % [-2, +7], Stufen -0.23 [-0.95, +0.45]
+  geteilt gegen mehr: Tode +1 % [-5, +8], Stufen -1.02 [-1.73, -0.27]
+  vorausschau_ehrlich gegen alles: Tode -35 % [-39, -31], Stufen -1.36 [-2.00, -0.72]
+  vorausschau gegen vorausschau_ehrlich: Tode -11 % [-18, -5], Stufen +0.12 [-0.47, +0.73]
+  Trennt Tod von Überleben, eigene Schätzung: alle 0.89, nur bei Gefahr 0.84
+  Trennt Tod von Überleben, Lage aus eigenen Erlebnissen: alle 0.74, nur bei Gefahr 0.69
+  1593 Tode: diese Ursache tat ihm vorher nie weh 5 %, 1-4 Mal 22 %, öfter 73 %; selbst über 12 % Gefahr geschätzt 40 %, davon mit einer nach eigener Schätzung klar sichereren Wahl 11 % aller
+
+== heute, 64 Welten
+                      Tode/h   gegen ohne [95 %] [streng, 14 Vergleiche]      Stufen  gegen ohne [95 %] [streng]       je Stunde        Handl. geändert hungrig schwach
+aehnlich               5.52     -8 % [-13, -4] [-14, -2]             2.94 +0.08 [-0.59, +0.73] [-0.89, +1.05]   5.19  5.33  6.05    1395      0    54 %    29 %
+ohne                   6.03     +0 % [+0, +0] [+0, +0]               2.86 +0.00 [+0.00, +0.00] [+0.00, +0.00]   5.94  6.05  6.11    1377      0    53 %    28 %
+mehr                   4.87    -19 % [-24, -14] [-26, -12]           3.05 +0.19 [-0.48, +0.84] [-0.83, +1.12]   4.59  4.89  5.12    1384      0    57 %    32 %
+merken                 5.76     -4 % [-8, -1] [-11, +1]              2.83 -0.03 [-0.62, +0.55] [-0.94, +0.80]   5.69  5.83  5.77    1375      0    53 %    29 %
+geteilt                5.32    -12 % [-16, -7] [-18, -5]             3.84 +0.98 [+0.34, +1.62] [+0.05, +1.95]   4.88  5.61  5.50    1273      0    46 %    31 %
+nutzen                 6.09     +1 % [-4, +7] [-6, +9]               2.50 -0.36 [-0.97, +0.22] [-1.30, +0.52]   5.91  6.16  6.22    1412    302    56 %    27 %
+mehr_merken            5.03    -17 % [-21, -12] [-23, -9]            3.19 +0.33 [-0.25, +0.86] [-0.52, +1.11]   4.81  5.08  5.22    1264      0    57 %    29 %
+lage                   6.07     +1 % [-2, +3] [-3, +5]               2.89 +0.03 [-0.05, +0.12] [-0.08, +0.19]   5.92  6.12  6.17    1361     16    52 %    29 %
+alles                  5.42    -10 % [-14, -6] [-17, -4]             2.77 -0.09 [-0.72, +0.55] [-1.03, +0.89]   5.36  5.38  5.53    1671      0    64 %    28 %
+alles_nutzen           5.59     -7 % [-12, -2] [-14, +1]             2.34 -0.52 [-1.12, +0.11] [-1.44, +0.41]   5.09  5.75  5.92    1655    197    64 %    22 %
+vorausschau            4.04    -33 % [-37, -29] [-39, -27]           2.67 -0.19 [-0.81, +0.42] [-1.12, +0.73]   3.97  3.84  4.30    1281    362    58 %    36 %
+ziel                   6.19     +3 % [-2, +8] [-4, +10]              3.14 +0.28 [-0.41, +0.97] [-0.78, +1.34]   6.12  6.23  6.23    1368      0    51 %    29 %
+vorausschau_ehrlich    4.28    -29 % [-33, -25] [-35, -23]           2.86 +0.00 [-0.59, +0.61] [-0.88, +0.88]   4.31  4.27  4.27    1319    398    58 %    34 %
+alles_ziel             5.32    -12 % [-15, -8] [-17, -6]             2.92 +0.06 [-0.48, +0.62] [-0.80, +0.89]   4.95  5.41  5.64    1676      0    65 %    28 %
+alles_lage             3.44    -43 % [-46, -40] [-48, -38]           2.61 -0.25 [-0.89, +0.38] [-1.19, +0.69]   3.28  3.34  3.70    1777     96    77 %    35 %
+Paarweise:
+  mehr_merken gegen mehr: Tode +3 % [-4, +12], Stufen +0.14 [-0.55, +0.86]
+  alles_nutzen gegen alles: Tode +3 % [-3, +10], Stufen -0.42 [-0.84, +0.02]
+  alles_lage gegen alles: Tode -37 % [-40, -32], Stufen -0.16 [-0.56, +0.25]
+  alles_ziel gegen alles: Tode -2 % [-6, +3], Stufen +0.16 [-0.33, +0.64]
+  geteilt gegen mehr: Tode +9 % [+4, +15], Stufen +0.80 [+0.23, +1.36]
+  vorausschau_ehrlich gegen alles: Tode -21 % [-25, -17], Stufen +0.09 [-0.50, +0.67]
+  vorausschau gegen vorausschau_ehrlich: Tode -6 % [-11, -1], Stufen -0.19 [-0.91, +0.56]
+  Trennt Tod von Überleben, eigene Schätzung: alle 0.90, nur bei Gefahr 0.87
+  Trennt Tod von Überleben, Lage aus eigenen Erlebnissen: alle 0.70, nur bei Gefahr 0.64
+  1158 Tode: diese Ursache tat ihm vorher nie weh 8 %, 1-4 Mal 29 %, öfter 63 %; selbst über 12 % Gefahr geschätzt 51 %, davon mit einer nach eigener Schätzung klar sichereren Wahl 38 % aller
+
+
+# Nachprüfung
+
+== r11, 64 Welten
+                      Tode/h   gegen ohne [95 %] [streng, 14 Vergleiche]      Stufen  gegen ohne [95 %] [streng]       je Stunde        Handl. geändert hungrig schwach
+lage_4                 8.10     +1 % [-3, +5] [-5, +8]               2.36 -0.58 [-1.22, +0.06] [-1.50, +0.38]   8.14  8.31  7.86    1356     46    45 %    21 %
+lage_12                7.37     -8 % [-13, -3] [-15, -1]             2.64 -0.30 [-0.77, +0.19] [-1.03, +0.45]   7.00  7.70  7.42    1316     97    47 %    23 %
+lage_48                4.76    -41 % [-45, -37] [-46, -35]           2.91 -0.03 [-0.66, +0.59] [-1.00, +0.84]   4.80  4.45  5.02    1297    200    62 %    32 %
+ohne                   8.02     +0 % [+0, +0] [+0, +0]               2.94 +0.00 [+0.00, +0.00] [+0.00, +0.00]   8.19  8.08  7.80    1322      0    45 %    24 %
+weglaufen              6.20    -23 % [-27, -18] [-28, -16]           2.55 -0.39 [-1.05, +0.27] [-1.42, +0.59]   6.05  5.89  6.69    1357    123    53 %    31 %
+Paarweise:
+  lage_48 gegen weglaufen: Tode -23 % [-29, -17], Stufen +0.36 [-0.36, +1.06]
+  lage_48 gegen lage_12: Tode -35 % [-40, -31], Stufen +0.27 [-0.28, +0.81]
+  lage_12 gegen lage_4: Tode -9 % [-14, -4], Stufen +0.28 [-0.25, +0.81]
+  Trennt Tod von Überleben, eigene Schätzung: alle 0.89, nur bei Gefahr 0.84
+  Trennt Tod von Überleben, Lage aus eigenen Erlebnissen: alle 0.72, nur bei Gefahr 0.66
+  1540 Tode: diese Ursache tat ihm vorher nie weh 6 %, 1-4 Mal 22 %, öfter 72 %; selbst über 12 % Gefahr geschätzt 41 %, davon mit einer nach eigener Schätzung klar sichereren Wahl 13 % aller
+
+== heute, 64 Welten
+                      Tode/h   gegen ohne [95 %] [streng, 14 Vergleiche]      Stufen  gegen ohne [95 %] [streng]       je Stunde        Handl. geändert hungrig schwach
+lage_4                 5.31     -9 % [-15, -4] [-17, -1]             2.56 -0.61 [-1.25, +0.03] [-1.53, +0.39]   5.23  5.48  5.25    1350     59    55 %    32 %
+lage_12                4.12    -30 % [-34, -25] [-36, -23]           3.55 +0.38 [-0.19, +0.94] [-0.47, +1.20]   3.94  4.52  3.92    1312    100    62 %    40 %
+lage_48                3.59    -39 % [-42, -35] [-44, -33]           3.78 +0.61 [-0.14, +1.38] [-0.52, +1.72]   3.58  3.47  3.73    1355    131    66 %    36 %
+ohne                   5.87     +0 % [+0, +0] [+0, +0]               3.17 +0.00 [+0.00, +0.00] [+0.00, +0.00]   5.77  5.98  5.88    1330      0    52 %    28 %
+weglaufen              5.05    -14 % [-19, -8] [-22, -5]             3.17 +0.00 [-0.62, +0.62] [-0.95, +0.98]   4.89  5.00  5.27    1352     59    57 %    34 %
+Paarweise:
+  lage_48 gegen weglaufen: Tode -29 % [-33, -24], Stufen +0.61 [-0.16, +1.39]
+  lage_48 gegen lage_12: Tode -13 % [-19, -6], Stufen +0.23 [-0.52, +0.98]
+  lage_12 gegen lage_4: Tode -22 % [-28, -17], Stufen +0.98 [+0.31, +1.66]
+  Trennt Tod von Überleben, eigene Schätzung: alle 0.90, nur bei Gefahr 0.87
+  Trennt Tod von Überleben, Lage aus eigenen Erlebnissen: alle 0.70, nur bei Gefahr 0.64
+  1128 Tode: diese Ursache tat ihm vorher nie weh 7 %, 1-4 Mal 29 %, öfter 63 %; selbst über 12 % Gefahr geschätzt 53 %, davon mit einer nach eigener Schätzung klar sichereren Wahl 41 % aller
