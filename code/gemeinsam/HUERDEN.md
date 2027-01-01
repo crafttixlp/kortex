@@ -992,3 +992,61 @@ Ergebnis `hand` in der Serverwelt (30.12.2026, `ergebnisse/2026-12-30-hand-serve
 Die Tode sind kein Gewinn: Griffe sind kurz, deshalb zählt er mehr Handlungen. Je Stunde stirbt er fast gleich oft (8,2 statt 8,4).
 Kontrolle ohne jede Wirkung (`-leer.jsonl`, dieselben Welten): Stufen −0,16 [−0,65, +0,32]. Das Probieren allein kostet also nicht belegt etwas. Der Verlust kommt vermutlich vor allem daher, dass er Gefundenes sammelt, das in dieser Welt zu nichts nütze ist, statt Holz und Stein zu holen. Bewiesen ist das nicht.
 Grenzen: Wirkungen sind ausgelost und ohne Nutzen für seine Ziele, im echten Spiel wäre das bei Eimer oder Schere anders. Saaten 138000 bis 138095 sind verbraucht, frisch ab 138096.
+
+# Hürde für die Gefahrenwelt: `serverwelt` mit Sturz, Ertrinken und Feuer (festgelegt am 30.12.2026, vor dem Bauen und Einstellen)
+Neue Welt `pruefen/gefahrenwelt.py`, abgeleitet von der Serverwelt. Die Serverwelt selbst bleibt unverändert, frühere und laufende Messungen darin gelten weiter.
+**Eingestellt** wird an allen 40 Leben ohne Grundwissen, die schon für die Serverwelt gezählt wurden (beide Hälften, die alte Prüfhälfte ist verbraucht). Saaten zum Einstellen 1000 bis 1099.
+Dort je 1.000 Handlungen: Sturz 0,6, Ertrinken 0,3, Feuer 0,2 (11, 5 und 3 Tode). Vier der fünf Ertrunkenen lagen im selben Wasserloch. In allen übrigen Protokollen (837.700 Handlungen, meist alte Leben): 0,43, 0,02 und 0,24.
+**Geprüft** wird einmal an den 30 Leben mit Grundwissen aus demselben Versuch (R11, `wissen`), erste Spielstunde, gegen 64 frische Leben der Welt (Saaten 56000 bis 56063), die Wissen aus zwölf Leben der Welt bekommen (Saaten 1100 bis 1111, je 2 Stunden). Die Welt muss also vorhersagen, wie es mit Vorwissen ausgeht, ohne dass daran eingestellt wurde.
+Ehrlich dazu: Ganz unberührt sind diese 30 Leben nicht. Aus dem Grundwissen-Versuch ist bekannt, dass sie 29 % mehr Tode je Stunde und 0,5 Stufen mehr hatten als die ohne, und dass 31 % ihrer Tode bei Angriffen zur Rettung fielen. Todesursachen, Erfolgsquoten und Anteile der Fähigkeiten hat für sie noch niemand gezählt.
+Die Daten von Server 1 vom 30.12. (`weltmodell-1230`) taugen nicht: fortgesetzte Leben mit altem Wissen, drei Kortexe im Wasserloch, nur zwei Protokolle und keine Tagebücher im Projektordner.
+
+Bestanden, wenn alle sechs Punkte erfüllt sind, streng oder mit Zufall (wie Le es am 30.12. für die Serverwelt wählte); das strenge Ergebnis steht daneben.
+| Punkt | streng | mit Zufall: in der Spanne |
+|---|---|---|
+| 1. Tode je 1.000 Handlungen | höchstens 25 % daneben | ja |
+| 2. Todesursachen | die ersten drei in gleicher Folge | Raten der vier häufigsten |
+| 3. Erfolgsquote der fünf häufigsten Fähigkeiten | je höchstens 10 Punkte daneben | ja |
+| 4. Stufen nach einer Stunde | höchstens 0,5 daneben | ja |
+| 5. Sturz, Ertrinken und Feuer zusammen, je 1.000 | höchstens 0,5 daneben | ja |
+| 6. Anteil von `graben` an allen Handlungen | höchstens 5 Punkte daneben | ja |
+Spanne: 99-%-Bootstrap über die Leben, der Zufall beider Seiten eingerechnet. Vorher durchgerechnet (`gefahrenwelt_pruefen.py kraft`): Eine vollkommene Welt besteht so in 84 % der Fälle (mit 95 % nur 63 %, streng 8 %), die alte Serverwelt nie; sie scheitert an 5 und 6.
+Verfehlt heißt: Die Welt wird nicht an den 30 Leben nachgestellt. Was nicht stimmt, steht dann als Grenze dabei.
+
+**Rückblick** wie bei der Serverwelt, für die Schalter, die es noch gibt (`bedrohung`, `schmerz`, `grundwissen`): 64 Welten, Saaten 56100 bis 56163. Durchgefallen, wenn die Welt belegt mindestens 25 % weniger Tode vorhersagt und das außerhalb der Spanne des Servers liegt.
+
+**Fester Vergleichswert**: `profil("server")`, alle echten Schalter zusammen, 96 Welten (Saaten 56200 bis 56295), 3 Spielstunden, neue Leben ohne Grundwissen. Keine Hürde, nur Zahlen: Tode, Stufen, Ursachen, mit Spannen, dazu wie groß ein Unterschied sein muss, um bei 96 Welten aufzufallen. Neue Schalter werden danach auf denselben Saaten als `profil("server", neu=...)` dagegen gemessen; ihre Hürde nennt vorher ein einziges Hauptziel.
+
+Ergebnis der Prüfung (30.12.2026, `ergebnisse/2026-12-30-gefahrenwelt-pruefung.json`, 64 Leben gegen 30 Serverleben): **verfehlt**, fünf von sechs Punkten erfüllt.
+| Maß | Welt | Server | Spanne (99 %) | |
+|---|---|---|---|---|
+| 1. Tode je 1.000 Handlungen | 20,0 | 26,4 | 19,2 bis 33,3 | erfüllt, eher zu wenig |
+| 2. Tod durch Zombie / Spieler / Ertrunkenen / Skelett | 5,4 / 3,0 / 4,1 / 3,0 | 7,6 / 4,9 / 4,8 / 4,0 | alle darin | erfüllt, Reihenfolge anders |
+| 3. abbauen gelingt, % | 25 | 61 | 35 bis 75 | **verfehlt** |
+| 3. gehe_zu / erkunden / graben / angreifen gelingt, % | 15 / 80 / 80 / 18 | 23 / 82 / 72 / 25 | 19–27 / 76–87 / 62–79 / 20–29 | erfüllt, je höchstens 10 Punkte daneben |
+| 4. Stufen nach einer Stunde | 1,95 | 1,53 | 0,48 bis 2,68 | erfüllt, auch streng |
+| 5. Sturz, Ertrinken, Feuer | 1,71 | 1,08 | −0,23 bis 2,41 | erfüllt, nicht streng |
+| 6. Anteil Graben, % | 10,8 | 8,6 | 5,2 bis 12,6 | erfüllt, auch streng |
+Woran es liegt: Abbauen misslingt in der Welt zu oft. Das war schon beim Einstellen zu sehen (32 statt 45 %), und ich hatte es nicht behoben: Stein und Hingestelltes sind auf dem Server fast immer erreichbar (98 und 90 %), in der Welt nur zur Hälfte. Mit Vorwissen baut er mehr davon ab, und die Lücke wächst. Wie festgelegt, bleibt die Welt so; eine nachgebesserte Fassung braucht neue Serverleben zur Prüfung.
+
+Ergebnis Rückblick (`ergebnisse/2026-12-30-gefahrenwelt-rueckblick*.jsonl`, 64 Welten): **bestanden**. Tode je Stunde mit gegen ohne Schalter:
+| Schalter | Gefahrenwelt | Serverwelt | Server |
+|---|---|---|---|
+| bedrohung | −19 % [−23, −15] | −26 % | −39 % [−81, +4] und −23 % [−58, +13] |
+| schmerz | +1 % [−4, +7] | +1 % | −6 % [−26, +17] |
+| grundwissen | −3 % [−11, +6] | −4 % | +29 % [−3, +74] |
+Mit Grundwissen kommt er hier 0,28 Stufen weiter (Server 0,5, alte Serverwelt 1,2).
+
+**Vergleichswert `profil("server")`** (`ergebnisse/2026-12-30-gefahrenwelt-server.jsonl`, 96 Welten, Saaten 56200 bis 56295, 3 Stunden, 95-%-Spanne):
+| Maß | Wert |
+|---|---|
+| Tode je Stunde | 8,23 [7,97, 8,49] |
+| Tode je 1.000 Handlungen | 21,0 [20,2, 21,8] |
+| Stufen nach 3 Stunden | 1,41 [1,01, 1,84] |
+| Sturz / Ertrinken / Feuer je 1.000 | 0,74 / 0,36 / 0,27 |
+Mit 96 Welten fällt ein Unterschied ab etwa 0,5 Toden je Stunde (7 %) oder 0,8 Stufen mit 80 % Sicherheit auf, ohne den Vorteil gleicher Welten gerechnet. Kleinere Wirkungen auf die Stufen brauchen mehr Welten.
+Neue Schalter messen: `python pruefen/gefahrenwelt_messen.py messen 56200 96 3 neu.jsonl server server,schalter=True`, dann `zeigen neu.jsonl server,schalter=True server`.
+
+Grenzen: Was die Welt nicht meldet, wirkt dort nicht (Gespräche, Bitten, Besitz, `hand`). Holz ist in einem Leben entweder erreichbar oder fast nie; das stammt aus der ersten Stunde, ob es auf dem Server nach drei Stunden noch gilt, ist nicht geprüft. Fliehen und `hinaus` wählt er zu selten. Lava und Löcher sind Eigenschaften eines Ortes, keine Blöcke, die Höhe zählt nicht. Für Ertrinken und Feuer gibt es nur acht echte Tode, ihre Raten sind grob.
+Für eine neue Prüfung nötig: etwa 30 neue Leben ohne Vorwissen, je eine Stunde, mit Tagebuch und Konsole, vor dem Nachbessern beiseitegelegt.
+Saaten 56000 bis 56295 sind verbraucht; 56200 bis 56295 bleiben für den Vergleich mit `profil("server")` reserviert. Wer dort viele Schalter vergleicht, bestätigt den besten auf frischen Saaten ab 56300.

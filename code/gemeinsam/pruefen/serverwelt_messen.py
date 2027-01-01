@@ -27,10 +27,12 @@ def schalter(**mehr):
     return Schalter(**{k: v for k, v in {**R11, **mehr}.items() if k in Schalter.__dataclass_fields__})
 
 
-def lebe(auftrag, mitschreiben=False):
+def lebe(auftrag, mitschreiben=False, Welt=Serverwelt):
+    """auftrag: (saat, Schalter oder Abweichungen von R11, werte, stunden, grundwissen)"""
     saat, mehr, werte, stunden, grundwissen = (*auftrag, None)[:5]
-    welt = Serverwelt(saat, werte, bedrohung=mehr.get("bedrohung", False))
-    g = Gehirn(welt.hallo(), FERN, saat, schalter(**mehr), zwischenziele=ZWISCHEN, grundwissen=grundwissen, mitschreiben=mitschreiben)
+    s = mehr if isinstance(mehr, Schalter) else schalter(**mehr)
+    welt = Welt(saat, werte, bedrohung=s.bedrohung)
+    g = Gehirn(welt.hallo(), FERN, saat, s, zwischenziele=ZWISCHEN, grundwissen=grundwissen, mitschreiben=mitschreiben)
     vor, eintraege, ende = welt.wahrnehmung(), [], welt.t + STUNDE * stunden
     g.wahrnehmen(vor)
     while welt.t < ende:
