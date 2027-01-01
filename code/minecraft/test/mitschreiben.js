@@ -116,5 +116,55 @@ assert.deepStrictEqual(ziele.map((z) => [z.art, z.lage.join()]), [['ort', '1,0,0
 assert.strictEqual(ziele[1].name, 'stone')
 x.stopp()
 assert.strictEqual(bot.dig, original)
-fs.rmSync(dir, { recursive: true })
-console.log('mitschreiben: alles bestanden')
+
+// Folgen: ein Griff, danach rutscht Sand nach. Läuft über das Ende der Handlung hinaus; ohne Griff keine Zeile.
+async function folgen () {
+  const y = mitschreiber(bot, path.join(dir, 'mitschreiben-X.jsonl'), { takt: 10000, nachlauf: 4 })
+  const warte = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+  const fdatei = path.join(dir, 'folgen-X.jsonl')
+  const p = new Vec3(1, 64, 1)
+  const oben = p.offset(0, 1, 0)
+  setze(p, 'dirt'); setze(oben, 'sand')
+  y.beginn()
+  setze(new Vec3(0, 63, 2), 'dirt') // nicht er
+  bot.dig(bot.blockAt(p)); setze(p, 'air')
+  y.ende('abbauen')
+  setze(oben, 'air'); setze(p, 'sand')
+  await warte(300)
+  const zeilen = lies(fdatei)
+  assert.strictEqual(zeilen.length, 1)
+  const [f] = zeilen
+  const zelle = (o) => f.zellen.find((c) => c.o.join() === o)
+  assert.deepStrictEqual([f.art, f.von, f.nach], ['abbauen', 'dirt', 'air'])
+  assert.deepStrictEqual([zelle('0,0,0').dann[0][1], zelle('0,1,0').dann[0][1]], ['sand', 'air'])
+  assert.deepStrictEqual(zelle('-1,0,0').dann, [], 'auch "nichts geschah" steht da')
+  assert.strictEqual(zelle('0,1,0').vor[mitte], 'sand')
+  // Zweiter eigener Griff an derselben Zelle wird gekennzeichnet; wer versetzt wird, hinterlässt nichts.
+  y.beginn()
+  bot.dig(bot.blockAt(p)); setze(p, 'air')
+  bot.placeBlock(bot.blockAt(p.offset(0, -1, 0)), new Vec3(0, 1, 0)); setze(p, 'dirt')
+  y.ende('abbauen')
+  await warte(300)
+  assert(lies(fdatei)[1].zellen.find((c) => c.o.join() === '0,0,0').selbst >= 0)
+  const anzahl = lies(fdatei).length
+  const hier = bot.entity.position
+  y.beginn()
+  bot.dig(bot.blockAt(p)); setze(p, 'air')
+  bot.entity.position = hier.offset(100, 0, 0)
+  await warte(300)
+  assert.strictEqual(lies(fdatei).length, anzahl)
+  bot.entity.position = hier
+  // Tod mitten im Zusehen: Das bis dahin Gesehene bleibt.
+  setze(p, 'dirt')
+  y.beginn()
+  bot.dig(bot.blockAt(p)); setze(p, 'air'); setze(p, 'lava')
+  bot.emit('death')
+  const tod = lies(fdatei)[anzahl]
+  assert(tod.bis >= 1)
+  assert.strictEqual(tod.zellen[0].dann[0][1], 'lava:0')
+  y.stopp()
+}
+folgen().then(() => {
+  fs.rmSync(dir, { recursive: true })
+  console.log('mitschreiben: alles bestanden')
+}).catch((e) => { console.error(e); process.exit(1) })

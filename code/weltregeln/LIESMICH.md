@@ -43,3 +43,6 @@ Nichts davon ist entschieden, das macht Le.
 
 ## An echten Daten
 `echt/`: Aufzeichnung vom Server. Bei Blöcken sind die Regeln nicht belegt besser als bloßes Zählen, bei Wesen ist das Netz etwas besser. Noch nicht in den Kern.
+
+## Übungsplatz
+`uebungsplatz/`: Räume mit Sand, Kies, Wasser und Lava für einen Testserver, damit er die Folgen seiner Griffe kennenlernt.
